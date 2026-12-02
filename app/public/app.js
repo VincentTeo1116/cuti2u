@@ -1,1028 +1,241 @@
-// cuti2u chat UI v2. Requirements R1-R13 (see docs/REQUIREMENTS.md). No framework, no build step.
-import { renderMd, toPlain } from "/md.js";
-import { $, el, icon, actBtn, toast, copyText, closeMenus, confirmBox, label, placeMenu } from "/ui.js";
-import { t, N_, setLang, getLang, savedLang, onLangChange, LANGS } from "/i18n.js";
-import { blankProfile, normProfile, profileIsBlank, chatProfile } from "/profile.js";
-import { openSetup } from "/setup.js";
-import { placeUrl } from "/maps.js";
-import { bookingUrl } from "/booking.js";
-import { headline, hasStyle } from "/quizcore.js";
-import { openPlanner } from "/planner.js";
-import { orderStates, planSentence } from "/plan.js";
-import { REGIONS } from "/regions.js";
-import { GATEWAY } from "/gateways.js";
-import { errKey, errText } from "/api.js";
-import { acct, loadMe, signInUrl, signOut, deleteAccount, pushProfile, pushChat, deleteRemoteChat, mergeChats, flushChats, flushDeletes, pendingDeletes, clearPendingDeletes } from "/account.js";
-import { ensureHuman, resetHuman } from "/human.js";
-import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, openSaveTripMenu } from "/trips.js";
+/** Main App Bootstrap — initializes layout, sidebar, theme, preferences sheet, splash, and chat */
+import { store } from './modules/store.js';
+import { initChat, startNewChat } from './modules/chat.js';
+import { initSplash } from './modules/splash.js';
+import { ensureLocationAccess } from './modules/location.js';
+import './modules/onboarding.js';
+import { el, createSheet, closeSheet, toast } from './modules/ui.js';
 
-// ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
-const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
-const mem = {};
-let storageBlocked = false;
-const store = {
-  get(k) { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch { storageBlocked = true; return mem[k] ?? null; } },
-  set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch { storageBlocked = true; } },
-  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch { /* blocked */ } },
-};
-const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
-const session = store.get(LS.sid) || (() => { const s = uid(); store.set(LS.sid, s); return s; })();
+const sidebar = document.getElementById('sidebar');
+const scrim = document.getElementById('scrim');
+const menuBtn = document.getElementById('menuBtn');
+const newChatBtn = document.getElementById('newChatBtn');
+const prefsBtn = document.getElementById('prefsBtn');
+const editSetupBtn = document.getElementById('editSetupBtn');
+const themeBtn = document.getElementById('themeBtn');
+const themeLabel = document.getElementById('themeLabel');
+const headerBadges = document.getElementById('headerBadges');
+const sidebarProfileMeta = document.getElementById('sidebarProfileMeta');
+const welcomeContext = document.getElementById('welcomeContext');
 
-const ALLERGENS = ["peanut", "shellfish", "fish", "egg", "dairy", "gluten", "soy", "tree_nut", "sesame"];
-const SAMPLES = [
-  "3-day heritage trip in Penang",
-  "Halal lunch in Melaka, no peanuts",
-  "Apa makanan wajib cuba di Pulau Pinang?",
-  "吉隆坡一日游，喜欢美食和历史",
-  "2 days in Kuching for nature lovers",
-  "Vegetarian dinner in Kuala Lumpur",
-];
-// English texts only: each one is translated with t() where it is drawn (module-level code runs before the language is known).
-const STEPS = [
-  { key: "understand", title: N_("Understand your question") },
-  { key: "search", title: N_("Search the knowledge base") },
-  { key: "rerank", title: N_("Rerank the candidates") },
-  { key: "generate", title: N_("Generate the answer") },
-];
-// Fixed English sentences the server puts into the pipeline trace; registered here so they can be translated (unknown ones are shown as they are).
-const SERVER_NOTES = [
-  N_("Verified-halal places are moved to the top after reranking."),
-  N_("Greeting recognised, so a fixed reply is used. No AI call was needed."),
-  N_("The AI was unavailable, so deterministic rules extracted the constraints instead."),
-  N_("Your saved profile (halal, allergies) is always merged in as a safety constraint."),
-  N_("This is not a Malaysia travel or food question, so no search was run."),
-  N_("No state or city was found, so I ask instead of guessing places."),
-  N_("Nothing matched the filters, so no answer was generated."),
-  N_("The AI was unavailable, so a template answer was built directly from the retrieved places."),
-];
-const STATUS_LABEL = { done: N_("done"), failed: N_("failed"), skipped: N_("skipped"), pending: N_("pending"), running: N_("running") };
-
-let chats = [];
-let activeId = null;
-let profile = blankProfile();
-let mode = "auto";
-let loc = null;
-let busy = false;
-let gated = false;
-let ctrl = null;
-let live = null; // refs of the message currently streaming
-const mounted = []; // refs of every bot message in the log, so a language switch can redraw their texts (the answer text itself is never touched)
-
-function loadState() {
-  try { const c = JSON.parse(store.get(LS.chats) || "[]"); if (Array.isArray(c)) chats = c.filter((x) => x && x.id && Array.isArray(x.messages)); } catch { chats = []; }
-  // an answer that was still streaming when the tab closed can never finish: mark it interrupted instead of showing a spinner forever
-  for (const c of chats) for (const m of c.messages) if (m.role === "assistant" && !m.finished) { m.finished = true; (m.notices = m.notices || []).push(N_("This answer was interrupted when the page closed.")); }
-  try { const p = JSON.parse(store.get(LS.profile) || "null"); if (p) profile = normProfile(p, ALLERGENS); } catch { /* default */ }
+function applyTheme(dark) {
+  document.documentElement.classList.toggle('dark', dark);
+  if (themeLabel) themeLabel.textContent = dark ? 'Light' : 'Night';
 }
 
-// Persisted traces keep prompts only for the newest answers, so storage stays small.
-function compactForStorage() {
-  const bots = [];
-  for (const c of chats) for (const m of c.messages) if (m.role === "assistant" && m.trace) bots.push(m);
-  bots.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-  bots.slice(4).forEach((m) => { for (const s of Object.values(m.trace.steps || {})) { delete s.system; delete s.prompt; delete s.raw; delete s.top; } });
-}
-function save() {
-  compactForStorage();
-  let json = JSON.stringify(chats);
-  while (json.length > 3_500_000 && chats.length > 1) { chats.pop(); json = JSON.stringify(chats); }
-  store.set(LS.chats, json);
-  if (storageBlocked) showBanner(t("Your browser blocks saving, so chats will be lost when you close this tab."));
-}
+applyTheme(localStorage.getItem('cuti2u_theme') === 'dark');
 
-const activeChat = () => chats.find((c) => c.id === activeId);
-
-// ---------------------------------------------------------------- account data on this browser
-// Push one chat and remember that it is on the server (chat.synced), so a failed push is retried later.
-function syncChat(c) { pushChat(c).then((ok) => { if (ok) save(); }); }
-// Retry everything that never reached the server (after being offline, a failed request, or a closed tab).
-let syncing = false;
-async function syncAll() {
-  if (syncing || !acct.signedIn || busy) return;
-  syncing = true;
-  try { await flushDeletes(); const r = await flushChats(chats); if (r.pushed) save(); } finally { syncing = false; }
-}
-// Sign-out and "someone else signed in" must not leave an account's chats or profile behind on a shared computer.
-// Everything is still on the server and comes back at the next sign-in.
-function wipeLocalAccountData() {
-  chats = []; activeId = null;
-  profile = blankProfile();
-  store.del(LS.chats); store.del(LS.profile); store.del(LS.owner); clearPendingDeletes();
-}
-
-// ---------------------------------------------------------------- small helpers
-function showBanner(msg) { const b = $("#banner"); b.textContent = msg; b.hidden = !msg; }
-const fmtMs = (ms) => (ms == null ? "" : ms >= 1000 ? (ms / 1000).toFixed(1) + " s" : Math.round(ms) + " ms");
-// A new chat is stored with the English title "New chat" (sync and tests rely on it); only the display is translated.
-const titleOf = (c) => (c && c.title !== "New chat" ? c.title : t("New chat"));
-const nearBottom = (n) => n.scrollHeight - n.scrollTop - n.clientHeight < 140;
-
-// ---------------------------------------------------------------- sidebar (R8)
-function renderSidebar() {
-  const ul = $("#chatList");
-  ul.replaceChildren();
-  if (!chats.length) { ul.append(el("li", "empty-list", t("No chats yet."))); return; }
-  for (const c of chats) {
-    const li = el("li", "chat-item");
-    if (c.id === activeId) li.setAttribute("aria-current", "true");
-    const open = el("button", "chat-open", null, { type: "button", "data-testid": "chat-item" });
-    const n = Math.ceil(c.messages.length / 2);
-    open.append(el("span", null, titleOf(c)), el("small", null, c.messages.length ? (c.messages.length > 2 ? t("{n} messages", { n }) : t("{n} message", { n })) : t("Empty")));
-    open.onclick = () => { selectChat(c.id); closeDrawer(); };
-    const ren = el("button", "mini", null, { type: "button", "aria-label": t("Rename chat {name}", { name: titleOf(c) }) });
-    ren.append(icon("pencil", 16)); ren.onclick = () => startRename(c, li);
-    const del = el("button", "mini", null, { type: "button", "aria-label": t("Delete chat {name}", { name: titleOf(c) }) });
-    del.append(icon("trash", 16)); del.onclick = () => askDelete(c);
-    li.append(open, ren, del);
-    ul.append(li);
-  }
-}
-function startRename(c, li) {
-  const input = el("input", "rename-input", null, { type: "text", maxlength: "60", "aria-label": t("Chat name") });
-  input.value = c.title;
-  li.replaceChildren(input);
-  input.focus(); input.select();
-  let done = false;
-  const finish = (ok) => { if (done) return; done = true; if (ok && input.value.trim()) { c.title = input.value.trim().slice(0, 60); c.updated = Date.now(); save(); syncChat(c); } renderSidebar(); if (c.id === activeId) $("#chatTitle").textContent = titleOf(c); };
-  input.onkeydown = (e) => { if (e.key === "Enter") finish(true); if (e.key === "Escape") finish(false); };
-  input.onblur = () => finish(true);
-}
-function askDelete(c) {
-  const d = $("#confirm");
-  $("#confText").textContent = t('"{name}" will be removed from this browser.', { name: titleOf(c) });
-  d.returnValue = "";
-  d.onclose = () => {
-    if (d.returnValue !== "ok") return;
-    chats = chats.filter((x) => x.id !== c.id); deleteRemoteChat(c.id);
-    if (!chats.length) newChat(); else if (activeId === c.id) activeId = chats[0].id;
-    save(); renderSidebar(); renderChat();
-    toast(t("Chat deleted"));
-  };
-  d.showModal();
-}
-function newChat() {
-  const cur = activeChat();
-  if (cur && !cur.messages.length) { renderChat(); $("#q").focus(); return cur; } // reuse an empty chat instead of piling up blanks
-  const c = { id: uid(), title: "New chat", created: Date.now(), updated: Date.now(), messages: [] };
-  chats.unshift(c);
-  if (chats.length > 30) chats.length = 30;
-  activeId = c.id;
-  save(); renderSidebar(); renderChat();
-  return c;
-}
-function selectChat(id) { activeId = id; renderSidebar(); renderChat(); }
-
-const drawerOpen = () => $("#sidebar").classList.contains("open");
-function openDrawer() { $("#sidebar").classList.add("open"); $("#scrim").hidden = false; $("#menuBtn").setAttribute("aria-expanded", "true"); $("#newChat").focus(); }
-function closeDrawer() { $("#sidebar").classList.remove("open"); $("#scrim").hidden = true; $("#menuBtn").setAttribute("aria-expanded", "false"); }
-
-// ---------------------------------------------------------------- cards (R10)
-const HALAL_LABEL = {
-  jakim_certified: [N_("JAKIM certified"), ""], muslim_owned: [N_("Muslim-owned"), ""],
-  pork_free: [N_("Pork-free, not certified"), "warn"], non_halal: [N_("Non-halal"), "bad"], unknown: [N_("Halal unverified"), "warn"],
-};
-const pinUrl = (x) => `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`; // the user's own position: a pin is right here
-// "Book / buy tickets": only for places with a checked official page. It opens the venue's own site; cuti2u takes no booking or payment.
-function bookLink(x) {
-  const u = bookingUrl(x.id); if (!u) return null;
-  const a = el("a", "act book-link", null, { href: u, target: "_blank", rel: "noopener noreferrer", "data-testid": "book-link" });
-  a.append(icon("ticket", 16), el("span", null, t("Book / buy tickets"))); return a;
-}
-function mapLink(x) { const a = el("a", "act map-link", null, { href: placeUrl(x), target: "_blank", rel: "noopener noreferrer", "data-testid": "map-link" }); a.append(icon("pin", 16), el("span", null, t("Open in Maps"))); return a; }
-function restCard(r) {
-  const c = el("article", "card");
-  c.append(el("h3", null, r.name));
-  const row = el("div");
-  const h = HALAL_LABEL[r.halal_status] || HALAL_LABEL.unknown;
-  row.append(el("span", "badge " + h[1], t(h[0])));
-  if (r.confidence !== "high") row.append(el("span", "badge warn", t("Details unverified")));
-  c.append(row);
-  c.append(el("div", "mut", [r.city, (r.cuisine || []).map((x) => label("cuisine", x)).join(", "), r.price_myr?.[0] != null ? `RM${r.price_myr[0]}–${r.price_myr[1]}` : ""].filter(Boolean).join(" · ")));
-  if (r.dist_km != null) c.append(el("div", "mut", t("{km} km away", { km: r.dist_km })));
-  if (r.menu?.length) c.append(el("div", null, r.menu.slice(0, 3).join(", ")));
-  if (r.transit) c.append(el("div", "mut", t("Transit: {text}", { text: r.transit })));
-  if (r.allergens_present?.length) c.append(el("div", "mut", t("Contains: {list}", { list: r.allergens_present.map((x) => label("allergen", x)).join(", ") })));
-  const acts = el("div", "card-acts"); acts.append(mapLink(r), saveButton(r)); c.append(acts);
-  return c;
-}
-function attCard(s) {
-  const c = el("article", "card");
-  c.append(el("h3", null, s.name));
-  const row = el("div");
-  (s.categories || []).slice(0, 3).forEach((cat) => row.append(el("span", "badge", label("category", cat))));
-  if (s.confidence === "low") row.append(el("span", "badge warn", t("Details unverified")));
-  c.append(row);
-  c.append(el("div", "mut", [s.city, s.hours, s.fee_myr?.[1] > 0 ? `RM${s.fee_myr[0]}–${s.fee_myr[1]}` : t("Free")].filter(Boolean).join(" · ")));
-  if (s.transit) c.append(el("div", "mut", t("Transit: {text}", { text: s.transit })));
-  if (s.etiquette) c.append(el("div", "mut", t("Note: {text}", { text: s.etiquette })));
-  const acts = el("div", "card-acts"); acts.append(mapLink(s), ...[bookLink(s)].filter(Boolean), saveButton(s)); c.append(acts);
-  return c;
-}
-function renderCards(host, cards) {
-  host.replaceChildren();
-  if (!cards) return;
-  if (cards.note === "few_verified_halal") host.append(el("div", "notice", t("Few verified-halal places matched, so unverified ones are included and clearly labelled.")));
-  if (cards.plan) host.append(planSummary(cards.plan));
-  if (cards.days) {
-    let prev = null;
-    for (const d of cards.days) {
-      if (cards.plan && prev && REGIONS[prev] && REGIONS[d.region] && REGIONS[prev].east !== REGIONS[d.region].east) host.append(el("div", "notice", t("A flight is needed here, between Peninsular Malaysia and Borneo.")));
-      prev = d.region;
-      host.append(el("div", "daylabel", [t("Day {n}", { n: d.day }), d.date ? shortDate(d.date) : "", cards.plan && REGIONS[d.region] ? t(REGIONS[d.region].name) : ""].filter(Boolean).join(" · ")));
-      const g = el("div", "cards");
-      d.stops.forEach((s) => g.append(attCard(s)));
-      (d.meals || []).forEach((m) => g.append(restCard(m)));
-      host.append(g);
-    }
-  } else if (cards.items?.length) {
-    const g = el("div", "cards");
-    cards.items.forEach((r) => g.append(restCard(r)));
-    host.append(g);
-  }
-}
-
-// ---------------------------------------------------------------- trip planner (R36)
-const shortDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString({ en: "en-MY", ms: "ms-MY", zh: "zh-CN" }[getLang()] || "en-MY", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-const gwShort = (id) => t(GATEWAY[id].name).replace(/\s*[(（].*[)）]\s*$/, "");
-function planSummary(p) {
-  const box = el("div", "plan-sum", null, { "data-testid": "plan-summary" });
-  box.append(el("div", "plan-route", [gwShort(p.from.id), ...p.order.map((o) => t(o.name)), gwShort(p.to.id)].join("  →  ")));
-  const lines = [];
-  if (p.start) lines.push(shortDate(p.start) + (p.end && p.end !== p.start ? " – " + shortDate(p.end) : ""));
-  lines.push(t("{n} days", { n: p.days }) + (p.days_defaulted ? " (" + t("suggested") + ")" : ""));
-  box.append(el("div", "mut", lines.join(" · ")));
-  if (p.days_planned < p.days) box.append(el("div", "notice", t("We found places for {a} of your {b} days.", { a: p.days_planned, b: p.days })));
-  if (p.flights) box.append(el("div", "notice", t("This route includes a flight between Peninsular Malaysia and Borneo, which is not included in the plan.")));
-  const c = p.budget || p.cost;
-  if (c) {
-    const mn = p.budget ? p.budget.est_min : c.min, mx = p.budget ? p.budget.est_max : c.max;
-    const row = el("div", "plan-budget", t("Estimated food and attraction fees: RM{min}-{max} per person.", { min: mn, max: mx }), { "data-testid": "plan-budget" });
-    if (p.budget) {
-      const msg = { within: N_("That is within your RM{budget} budget."), tight: N_("That is close to your RM{budget} budget."), over: N_("That is above your RM{budget} budget.") }[p.budget.status];
-      row.append(" ", el("strong", p.budget.status === "over" ? "bad" : null, t(msg, { budget: p.budget.rm })));
-    }
-    box.append(row, el("div", "mut", t("Hotels, flights and transport are not included.") + (c.unknown_prices || c.unknown ? " " + t("{n} prices are unknown and not counted.", { n: c.unknown_prices || c.unknown }) : "")));
-  }
-  return box;
-}
-// What the user sees as their own message (in their language); the English sentence is what the server reads.
-function planText(plan) {
-  const { order } = orderStates(plan);
-  const parts = [t("Plan a trip") + ": " + order.map((c) => t(REGIONS[c].name)).join(", "), t("{n} days", { n: plan.days }), t("Arrive: {name}", { name: gwShort(plan.from) })];
-  if (plan.to !== plan.from) parts.push(t("Leave: {name}", { name: gwShort(plan.to) }));
-  if (plan.start) parts.push(shortDate(plan.start) + (plan.end && plan.end !== plan.start ? " – " + shortDate(plan.end) : ""));
-  if (plan.budget) parts.push("RM" + plan.budget);
-  return parts.join(" · ");
-}
-let lastPlan = null;
-async function startPlan() {
-  if (busy) return;
-  const plan = await openPlanner({ initial: lastPlan || {} });
-  if (!plan) return;
-  lastPlan = plan;
-  const { order } = orderStates(plan);
-  const title = t("Trip: {states}", { states: order.map((c) => t(REGIONS[c].name)).join(", ") });
-  const api = { states: plan.states, from: plan.from, to: plan.to, start: plan.start || undefined, end: plan.end || undefined, days: plan.days, budget: plan.budget ?? undefined };
-  await send(planText(plan), { wire: planSentence(plan, order), plan: api, title });
-}
-
-// ---------------------------------------------------------------- pipeline panel (R4, R5)
-function kv(pairs) {
-  const d = el("div", "kv");
-  for (const [k, v] of pairs) if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && !v.length)) d.append(el("span", "badge", `${k}: ${Array.isArray(v) ? v.join(", ") : v}`));
-  return d;
-}
-function scoreTable(rows, cols) {
-  const wrap = el("div", "tbl-wrap");
-  const tbl = el("table", "tbl");
-  const head = el("tr");
-  cols.forEach((c) => head.append(el("th", null, c.h)));
-  tbl.append(head);
-  const max = Math.max(0.0001, ...rows.map((r) => Number(r.score ?? r.relevance ?? 0)));
-  rows.forEach((r, i) => {
-    const tr = el("tr");
-    for (const c of cols) {
-      const td = el("td", c.num ? "num" : null);
-      if (c.bar) { const b = el("div", "bar"); const s = el("span"); s.style.width = Math.max(2, Math.round((Number(c.v(r, i)) / max) * 100)) + "%"; b.append(s); td.append(b); }
-      else td.textContent = c.v(r, i);
-      tr.append(td);
-    }
-    tbl.append(tr);
-  });
-  wrap.append(tbl);
-  return wrap;
-}
-
-function stepBody(key, s, trace) {
-  const frag = document.createDocumentFragment();
-  if (key === "understand") {
-    frag.append(kv([[t("method"), s.method === "ai" ? t("AI ({model})", { model: s.model || "" }) : t("rules (AI unavailable)")], [t("intent"), s.result?.intent], [t("region"), s.result?.region], [t("language"), s.result?.language],
-      [t("halal"), s.result?.halal_required ? t("required") : null], [t("avoid"), (s.result?.avoid_allergens || []).map((x) => label("allergen", x))], [t("days"), s.result?.days], [t("near me"), s.result?.near_me ? t("yes") : null]]));
-    if (s.note) frag.append(el("div", "step-sum", t(s.note)));
-    if (s.reason) frag.append(el("div", "notice", t("Why rules were used: {reason}", { reason: s.reason })));
-  } else if (key === "search") {
-    frag.append(kv([[t("searching"), s.kind], [t("method"), s.method === "semantic" ? t("semantic (bge-m3 embeddings)") : s.method === "keyword" ? t("keyword (embeddings unavailable)") : null], [t("rows after SQL filters"), s.sql_rows], [t("candidates scored"), s.candidates]]));
-    if (s.filters?.length) { const f = el("div", "kv"); s.filters.forEach((x) => f.append(el("span", "badge", x))); frag.append(el("div", "step-sum", t("Hard filters applied before any AI ranking:")), f); }
-    if (s.halal_fallback) frag.append(el("div", "notice", t("Few verified-halal places existed, so unverified ones were allowed and labelled.")));
-    if (s.top?.length) {
-      const d = el("details");
-      d.append(el("summary", null, t("Top {n} by similarity", { n: s.top.length })));
-      d.append(scoreTable(s.top, [{ h: "#", v: (r, i) => i + 1, num: true }, { h: t("Place"), v: (r) => r.name }, { h: t("Score"), v: (r) => r.score, num: true }, { h: "", v: (r) => r.score, bar: true }]));
-      frag.append(d);
-    }
-  } else if (key === "rerank") {
-    frag.append(kv([[t("method"), s.method === "ai" ? t("AI reranker ({model})", { model: s.model || "" }) : s.method === "skipped" ? t("skipped (one candidate)") : t("similarity order (reranker unavailable)")], [t("inputs"), s.inputs]]));
-    if (s.note) frag.append(el("div", "step-sum", t(s.note)));
-    if (s.results?.length) {
-      const d = el("details");
-      d.append(el("summary", null, t("Show the new ranking")));
-      d.append(scoreTable(s.results, [{ h: t("New"), v: (r, i) => i + 1, num: true }, { h: t("Place"), v: (r) => r.name }, { h: t("Relevance"), v: (r) => (r.relevance == null ? "–" : r.relevance), num: true },
-        { h: t("Was"), v: (r) => "#" + r.before, num: true }]));
-      frag.append(d);
-    }
-  } else if (key === "generate") {
-    frag.append(kv([[t("method"), s.method === "ai" ? t("AI ({model})", { model: s.model || "" }) : s.method === "template" ? t("template (AI unavailable)") : s.method], [t("first word"), s.ttft_ms != null ? fmtMs(s.ttft_ms) : null], [t("characters"), s.chars], [t("places in prompt"), s.context_items]]));
-    if (s.note) frag.append(el("div", "step-sum", t(s.note)));
-    if (s.reason) frag.append(el("div", "notice", t("Why: {reason}", { reason: s.reason })));
-  }
-  return frag;
-}
-
-function stepSummary(key, s) {
-  if (!s) return "";
-  if (s.status === "running") return t("Working…");
-  if (key === "understand" && s.result) return `${s.result.intent || ""}${s.result.region ? " · " + s.result.region : ""}${s.result.halal_required ? " · " + t("halal") : ""}${s.result.avoid_allergens?.length ? " · " + t("no {list}", { list: s.result.avoid_allergens.map((x) => label("allergen", x)).join("/") }) : ""}`;
-  if (key === "search" && s.candidates != null) return t("{rows} rows after filters → {n} candidates", { rows: s.sql_rows, n: s.candidates });
-  if (key === "rerank" && s.results) return t("{n} kept from {inputs}", { n: s.results.length, inputs: s.inputs });
-  if (key === "generate") return s.method === "template" ? t("template answer") : s.chars ? t("{n} characters", { n: s.chars }) : t(s.note || "");
-  return t(s.note || "");
-}
-
-function renderPipeline(m, ol, finished) {
-  const steps = m.trace?.steps || {};
-  const list = steps.shortcut ? [{ key: "shortcut", title: N_("Instant reply") }] : STEPS;
-  ol.replaceChildren();
-  for (const def of list) {
-    let s = steps[def.key];
-    let status = s ? (s.status === "start" ? "running" : s.status) : (finished ? "skipped" : "pending");
-    if (s && s.status === "start" && finished) status = "failed";
-    if (steps.clarify && ["search", "rerank", "generate"].includes(def.key) && !s) status = "skipped";
-    const li = el("li", "step"); li.dataset.status = status; li.dataset.step = def.key;
-    const dot = el("span", "dot", status === "done" ? "" : status === "failed" ? "!" : status === "skipped" ? "–" : status === "running" ? "…" : String(list.indexOf(def) + 1), { "aria-hidden": "true" });
-    if (status === "done") dot.append(icon("check", 14));
-    const body = el("div");
-    const h = el("div", "step-h");
-    h.append(el("b", null, t(def.title)), el("span", "badge " + (status === "failed" ? "bad" : status === "skipped" ? "warn" : ""), t(STATUS_LABEL[status])));
-    if (s?.ms != null) h.append(el("span", "ms", fmtMs(s.ms)));
-    body.append(h);
-    const sum = stepSummary(def.key, s && { ...s, status });
-    if (sum) body.append(el("div", "step-sum", sum));
-    if (s && s.status !== "start") body.append(def.key === "shortcut" ? el("div", "step-sum", t(s.note || "")) : stepBody(def.key, s, m.trace));
-    if (status === "skipped" && steps.clarify && def.key === "search") body.append(el("div", "step-sum", t(steps.clarify.note || "")));
-    li.append(dot, body);
-    ol.append(li);
-  }
-}
-
-// One quiet status line above the answer: a live label while generating, "Completed N steps in T" when done.
-// Clicking it opens the step details IN PLACE, directly underneath (never off-screen below a long answer).
-const STRIP_LABEL = { understand: N_("Understand"), search: N_("Search"), rerank: N_("Rerank"), generate: N_("Answer"), shortcut: N_("Instant reply") };
-const LIVE_LABEL = { understand: N_("Understanding your question…"), search: N_("Searching the knowledge base…"), rerank: N_("Ranking the best matches…"), generate: N_("Writing the answer…"), shortcut: N_("Replying…") };
-function stepStatus(m, key, finished) {
-  const steps = m.trace?.steps || {};
-  const s = steps[key];
-  if (s) return s.status === "start" ? (finished ? "failed" : "running") : s.status;
-  if (steps.clarify && ["search", "rerank", "generate"].includes(key)) return "skipped";
-  return finished ? "skipped" : "pending";
-}
-function stripText(m, finished) {
-  const steps = m.trace?.steps || {};
-  const keys = steps.shortcut ? ["shortcut"] : STEPS.map((x) => x.key);
-  const sts = keys.map((k) => stepStatus(m, k, finished));
-  const failed = keys.find((k, i) => sts[i] === "failed");
-  const running = keys.find((k, i) => sts[i] === "running");
-  const total = m.trace?.total;
-  if (failed) return { state: "failed", text: t("Stopped at: {step}", { step: t(STRIP_LABEL[failed]) }) };
-  if (!finished) return { state: "running", text: running ? t(LIVE_LABEL[running]) : t("Working…") };
-  if (steps.shortcut) return { state: "done", text: t("Instant reply, no search needed") };
-  if (steps.clarify) return { state: "done", text: t("Asked a follow-up question") };
-  const done = sts.filter((x) => x === "done").length;
-  const vars = { n: done, time: total ? fmtMs(total) : "" };
-  const text = total ? (done === 1 ? t("Completed {n} step in {time}", vars) : t("Completed {n} steps in {time}", vars)) : (done === 1 ? t("Completed {n} step", vars) : t("Completed {n} steps", vars));
-  return { state: "done", text };
-}
-function renderStrip(m, strip, finished, open) {
-  const { state, text } = stripText(m, finished);
-  strip.replaceChildren();
-  const ind = el("span", "ind", null, { "aria-hidden": "true" }); ind.dataset.state = state;
-  if (state === "done") ind.append(icon("check", 12)); else if (state === "failed") ind.textContent = "!";
-  const chev = el("span", "chev"); chev.append(icon("chevron", 14));
-  strip.append(ind, el("span", "strip-text", text), chev);
-  strip.dataset.state = state;
-  strip.setAttribute("aria-label", open ? t("{text}. Hide details", { text }) : t("{text}. Show details", { text }));
-}
-
-// ---------------------------------------------------------------- message DOM
-function mountUser(m) {
-  const row = el("div", "msg user"); row.dataset.id = m.id;
-  const b = el("div", "bubble", m.content);
-  row.append(b);
-  $("#log").append(row);
-}
-function lastBotId() { const c = activeChat(); for (let i = c.messages.length - 1; i >= 0; i--) if (c.messages[i].role === "assistant") return c.messages[i].id; return null; }
-
-function mountBot(m, streaming) {
-  const row = el("div", "msg bot"); row.dataset.id = m.id; row.dataset.testid = "bot-message"; row.setAttribute("data-testid", "bot-message");
-  const body = el("div", "body");
-  const bubble = el("div", "bubble"); bubble.setAttribute("data-testid", "bot-text");
-  const errHost = el("div");
-  const cardsHost = el("div");
-  const notes = el("div");
-  const actions = el("div", "actions");
-  // Pipeline (R4): a slim progress strip ABOVE the answer; the full details sit BELOW it, closed until asked for,
-  // so the answer stays the focus.
-  const pipe = el("div", "pipe"); pipe.setAttribute("data-testid", "pipeline");
-  const detailsId = "pd-" + m.id;
-  const strip = el("button", "strip", null, { type: "button", "aria-expanded": "false", "aria-controls": detailsId, "data-testid": "pipeline-toggle" });
-  const details = el("section", "pipe-details", null, { id: detailsId, "aria-label": t("How this answer was made"), "data-testid": "pipeline-details" });
-  details.hidden = true;
-  const ol = el("ol", "steps");
-  details.append(ol);
-  pipe.append(strip, details);
-  body.append(pipe, bubble, errHost, cardsHost, notes, actions);
-  row.append(body);
-  $("#log").append(row);
-  strip.onclick = () => {
-    details.hidden = !details.hidden;
-    strip.setAttribute("aria-expanded", String(!details.hidden));
-    refs.setPipe();
-    if (!details.hidden) details.scrollIntoView({ block: "nearest", behavior: "smooth" }); // never leave the opened panel off-screen
-  };
-
-  const refs = { row, bubble, errHost, cardsHost, notes, actions, pipe, ol, details, strip, m };
-  mounted.push(refs);
-  refs.setText = () => { bubble.innerHTML = renderMd(m.content); bubble.classList.toggle("typing", !m.finished && !!streaming); };
-  refs.setPipe = () => { renderStrip(m, strip, !!m.finished, !details.hidden); renderPipeline(m, ol, !!m.finished); };
-  refs.setCards = () => renderCards(cardsHost, m.cards);
-  refs.setNotes = () => {
-    notes.replaceChildren();
-    if (m.degraded?.length && !m.error) notes.append(el("div", "notice", t("Simplified mode: some AI features were busy, but your halal and allergy filters were still applied.")));
-    for (const n of m.notices || []) if (n) notes.append(el("div", "notice", t(n)));
-  };
-  refs.setError = () => {
-    errHost.replaceChildren();
-    if (!m.error) return;
-    const box = el("div", "err-box", null, { role: "alert" });
-    const e = m.error; // e.detail is an English key (or text that is already in the user's language): it is translated here so a language switch updates it
-    box.append(el("span", null, t(e.detail, { status: e.status }) + (e.wait ? " " + t("Try again in {n}s.", { n: e.wait }) : "") + (e.ref ? "  " + t("(ref: {id})", { id: e.ref }) : "")));
-    if (e.signin) box.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "signin-error" }));
-    else {
-      const retry = el("button", "btn", t("Try again"), { type: "button", "data-testid": "retry" });
-      retry.onclick = () => regenerate(m.id);
-      box.append(retry);
-    }
-    errHost.append(box);
-  };
-  refs.setActions = () => buildActions(refs);
-  refs.setText(); refs.setCards(); refs.setNotes(); refs.setError(); refs.setPipe(); refs.setActions();
-  if (!m.trace || !Object.keys(m.trace.steps || {}).length) pipe.hidden = true;
-  return refs;
-}
-
-document.addEventListener("click", (e) => { if (!e.target.closest(".menu") && !e.target.closest("[data-share]")) closeMenus(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeMenus(); if (drawerOpen()) closeDrawer(); } });
-
-// A whole answer as one trip: every place in the order shown, with its day when the answer is a day-by-day plan.
-function tripSpecFor(cards) {
-  if (!cards) return null;
-  const places = [];
-  if (cards.days) for (const d of cards.days) { for (const s of d.stops || []) places.push({ type: "attraction", place_id: s.id, day: d.day }); for (const r of d.meals || []) places.push({ type: "restaurant", place_id: r.id, day: d.day }); }
-  else for (const r of cards.items || []) places.push({ type: r.type === "attraction" ? "attraction" : "restaurant", place_id: r.id, day: null });
-  const real = places.filter((p) => p.place_id);
-  if (!real.length) return null;
-  const first = (cards.days ? cards.days[0]?.stops?.[0] || cards.days[0]?.meals?.[0] : cards.items?.[0]) || {};
-  const states = cards.plan ? cards.plan.order.map((o) => t(o.name)) : [REGIONS[first.region] ? t(REGIONS[first.region].name) : ""].filter(Boolean);
-  const name = (states.length ? t("{name} trip", { name: states.slice(0, 3).join(" + ") }) : t("My trip")).slice(0, 60);
-  return { name, start: cards.plan?.start || "", places: real };
-}
-
-function buildActions(refs) {
-  const { m, actions } = refs;
-  actions.replaceChildren();
-  if (!m.finished || (!m.content && !m.cards)) return;
-  const copy = actBtn("copy", t("Copy"), { type: "button", "data-testid": "copy" });
-  copy.onclick = async () => { const ok = await copyText(toPlain(m.content)); toast(ok ? t("Answer copied") : t("Couldn't copy. Select the text and copy it manually.")); };
-  const share = actBtn("share", t("Share"), { type: "button", "aria-haspopup": "menu", "data-share": "1", "data-testid": "share" });
-  share.onclick = (e) => { e.stopPropagation(); const had = actions.querySelector(".menu"); closeMenus(); if (!had) openShareMenu(refs, share); };
-  const up = actBtn("up", "", { type: "button", "aria-label": t("Good answer"), "aria-pressed": String(m.feedback === "up"), "data-testid": "thumb-up" });
-  const down = actBtn("down", "", { type: "button", "aria-label": t("Bad answer"), "aria-pressed": String(m.feedback === "down"), "data-testid": "thumb-down" });
-  const rate = async (r) => {
-    if (m.feedback === r) return;
-    m.feedback = r; up.setAttribute("aria-pressed", String(r === "up")); down.setAttribute("aria-pressed", String(r === "down")); save();
-    if (m.request_id) { try { await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ request_id: m.request_id, rating: r }) }); } catch { /* best effort */ } }
-    toast(t("Thanks for the feedback"));
-  };
-  up.onclick = () => rate("up"); down.onclick = () => rate("down");
-  actions.append(copy, share);
-  const tripSpec = tripSpecFor(m.cards);
-  if (tripSpec) {
-    const st = actBtn("trip", t("Save as trip"), { type: "button", "aria-haspopup": "menu", "data-share": "1", "data-testid": "save-trip" });
-    st.onclick = (e) => { e.stopPropagation(); const had = actions.querySelector(".menu"); closeMenus(); if (!had) openSaveTripMenu(actions, st, tripSpec); };
-    actions.append(st);
-  }
-  actions.append(up, down);
-  if (m.id === lastBotId()) {
-    const re = actBtn("refresh", t("Regenerate"), { type: "button", "data-testid": "regenerate" });
-    re.onclick = () => regenerate(m.id);
-    actions.append(re);
-  }
-}
-
-// ---------------------------------------------------------------- share (R7)
-function conversationUpTo(m) {
-  const c = activeChat(); const out = [];
-  for (const x of c.messages) { out.push({ role: x.role, content: x.role === "assistant" ? toPlain(x.content) : x.content }); if (x.id === m.id) break; }
-  return out.filter((x) => x.content).slice(-20); // the server accepts at most 20 messages
-}
-function shareTextFor(m) {
-  const c = activeChat(); const i = c.messages.findIndex((x) => x.id === m.id);
-  const q = i > 0 ? c.messages[i - 1].content : "";
-  return `${q ? q + "\n\n" : ""}${toPlain(m.content)}\n\n— cuti2u ${location.origin}`;
-}
-function openShareMenu(refs, anchor) {
-  const { m, actions } = refs;
-  const menu = el("div", "menu", null, { role: "menu" });
-  const tx = el("button", null, t("Share text…"), { type: "button", role: "menuitem", "data-testid": "share-text" });
-  tx.onclick = async () => {
-    const text = shareTextFor(m);
-    closeMenus();
-    if (navigator.share) { try { await navigator.share({ title: "cuti2u", text }); return; } catch (e) { if (e.name === "AbortError") return; } }
-    toast((await copyText(text)) ? t("Copied. Paste it into any chat.") : t("Couldn't copy"));
-  };
-  const l = el("button", null, t("Create a link (valid 30 days)"), { type: "button", role: "menuitem", "data-testid": "share-link" });
-  l.onclick = async () => {
-    l.disabled = true; l.textContent = t("Creating link…");
-    try {
-      const res = await fetch("/api/share", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: activeChat().title, messages: conversationUpTo(m) }) });
-      const d = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(d.code || d.detail ? errText(d.code, d.detail) : t("Could not create the link."));
-      menu.replaceChildren();
-      const row = el("div", "linkrow");
-      const input = el("input", null, null, { type: "text", readonly: "", "aria-label": t("Share link"), "data-testid": "share-url" });
-      input.value = d.url;
-      const cp = el("button", "btn primary", t("Copy link"), { type: "button" });
-      cp.onclick = async () => { toast((await copyText(d.url)) ? t("Link copied") : t("Couldn't copy")); };
-      row.append(el("span", null, t("Anyone with this link can read this conversation for 30 days. Don't share anything private.")), input, cp);
-      menu.append(row);
-      input.select(); input.focus();
-    } catch (e) { l.disabled = false; l.textContent = t("Create a link (valid 30 days)"); toast(e.message || t("Could not create the link.")); }
-  };
-  menu.append(tx, l);
-  actions.append(menu); placeMenu(menu, anchor);
-  tx.focus();
-}
-
-// ---------------------------------------------------------------- chat render
-function renderChat() {
-  const c = activeChat();
-  $("#chatTitle").textContent = titleOf(c);
-  const log = $("#log");
-  log.replaceChildren();
-  live = null; mounted.length = 0;
-  if (!c || !c.messages.length) {
-    const hero = el("div", "hero");
-    hero.append(el("h2", null, profile.name ? t("Hi {name}, where to in Malaysia?", { name: profile.name }) : t("Where to in Malaysia?")), el("p", "mut", t("Plan a trip or find food that fits your halal and allergy needs. Try one of these:")));
-    const go = el("button", "btn primary hero-plan", null, { type: "button", "data-testid": "plan-trip" });
-    go.append(icon("trip", 18), el("span", null, t("Plan a trip")));
-    go.onclick = () => startPlan();
-    hero.append(go, el("p", "mut", t("Pick states, airports, dates and budget on a map. Or just ask your question below.")));
-    const chips = el("div", "chips");
-    SAMPLES.forEach((s) => { const b = el("button", "chip", null, { type: "button", "data-testid": "sample" }); b.append(el("span", null, s), icon("arrow", 16)); b.onclick = () => send(s); chips.append(b); });
-    hero.append(chips);
-    if (gated) { hero.replaceChildren(el("h2", null, t("Sign in to start")), el("p", "mut", t("cuti2u asks you to sign in with Google before chatting. Your chats and saved trips then follow you across devices.")), el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "gate-signin" })); }
-    log.append(hero);
-    return;
-  }
-  for (const m of c.messages) { if (m.role === "user") mountUser(m); else mountBot(m, false); }
-  log.scrollTop = log.scrollHeight;
-}
-
-// ---------------------------------------------------------------- sending (R1)
-async function readSSE(res, onEvent) {
-  const reader = res.body.getReader();
-  const dec = new TextDecoder();
-  let buf = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
-    let i;
-    while ((i = buf.indexOf("\n\n")) >= 0) {
-      const block = buf.slice(0, i); buf = buf.slice(i + 2);
-      const ev = /^event: (\w+)/.exec(block)?.[1];
-      const raw = block.split("\n").filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join("");
-      let d = {}; try { d = JSON.parse(raw || "{}"); } catch { continue; }
-      onEvent(ev, d);
-    }
-  }
-}
-
-// Send is disabled while generating (the Stop button takes its place), when offline, and when the box is empty.
-function refreshSend() { $("#send").disabled = busy || !navigator.onLine || !$("#q").value.trim(); }
-function setBusy(v) {
-  busy = v;
-  $("#send").hidden = v; $("#stop").hidden = !v;
-  document.querySelectorAll(".chip").forEach((b) => { b.disabled = v; }); // sample chips too; typing stays enabled to draft the next question
-  refreshSend();
-}
-
-function historyFor(chat, beforeIdx) {
-  return chat.messages.slice(0, beforeIdx).filter((m) => m.content && !m.error).slice(-8).map((m) => ({ role: m.role, content: toPlain(m.content).slice(0, 1500) }));
-}
-
-async function send(text, extra = null) {
-  text = String(text ?? "").trim();
-  if (!text || busy) return;
-  if (!navigator.onLine) { toast(t("You're offline. Please reconnect and try again.")); return; }
-  if (text.length > 1000) { toast(t("Please keep your message under 1000 characters.")); return; }
-  let chat = activeChat() || newChat();
-  const user = { id: uid(), role: "user", content: text, ts: Date.now(), ...(extra?.plan ? { wire: extra.wire, plan: extra.plan } : {}) };
-  chat.messages.push(user);
-  if (chat.title === "New chat") chat.title = extra?.title || text.replace(/\s+/g, " ").slice(0, 40);
-  chat.updated = Date.now();
-  const q = $("#q"); q.value = ""; autosize(); updateCount();
-  renderSidebar(); renderChat(); // shows the user's message; the bot message is mounted by run()
-  const bot = { id: uid(), role: "assistant", content: "", cards: null, trace: { steps: {} }, notices: [], ts: Date.now(), finished: false };
-  chat.messages.push(bot);
-  await run(chat, user, bot);
-}
-
-async function run(chat, user, bot) {
-  setBusy(true);
-  const idx = chat.messages.indexOf(bot);
-  const refs = live = mountBotInLog(bot);
-  const log = $("#log");
-  ctrl = new AbortController();
-  const t0 = Date.now();
-  refs.pipe.hidden = false; refs.setPipe(); // the strip shows live progress; details stay closed so the answer keeps the focus
-  let raf = 0;
-  const paint = () => { raf = 0; refs.setText(); if (nearBottom(log)) log.scrollTop = log.scrollHeight; };
-  try {
-    const payload = JSON.stringify({ message: user.wire || user.content, history: historyFor(chat, idx - 1), profile: user.plan ? { ...chatProfile(profile), lang: profile.lang || getLang() } : chatProfile(profile), mode, location: loc, session, trip_id: activeTripId() || undefined, ...(user.plan ? { plan: user.plan } : {}) });
-    const post = () => fetch("/api/chat", { method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json" }, body: payload });
-    const human = () => ensureHuman().catch((e) => { throw Object.assign(e, { human: true }); }); // Turnstile for guests (R30)
-    await human();
-    let res = await post();
-    if (res.status === 403) { // the pass may have expired server-side: check once more and retry once
-      const j = await res.clone().json().catch(() => ({}));
-      if (j.code === "human_check_required") { resetHuman(); await human(); res = await post(); }
-    }
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      const wait = res.headers.get("retry-after");
-      bot.error = { detail: errKey(err.code, err.detail, res.status), status: res.status, wait: res.status === 429 && wait ? wait : null, ref: err.request_id, signin: res.status === 401 };
-    } else {
-      await readSSE(res, (ev, d) => {
-        if (ev === "trace") {
-          const prev = bot.trace.steps[d.step] || {};
-          bot.trace.steps[d.step] = { ...prev, ...d };
-          refs.setPipe();
-        } else if (ev === "meta") {
-          bot.cards = d.cards; bot.request_id = d.request_id; bot.degraded = d.degraded; bot.query = d.query;
-          refs.setCards(); refs.setNotes();
-        } else if (ev === "delta") {
-          bot.content += d.text;
-          if (!raf) raf = requestAnimationFrame(paint);
-        } else if (ev === "notice") {
-          if (d.code === "interrupted") bot.notices.push(N_("The answer was interrupted. Please try again."));
-          else if (d.detail) bot.notices.push(d.detail);
-          if (d.code === "fallback_answer") (bot.degraded = bot.degraded || []).includes("template_answer") || bot.degraded.push("template_answer");
-          refs.setNotes();
-        } else if (ev === "error") {
-          bot.error = { detail: errKey(d.code, d.detail), ref: d.request_id };
-        }
-      });
-    }
-  } catch (e) {
-    if (e.name === "AbortError") { bot.notices.push(N_("Stopped.")); }
-    else if (e.human) bot.error = { detail: e.message, ref: null };
-    else bot.error = { detail: navigator.onLine ? N_("The connection was interrupted.") : N_("You're offline. Please reconnect and try again."), ref: null };
-  } finally {
-    if (raf) cancelAnimationFrame(raf);
-    bot.finished = true;
-    bot.trace.total = Date.now() - t0;
-    refs.setText(); refs.setCards(); refs.setNotes(); refs.setError(); refs.setPipe(); refs.setActions();
-    if (!Object.keys(bot.trace.steps).length) { refs.pipe.hidden = true; refs.details.hidden = true; }
-    chat.updated = Date.now();
-    save(); renderSidebar(); syncChat(chat);
-    setBusy(false); ctrl = null;
-    log.scrollTop = log.scrollHeight;
-    $("#q").focus();
-  }
-}
-function mountBotInLog(bot) { return mountBot(bot, true); }
-
-function regenerate(botId) {
-  if (busy) return;
-  const chat = activeChat();
-  const i = chat.messages.findIndex((m) => m.id === botId);
-  if (i < 1 || chat.messages[i - 1].role !== "user") return;
-  const user = chat.messages[i - 1];
-  chat.messages.splice(i);
-  renderChat();
-  const bot = { id: uid(), role: "assistant", content: "", cards: null, trace: { steps: {} }, notices: [], ts: Date.now(), finished: false };
-  chat.messages.push(bot);
-  run(chat, user, bot);
-}
-
-
-// ---------------------------------------------------------------- location (R12)
-// Icon state is shown by colour AND a dot AND the accessible name, never colour alone.
-const LOC_LABEL = { off: N_("off. Press to turn on"), loading: N_("finding your position"), on: N_("on"), approx: N_("on, approximate"), outside: N_("outside Malaysia, not used"), error: N_("unavailable") };
-let locView = null; // redraws the location button and panel from the saved facts, so a language switch can re-translate them
-const showLoc = (fn) => { locView = fn; fn(); };
-function setLocState(state, acc) {
-  const b = $("#locBtn");
-  b.dataset.state = state;
-  const status = t(LOC_LABEL[state]);
-  b.setAttribute("aria-label", t("Location: {status}", { status }) + (acc ? ", " + t("accuracy ±{value}", { value: acc }) : ""));
-  b.title = t("Location: {status}", { status });
-}
-function showLocPop(v) { $("#locPanel").hidden = !v; $("#locBtn").setAttribute("aria-expanded", String(v)); }
-function locOff() {
-  loc = null;
-  showLoc(() => setLocState("off"));
-  showLocPop(false);
-  toast(t("Location off"));
-}
-function locPanel(head, body, warn) {
-  showLocPop(true);
-  $("#locHead").textContent = head;
-  $("#locBody").textContent = body || "";
-  const w = $("#locWarn"); w.hidden = !warn; w.textContent = warn || "";
-}
-const GEO_ERR = {
-  1: N_("Permission denied. Allow location for this site in your browser settings, then press Refresh."),
-  2: N_("Your device could not work out its position. Check that location services are on."),
-  3: N_("Timed out waiting for a position. Try again, ideally with a clear view of the sky or Wi-Fi on."),
-};
-// The nearest-place sentence and the warning are rebuilt from facts (info), never stored as text, so they follow the language.
-function locPlace(info) {
-  if (info.failed) return t("Couldn't match your position to a place right now.");
-  if (info.outside || !info.nearest?.length) return "";
-  const where = info.city ? info.city + (info.region ? " (" + info.region + ")" : "") + "." : t("Not near any place in our data.");
-  return where + " " + t("Nearest in our data: {list}", { list: info.nearest.map((n) => n.name + " " + n.dist_km + " km").join(" · ") });
-}
-function locWarn(approx, info) {
-  if (info.outside) return t('This position is outside Malaysia, so it will NOT be used for "near me" answers. (If you are in Malaysia, your device or VPN is reporting the wrong place.)');
-  if (approx) return t('This is only an approximate position (likely from your network, not GPS), so "near me" results may be off.');
-  if (info.nearest?.length && !info.city) return t("You are far from any place in our dataset, so results may be sparse.");
-  return "";
-}
-async function whereami(lat, lng) {
-  try {
-    const res = await fetch("/api/whereami", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lat, lng }) });
-    const d = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error("lookup failed");
-    return { outside: !d.in_malaysia_box, city: d.city, region: d.region, nearest: d.nearest };
-  } catch { return { failed: true }; }
-}
-async function onPosition(p) {
-  const { latitude: lat, longitude: lng, accuracy } = p.coords;
-  const when = new Date(p.timestamp).toLocaleTimeString();
-  const coords = lat.toFixed(5) + ", " + lng.toFixed(5);
-  $("#locMap").href = pinUrl({ lat, lng });
-  const acc = Math.round(accuracy), approx = acc > 1000;
-  const accVal = acc >= 1000 ? (acc / 1000).toFixed(1) + " km" : acc + " m";
-  const info = await whereami(lat, lng);
-  loc = info.outside ? null : { lat, lng }; // outside Malaysia: server would ignore it, so don't pretend it is on
-  showLoc(() => {
-    setLocState(!loc ? "outside" : approx ? "approx" : "on", accVal);
-    locPanel(loc ? t("Location on: {coords}", { coords }) : coords, [t("Accuracy about ±{value}", { value: accVal }), t("updated {time}", { time: when }), locPlace(info)].filter(Boolean).join(" · "), locWarn(approx, info));
-  });
-}
-function locStart() {
-  if (!navigator.geolocation) { showLoc(() => { setLocState("error"); locPanel(t("Location not available"), "", t("This browser cannot share a location.")); }); return; }
-  showLoc(() => { setLocState("loading"); locPanel(t("Locating…"), t("Waiting for your device. Your browser may ask for permission.")); });
-  navigator.geolocation.getCurrentPosition(onPosition, (err) => {
-    loc = null;
-    showLoc(() => { setLocState("error"); locPanel(t("Couldn't get your location"), "", t(GEO_ERR[err.code] || N_("Unknown error."))); });
-  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
-}
-
-// ---------------------------------------------------------------- mode picker (pill + dropdown)
-const MODE_DEFS = [
-  { id: "auto", icon: "auto", label: N_("Auto"), desc: N_("I decide from your question") },
-  { id: "food", icon: "food", label: N_("Food"), desc: N_("Restaurants and dishes, halal-aware") },
-  { id: "trip", icon: "trip", label: N_("Trip"), desc: N_("Multi-day itineraries with meals") },
-];
-function closeModeMenu() { $("#modeMenu").hidden = true; $("#modeBtn").setAttribute("aria-expanded", "false"); }
-function setMode(id) {
-  const d = MODE_DEFS.find((x) => x.id === id) || MODE_DEFS[0];
-  mode = d.id;
-  $("#modeIcon").replaceChildren(icon(d.icon, 18)); $("#modeLabel").textContent = t(d.label);
-  $("#modeBtn").setAttribute("aria-label", t("Answer mode: {mode}. Press to change", { mode: t(d.label) }));
-  $("#modeMenu").querySelectorAll(".mi").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === d.id)));
-}
-function buildModeMenu() {
-  const menu = $("#modeMenu");
-  menu.replaceChildren();
-  for (const d of MODE_DEFS) {
-    const b = el("button", "mi", null, { type: "button", role: "menuitemradio", "data-mode": d.id, "aria-checked": "false", "data-testid": "mode-" + d.id });
-    const name = el("b"); name.append(icon(d.icon, 16), document.createTextNode(t(d.label))); b.append(name, el("small", null, t(d.desc)));
-    b.onclick = () => { setMode(d.id); closeModeMenu(); $("#q").focus(); };
-    menu.append(b);
-  }
-  setMode(mode);
-}
-function initModeMenu() {
-  const menu = $("#modeMenu");
-  buildModeMenu();
-  const open = () => {
-    showLocPop(false);
-    menu.hidden = false; $("#modeBtn").setAttribute("aria-expanded", "true");
-    (menu.querySelector("[aria-checked=true]") || menu.querySelector(".mi")).focus();
-  };
-  $("#modeBtn").onclick = (e) => { e.stopPropagation(); if (menu.hidden) open(); else closeModeMenu(); };
-  menu.addEventListener("keydown", (e) => {
-    const items = [...menu.querySelectorAll(".mi")]; const i = items.indexOf(document.activeElement);
-    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
-    else if (e.key === "Tab") closeModeMenu();
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    const nextDark = !document.documentElement.classList.contains('dark');
+    localStorage.setItem('cuti2u_theme', nextDark ? 'dark' : 'light');
+    applyTheme(nextDark);
   });
 }
 
-// ---------------------------------------------------------------- account (R26-R29)
-const AUTH_ERR = { denied: N_("Sign-in was cancelled."), expired: N_("That sign-in expired. Please try again."), exchange: N_("Google did not accept the sign-in. Please try again."), invalid: N_("Sign-in could not be verified. Please try again."), unavailable: N_("Sign-in is temporarily unavailable."), email_unverified: N_("Your Google email address is not verified.") };
-function renderAccount() {
-  const a = $("#acct"); a.replaceChildren();
-  $("#tripsBtn").hidden = !acct.signedIn;
-  $("#delAcct").hidden = !acct.signedIn;
-  $("#syncNote").textContent = acct.signedIn ? t("Chats, trips and your profile sync to your account.") : t("Chats are saved only in this browser.");
-  $("#profNote").textContent = acct.signedIn ? t("Saved to your account and applied to every answer as a safety filter.") : t("Saved in this browser and applied to every answer as a safety filter.");
-  if (!acct.ready) return;
-  if (acct.signedIn) {
-    const row = el("div", "acct-row");
-    const who = el("span", "acct-name", profile.name || acct.user.name || acct.user.email || t("Signed in"), { "data-testid": "acct-name" });
-    who.prepend(icon("user", 16));
-    const out = actBtn("logout", t("Sign out"), { type: "button", "data-testid": "sign-out" });
-    out.onclick = async () => {
-      out.disabled = true;
-      // 1. save anything the server does not have yet; 2. only then end the session and clear this browser
-      await flushDeletes(); const r = await flushChats(chats);
-      const left = r.failed + pendingDeletes();
-      const warn = left === 1 ? t("{n} change could not be saved to your account (are you offline?). If you sign out now, it will be lost from this browser.", { n: left }) : t("{n} changes could not be saved to your account (are you offline?). If you sign out now, they will be lost from this browser.", { n: left });
-      if (left && !(await confirmBox(t("Some chats are not saved yet"), warn, t("Sign out anyway")))) { out.disabled = false; return; }
-      try { await signOut(); } catch (e) { toast(e.message); out.disabled = false; return; }
-      wipeLocalAccountData();
-      location.reload();
-    };
-    row.append(who, out); a.append(row);
-  } else {
-    if (profile.name) a.append(el("p", "acct-hello", t("Hi, {name}", { name: profile.name }), { "data-testid": "acct-hello" }));
-    a.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "sign-in" }));
+function toggleSidebar(open) {
+  if (!sidebar || !scrim || !menuBtn) return;
+  sidebar.classList.toggle('open', open);
+  scrim.hidden = !open;
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+
+if (menuBtn) menuBtn.addEventListener('click', () => toggleSidebar(!sidebar.classList.contains('open')));
+if (scrim) scrim.addEventListener('click', () => toggleSidebar(false));
+document.addEventListener('sidebar:close', () => toggleSidebar(false));
+
+if (newChatBtn) {
+  newChatBtn.addEventListener('click', () => {
+    startNewChat();
+    toggleSidebar(false);
+  });
+}
+
+if (editSetupBtn) {
+  editSetupBtn.addEventListener('click', () => {
+    toggleSidebar(false);
+    document.dispatchEvent(new CustomEvent('onboarding:start', { detail: { step: 3 } }));
+  });
+}
+
+function syncProfileBadges() {
+  const prefs = store.preferences;
+  const prof = store.profile;
+  const langNames = { en: 'English', ms: 'Bahasa Melayu', zh: '中文' };
+  const lang = langNames[prefs.language] || 'English';
+  const dietary = prefs.dietary || [];
+  const route = prof.startName && prof.endName
+    ? `${prof.startName} → ${prof.endName}`
+    : (prof.startName || prof.city || '');
+
+  if (sidebarProfileMeta) {
+    const parts = [lang];
+    if (dietary.length) parts.push(dietary.join(', '));
+    if (route) parts.push(route);
+    sidebarProfileMeta.textContent = parts.join(' · ');
   }
-  $("#setupBtn").hidden = profile.setup === "done";
-}
-async function accountSync() {
-  const q = new URLSearchParams(location.search);
-  if (q.get("auth_error")) { toast(t(AUTH_ERR[q.get("auth_error")] || N_("Sign-in failed. Please try again."))); history.replaceState(null, "", location.pathname); }
-  await loadMe();
-  // Whose chats are in this browser? The owner is recorded at sign-in. A mismatch means the session ended (expired, or signed out elsewhere)
-  // or another person signed in: those chats must not be shown to, or merged into, the wrong account. Offline = unknown, so keep everything.
-  const owner = store.get(LS.owner);
-  if (!acct.offline && owner && (!acct.signedIn || owner !== acct.user.id)) { wipeLocalAccountData(); newChat(); }
-  if (acct.signedIn) store.set(LS.owner, acct.user.id);
-  renderAccount();
-  gated = acct.loginRequired && !acct.signedIn;
-  $("#q").disabled = gated;
-  if (gated) renderChat();
-  if (!acct.signedIn) return;
-  const sp = normProfile(acct.profile, ALLERGENS);
-  if (profileIsBlank(sp)) { if (!profileIsBlank(profile)) pushProfile(profile).catch(() => {}); }
-  else { profile = sp; store.set(LS.profile, JSON.stringify(profile)); if (profile.lang && profile.lang !== getLang()) setLang(profile.lang); renderAccount(); }
-  const r = await mergeChats(chats, uid);
-  chats = r.chats;
-  if (r.changed) { if (!chats.length) newChat(); save(); if (!busy) { if (!activeChat()) activeId = chats[0]?.id; renderChat(); } }
-  renderSidebar();
-  await refreshTrips();
+
+  if (headerBadges) {
+    headerBadges.innerHTML = '';
+    if (dietary.includes('halal')) headerBadges.appendChild(el('span', { class: 'header-badge' }, 'Halal'));
+    if (dietary.includes('vegetarian')) headerBadges.appendChild(el('span', { class: 'header-badge' }, 'Vegetarian'));
+    if (route) headerBadges.appendChild(el('span', { class: 'header-badge' }, route));
+  }
+
+  if (welcomeContext) {
+    welcomeContext.textContent = route ? `Route: ${route}` : 'Malaysia Trip & Food Guide';
+  }
 }
 
-// ---------------------------------------------------------------- first-time setup (R31, R32)
-let setupOpen = false;
-function persistProfile() {
-  store.set(LS.profile, JSON.stringify(profile));
-  if (acct.signedIn) pushProfile(profile).catch(() => toast(t("Saved here, but it could not sync to your account.")));
-}
-// Redraw what shows the nickname / language after the profile changed.
-function profileChanged() {
-  if (profile.lang && profile.lang !== getLang()) setLang(profile.lang);
-  renderAccount();
-  const c = activeChat(); if (c && !c.messages.length && !live) renderChat();
-}
-async function runSetup(startAt = "lang") {
-  if (setupOpen) return;
-  setupOpen = true;
-  try {
-    const r = await openSetup({ profile, signedInName: acct.user?.name || "", allergens: ALLERGENS, labelAllergen: (a) => label("allergen", a), startAt });
-    const keepDone = profile.setup === "done";
-    profile = normProfile({ ...profile, ...r.profile, setup: r.status === "done" || keepDone ? "done" : "skipped" }, ALLERGENS);
-    persistProfile(); profileChanged();
-    if (r.status === "done") toast(t("Setup saved"));
-  } finally { setupOpen = false; }
-}
-// Guests and signed-in users who have never finished or skipped the setup are offered it once; skipping is remembered.
-function maybeSetup() { if (!profile.setup && !gated && !setupOpen) runSetup("lang"); }
-async function startAccount() { try { await accountSync(); } finally { maybeSetup(); } }
+function openPreferencesSheet() {
+  const prefs = store.preferences;
+  let lang = prefs.language || 'en';
+  const dietary = new Set(prefs.dietary || []);
+  const allergens = new Set(prefs.allergens || []);
 
-// ---------------------------------------------------------------- composer + wiring
-function autosize() { const q = $("#q"); q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 160) + "px"; }
-function updateCount() { const n = $("#q").value.length; $("#count").textContent = n > 800 ? `${n}/1000` : ""; refreshSend(); }
+  const langs = [
+    { id: 'en', code: 'EN', label: 'English' },
+    { id: 'ms', code: 'BM', label: 'Bahasa Melayu' },
+    { id: 'zh', code: '中文', label: '中文 (简体)' },
+  ];
+  const dietList = [
+    { id: 'halal', label: 'Halal only', desc: 'Muslim-friendly & certified' },
+    { id: 'no-pork', label: 'No pork', desc: 'Pork-free kitchens' },
+    { id: 'no-alcohol', label: 'No alcohol', desc: 'Alcohol-free dining' },
+    { id: 'vegetarian', label: 'Vegetarian', desc: 'Plant-based options' },
+  ];
+  const allergenList = ['peanut', 'shellfish', 'dairy', 'gluten', 'egg', 'soy'];
 
-// Everything that is drawn from JS (not marked with data-t in the HTML) is redrawn when the language changes. Chat message text is never touched.
-const allergenTexts = [];
-function relocalize() {
-  const c = activeChat();
-  renderSidebar();
-  $("#chatTitle").textContent = titleOf(c);
-  if (c && !c.messages.length && !live) renderChat(); // the hero (title, hint, sample button row) is rebuilt; real conversations are not
-  for (const r of mounted) { r.setCards(); r.setNotes(); r.setError(); r.setPipe(); r.setActions(); r.details.setAttribute("aria-label", t("How this answer was made")); }
-  renderAccount();
-  buildModeMenu();
-  relocalizeTrips();
-  locView?.();
-  for (const [a, node] of allergenTexts) node.textContent = " " + label("allergen", a);
-  netBanner();
+  const langGroup = el('div', { class: 'pref-options' });
+  langs.forEach(l => {
+    const btn = el('button', {
+      type: 'button',
+      class: 'lang-pill',
+      role: 'radio',
+      'aria-checked': String(lang === l.id),
+      onclick: () => {
+        lang = l.id;
+        langGroup.querySelectorAll('.lang-pill').forEach(c => c.setAttribute('aria-checked', String(c === btn)));
+      },
+    }, el('span', { class: 'lang-pill__code' }, l.code), el('span', {}, l.label));
+    langGroup.appendChild(btn);
+  });
+
+  const dietGroup = el('div', { class: 'dietary-grid' });
+  dietList.forEach(d => {
+    const cb = el('input', { type: 'checkbox', name: 'sheet-dietary', value: d.id });
+    cb.checked = dietary.has(d.id);
+    cb.addEventListener('change', () => {
+      cb.checked ? dietary.add(d.id) : dietary.delete(d.id);
+    });
+    dietGroup.appendChild(
+      el('label', { class: 'dietary-item' },
+        cb,
+        el('span', { class: 'dietary-item__text' },
+          el('strong', {}, d.label),
+          el('small', {}, d.desc)
+        )
+      )
+    );
+  });
+
+  const allergenGroup = el('div', { class: 'allergen-row' });
+  allergenList.forEach(a => {
+    const cb = el('input', { type: 'checkbox', name: 'sheet-allergens', value: a });
+    cb.checked = allergens.has(a);
+    cb.addEventListener('change', () => {
+      cb.checked ? allergens.add(a) : allergens.delete(a);
+    });
+    allergenGroup.appendChild(
+      el('label', { class: 'allergen-pill' },
+        cb,
+        el('span', {}, a.charAt(0).toUpperCase() + a.slice(1))
+      )
+    );
+  });
+
+  const body = el('div', { class: 'pref-grid pref-grid--sheet' },
+    el('div', { class: 'field' }, el('span', { class: 'label' }, 'Language'), langGroup),
+    el('div', { class: 'field' },
+      el('span', { class: 'label' }, 'Dietary requirements'),
+      el('p', { class: 'pref-hint' }, 'Applied as strict filters on every food search'),
+      dietGroup
+    ),
+    el('div', { class: 'field' }, el('span', { class: 'label' }, 'Allergens to avoid'), allergenGroup)
+  );
+
+  const sheet = createSheet(body, {
+    title: 'Preferences',
+    fullscreen: true,
+    footer: el('div', { class: 'confirm-actions confirm-actions--full' },
+      el('button', { type: 'button', class: 'btn btn-secondary', onclick: () => closeSheet(sheet) }, 'Cancel'),
+      el('button', {
+        type: 'button',
+        class: 'btn btn-primary',
+        onclick: () => {
+          store.preferences = {
+            language: lang,
+            dietary: Array.from(dietary),
+            allergens: Array.from(allergens),
+          };
+          syncProfileBadges();
+          closeSheet(sheet);
+          toast('Preferences updated');
+        },
+      }, 'Save preferences')
+    ),
+  });
 }
-function netBanner() { const off = !navigator.onLine; showBanner(off ? t("You're offline. Messages can't be sent until you reconnect.") : (storageBlocked ? t("Your browser blocks saving, so chats will be lost when you close this tab.") : "")); refreshSend(); }
 
-function init() {
-  setLang(savedLang()); // before the first render, so nothing flashes in English
-  loadState();
-  if (!chats.length) newChat(); else { activeId = chats[0].id; renderSidebar(); renderChat(); }
-  if (storageBlocked) showBanner(t("Your browser blocks saving, so chats will be lost when you close this tab."));
+if (prefsBtn) {
+  prefsBtn.addEventListener('click', () => {
+    toggleSidebar(false);
+    openPreferencesSheet();
+  });
+}
 
-  $("#pAl").append(...ALLERGENS.map((a) => { const l = el("label"); const i = el("input", null, null, { type: "checkbox", value: a }); const txt = document.createTextNode(" " + label("allergen", a)); allergenTexts.push([a, txt]); l.append(i, txt); return l; }));
-  $("#f").addEventListener("submit", (e) => { e.preventDefault(); send($("#q").value); });
-  $("#q").addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+function showOffline(show) {
+  const banner = document.getElementById('offlineBanner');
+  if (!banner) return;
+  if (show) banner.setAttribute('visible', '');
+  else banner.removeAttribute('visible');
+}
+
+window.addEventListener('online', () => showOffline(false));
+window.addEventListener('offline', () => showOffline(true));
+if (!navigator.onLine) showOffline(true);
+
+document.addEventListener('app:ready', () => {
+  syncProfileBadges();
+  initChat();
+  ensureLocationAccess({ onUpdate: () => syncProfileBadges() });
+});
+
+if (location.search.includes('reset=1')) {
+  store.onboardingComplete = false;
+  store.preferences = { language: 'en', dietary: [], allergens: [] };
+  store.profile = {};
+}
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
     e.preventDefault();
-    if (busy) { toast(t("Please wait for the answer to finish, or press Stop.")); return; }
-    if (!$("#send").disabled) $("#f").requestSubmit();
-  });
-  $("#q").addEventListener("input", () => { autosize(); updateCount(); });
-  $("#stop").onclick = () => ctrl?.abort();
-  $("#newChat").onclick = () => { newChat(); closeDrawer(); $("#q").focus(); };
-  $("#menuBtn").onclick = () => (drawerOpen() ? closeDrawer() : openDrawer());
-  $("#scrim").onclick = closeDrawer;
-  initModeMenu();
-  // Location icon: off -> start; otherwise toggle the details popover.
-  $("#locBtn").onclick = (e) => {
-    e.stopPropagation(); closeModeMenu();
-    const st = $("#locBtn").dataset.state;
-    if (st === "off" || st === "error") locStart();
-    else showLocPop($("#locPanel").hidden);
-  };
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("#locPanel") && !e.target.closest("#locBtn")) showLocPop(false);
-    if (!e.target.closest("#modeMenu") && !e.target.closest("#modeBtn")) closeModeMenu();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    if (!$("#locPanel").hidden) { showLocPop(false); $("#locBtn").focus(); }
-    if (!$("#modeMenu").hidden) { closeModeMenu(); $("#modeBtn").focus(); }
-  });
-  $("#locRefresh").onclick = () => locStart();
-  $("#locOff").onclick = () => locOff();
-  $("#profBtn").onclick = () => {
-    $("#pHalal").checked = profile.halal; $("#pVeg").checked = profile.vegetarian;
-    $("#pName").value = profile.name; $("#pLang").value = profile.lang || getLang();
-    $("#pUseStyle").checked = profile.use_style;
-    $("#pStyle").textContent = hasStyle(profile.style) ? headline(profile.style).map((x) => t(x)).join(" · ") : t("Not set yet");
-    $("#pAl").querySelectorAll("input").forEach((i) => { i.checked = profile.allergens.includes(i.value); });
-    $("#prof").returnValue = ""; $("#prof").showModal();
-  };
-  $("#delAcct").onclick = async () => {
-    $("#prof").close();
-    if (!(await confirmBox(t("Delete your account?"), t("Your account, trips, shared trip links and synced chats are removed for good. Chats stored in this browser stay here."), t("Delete everything")))) return;
-    try { await deleteAccount(); chats.forEach((c) => { delete c.synced; }); store.del(LS.owner); clearPendingDeletes(); save(); /* kept here as plain guest chats */ toast(t("Account deleted")); setTimeout(() => location.reload(), 600); } catch (e) { toast(e.message); }
-  };
-  $("#prof").addEventListener("close", () => {
-    if ($("#prof").returnValue !== "save") return;
-    profile = normProfile({ ...profile, halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value), name: $("#pName").value, lang: $("#pLang").value, use_style: $("#pUseStyle").checked }, ALLERGENS);
-    store.set(LS.profile, JSON.stringify(profile)); profileChanged();
-    if (acct.signedIn) pushProfile(profile).then(() => toast(t("Profile saved to your account")), () => toast(t("Saved here, but it could not sync to your account."))); else toast(t("Profile saved"));
-  });
-  $("#pLang").append(...LANGS.map((l) => el("option", null, l.label, { value: l.code })));
-  $("#retake").onclick = () => { $("#prof").close(); runSetup("quiz"); };
-  $("#setupBtn").onclick = () => runSetup("lang");
-  window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();
-  onLangChange(relocalize);
-  showLoc(() => setLocState("off")); // replaces the static English label from the HTML
-  autosize();
-  initTrips();
-  startAccount();
-  window.addEventListener("online", syncAll);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncAll(); });
+    document.getElementById('composer-textarea')?.focus();
+  }
+  if (e.key === 'Escape') {
+    toggleSidebar(false);
+    document.querySelectorAll('.sheet[open]').forEach(s => closeSheet(s));
+  }
+});
+
+if ('serviceWorker' in navigator) {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    navigator.serviceWorker.getRegistrations()
+      .then(regs => Promise.all(regs.map(r => r.unregister())))
+      .catch(() => {});
+  } else {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
 }
-init();
+
+initSplash();

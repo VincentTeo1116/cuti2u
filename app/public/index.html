@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="cuti2u plans your Malaysia trip and finds food that fits your halal and allergy needs, in English, Bahasa Melayu and Chinese.">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1413" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="cuti2u">
 <meta property="og:title" content="cuti2u · Malaysia trip and food planner">
@@ -20,129 +21,346 @@
 <meta name="twitter:description" content="Pick states on a map and get food and sights that fit your halal and allergy needs.">
 <meta name="twitter:image" content="https://cuti2u.vincent16.workers.dev/og.png">
 <title>cuti2u · Malaysia trip and food planner</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z' fill='%23a3411d'/%3E%3Ccircle cx='12' cy='9.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z' fill='%230B5D51'/%3E%3Ccircle cx='12' cy='9.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-<a class="skip" href="#q" data-t>Skip to the message box</a>
-<noscript><p class="notice-bar">cuti2u needs JavaScript to run the chat.</p></noscript>
+<a class="skip sr-only" href="#composer-textarea" data-t>Skip to the message box</a>
+<noscript><p class="error-state noscript-banner">cuti2u needs JavaScript to run.</p></noscript>
 
-<div class="app">
-  <aside id="sidebar" class="sidebar" aria-label="Your chats" data-t-attr="aria-label">
-    <div class="side-head">
-      <a class="logo" href="/">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        <span>cuti2u</span>
+<div id="errorOverlay" class="error-overlay" hidden></div>
+<script src="/modules/error-overlay.js"></script>
+
+<!-- Splash Screen -->
+<div id="splash" role="img" aria-label="cuti2u loading">
+  <div class="splash__mark">
+    <img class="splash__logo" src="/images/logo.jpeg" alt="cuti2u" aria-hidden="true" />
+  </div>
+  <span class="splash__brand">cuti2u</span>
+  <p class="splash__text" data-t>Malaysia trip &amp; food planner</p>
+</div>
+
+<!-- Onboarding Wizard -->
+<main id="onboarding" hidden>
+  <div class="wizard wizard--onboarding" id="wizard" role="region" aria-label="Setup wizard">
+    <div class="wizard__top">
+      <div class="brand-lockup">
+        <img class="brand-lockup__badge" src="/images/logo.jpeg" alt="" aria-hidden="true">
+        <span class="brand-lockup__name"><span class="brand-lockup__name-main">Cuti</span><span class="brand-lockup__name-accent">2U</span></span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="wizardSkip" data-t>Skip setup</button>
+    </div>
+
+    <nav class="wizard__stepper" aria-label="Preferences, step 1 of 3">
+      <button type="button" class="wizard__step active" data-step="1" aria-current="step" aria-label="Step 1: Language"><span class="wizard__step-dot" aria-hidden="true">1</span><span class="wizard__step-name">Language</span></button>
+      <span class="wizard__step-line" aria-hidden="true"></span>
+      <button type="button" class="wizard__step" data-step="2" aria-label="Step 2: Dietary"><span class="wizard__step-dot" aria-hidden="true">2</span><span class="wizard__step-name">Dietary</span></button>
+      <span class="wizard__step-line" aria-hidden="true"></span>
+      <button type="button" class="wizard__step" data-step="3" aria-label="Step 3: Allergens"><span class="wizard__step-dot" aria-hidden="true">3</span><span class="wizard__step-name">Allergens</span></button>
+    </nav>
+
+    <header class="wizard__header">
+      <h1 class="wizard__title" id="wizardTitle"></h1>
+      <p class="wizard__subtitle" id="wizardSubtitle"></p>
+    </header>
+
+    <div class="wizard__body">
+      <!-- Step 1: Preferences -->
+      <section class="wizard-step" id="step-preferences" data-step="1" aria-labelledby="pref-title">
+        <h2 id="pref-title" class="sr-only" data-t>Preferences</h2>
+
+        <!-- Sub-step 1: Language -->
+        <div class="pref-substep" data-substep="1" role="group" aria-labelledby="pref-lang-title">
+          <div class="pref-substep-indicator" aria-label="Preferences progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+            <span class="pref-substep-dot active" data-substep="1"></span>
+            <span class="pref-substep-dot" data-substep="2"></span>
+            <span class="pref-substep-dot" data-substep="3"></span>
+          </div>
+          <h3 id="pref-lang-title" class="pref-substep__title" data-t>What language do you prefer?</h3>
+          <div class="pref-options" role="radiogroup" aria-label="Language">
+            <button type="button" class="lang-pill" role="radio" aria-checked="true" data-lang="en">
+              <span class="lang-pill__code">EN</span>
+              <span>English</span>
+            </button>
+            <button type="button" class="lang-pill" role="radio" aria-checked="false" data-lang="ms">
+              <span class="lang-pill__code">BM</span>
+              <span>Bahasa Melayu</span>
+            </button>
+            <button type="button" class="lang-pill" role="radio" aria-checked="false" data-lang="zh">
+              <span class="lang-pill__code">中文</span>
+              <span>中文 (简体)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-step 2: Dietary -->
+        <div class="pref-substep" data-substep="2" role="group" aria-labelledby="pref-diet-title" hidden>
+          <div class="pref-substep-indicator" aria-label="Preferences progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+            <span class="pref-substep-dot active" data-substep="1"></span>
+            <span class="pref-substep-dot" data-substep="2"></span>
+            <span class="pref-substep-dot" data-substep="3"></span>
+          </div>
+          <h3 id="pref-diet-title" class="pref-substep__title" data-t>Any dietary requirements?</h3>
+          <p class="pref-hint" data-t>Applied as strict filters on every food search</p>
+          <div class="dietary-grid" role="group" aria-label="Dietary preferences">
+            <label class="dietary-item">
+              <input type="checkbox" name="dietary" value="halal">
+              <span class="dietary-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </span>
+              <span class="dietary-item__text">
+                <strong data-t>Halal only</strong>
+                <small>Muslim-friendly &amp; certified</small>
+              </span>
+            </label>
+            <label class="dietary-item">
+              <input type="checkbox" name="dietary" value="no-pork">
+              <span class="dietary-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+              </span>
+              <span class="dietary-item__text">
+                <strong data-t>No pork</strong>
+                <small>Pork-free kitchens</small>
+              </span>
+            </label>
+            <label class="dietary-item">
+              <input type="checkbox" name="dietary" value="no-alcohol">
+              <span class="dietary-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 15v7M6 3h12l-2 9a4 4 0 0 1-8 0L6 3z"/></svg>
+              </span>
+              <span class="dietary-item__text">
+                <strong data-t>No alcohol</strong>
+                <small>Alcohol-free dining</small>
+              </span>
+            </label>
+            <label class="dietary-item">
+              <input type="checkbox" name="dietary" value="vegetarian">
+              <span class="dietary-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </span>
+              <span class="dietary-item__text">
+                <strong data-t>Vegetarian</strong>
+                <small>Plant-based options</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Sub-step 3: Allergens -->
+        <div class="pref-substep" data-substep="3" role="group" aria-labelledby="pref-allergen-title" hidden>
+          <div class="pref-substep-indicator" aria-label="Preferences progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+            <span class="pref-substep-dot active" data-substep="1"></span>
+            <span class="pref-substep-dot" data-substep="2"></span>
+            <span class="pref-substep-dot" data-substep="3"></span>
+          </div>
+          <h3 id="pref-allergen-title" class="pref-substep__title" data-t>Any allergens to avoid?</h3>
+          <div class="allergen-row" role="group" aria-label="Allergens">
+            <label class="allergen-pill"><input type="checkbox" name="allergens" value="peanut"><span>Peanuts</span></label>
+            <label class="allergen-pill"><input type="checkbox" name="allergens" value="shellfish"><span>Shellfish</span></label>
+            <label class="allergen-pill"><input type="checkbox" name="allergens" value="dairy"><span>Dairy</span></label>
+            <label class="allergen-pill"><input type="checkbox" name="allergens" value="gluten"><span>Gluten</span></label>
+            <label class="allergen-pill"><input type="checkbox" name="allergens" value="egg"><span>Egg</span></label>
+            <label class="allergen-pill"><input type="checkbox" name="allergens" value="soy"><span>Soy</span></label>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Final step: Location and route map -->
+      <section class="wizard-step" id="step-location" data-step="2" aria-labelledby="loc-title" hidden>
+        <h2 id="loc-title" class="sr-only" data-t>Location and route</h2>
+        <p class="loc-live-line" id="locTitle" role="status" aria-live="polite" data-t>Allow location access in your browser, or choose a base city below</p>
+
+        <div class="city-pick">
+          <span class="label">Base city in Malaysia</span>
+          <div class="city-chips" id="cityChips">
+            <button type="button" class="chip" data-city="Kuala Lumpur" data-lat="3.139" data-lng="101.6869">Kuala Lumpur</button>
+            <button type="button" class="chip" data-city="George Town" data-lat="5.4141" data-lng="100.3288">Penang</button>
+            <button type="button" class="chip" data-city="Melaka" data-lat="2.1896" data-lng="102.2501">Melaka</button>
+            <button type="button" class="chip" data-city="Johor Bahru" data-lat="1.4927" data-lng="103.7414">Johor Bahru</button>
+            <button type="button" class="chip" data-city="Ipoh" data-lat="4.5975" data-lng="101.0901">Ipoh</button>
+            <button type="button" class="chip" data-city="Kota Kinabalu" data-lat="5.9804" data-lng="116.0735">Kota Kinabalu</button>
+            <button type="button" class="chip" data-city="Kuching" data-lat="1.5533" data-lng="110.3592">Kuching</button>
+          </div>
+        </div>
+        <p id="locHelp" class="loc-help" data-t>Coordinates stay in this session only and are never stored on the server.</p>
+      </section>
+
+      <!-- Part of the final location and route step -->
+      <section class="wizard-step" id="step-map" data-step="2" aria-labelledby="map-title" hidden>
+        <h2 id="map-title" class="sr-only" data-t>Pick your trip route</h2>
+        <div class="map-toolbar">
+          <div class="map-route-pill" id="mapRoutePill">
+            <span class="legend-swatch legend-swatch--start"></span>
+            <span id="mapHint" data-t>Tap the map or a state below to set start &amp; destination</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="mapResetBtn" hidden>Reset</button>
+        </div>
+
+        <div class="map-container" role="region" aria-label="Interactive Malaysia route map">
+          <div id="malaysia-map"></div>
+          <div class="map-loading" id="mapLoading">Loading Malaysia map…</div>
+        </div>
+
+        <div class="state-chips" id="stateChips" aria-label="Malaysian states"></div>
+      </section>
+    </div>
+
+    <footer class="wizard__actions">
+      <button type="button" class="btn btn-secondary" id="wizardBack" hidden data-t>Back</button>
+      <div class="wizard__actions-spacer"></div>
+      <button type="button" class="btn btn-primary" id="wizardNext" data-t>Continue</button>
+      <button type="button" class="btn btn-primary" id="wizardFinish" hidden data-t>Start Planning</button>
+    </footer>
+  </div>
+</main>
+
+<!-- Main App Shell -->
+<div class="app-shell" id="appShell" hidden>
+  <aside class="sidebar" id="sidebar" aria-label="Navigation and saved chats">
+    <div class="sidebar__head">
+      <a class="brand-lockup" href="/">
+        <img class="brand-lockup__badge" src="/images/logo.jpeg" alt="" aria-hidden="true">
+        <span class="brand-lockup__name"><span class="brand-lockup__name-main">Cuti</span><span class="brand-lockup__name-accent">2U</span></span>
       </a>
-      <button id="newChat" class="btn primary" type="button" data-testid="new-chat">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <button type="button" class="btn btn-primary sidebar__new" id="newChatBtn" data-testid="new-chat">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span data-t>New chat</span>
       </button>
     </div>
-    <nav aria-label="Chat history" data-t-attr="aria-label"><ul id="chatList"></ul></nav>
-    <div class="side-foot">
-      <div id="acct" class="acct" data-testid="account"></div>
-      <button id="tripsBtn" class="btn" type="button" data-testid="trips-open" hidden>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
-        <span data-t>My trips</span>
+
+    <div class="sidebar__section-label">Recent chats</div>
+    <nav class="sidebar__list" aria-label="Chat history">
+      <ul class="chat-list" id="chatList"></ul>
+    </nav>
+
+    <div class="sidebar__foot">
+      <button type="button" class="sidebar__profile-card" id="prefsBtn">
+        <div class="sidebar__profile-top">
+          <strong>Trip &amp; Dietary Profile</strong>
+          <span>Edit</span>
+        </div>
+        <div class="sidebar__profile-meta" id="sidebarProfileMeta">English · No filters</div>
       </button>
-      <button id="setupBtn" class="btn" type="button" data-testid="setup-btn" hidden><span data-t>Finish your setup</span></button>
-      <button id="profBtn" class="btn" type="button">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/></svg>
-        <span data-t>My profile</span>
-      </button>
-      <small id="syncNote" class="mut">Chats are saved only in this browser.</small>
+
+      <div class="sidebar__foot-row">
+        <button type="button" class="btn btn-secondary btn-sm sidebar__foot-btn" id="editSetupBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14M15 6v14"/></svg>
+          <span>Route Map</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm sidebar__foot-btn" id="themeBtn" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="themeLabel">Night</span>
+        </button>
+      </div>
     </div>
   </aside>
-  <div id="scrim" class="scrim" hidden></div>
+  <div class="scrim" id="scrim" hidden></div>
 
-  <main class="main">
-    <header class="top">
-      <button id="menuBtn" class="icon" type="button" aria-label="Open chat list" data-t-attr="aria-label" aria-controls="sidebar" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  <div class="app-workspace">
+    <header class="app-header">
+      <button type="button" class="btn btn-icon btn-ghost app-header__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <h1 id="chatTitle">New chat</h1>
+      <h1 class="app-header__title" id="chatTitle">New chat</h1>
+      <div class="app-header__badges" id="headerBadges"></div>
     </header>
-    <p id="banner" role="status" hidden></p>
 
-    <section id="log" role="log" aria-live="polite" aria-label="Conversation" data-t-attr="aria-label" tabindex="0"></section>
+    <main class="app-main" id="chatMain">
+      <!-- Welcome State -->
+      <section class="chat-welcome" id="welcomeState">
+        <div class="chat-welcome__hero">
+          <span class="chat-welcome__eyebrow" id="welcomeContext">Malaysia Trip &amp; Food Guide</span>
+          <h2 data-t>Where to in Malaysia?</h2>
+          <p data-t>Ask for halal-friendly eats, allergy-safe local dishes, or day-by-day itineraries across any Malaysian state.</p>
+        </div>
 
-    <form id="f" class="composer" autocomplete="off">
-      <div id="tsBox" class="tsbox" role="status" hidden><span data-t>Checking that you are human…</span><div id="tsWidget"></div></div>
-      <div class="cbox">
-        <div id="modeMenu" class="pop pop-menu" role="menu" aria-label="Answer mode" data-t-attr="aria-label" hidden></div>
-        <div id="tripMenu" class="pop pop-menu" role="menu" aria-label="Active trip" data-t-attr="aria-label" hidden></div>
-        <section id="locPanel" class="pop pop-loc" aria-label="Your current location" data-t-attr="aria-label" hidden>
-          <strong id="locHead">Locating…</strong>
-          <div id="locBody" class="mut"></div>
-          <div id="locWarn" class="notice" hidden></div>
-          <div class="loc-actions">
-            <a id="locMap" class="act" href="#" target="_blank" rel="noopener noreferrer" data-t>Open in Maps</a>
-            <button id="locRefresh" class="act" type="button">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
-              <span data-t>Refresh</span>
-            </button>
-            <button id="locOff" class="act" type="button" data-t>Turn off</button>
-          </div>
-        </section>
-        <textarea id="q" rows="1" maxlength="1000" aria-label="Your message" placeholder="Ask about a trip or food in Malaysia…" data-t-attr="aria-label placeholder" data-testid="composer"></textarea>
-        <div class="ctools">
-          <button id="modeBtn" class="mode-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="modeMenu" data-testid="mode">
-            <span id="modeIcon" class="mi-ico" aria-hidden="true"></span><span id="modeLabel">Auto</span>
-            <svg class="caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <div class="chat-suggestions" role="list" aria-label="Suggested questions">
+          <button type="button" class="suggestion-card" data-suggestion="Where to eat halal food in Penang?">
+            <span class="suggestion-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span class="suggestion-card__body">
+              <strong data-t>Halal food in Penang</strong>
+              <small>Char koay teow, nasi kandar &amp; hidden gems</small>
+            </span>
           </button>
-          <button id="tripBtn" class="mode-btn trip-chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tripMenu" data-testid="trip-chip" data-on="0" hidden>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span id="tripLabel">No trip</span>
+
+          <button type="button" class="suggestion-card" data-suggestion="Plan a 3-day trip from KL to Melaka">
+            <span class="suggestion-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14M15 6v14"/></svg>
+            </span>
+            <span class="suggestion-card__body">
+              <strong data-t>3-day KL to Melaka</strong>
+              <small>Heritage sights, stops &amp; meal spots</small>
+            </span>
           </button>
-          <button id="locBtn" class="tool-icon" type="button" aria-label="Location: off. Press to turn on" aria-expanded="false" aria-controls="locPanel" data-state="off" data-testid="location">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+
+          <button type="button" class="suggestion-card" data-suggestion="Best vegetarian food in Georgetown">
+            <span class="suggestion-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
+            <span class="suggestion-card__body">
+              <strong data-t>Vegetarian in Georgetown</strong>
+              <small>Plant-based local classics</small>
+            </span>
           </button>
-          <span class="spacer"></span>
-          <span id="count" class="count" aria-live="off"></span>
-          <button id="send" class="send" type="submit" aria-label="Send" data-t-attr="aria-label" data-testid="send" disabled>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-          </button>
-          <button id="stop" class="send stop" type="button" aria-label="Stop generating" data-t-attr="aria-label" hidden data-testid="stop">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/></svg>
+
+          <button type="button" class="suggestion-card" data-suggestion="Things to do in Sabah for families">
+            <span class="suggestion-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+            <span class="suggestion-card__body">
+              <strong data-t>Family trip in Sabah</strong>
+              <small>Islands, nature &amp; kid-friendly spots</small>
+            </span>
           </button>
         </div>
+      </section>
+
+      <!-- Chat Messages -->
+      <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Conversation" hidden></div>
+
+      <!-- Pipeline Status Strip -->
+      <div class="pipeline-wrap">
+        <button type="button" class="pipeline-strip" id="pipelineStrip" hidden aria-expanded="false" aria-controls="pipelineDetails">
+          <div class="pipeline-strip__steps" aria-hidden="true">
+            <span class="pipeline-step" data-stage="understand"></span>
+            <span class="pipeline-step" data-stage="search"></span>
+            <span class="pipeline-step" data-stage="rerank"></span>
+            <span class="pipeline-step" data-stage="generate"></span>
+          </div>
+          <span class="pipeline-strip__label" id="pipelineLabel" data-t>Thinking…</span>
+          <svg class="pipeline-strip__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="pipeline-details" id="pipelineDetails" hidden></div>
       </div>
-      <div class="hint"><span data-t>Halal and allergen details may be unverified. Always confirm with the restaurant.</span></div>
+    </main>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <div class="composer__inner">
+        <div class="composer__input-wrap">
+          <textarea class="composer__textarea" id="composer-textarea" rows="1" maxlength="1000" aria-label="Your message" placeholder="Ask about a trip or food in Malaysia…" data-t-attr="placeholder"></textarea>
+          <div class="composer__actions">
+            <button type="button" class="btn btn-icon btn-ghost" id="tripBtn" aria-label="Select trip" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+            </button>
+            <button type="submit" class="composer__send" id="sendBtn" aria-label="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="composer__hint">Halal &amp; allergen filters apply automatically · Press Enter to send</div>
+      </div>
     </form>
-  </main>
+  </div>
 </div>
 
-<dialog id="prof" aria-labelledby="profTitle">
-  <form method="dialog">
-    <h2 id="profTitle" data-t>My profile</h2>
-    <p id="profNote" class="mut">Saved in this browser and applied to every answer as a safety filter.</p>
-    <div class="prof-field"><label for="pName" data-t>Nickname</label><input type="text" id="pName" maxlength="30" autocomplete="nickname" data-testid="p-name"></div>
-    <div class="prof-field"><label for="pLang" data-t>Language</label><select id="pLang" data-testid="p-lang"></select></div>
-    <label><input type="checkbox" id="pHalal"> <span data-t>Halal only</span></label>
-    <label><input type="checkbox" id="pVeg"> <span data-t>Vegetarian</span></label>
-    <fieldset><legend data-t>Allergies</legend><div id="pAl" class="al-grid"></div></fieldset>
-    <section class="prof-sec" aria-labelledby="pStyleH">
-      <h3 id="pStyleH" data-t>Travel style</h3>
-      <p id="pStyle" class="prof-style" data-testid="p-style"></p>
-      <label><input type="checkbox" id="pUseStyle" data-testid="p-use-style"> <span data-t>Use my travel style to rank places and food</span></label>
-      <button class="btn" type="button" id="retake" data-testid="retake-quiz" data-t>Retake the quiz</button>
-    </section>
-    <div class="dlg-actions"><button class="btn" value="cancel" data-t>Cancel</button><button class="btn primary" value="save" id="profSave" data-t>Save</button></div>
-    <p class="del-acct"><button class="btn danger" type="button" id="delAcct" data-testid="delete-account" hidden data-t>Delete my account and data</button></p>
-  </form>
-</dialog>
+<!-- Offline Banner -->
+<div class="offline-banner" id="offlineBanner" hidden data-t>You're offline. Changes will sync when reconnected.</div>
 
-<dialog id="tripsDlg" class="wide" aria-labelledby="tripsTitle"><div id="tripsBody"></div></dialog>
-
-<dialog id="confirm" aria-labelledby="confTitle">
-  <form method="dialog">
-    <h2 id="confTitle" data-t>Delete this chat?</h2>
-    <p class="mut" id="confText"></p>
-    <div class="dlg-actions"><button class="btn" value="cancel" data-t>Cancel</button><button class="btn danger" value="ok" id="confOk" data-t>Delete</button></div>
-  </form>
-</dialog>
-
-<div id="toast" role="status" aria-live="polite"></div>
+<!-- App Entry -->
 <script type="module" src="/app.js"></script>
 </body>
 </html>
