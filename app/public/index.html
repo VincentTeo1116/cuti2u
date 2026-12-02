@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="cuti2u plans your Malaysia trip and finds food that fits your halal and allergy needs, in English, Bahasa Melayu and Chinese.">
+<meta name="theme-color" content="#f6f3ec">
+<title>cuti2u · Malaysia trip and food planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z' fill='%23a3411d'/%3E%3Ccircle cx='12' cy='9.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<a class="skip" href="#q">Skip to the message box</a>
+<noscript><p class="notice-bar">cuti2u needs JavaScript to run the chat.</p></noscript>
+
+<div class="app">
+  <aside id="sidebar" class="sidebar" aria-label="Your chats">
+    <div class="side-head">
+      <a class="logo" href="/">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span>cuti2u</span>
+      </a>
+      <button id="newChat" class="btn primary" type="button" data-testid="new-chat">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        New chat
+      </button>
+    </div>
+    <nav aria-label="Chat history"><ul id="chatList"></ul></nav>
+    <div class="side-foot">
+      <div id="acct" class="acct" data-testid="account"></div>
+      <button id="tripsBtn" class="btn" type="button" data-testid="trips-open" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
+        My trips
+      </button>
+      <button id="profBtn" class="btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/></svg>
+        My profile
+      </button>
+      <small id="syncNote" class="mut">Chats are saved only in this browser.</small>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+
+  <main class="main">
+    <header class="top">
+      <button id="menuBtn" class="icon" type="button" aria-label="Open chat list" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h1 id="chatTitle">New chat</h1>
+    </header>
+    <p id="banner" role="status" hidden></p>
+
+    <section id="log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></section>
+
+    <form id="f" class="composer" autocomplete="off">
+      <div id="tsBox" class="tsbox" role="status" hidden><span>Checking that you are human…</span><div id="tsWidget"></div></div>
+      <div class="cbox">
+        <div id="modeMenu" class="pop pop-menu" role="menu" aria-label="Answer mode" hidden></div>
+        <div id="tripMenu" class="pop pop-menu" role="menu" aria-label="Active trip" hidden></div>
+        <section id="locPanel" class="pop pop-loc" aria-label="Your current location" hidden>
+          <strong id="locHead">Locating…</strong>
+          <div id="locBody" class="mut"></div>
+          <div id="locWarn" class="notice" hidden></div>
+          <div class="loc-actions">
+            <a id="locMap" class="act" href="#" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+            <button id="locRefresh" class="act" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+              Refresh
+            </button>
+            <button id="locOff" class="act" type="button">Turn off</button>
+          </div>
+        </section>
+        <textarea id="q" rows="1" maxlength="1000" aria-label="Your message" placeholder="Ask about a trip or food in Malaysia…" data-testid="composer"></textarea>
+        <div class="ctools">
+          <button id="modeBtn" class="mode-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="modeMenu" data-testid="mode">
+            <span id="modeIcon" class="mi-ico" aria-hidden="true"></span><span id="modeLabel">Auto</span>
+            <svg class="caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <button id="tripBtn" class="mode-btn trip-chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tripMenu" data-testid="trip-chip" data-on="0" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span id="tripLabel">No trip</span>
+          </button>
+          <button id="locBtn" class="tool-icon" type="button" aria-label="Location: off. Press to turn on" aria-expanded="false" aria-controls="locPanel" data-state="off" data-testid="location">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </button>
+          <span class="spacer"></span>
+          <span id="count" class="count" aria-live="off"></span>
+          <button id="send" class="send" type="submit" aria-label="Send" data-testid="send" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+          <button id="stop" class="send stop" type="button" aria-label="Stop generating" hidden data-testid="stop">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hint"><span>Halal and allergen details may be unverified. Always confirm with the restaurant.</span></div>
+    </form>
+  </main>
+</div>
+
+<dialog id="prof" aria-labelledby="profTitle">
+  <form method="dialog">
+    <h2 id="profTitle">My profile</h2>
+    <p id="profNote" class="mut">Saved in this browser and applied to every answer as a safety filter.</p>
+    <label><input type="checkbox" id="pHalal"> Halal only</label>
+    <label><input type="checkbox" id="pVeg"> Vegetarian</label>
+    <fieldset><legend>Allergies</legend><div id="pAl" class="al-grid"></div></fieldset>
+    <div class="dlg-actions"><button class="btn" value="cancel">Cancel</button><button class="btn primary" value="save" id="profSave">Save</button></div>
+    <p class="del-acct"><button class="btn danger" type="button" id="delAcct" data-testid="delete-account" hidden>Delete my account and data</button></p>
+  </form>
+</dialog>
+
+<dialog id="tripsDlg" class="wide" aria-labelledby="tripsTitle"><div id="tripsBody"></div></dialog>
+
+<dialog id="confirm" aria-labelledby="confTitle">
+  <form method="dialog">
+    <h2 id="confTitle">Delete this chat?</h2>
+    <p class="mut" id="confText"></p>
+    <div class="dlg-actions"><button class="btn" value="cancel">Cancel</button><button class="btn danger" value="ok" id="confOk">Delete</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

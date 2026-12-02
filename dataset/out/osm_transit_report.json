@@ -1,0 +1,5672 @@
+[
+ {
+  "id": "att-jhr-001",
+  "type": "attraction",
+  "name": "LEGOLAND Malaysia Resort",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-002",
+  "type": "attraction",
+  "name": "LEGOLAND Water Park and Sea Life Malaysia",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-003",
+  "type": "attraction",
+  "name": "Hello Kitty Town",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-004",
+  "type": "attraction",
+  "name": "Puteri Harbour Family Theme Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-005",
+  "type": "attraction",
+  "name": "Istana Besar Johor (Royal Abu Bakar Museum)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Johor Bahru Sentral",
+   "type": "KTM/Rail",
+   "distance_m": 472
+  }
+ },
+ {
+  "id": "att-jhr-006",
+  "type": "attraction",
+  "name": "Sultan Abu Bakar State Mosque",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Johor Bahru Sentral",
+   "type": "KTM/Rail",
+   "distance_m": 656
+  }
+ },
+ {
+  "id": "att-jhr-007",
+  "type": "attraction",
+  "name": "Johor Old Chinese Temple",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Johor Bahru Sentral",
+   "type": "KTM/Rail",
+   "distance_m": 502
+  }
+ },
+ {
+  "id": "att-jhr-008",
+  "type": "attraction",
+  "name": "Jalan Tan Hiok Nee Heritage Street",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Johor Bahru Sentral",
+   "type": "KTM/Rail",
+   "distance_m": 447
+  }
+ },
+ {
+  "id": "att-jhr-009",
+  "type": "attraction",
+  "name": "Sultan Ibrahim Building",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Bukit Chagar",
+   "type": "LRT",
+   "distance_m": 257
+  }
+ },
+ {
+  "id": "att-jhr-010",
+  "type": "attraction",
+  "name": "Danga Bay",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-011",
+  "type": "attraction",
+  "name": "Desaru Coast Adventure Waterpark",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-012",
+  "type": "attraction",
+  "name": "Desaru Beach",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-013",
+  "type": "attraction",
+  "name": "Pulau Rawa",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-014",
+  "type": "attraction",
+  "name": "Pulau Besar",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-015",
+  "type": "attraction",
+  "name": "Endau-Rompin National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-016",
+  "type": "attraction",
+  "name": "Gunung Ledang National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-017",
+  "type": "attraction",
+  "name": "Tanjung Piai National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-018",
+  "type": "attraction",
+  "name": "Kukup Floating Village",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Kukup",
+   "type": "Ferry",
+   "distance_m": 555
+  }
+ },
+ {
+  "id": "att-jhr-019",
+  "type": "attraction",
+  "name": "Sultan Abu Bakar Building, Muar",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Muar Jetty",
+   "type": "Ferry",
+   "distance_m": 1871
+  }
+ },
+ {
+  "id": "att-jhr-020",
+  "type": "attraction",
+  "name": "Tanjung Emas Muar Esplanade",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-021",
+  "type": "attraction",
+  "name": "Sultan Ibrahim Jamek Mosque, Muar",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Muar Jetty",
+   "type": "Ferry",
+   "distance_m": 1677
+  }
+ },
+ {
+  "id": "att-jhr-022",
+  "type": "attraction",
+  "name": "Kota Tinggi Waterfalls (Lombong)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-023",
+  "type": "attraction",
+  "name": "Kota Johor Lama Historical Complex",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-024",
+  "type": "attraction",
+  "name": "Pulau Kukup National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Kukup",
+   "type": "Ferry",
+   "distance_m": 1176
+  }
+ },
+ {
+  "id": "att-jhr-025",
+  "type": "attraction",
+  "name": "Johor Premium Outlets",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-026",
+  "type": "attraction",
+  "name": "Johor Zoo",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Bukit Chagar",
+   "type": "LRT",
+   "distance_m": 124
+  }
+ },
+ {
+  "id": "att-jhr-027",
+  "type": "attraction",
+  "name": "Pasar Karat Johor Bahru",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Johor Bahru Sentral",
+   "type": "KTM/Rail",
+   "distance_m": 635
+  }
+ },
+ {
+  "id": "att-jhr-028",
+  "type": "attraction",
+  "name": "Mid Valley Southkey",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-029",
+  "type": "attraction",
+  "name": "Hutan Bandar MBJB (Johor Bahru City Forest)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-jhr-030",
+  "type": "attraction",
+  "name": "Stulang Laut Seafront",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Terminal feri Berjaya Waterfront Johor Bahru",
+   "type": "Ferry",
+   "distance_m": 1018
+  }
+ },
+ {
+  "id": "res-jhr-001",
+  "type": "restaurant",
+  "name": "Hiap Joo Bakery & Biscuit Factory",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Johor Bahru Sentral",
+   "type": "KTM/Rail",
+   "distance_m": 684
+  }
+ },
+ {
+  "id": "res-jhr-002",
+  "type": "restaurant",
+  "name": "Kluang Rail Coffee",
+  "llm_nearest_transit": {
+   "name": "Kluang",
+   "type": "KTM",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-003",
+  "type": "restaurant",
+  "name": "Dragon-i Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-004",
+  "type": "restaurant",
+  "name": "Din Tai Fung (Paradigm Mall JB)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-005",
+  "type": "restaurant",
+  "name": "Pontian Wanton Mee Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-006",
+  "type": "restaurant",
+  "name": "Medan Selera Tanjung Emas",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-007",
+  "type": "restaurant",
+  "name": "Mee Bandung Muar Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Muar Jetty",
+   "type": "Ferry",
+   "distance_m": 1979
+  }
+ },
+ {
+  "id": "res-jhr-008",
+  "type": "restaurant",
+  "name": "Kukup Seafood Restaurants",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Kukup",
+   "type": "Ferry",
+   "distance_m": 555
+  }
+ },
+ {
+  "id": "res-jhr-009",
+  "type": "restaurant",
+  "name": "Mersing Jetty Seafood Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Jetty Mersing",
+   "type": "Ferry",
+   "distance_m": 420
+  }
+ },
+ {
+  "id": "res-jhr-010",
+  "type": "restaurant",
+  "name": "Desaru Ikan Bakar Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-011",
+  "type": "restaurant",
+  "name": "Jalan Trus Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Johor Bahru Sentral",
+   "type": "KTM/Rail",
+   "distance_m": 231
+  }
+ },
+ {
+  "id": "res-jhr-012",
+  "type": "restaurant",
+  "name": "Larkin Hawker Centre",
+  "llm_nearest_transit": {
+   "name": "Larkin Terminal",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-013",
+  "type": "restaurant",
+  "name": "Laksa Johor Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Bukit Chagar",
+   "type": "LRT",
+   "distance_m": 1141
+  }
+ },
+ {
+  "id": "res-jhr-014",
+  "type": "restaurant",
+  "name": "Sup Tulang Stalls Johor Bahru",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-015",
+  "type": "restaurant",
+  "name": "Kota Tinggi Waterfall Eateries",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-016",
+  "type": "restaurant",
+  "name": "Batu Pahat Fish Ball Noodle Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-017",
+  "type": "restaurant",
+  "name": "Batu Pahat Mee Siam Stall",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-018",
+  "type": "restaurant",
+  "name": "Segamat Hainanese Kopitiam",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Segamat",
+   "type": "KTM/Rail",
+   "distance_m": 758
+  }
+ },
+ {
+  "id": "res-jhr-019",
+  "type": "restaurant",
+  "name": "Kulai Fish Head Curry",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Kulai",
+   "type": "KTM/Rail",
+   "distance_m": 515
+  }
+ },
+ {
+  "id": "res-jhr-020",
+  "type": "restaurant",
+  "name": "Sedili Seafood Eatery",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-021",
+  "type": "restaurant",
+  "name": "Danga Bay Seafood Restaurants",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-022",
+  "type": "restaurant",
+  "name": "Bak Kut Teh Johor Bahru",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-023",
+  "type": "restaurant",
+  "name": "Dim Sum Kopitiam Johor Bahru",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Johor Bahru Sentral",
+   "type": "KTM/Rail",
+   "distance_m": 152
+  }
+ },
+ {
+  "id": "res-jhr-024",
+  "type": "restaurant",
+  "name": "Muar Otak-Otak Stall",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-025",
+  "type": "restaurant",
+  "name": "Muar Satay Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Muar Jetty",
+   "type": "Ferry",
+   "distance_m": 1877
+  }
+ },
+ {
+  "id": "res-jhr-026",
+  "type": "restaurant",
+  "name": "Pasar Malam Taman Pelangi",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-jhr-027",
+  "type": "restaurant",
+  "name": "Roti John Stall Johor Bahru",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Bukit Chagar",
+   "type": "LRT",
+   "distance_m": 1418
+  }
+ },
+ {
+  "id": "res-jhr-028",
+  "type": "restaurant",
+  "name": "Cendol & Dessert Stall Jalan Wong Ah Fook",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Johor Bahru Sentral",
+   "type": "KTM/Rail",
+   "distance_m": 444
+  }
+ },
+ {
+  "id": "res-jhr-029",
+  "type": "restaurant",
+  "name": "Nasi Lemak Stall Johor Bahru",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Bukit Chagar",
+   "type": "LRT",
+   "distance_m": 1532
+  }
+ },
+ {
+  "id": "res-jhr-030",
+  "type": "restaurant",
+  "name": "Mamak Restaurant Johor Bahru",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kdh-001",
+  "type": "attraction",
+  "name": "Langkawi SkyCab and Sky Bridge",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kdh-002",
+  "type": "attraction",
+  "name": "Pantai Cenang (Cenang Beach)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kdh-003",
+  "type": "attraction",
+  "name": "Kilim Karst Geoforest Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kdh-004",
+  "type": "attraction",
+  "name": "Telaga Tujuh Waterfalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kdh-005",
+  "type": "attraction",
+  "name": "Dataran Lang (Eagle Square)",
+  "llm_nearest_transit": {
+   "name": "Kuah Jetty / Kuah Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 1200
+  },
+  "osm_nearest_transit": {
+   "name": "Langkawi",
+   "type": "Ferry",
+   "distance_m": 282
+  }
+ },
+ {
+  "id": "att-kdh-006",
+  "type": "attraction",
+  "name": "Makam Mahsuri (Mahsuri's Tomb)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kdh-007",
+  "type": "attraction",
+  "name": "Zahir Mosque",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kdh-008",
+  "type": "attraction",
+  "name": "Menara Alor Setar (Alor Setar Tower)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kdh-009",
+  "type": "attraction",
+  "name": "Bujang Valley Archaeological Museum",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kdh-010",
+  "type": "attraction",
+  "name": "Gunung Jerai (Kedah Peak)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kdh-001",
+  "type": "restaurant",
+  "name": "Yellow Cafe",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kdh-002",
+  "type": "restaurant",
+  "name": "Orkid Ria Seafood Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kdh-003",
+  "type": "restaurant",
+  "name": "Pantai Cenang Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kdh-004",
+  "type": "restaurant",
+  "name": "Medan Selera Pantai Cenang",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kdh-005",
+  "type": "restaurant",
+  "name": "Medan Selera Kuah",
+  "llm_nearest_transit": {
+   "name": "Kuah Jetty",
+   "type": "Ferry",
+   "distance_m": 800
+  },
+  "osm_nearest_transit": {
+   "name": "Langkawi",
+   "type": "Ferry",
+   "distance_m": 457
+  }
+ },
+ {
+  "id": "res-kdh-006",
+  "type": "restaurant",
+  "name": "Pekan Rabu Food Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kdh-007",
+  "type": "restaurant",
+  "name": "Nasi Ulam Cikgu",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kdh-008",
+  "type": "restaurant",
+  "name": "Kuala Kedah Seafood Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Jeti Kuala Kedah",
+   "type": "Ferry",
+   "distance_m": 1117
+  }
+ },
+ {
+  "id": "res-kdh-009",
+  "type": "restaurant",
+  "name": "Alor Setar Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kdh-010",
+  "type": "restaurant",
+  "name": "Telaga Harbour Park Eateries",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Telaga Harbor",
+   "type": "Ferry",
+   "distance_m": 1753
+  }
+ },
+ {
+  "id": "res-kdh-011",
+  "type": "restaurant",
+  "name": "Sungai Petani Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kdh-012",
+  "type": "restaurant",
+  "name": "Kuah Town Kopitiam Stalls",
+  "llm_nearest_transit": {
+   "name": "Kuah Jetty",
+   "type": "Ferry",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": {
+   "name": "Langkawi",
+   "type": "Ferry",
+   "distance_m": 585
+  }
+ },
+ {
+  "id": "att-ktn-001",
+  "type": "attraction",
+  "name": "Pasar Besar Siti Khadijah",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu central bus stops",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-ktn-002",
+  "type": "attraction",
+  "name": "Wat Phothivihan",
+  "llm_nearest_transit": {
+   "name": "Tumpat bus stop",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-ktn-003",
+  "type": "attraction",
+  "name": "Istana Jahar (Kelantan Royal Customs Museum)",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu central bus stops",
+   "type": "Bus",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-ktn-004",
+  "type": "attraction",
+  "name": "Masjid Muhammadi",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu central bus stops",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-ktn-005",
+  "type": "attraction",
+  "name": "Masjid Kampung Laut",
+  "llm_nearest_transit": {
+   "name": "Nilam Puri bus stop",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-ktn-006",
+  "type": "attraction",
+  "name": "Pantai Cahaya Bulan (PCB)",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu bus stops",
+   "type": "Bus",
+   "distance_m": 10000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-ktn-007",
+  "type": "attraction",
+  "name": "Gunung Stong State Park and Jelawang Waterfall",
+  "llm_nearest_transit": {
+   "name": "Dabong railway station",
+   "type": "KTM",
+   "distance_m": 15000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-ktn-008",
+  "type": "attraction",
+  "name": "Gua Musang Limestone Hills and Caves",
+  "llm_nearest_transit": {
+   "name": "Gua Musang railway station",
+   "type": "KTM",
+   "distance_m": 1500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-ktn-009",
+  "type": "attraction",
+  "name": "Kraftangan Kelantan (Craft Centre: Batik, Songket and Wau)",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu central bus stops",
+   "type": "Bus",
+   "distance_m": 800
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-ktn-010",
+  "type": "attraction",
+  "name": "Istana Batu (Royal Museum)",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu central bus stops",
+   "type": "Bus",
+   "distance_m": 700
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-001",
+  "type": "restaurant",
+  "name": "Medan Selera Pasar Siti Khadijah",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu central bus stops",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-002",
+  "type": "restaurant",
+  "name": "Pasar Malam Wakaf Che Yeh",
+  "llm_nearest_transit": {
+   "name": "Wakaf Che Yeh bus stop",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-003",
+  "type": "restaurant",
+  "name": "Medan Selera Tanjong",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu central bus stops",
+   "type": "Bus",
+   "distance_m": 1000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-004",
+  "type": "restaurant",
+  "name": "Nasi Kerabu Mek Yah",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu central bus stops",
+   "type": "Bus",
+   "distance_m": 1200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-005",
+  "type": "restaurant",
+  "name": "Gerai Makanan Pantai Cahaya Bulan",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu bus stops",
+   "type": "Bus",
+   "distance_m": 10000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-006",
+  "type": "restaurant",
+  "name": "Gerai Makanan Pantai Irama Bachok",
+  "llm_nearest_transit": {
+   "name": "Bachok bus stop",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-007",
+  "type": "restaurant",
+  "name": "Gerai Makanan Bazaar Buluh Kubu",
+  "llm_nearest_transit": {
+   "name": "Kota Bharu central bus stops",
+   "type": "Bus",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-008",
+  "type": "restaurant",
+  "name": "Gerai Makanan Pekan Tumpat",
+  "llm_nearest_transit": {
+   "name": "Tumpat bus stop",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": {
+   "name": "Tumpat",
+   "type": "KTM/Rail",
+   "distance_m": 298
+  }
+ },
+ {
+  "id": "res-ktn-009",
+  "type": "restaurant",
+  "name": "Medan Selera Gua Musang",
+  "llm_nearest_transit": {
+   "name": "Gua Musang railway station",
+   "type": "KTM",
+   "distance_m": 1000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-010",
+  "type": "restaurant",
+  "name": "Gerai Nasi Dagang Wakaf Bharu",
+  "llm_nearest_transit": {
+   "name": "Wakaf Bharu bus stop",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-011",
+  "type": "restaurant",
+  "name": "Gerai Makanan Kampung Kijang",
+  "llm_nearest_transit": {
+   "name": "Kijang bus stop",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-ktn-012",
+  "type": "restaurant",
+  "name": "Gerai Sarapan Kubang Kerian",
+  "llm_nearest_transit": {
+   "name": "Kubang Kerian bus stop",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kul-001",
+  "type": "attraction",
+  "name": "KL Tower (Menara Kuala Lumpur)",
+  "llm_nearest_transit": {
+   "name": "Bukit Nanas Monorail",
+   "type": "Monorail",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 888
+  }
+ },
+ {
+  "id": "att-kul-002",
+  "type": "attraction",
+  "name": "Petronas Twin Towers",
+  "llm_nearest_transit": {
+   "name": "KLCC LRT",
+   "type": "LRT",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 247
+  }
+ },
+ {
+  "id": "att-kul-003",
+  "type": "attraction",
+  "name": "Merdeka 118",
+  "llm_nearest_transit": {
+   "name": "Merdeka MRT",
+   "type": "MRT",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 633
+  }
+ },
+ {
+  "id": "att-kul-004",
+  "type": "attraction",
+  "name": "KL Forest Eco Park (Bukit Nanas)",
+  "llm_nearest_transit": {
+   "name": "Bukit Nanas Monorail",
+   "type": "Monorail",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 856
+  }
+ },
+ {
+  "id": "att-kul-005",
+  "type": "attraction",
+  "name": "Batu Caves",
+  "llm_nearest_transit": {
+   "name": "Batu Caves KTM",
+   "type": "KTM",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kul-006",
+  "type": "attraction",
+  "name": "Sultan Abdul Samad Building & Merdeka Square",
+  "llm_nearest_transit": {
+   "name": "Masjid Jamek LRT",
+   "type": "LRT",
+   "distance_m": 450
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 374
+  }
+ },
+ {
+  "id": "att-kul-007",
+  "type": "attraction",
+  "name": "National Mosque (Masjid Negara)",
+  "llm_nearest_transit": {
+   "name": "KL Sentral KTM/LRT/MRT",
+   "type": "KTM",
+   "distance_m": 1200
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu A",
+   "type": "KTM/Rail",
+   "distance_m": 297
+  }
+ },
+ {
+  "id": "att-kul-008",
+  "type": "attraction",
+  "name": "Central Market (Pasar Seni)",
+  "llm_nearest_transit": {
+   "name": "Pasar Seni LRT/MRT",
+   "type": "LRT",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 335
+  }
+ },
+ {
+  "id": "att-kul-009",
+  "type": "attraction",
+  "name": "Petaling Street (Chinatown)",
+  "llm_nearest_transit": {
+   "name": "Pasar Seni LRT/MRT",
+   "type": "LRT",
+   "distance_m": 350
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 329
+  }
+ },
+ {
+  "id": "att-kul-010",
+  "type": "attraction",
+  "name": "Sri Mahamariamman Temple",
+  "llm_nearest_transit": {
+   "name": "Pasar Seni LRT/MRT",
+   "type": "LRT",
+   "distance_m": 450
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 342
+  }
+ },
+ {
+  "id": "att-kul-011",
+  "type": "attraction",
+  "name": "Thean Hou Temple",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "KB02 Seputeh",
+   "type": "KTM/Rail",
+   "distance_m": 895
+  }
+ },
+ {
+  "id": "att-kul-012",
+  "type": "attraction",
+  "name": "Perdana Botanical Garden (Lake Gardens)",
+  "llm_nearest_transit": {
+   "name": "Muzium Negara MRT",
+   "type": "MRT",
+   "distance_m": 1000
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu A",
+   "type": "KTM/Rail",
+   "distance_m": 788
+  }
+ },
+ {
+  "id": "att-kul-013",
+  "type": "attraction",
+  "name": "KL Bird Park",
+  "llm_nearest_transit": {
+   "name": "Muzium Negara MRT",
+   "type": "MRT",
+   "distance_m": 1200
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu A",
+   "type": "KTM/Rail",
+   "distance_m": 552
+  }
+ },
+ {
+  "id": "att-kul-014",
+  "type": "attraction",
+  "name": "Islamic Arts Museum Malaysia",
+  "llm_nearest_transit": {
+   "name": "Muzium Negara MRT",
+   "type": "MRT",
+   "distance_m": 1300
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu A",
+   "type": "KTM/Rail",
+   "distance_m": 383
+  }
+ },
+ {
+  "id": "att-kul-015",
+  "type": "attraction",
+  "name": "National Museum (Muzium Negara)",
+  "llm_nearest_transit": {
+   "name": "Muzium Negara MRT",
+   "type": "MRT",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": {
+   "name": "East Entrance",
+   "type": "KTM/Rail",
+   "distance_m": 259
+  }
+ },
+ {
+  "id": "att-kul-016",
+  "type": "attraction",
+  "name": "National Textile Museum",
+  "llm_nearest_transit": {
+   "name": "Masjid Jamek LRT",
+   "type": "LRT",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 172
+  }
+ },
+ {
+  "id": "att-kul-017",
+  "type": "attraction",
+  "name": "Pavilion Kuala Lumpur & Bukit Bintang",
+  "llm_nearest_transit": {
+   "name": "Bukit Bintang MRT/Monorail",
+   "type": "MRT",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 1139
+  }
+ },
+ {
+  "id": "att-kul-018",
+  "type": "attraction",
+  "name": "KLCC Park & Lake Symphony",
+  "llm_nearest_transit": {
+   "name": "KLCC LRT",
+   "type": "LRT",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 623
+  }
+ },
+ {
+  "id": "att-kul-019",
+  "type": "attraction",
+  "name": "Aquaria KLCC",
+  "llm_nearest_transit": {
+   "name": "KLCC LRT",
+   "type": "LRT",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 670
+  }
+ },
+ {
+  "id": "att-kul-020",
+  "type": "attraction",
+  "name": "Jalan Alor Food Street",
+  "llm_nearest_transit": {
+   "name": "Bukit Bintang MRT/Monorail",
+   "type": "MRT",
+   "distance_m": 400
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 1414
+  }
+ },
+ {
+  "id": "att-kul-021",
+  "type": "attraction",
+  "name": "Chow Kit Market",
+  "llm_nearest_transit": {
+   "name": "Chow Kit Monorail",
+   "type": "Monorail",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 1822
+  }
+ },
+ {
+  "id": "att-kul-022",
+  "type": "attraction",
+  "name": "Kampung Baru",
+  "llm_nearest_transit": {
+   "name": "Kampung Baru LRT",
+   "type": "LRT",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 1166
+  }
+ },
+ {
+  "id": "att-kul-023",
+  "type": "attraction",
+  "name": "National Planetarium",
+  "llm_nearest_transit": {
+   "name": "Muzium Negara MRT",
+   "type": "MRT",
+   "distance_m": 1000
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu B",
+   "type": "KTM/Rail",
+   "distance_m": 544
+  }
+ },
+ {
+  "id": "att-kul-024",
+  "type": "attraction",
+  "name": "Tugu Negara (National Monument)",
+  "llm_nearest_transit": {
+   "name": "Muzium Negara MRT",
+   "type": "MRT",
+   "distance_m": 1000
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 685
+  }
+ },
+ {
+  "id": "att-kul-025",
+  "type": "attraction",
+  "name": "Petrosains Discovery Centre",
+  "llm_nearest_transit": {
+   "name": "KLCC LRT",
+   "type": "LRT",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 526
+  }
+ },
+ {
+  "id": "att-kul-026",
+  "type": "attraction",
+  "name": "KL Butterfly Park",
+  "llm_nearest_transit": {
+   "name": "Muzium Negara MRT",
+   "type": "MRT",
+   "distance_m": 1300
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu A",
+   "type": "KTM/Rail",
+   "distance_m": 715
+  }
+ },
+ {
+  "id": "att-kul-027",
+  "type": "attraction",
+  "name": "Titiwangsa Lake Gardens",
+  "llm_nearest_transit": {
+   "name": "Titiwangsa LRT/Monorail/MRT",
+   "type": "LRT",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-kul-028",
+  "type": "attraction",
+  "name": "Kuala Lumpur Railway Station",
+  "llm_nearest_transit": {
+   "name": "Kuala Lumpur KTM Station",
+   "type": "KTM",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": {
+   "name": "North Entrance",
+   "type": "KTM/Rail",
+   "distance_m": 499
+  }
+ },
+ {
+  "id": "att-kul-029",
+  "type": "attraction",
+  "name": "Jamek Mosque (Masjid Jamek)",
+  "llm_nearest_transit": {
+   "name": "Masjid Jamek LRT",
+   "type": "LRT",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 11
+  }
+ },
+ {
+  "id": "att-kul-030",
+  "type": "attraction",
+  "name": "National Art Gallery (Balai Seni Negara)",
+  "llm_nearest_transit": {
+   "name": "Titiwangsa LRT/Monorail/MRT",
+   "type": "LRT",
+   "distance_m": 1500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kul-001",
+  "type": "restaurant",
+  "name": "Wong Ah Wah Restaurant (Jalan Alor)",
+  "llm_nearest_transit": {
+   "name": "Bukit Bintang MRT/Monorail",
+   "type": "MRT",
+   "distance_m": 400
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 1382
+  }
+ },
+ {
+  "id": "res-kul-002",
+  "type": "restaurant",
+  "name": "Nasi Kandar Pelita (Jalan Ampang)",
+  "llm_nearest_transit": {
+   "name": "KLCC LRT",
+   "type": "LRT",
+   "distance_m": 700
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 425
+  }
+ },
+ {
+  "id": "res-kul-003",
+  "type": "restaurant",
+  "name": "Yut Kee",
+  "llm_nearest_transit": {
+   "name": "Dang Wangi LRT",
+   "type": "LRT",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 939
+  }
+ },
+ {
+  "id": "res-kul-004",
+  "type": "restaurant",
+  "name": "Nasi Lemak Antarabangsa (Kampung Baru)",
+  "llm_nearest_transit": {
+   "name": "Kampung Baru LRT",
+   "type": "LRT",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 997
+  }
+ },
+ {
+  "id": "res-kul-005",
+  "type": "restaurant",
+  "name": "Madras Lane Curry Mee",
+  "llm_nearest_transit": {
+   "name": "Pasar Seni LRT/MRT",
+   "type": "LRT",
+   "distance_m": 400
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 416
+  }
+ },
+ {
+  "id": "res-kul-006",
+  "type": "restaurant",
+  "name": "Kim Lian Kee Hokkien Mee",
+  "llm_nearest_transit": {
+   "name": "Pasar Seni LRT/MRT",
+   "type": "LRT",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 572
+  }
+ },
+ {
+  "id": "res-kul-007",
+  "type": "restaurant",
+  "name": "Old China Cafe",
+  "llm_nearest_transit": {
+   "name": "Pasar Seni LRT/MRT",
+   "type": "LRT",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 443
+  }
+ },
+ {
+  "id": "res-kul-008",
+  "type": "restaurant",
+  "name": "Bijan Bar & Restaurant",
+  "llm_nearest_transit": {
+   "name": "Bukit Nanas Monorail",
+   "type": "Monorail",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 1122
+  }
+ },
+ {
+  "id": "res-kul-009",
+  "type": "restaurant",
+  "name": "Kin Kin Chilli Pan Mee",
+  "llm_nearest_transit": {
+   "name": "Chow Kit Monorail",
+   "type": "Monorail",
+   "distance_m": 700
+  },
+  "osm_nearest_transit": {
+   "name": "AG7 SP7 KJ13 Masjid Jamek",
+   "type": "LRT",
+   "distance_m": 1118
+  }
+ },
+ {
+  "id": "res-kul-010",
+  "type": "restaurant",
+  "name": "Madam Kwan's (Suria KLCC)",
+  "llm_nearest_transit": {
+   "name": "KLCC LRT",
+   "type": "LRT",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 646
+  }
+ },
+ {
+  "id": "res-kul-011",
+  "type": "restaurant",
+  "name": "Sri Nirwana Maju (Bangsar)",
+  "llm_nearest_transit": {
+   "name": "Bangsar LRT",
+   "type": "LRT",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": {
+   "name": "West Entrance",
+   "type": "KTM/Rail",
+   "distance_m": 1681
+  }
+ },
+ {
+  "id": "res-kul-012",
+  "type": "restaurant",
+  "name": "Devi's Corner (Bangsar)",
+  "llm_nearest_transit": {
+   "name": "Bangsar LRT",
+   "type": "LRT",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": {
+   "name": "West Entrance",
+   "type": "KTM/Rail",
+   "distance_m": 1564
+  }
+ },
+ {
+  "id": "res-kul-013",
+  "type": "restaurant",
+  "name": "Lot 10 Hutong",
+  "llm_nearest_transit": {
+   "name": "Bukit Bintang MRT/Monorail",
+   "type": "MRT",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 1073
+  }
+ },
+ {
+  "id": "res-kul-014",
+  "type": "restaurant",
+  "name": "Sek Yuen",
+  "llm_nearest_transit": {
+   "name": "Pudu MRT",
+   "type": "MRT",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-kul-015",
+  "type": "restaurant",
+  "name": "Restoran Saravanaa Bhavan (Brickfields)",
+  "llm_nearest_transit": {
+   "name": "KL Sentral LRT/MRT/KTM",
+   "type": "LRT",
+   "distance_m": 900
+  },
+  "osm_nearest_transit": {
+   "name": "West Entrance",
+   "type": "KTM/Rail",
+   "distance_m": 586
+  }
+ },
+ {
+  "id": "res-kul-016",
+  "type": "restaurant",
+  "name": "Annalakshmi Restaurant",
+  "llm_nearest_transit": {
+   "name": "KL Sentral LRT/MRT/KTM",
+   "type": "LRT",
+   "distance_m": 1100
+  },
+  "osm_nearest_transit": {
+   "name": "West Entrance",
+   "type": "KTM/Rail",
+   "distance_m": 800
+  }
+ },
+ {
+  "id": "res-kul-017",
+  "type": "restaurant",
+  "name": "Sushi Zanmai (Pavilion KL)",
+  "llm_nearest_transit": {
+   "name": "Bukit Bintang MRT/Monorail",
+   "type": "MRT",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 1117
+  }
+ },
+ {
+  "id": "res-kul-018",
+  "type": "restaurant",
+  "name": "Seoul Garden (Mid Valley Megamall)",
+  "llm_nearest_transit": {
+   "name": "Mid Valley KTM",
+   "type": "KTM",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "KB02 Seputeh",
+   "type": "KTM/Rail",
+   "distance_m": 663
+  }
+ },
+ {
+  "id": "res-kul-019",
+  "type": "restaurant",
+  "name": "Alexis Bistro (Bangsar)",
+  "llm_nearest_transit": {
+   "name": "Bangsar LRT",
+   "type": "LRT",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": {
+   "name": "West Entrance",
+   "type": "KTM/Rail",
+   "distance_m": 1666
+  }
+ },
+ {
+  "id": "res-kul-020",
+  "type": "restaurant",
+  "name": "Nobu Kuala Lumpur",
+  "llm_nearest_transit": {
+   "name": "Ampang Park LRT/MRT",
+   "type": "LRT",
+   "distance_m": 900
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 650
+  }
+ },
+ {
+  "id": "res-kul-021",
+  "type": "restaurant",
+  "name": "VCR Cafe",
+  "llm_nearest_transit": {
+   "name": "Pudu MRT",
+   "type": "MRT",
+   "distance_m": 700
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 1811
+  }
+ },
+ {
+  "id": "res-kul-022",
+  "type": "restaurant",
+  "name": "Merchant's Lane",
+  "llm_nearest_transit": {
+   "name": "Pasar Seni LRT/MRT",
+   "type": "LRT",
+   "distance_m": 400
+  },
+  "osm_nearest_transit": {
+   "name": "Pintu E",
+   "type": "KTM/Rail",
+   "distance_m": 430
+  }
+ },
+ {
+  "id": "res-kul-023",
+  "type": "restaurant",
+  "name": "Dragon-i (Pavilion KL)",
+  "llm_nearest_transit": {
+   "name": "Bukit Bintang MRT/Monorail",
+   "type": "MRT",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 1129
+  }
+ },
+ {
+  "id": "res-kul-024",
+  "type": "restaurant",
+  "name": "Din Tai Fung (Pavilion KL)",
+  "llm_nearest_transit": {
+   "name": "Bukit Bintang MRT/Monorail",
+   "type": "MRT",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 1117
+  }
+ },
+ {
+  "id": "res-kul-025",
+  "type": "restaurant",
+  "name": "Ippudo (Pavilion KL)",
+  "llm_nearest_transit": {
+   "name": "Bukit Bintang MRT/Monorail",
+   "type": "MRT",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 1139
+  }
+ },
+ {
+  "id": "res-kul-026",
+  "type": "restaurant",
+  "name": "Kenny Rogers Roasters (Suria KLCC)",
+  "llm_nearest_transit": {
+   "name": "KLCC LRT",
+   "type": "LRT",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 619
+  }
+ },
+ {
+  "id": "res-kul-027",
+  "type": "restaurant",
+  "name": "Nasi Lemak Tanglin",
+  "llm_nearest_transit": {
+   "name": "Muzium Negara MRT",
+   "type": "MRT",
+   "distance_m": 900
+  },
+  "osm_nearest_transit": {
+   "name": "North Entrance",
+   "type": "KTM/Rail",
+   "distance_m": 1083
+  }
+ },
+ {
+  "id": "res-kul-028",
+  "type": "restaurant",
+  "name": "Nasi Lemak Wanjo",
+  "llm_nearest_transit": {
+   "name": "Kampung Baru LRT",
+   "type": "LRT",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 956
+  }
+ },
+ {
+  "id": "res-kul-029",
+  "type": "restaurant",
+  "name": "Marini's on 57",
+  "llm_nearest_transit": {
+   "name": "KLCC LRT",
+   "type": "LRT",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 247
+  }
+ },
+ {
+  "id": "res-kul-030",
+  "type": "restaurant",
+  "name": "Food Republic (Pavilion KL)",
+  "llm_nearest_transit": {
+   "name": "Bukit Bintang MRT/Monorail",
+   "type": "MRT",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": {
+   "name": "KJ10 KLCC",
+   "type": "MRT/LRT",
+   "distance_m": 1162
+  }
+ },
+ {
+  "id": "att-lbn-001",
+  "type": "attraction",
+  "name": "Labuan War Cemetery",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 626
+  }
+ },
+ {
+  "id": "att-lbn-002",
+  "type": "attraction",
+  "name": "Labuan Peace Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-lbn-003",
+  "type": "attraction",
+  "name": "The Chimney",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-lbn-004",
+  "type": "attraction",
+  "name": "Labuan Museum",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Labuan-Limbang Express Platform",
+   "type": "Ferry",
+   "distance_m": 105
+  }
+ },
+ {
+  "id": "att-lbn-005",
+  "type": "attraction",
+  "name": "Surrender Point",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-lbn-006",
+  "type": "attraction",
+  "name": "Labuan Marine Museum",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 794
+  }
+ },
+ {
+  "id": "res-lbn-001",
+  "type": "restaurant",
+  "name": "Pasar Besar Labuan food stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Labuan-Limbang Express Platform",
+   "type": "Ferry",
+   "distance_m": 212
+  }
+ },
+ {
+  "id": "res-lbn-002",
+  "type": "restaurant",
+  "name": "Pasar Malam Labuan",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 516
+  }
+ },
+ {
+  "id": "res-lbn-003",
+  "type": "restaurant",
+  "name": "Layang-Layangan Beach stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-lbn-004",
+  "type": "restaurant",
+  "name": "Financial Park food court",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 440
+  }
+ },
+ {
+  "id": "res-lbn-005",
+  "type": "restaurant",
+  "name": "Dataran Labuan food stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 68
+  }
+ },
+ {
+  "id": "res-lbn-006",
+  "type": "restaurant",
+  "name": "Labuan ferry terminal food stalls",
+  "llm_nearest_transit": {
+   "name": "Labuan Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": {
+   "name": "Jeti Terminal Ferry Kenderaan Labuan",
+   "type": "Ferry",
+   "distance_m": 571
+  }
+ },
+ {
+  "id": "res-lbn-007",
+  "type": "restaurant",
+  "name": "Batu Manikar Beach stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-lbn-008",
+  "type": "restaurant",
+  "name": "Kampung Patau-Patau stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-mlk-001",
+  "type": "attraction",
+  "name": "A Famosa",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2900
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 563
+  }
+ },
+ {
+  "id": "att-mlk-002",
+  "type": "attraction",
+  "name": "Stadthuys",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2900
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 573
+  }
+ },
+ {
+  "id": "att-mlk-003",
+  "type": "attraction",
+  "name": "Christ Church Melaka",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2900
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 585
+  }
+ },
+ {
+  "id": "att-mlk-004",
+  "type": "attraction",
+  "name": "Jonker Street",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 633
+  }
+ },
+ {
+  "id": "att-mlk-005",
+  "type": "attraction",
+  "name": "Melaka River Cruise",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 568
+  }
+ },
+ {
+  "id": "att-mlk-006",
+  "type": "attraction",
+  "name": "Baba & Nyonya Heritage Museum",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 687
+  }
+ },
+ {
+  "id": "att-mlk-007",
+  "type": "attraction",
+  "name": "Menara Taming Sari",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 660
+  }
+ },
+ {
+  "id": "att-mlk-008",
+  "type": "attraction",
+  "name": "St Paul's Hill and Church",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2900
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 582
+  }
+ },
+ {
+  "id": "att-mlk-009",
+  "type": "attraction",
+  "name": "Dutch Square (Red Square)",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2900
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 591
+  }
+ },
+ {
+  "id": "att-mlk-010",
+  "type": "attraction",
+  "name": "Cheng Hoon Teng Temple",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3200
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 901
+  }
+ },
+ {
+  "id": "att-mlk-011",
+  "type": "attraction",
+  "name": "Kampung Kling Mosque",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3200
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 801
+  }
+ },
+ {
+  "id": "att-mlk-012",
+  "type": "attraction",
+  "name": "Sultanate Palace (Melaka Cultural Museum)",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2800
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 677
+  }
+ },
+ {
+  "id": "att-mlk-013",
+  "type": "attraction",
+  "name": "Maritime Museum (Flor de la Mar)",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2800
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 244
+  }
+ },
+ {
+  "id": "att-mlk-014",
+  "type": "attraction",
+  "name": "Proclamation of Independence Memorial",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2800
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 578
+  }
+ },
+ {
+  "id": "att-mlk-015",
+  "type": "attraction",
+  "name": "Portuguese Settlement",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 5500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-mlk-016",
+  "type": "attraction",
+  "name": "Kampung Morten",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3500
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 1017
+  }
+ },
+ {
+  "id": "att-mlk-017",
+  "type": "attraction",
+  "name": "Selat Melaka Mosque",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 5000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 985
+  }
+ },
+ {
+  "id": "att-mlk-018",
+  "type": "attraction",
+  "name": "Bukit China",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3500
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 1572
+  }
+ },
+ {
+  "id": "att-mlk-019",
+  "type": "attraction",
+  "name": "Melaka Zoo",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 12000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-mlk-020",
+  "type": "attraction",
+  "name": "Melaka Butterfly and Reptile Sanctuary",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 12000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-mlk-021",
+  "type": "attraction",
+  "name": "Taman Mini Malaysia and ASEAN",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 12000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-mlk-022",
+  "type": "attraction",
+  "name": "Pulau Besar",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-mlk-023",
+  "type": "attraction",
+  "name": "Pantai Klebang",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-mlk-024",
+  "type": "attraction",
+  "name": "Malay and Islamic World Museum",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 1028
+  }
+ },
+ {
+  "id": "att-mlk-025",
+  "type": "attraction",
+  "name": "Cheng Ho Cultural Museum",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 478
+  }
+ },
+ {
+  "id": "att-mlk-026",
+  "type": "attraction",
+  "name": "Hang Tuah Centre",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-mlk-027",
+  "type": "attraction",
+  "name": "Heeren Street (Jalan Tun Tan Cheng Lock)",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 692
+  }
+ },
+ {
+  "id": "att-mlk-028",
+  "type": "attraction",
+  "name": "Sri Poyatha Vinayaga Moorthi Temple",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3200
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 807
+  }
+ },
+ {
+  "id": "att-mlk-029",
+  "type": "attraction",
+  "name": "Hang Kasturi Mausoleum",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-mlk-030",
+  "type": "attraction",
+  "name": "Hang Li Poh's Well",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3500
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 1511
+  }
+ },
+ {
+  "id": "res-mlk-001",
+  "type": "restaurant",
+  "name": "Capitol Satay Celup",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3200
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 1239
+  }
+ },
+ {
+  "id": "res-mlk-002",
+  "type": "restaurant",
+  "name": "Ban Lee Siang Satay Celup",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3200
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 1485
+  }
+ },
+ {
+  "id": "res-mlk-003",
+  "type": "restaurant",
+  "name": "Hoe Kee Chicken Rice Ball",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 485
+  }
+ },
+ {
+  "id": "res-mlk-004",
+  "type": "restaurant",
+  "name": "Famosa Chicken Rice Ball",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 646
+  }
+ },
+ {
+  "id": "res-mlk-005",
+  "type": "restaurant",
+  "name": "Jonker 88",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 524
+  }
+ },
+ {
+  "id": "res-mlk-006",
+  "type": "restaurant",
+  "name": "Mamee Jonker House",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 549
+  }
+ },
+ {
+  "id": "res-mlk-007",
+  "type": "restaurant",
+  "name": "Nancy's Kitchen",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3200
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 775
+  }
+ },
+ {
+  "id": "res-mlk-008",
+  "type": "restaurant",
+  "name": "Nyonya Makko",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 566
+  }
+ },
+ {
+  "id": "res-mlk-009",
+  "type": "restaurant",
+  "name": "Donald & Lily's Nyonya Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-mlk-010",
+  "type": "restaurant",
+  "name": "Restoran Selvam",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 700
+  }
+ },
+ {
+  "id": "res-mlk-011",
+  "type": "restaurant",
+  "name": "Pak Putra Tandoori & Naan",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2100
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 429
+  }
+ },
+ {
+  "id": "res-mlk-012",
+  "type": "restaurant",
+  "name": "The Geographer Cafe",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 600
+  }
+ },
+ {
+  "id": "res-mlk-013",
+  "type": "restaurant",
+  "name": "Calanthe Art Cafe",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 633
+  }
+ },
+ {
+  "id": "res-mlk-014",
+  "type": "restaurant",
+  "name": "Daily Fix Cafe",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 626
+  }
+ },
+ {
+  "id": "res-mlk-015",
+  "type": "restaurant",
+  "name": "Jonker Walk Night Market Food Stalls",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 646
+  }
+ },
+ {
+  "id": "res-mlk-016",
+  "type": "restaurant",
+  "name": "Medan Makan Umbai",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-mlk-017",
+  "type": "restaurant",
+  "name": "Medan Portugis (Portuguese Square)",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 5500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-mlk-018",
+  "type": "restaurant",
+  "name": "Nadeje Cake House",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2300
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 474
+  }
+ },
+ {
+  "id": "res-mlk-019",
+  "type": "restaurant",
+  "name": "Klebang Original Coconut Shake",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-mlk-020",
+  "type": "restaurant",
+  "name": "Mahkota Parade Food Court",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2400
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 693
+  }
+ },
+ {
+  "id": "res-mlk-021",
+  "type": "restaurant",
+  "name": "Dataran Pahlawan Food Court",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 2400
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 451
+  }
+ },
+ {
+  "id": "res-mlk-022",
+  "type": "restaurant",
+  "name": "Restoran Peranakan",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Malacca International Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 654
+  }
+ },
+ {
+  "id": "res-mlk-023",
+  "type": "restaurant",
+  "name": "Tamarind Hill",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-mlk-024",
+  "type": "restaurant",
+  "name": "Asam Pedas Pak Berahim",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-mlk-025",
+  "type": "restaurant",
+  "name": "Restoran De Lisbon",
+  "llm_nearest_transit": {
+   "name": "Melaka Sentral",
+   "type": "Bus",
+   "distance_m": 5500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-nsn-001",
+  "type": "attraction",
+  "name": "Istana Lama Seri Menanti",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-nsn-002",
+  "type": "attraction",
+  "name": "Teluk Kemang Beach",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-nsn-003",
+  "type": "attraction",
+  "name": "Cape Rachado (Tanjung Tuan) Lighthouse",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-nsn-004",
+  "type": "attraction",
+  "name": "Lukut Fort and Museum",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-nsn-005",
+  "type": "attraction",
+  "name": "Seremban Lake Gardens",
+  "llm_nearest_transit": {
+   "name": "Seremban KTM",
+   "type": "KTM",
+   "distance_m": 2800
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-nsn-006",
+  "type": "attraction",
+  "name": "Negeri Sembilan State Museum",
+  "llm_nearest_transit": {
+   "name": "Seremban KTM",
+   "type": "KTM",
+   "distance_m": 4500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-nsn-007",
+  "type": "attraction",
+  "name": "Army Museum Port Dickson",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-nsn-008",
+  "type": "attraction",
+  "name": "Ulu Bendul Recreational Forest",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "KB15 Sungai Gadut",
+   "type": "KTM/Rail",
+   "distance_m": 1463
+  }
+ },
+ {
+  "id": "att-nsn-009",
+  "type": "attraction",
+  "name": "Jeram Toi Waterfall",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-nsn-010",
+  "type": "attraction",
+  "name": "Pedas Hot Spring",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-nsn-001",
+  "type": "restaurant",
+  "name": "Pasar Besar Seremban Hawker Stalls",
+  "llm_nearest_transit": {
+   "name": "Seremban KTM",
+   "type": "KTM",
+   "distance_m": 2500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-nsn-002",
+  "type": "restaurant",
+  "name": "Seremban Siew Pao Stalls",
+  "llm_nearest_transit": {
+   "name": "Seremban KTM",
+   "type": "KTM",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-nsn-003",
+  "type": "restaurant",
+  "name": "Teluk Kemang Seafood Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-nsn-004",
+  "type": "restaurant",
+  "name": "Kuala Pilah Masak Lemak Cili Api Eateries",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-phg-001",
+  "type": "attraction",
+  "name": "BOH Sungei Palas Tea Centre",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-phg-002",
+  "type": "attraction",
+  "name": "Mossy Forest (Gunung Brinchang)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-phg-003",
+  "type": "attraction",
+  "name": "Taman Negara",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Jeti Mutiara Taman Negara",
+   "type": "Ferry",
+   "distance_m": 158
+  }
+ },
+ {
+  "id": "att-phg-004",
+  "type": "attraction",
+  "name": "Genting Highlands",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-phg-005",
+  "type": "attraction",
+  "name": "Teluk Cempedak Beach",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-phg-006",
+  "type": "attraction",
+  "name": "Pulau Tioman",
+  "llm_nearest_transit": {
+   "name": "Tanjung Gemok Jetty",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-phg-007",
+  "type": "attraction",
+  "name": "Fraser's Hill",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-phg-008",
+  "type": "attraction",
+  "name": "Sungai Lembing Tin Mine Museum",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-phg-009",
+  "type": "attraction",
+  "name": "Tasik Chini",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-phg-010",
+  "type": "attraction",
+  "name": "Sultan Ahmad Shah State Mosque",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-phg-001",
+  "type": "restaurant",
+  "name": "BOH Sungei Palas Tea Centre Cafe",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-phg-002",
+  "type": "restaurant",
+  "name": "Ye Olde Smokehouse",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-phg-003",
+  "type": "restaurant",
+  "name": "Tanah Rata Night Market Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-phg-004",
+  "type": "restaurant",
+  "name": "Teluk Cempedak Seafood Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-phg-005",
+  "type": "restaurant",
+  "name": "Temerloh Ikan Patin Restaurants",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-phg-006",
+  "type": "restaurant",
+  "name": "Lord's Cafe",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-phg-007",
+  "type": "restaurant",
+  "name": "Kuantan Pasar Besar Food Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-pjy-001",
+  "type": "attraction",
+  "name": "Putra Mosque (Masjid Putra)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Cruise Tasik (03)",
+   "type": "Ferry",
+   "distance_m": 306
+  }
+ },
+ {
+  "id": "att-pjy-002",
+  "type": "attraction",
+  "name": "Perdana Putra & Dataran Putra",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Taman Botani (01)",
+   "type": "Ferry",
+   "distance_m": 600
+  }
+ },
+ {
+  "id": "att-pjy-003",
+  "type": "attraction",
+  "name": "Seri Wawasan Bridge",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Cruise Tasik (03)",
+   "type": "Ferry",
+   "distance_m": 32
+  }
+ },
+ {
+  "id": "att-pjy-004",
+  "type": "attraction",
+  "name": "Putrajaya Botanical Garden",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Kelab Tasik (02)",
+   "type": "Ferry",
+   "distance_m": 294
+  }
+ },
+ {
+  "id": "att-pjy-005",
+  "type": "attraction",
+  "name": "Putrajaya Wetlands Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-pjy-006",
+  "type": "attraction",
+  "name": "Putrajaya Lake Cruise",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Kelab Tasik (02)",
+   "type": "Ferry",
+   "distance_m": 519
+  }
+ },
+ {
+  "id": "res-pjy-001",
+  "type": "restaurant",
+  "name": "Alamanda Food Court",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Jakim (06)",
+   "type": "Ferry",
+   "distance_m": 1770
+  }
+ },
+ {
+  "id": "res-pjy-002",
+  "type": "restaurant",
+  "name": "Secret Recipe (Alamanda)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Jakim (06)",
+   "type": "Ferry",
+   "distance_m": 1764
+  }
+ },
+ {
+  "id": "res-pjy-003",
+  "type": "restaurant",
+  "name": "Kenny Rogers Roasters (Alamanda)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Jakim (06)",
+   "type": "Ferry",
+   "distance_m": 1769
+  }
+ },
+ {
+  "id": "res-pjy-004",
+  "type": "restaurant",
+  "name": "Old Town White Coffee (Alamanda)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Jakim (06)",
+   "type": "Ferry",
+   "distance_m": 1746
+  }
+ },
+ {
+  "id": "res-pjy-005",
+  "type": "restaurant",
+  "name": "The Chicken Rice Shop (Alamanda)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Jakim (06)",
+   "type": "Ferry",
+   "distance_m": 1801
+  }
+ },
+ {
+  "id": "res-pjy-006",
+  "type": "restaurant",
+  "name": "Sushi King (Alamanda)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Jakim (06)",
+   "type": "Ferry",
+   "distance_m": 1723
+  }
+ },
+ {
+  "id": "res-pjy-007",
+  "type": "restaurant",
+  "name": "A&W (Alamanda)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Jakim (06)",
+   "type": "Ferry",
+   "distance_m": 1767
+  }
+ },
+ {
+  "id": "res-pjy-008",
+  "type": "restaurant",
+  "name": "Marrybrown (Alamanda)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Watertaxi - Jakim (06)",
+   "type": "Ferry",
+   "distance_m": 1759
+  }
+ },
+ {
+  "id": "att-pls-001",
+  "type": "attraction",
+  "name": "Gua Kelam (Kelam Cave)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-pls-002",
+  "type": "attraction",
+  "name": "Perlis State Park (Wang Kelian)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-pls-003",
+  "type": "attraction",
+  "name": "Kota Kayang Museum",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-pls-004",
+  "type": "attraction",
+  "name": "Masjid Alwi (Perlis State Mosque)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-pls-005",
+  "type": "attraction",
+  "name": "Perlis Snake and Reptile Farm",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-pls-006",
+  "type": "attraction",
+  "name": "Kuala Perlis Jetty and Waterfront",
+  "llm_nearest_transit": {
+   "name": "Kuala Perlis Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Kuala Perlis",
+   "type": "Ferry",
+   "distance_m": 370
+  }
+ },
+ {
+  "id": "res-pls-001",
+  "type": "restaurant",
+  "name": "Kuala Perlis Jetty Seafood Stalls",
+  "llm_nearest_transit": {
+   "name": "Kuala Perlis Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Kuala Perlis",
+   "type": "Ferry",
+   "distance_m": 286
+  }
+ },
+ {
+  "id": "res-pls-002",
+  "type": "restaurant",
+  "name": "Pasar Besar Kangar Food Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-pls-003",
+  "type": "restaurant",
+  "name": "Padang Besar Border Market Stalls",
+  "llm_nearest_transit": {
+   "name": "Padang Besar KTM station",
+   "type": "KTM",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": {
+   "name": "Padang Besar",
+   "type": "KTM/Rail",
+   "distance_m": 728
+  }
+ },
+ {
+  "id": "res-pls-004",
+  "type": "restaurant",
+  "name": "Wang Kelian Sunday Market Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-pls-005",
+  "type": "restaurant",
+  "name": "Medan Selera Kangar",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-pls-006",
+  "type": "restaurant",
+  "name": "Arau Roadside Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Arau",
+   "type": "KTM/Rail",
+   "distance_m": 422
+  }
+ },
+ {
+  "id": "res-pls-007",
+  "type": "restaurant",
+  "name": "Kangar Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-pls-008",
+  "type": "restaurant",
+  "name": "Kuala Perlis Laksa Stall",
+  "llm_nearest_transit": {
+   "name": "Kuala Perlis Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "Terminal Feri Kuala Perlis",
+   "type": "Ferry",
+   "distance_m": 407
+  }
+ },
+ {
+  "id": "att-png-001",
+  "type": "attraction",
+  "name": "Armenian Street Art and Murals",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-002",
+  "type": "attraction",
+  "name": "Khoo Kongsi",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-003",
+  "type": "attraction",
+  "name": "Pinang Peranakan Mansion",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-004",
+  "type": "attraction",
+  "name": "Cheong Fatt Tze Mansion (The Blue Mansion)",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-005",
+  "type": "attraction",
+  "name": "Chew Jetty",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-006",
+  "type": "attraction",
+  "name": "Tan Jetty",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-007",
+  "type": "attraction",
+  "name": "Fort Cornwallis",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-008",
+  "type": "attraction",
+  "name": "Penang State Museum and Art Gallery",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-009",
+  "type": "attraction",
+  "name": "Penang Hill (Bukit Bendera)",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 204 to Air Itam / Penang Hill Lower Station",
+   "type": "Bus",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": {
+   "name": "Upper Station",
+   "type": "KTM/Rail",
+   "distance_m": 45
+  }
+ },
+ {
+  "id": "att-png-010",
+  "type": "attraction",
+  "name": "Kek Lok Si Temple",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 201/203/204 to Air Itam",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "Stesen Bawah Bukit Bendera",
+   "type": "KTM/Rail",
+   "distance_m": 1174
+  }
+ },
+ {
+  "id": "att-png-011",
+  "type": "attraction",
+  "name": "Batu Ferringhi Beach",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 101 Batu Ferringhi",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-012",
+  "type": "attraction",
+  "name": "Penang National Park",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 101 to Teluk Bahang",
+   "type": "Bus",
+   "distance_m": 700
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-013",
+  "type": "attraction",
+  "name": "Snake Temple (Temple of the Azure Cloud)",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 401/401E, Bayan Lepas",
+   "type": "Bus",
+   "distance_m": 400
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-014",
+  "type": "attraction",
+  "name": "Wat Chaiyamangkalaram (Reclining Buddha Temple)",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 to Burma Road",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-015",
+  "type": "attraction",
+  "name": "Kapitan Keling Mosque",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-016",
+  "type": "attraction",
+  "name": "St George's Church",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-017",
+  "type": "attraction",
+  "name": "Penang Botanic Gardens",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 to Botanic Gardens",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-018",
+  "type": "attraction",
+  "name": "Entopia by Penang Butterfly Farm",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 101 to Teluk Bahang",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-019",
+  "type": "attraction",
+  "name": "Tropical Spice Garden",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 101 to Teluk Bahang",
+   "type": "Bus",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-020",
+  "type": "attraction",
+  "name": "ESCAPE Penang",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 101 to Teluk Bahang",
+   "type": "Bus",
+   "distance_m": 1000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-021",
+  "type": "attraction",
+  "name": "Penang War Museum",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 401 to Batu Maung",
+   "type": "Bus",
+   "distance_m": 400
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-022",
+  "type": "attraction",
+  "name": "Gurney Drive Seafront",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Gurney Drive",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-023",
+  "type": "attraction",
+  "name": "Chowrasta Market",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Penang Road",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-024",
+  "type": "attraction",
+  "name": "Little India Penang",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-025",
+  "type": "attraction",
+  "name": "Wonderfood Museum",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-026",
+  "type": "attraction",
+  "name": "Penang Sun Yat Sen Museum",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-027",
+  "type": "attraction",
+  "name": "Monkey Beach (Teluk Duyung)",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 101 to Teluk Bahang",
+   "type": "Bus",
+   "distance_m": 800
+  },
+  "osm_nearest_transit": {
+   "name": "Monkey Beach",
+   "type": "Ferry",
+   "distance_m": 1747
+  }
+ },
+ {
+  "id": "att-png-028",
+  "type": "attraction",
+  "name": "Goddess of Mercy Temple (Kuan Yin Teng)",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-029",
+  "type": "attraction",
+  "name": "Batu Ferringhi Night Market",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 101 Batu Ferringhi",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-png-030",
+  "type": "attraction",
+  "name": "Penang Ferry (Butterworth-George Town)",
+  "llm_nearest_transit": {
+   "name": "Raja Tun Uda Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-001",
+  "type": "restaurant",
+  "name": "Line Clear Nasi Kandar",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-002",
+  "type": "restaurant",
+  "name": "Hameediyah Restaurant",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-003",
+  "type": "restaurant",
+  "name": "Nasi Kandar Beratur",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-004",
+  "type": "restaurant",
+  "name": "Deen Maju Nasi Kandar",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-005",
+  "type": "restaurant",
+  "name": "Kapitan Restaurant",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-006",
+  "type": "restaurant",
+  "name": "Sri Ananda Bahwan",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-007",
+  "type": "restaurant",
+  "name": "Penang Road Famous Teochew Chendul",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Penang Road",
+   "type": "Bus",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-008",
+  "type": "restaurant",
+  "name": "Joo Hooi Cafe",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Penang Road",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-009",
+  "type": "restaurant",
+  "name": "Penang Road Famous Laksa",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Penang Road",
+   "type": "Bus",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-010",
+  "type": "restaurant",
+  "name": "Air Itam Laksa (Pasar Air Itam)",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 201/203/204 Air Itam",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "Stesen Bawah Bukit Bendera",
+   "type": "KTM/Rail",
+   "distance_m": 1022
+  }
+ },
+ {
+  "id": "res-png-011",
+  "type": "restaurant",
+  "name": "Siam Road Charcoal Char Koay Teow",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 Siam Road",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-012",
+  "type": "restaurant",
+  "name": "New Lane Hawker Centre",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Penang Road",
+   "type": "Bus",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-013",
+  "type": "restaurant",
+  "name": "Gurney Drive Hawker Centre",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Gurney Drive",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-014",
+  "type": "restaurant",
+  "name": "Padang Brown Hawker Centre",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 Jalan Burma",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-015",
+  "type": "restaurant",
+  "name": "Chulia Street Night Hawker Stalls",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-016",
+  "type": "restaurant",
+  "name": "Kimberley Street Food Stalls",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-017",
+  "type": "restaurant",
+  "name": "Toh Soon Cafe",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-018",
+  "type": "restaurant",
+  "name": "Kek Seng Coffee Shop",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Penang Road",
+   "type": "Bus",
+   "distance_m": 100
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-019",
+  "type": "restaurant",
+  "name": "Tai Tong Dim Sum",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-020",
+  "type": "restaurant",
+  "name": "Tek Sen Restaurant",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Carnarvon St",
+   "type": "Bus",
+   "distance_m": 150
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-021",
+  "type": "restaurant",
+  "name": "Kebaya Dining Room",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-022",
+  "type": "restaurant",
+  "name": "888 Hokkien Mee (Taman Free School)",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-023",
+  "type": "restaurant",
+  "name": "Kheng Pin Cafe",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-024",
+  "type": "restaurant",
+  "name": "Padang Kota Lama Hawker Stalls",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-025",
+  "type": "restaurant",
+  "name": "Ferringhi Garden Restaurant",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 101 Batu Ferringhi",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-026",
+  "type": "restaurant",
+  "name": "China House",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang CAT free shuttle (George Town)",
+   "type": "Bus",
+   "distance_m": 250
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-027",
+  "type": "restaurant",
+  "name": "New World Park Food Court",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 Jalan Burma",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-028",
+  "type": "restaurant",
+  "name": "Bangkok Lane Mee Goreng",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-029",
+  "type": "restaurant",
+  "name": "Tho Yuen Restaurant",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10",
+   "type": "Bus",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-png-030",
+  "type": "restaurant",
+  "name": "Pulau Tikus Market Hawker Stalls",
+  "llm_nearest_transit": {
+   "name": "Rapid Penang bus 10 / 101 Pulau Tikus",
+   "type": "Bus",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-001",
+  "type": "attraction",
+  "name": "Kellie's Castle",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-002",
+  "type": "attraction",
+  "name": "Ipoh Railway Station",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-003",
+  "type": "attraction",
+  "name": "Concubine Lane",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 900
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-004",
+  "type": "attraction",
+  "name": "Perak Tong",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-005",
+  "type": "attraction",
+  "name": "Kek Lok Tong",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-006",
+  "type": "attraction",
+  "name": "Taiping Lake Gardens",
+  "llm_nearest_transit": {
+   "name": "Taiping KTM Station",
+   "type": "KTM",
+   "distance_m": 1700
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-007",
+  "type": "attraction",
+  "name": "Belum-Temengor Rainforest",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-008",
+  "type": "attraction",
+  "name": "Pangkor Island (Teluk Nipah)",
+  "llm_nearest_transit": {
+   "name": "Lumut Jetty",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-009",
+  "type": "attraction",
+  "name": "Lost World of Tambun",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-prk-010",
+  "type": "attraction",
+  "name": "Ubudiah Mosque",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-001",
+  "type": "restaurant",
+  "name": "Lou Wong Tauge Ayam",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 1500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-002",
+  "type": "restaurant",
+  "name": "Onn Kee Tauge Ayam",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 1500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-003",
+  "type": "restaurant",
+  "name": "Nasi Ganja Ipoh",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-004",
+  "type": "restaurant",
+  "name": "Funny Mountain Soya Bean",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 1200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-005",
+  "type": "restaurant",
+  "name": "Nam Heong Old Town White Coffee",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 800
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-006",
+  "type": "restaurant",
+  "name": "Sin Yoon Loong",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 800
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-007",
+  "type": "restaurant",
+  "name": "Thean Chun Coffee Shop",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 850
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-008",
+  "type": "restaurant",
+  "name": "Kek Seng Cafe",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 1100
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-009",
+  "type": "restaurant",
+  "name": "Foh San Dim Sum",
+  "llm_nearest_transit": {
+   "name": "Ipoh KTM Station",
+   "type": "KTM",
+   "distance_m": 2000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-010",
+  "type": "restaurant",
+  "name": "Taiping Night Market",
+  "llm_nearest_transit": {
+   "name": "Taiping KTM Station",
+   "type": "KTM",
+   "distance_m": 1200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-011",
+  "type": "restaurant",
+  "name": "Pangkor Island Seafood Stalls",
+  "llm_nearest_transit": {
+   "name": "Lumut Jetty",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-prk-012",
+  "type": "restaurant",
+  "name": "Kuala Kangsar Laksa Stalls",
+  "llm_nearest_transit": {
+   "name": "Kuala Kangsar KTM Station",
+   "type": "KTM",
+   "distance_m": 1000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-001",
+  "type": "attraction",
+  "name": "Kinabalu Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-002",
+  "type": "attraction",
+  "name": "Mount Kinabalu",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-003",
+  "type": "attraction",
+  "name": "Poring Hot Springs",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-004",
+  "type": "attraction",
+  "name": "Kundasang War Memorial",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-005",
+  "type": "attraction",
+  "name": "Desa Dairy Farm",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-006",
+  "type": "attraction",
+  "name": "Sabah Tea Garden",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-007",
+  "type": "attraction",
+  "name": "Tunku Abdul Rahman Park",
+  "llm_nearest_transit": {
+   "name": "Jesselton Point Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-008",
+  "type": "attraction",
+  "name": "Manukan Island",
+  "llm_nearest_transit": {
+   "name": "Jesselton Point Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-009",
+  "type": "attraction",
+  "name": "Sapi Island",
+  "llm_nearest_transit": {
+   "name": "Jesselton Point Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-010",
+  "type": "attraction",
+  "name": "Sipadan Island",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-011",
+  "type": "attraction",
+  "name": "Mabul Island",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-012",
+  "type": "attraction",
+  "name": "Sepilok Orangutan Rehabilitation Centre",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-013",
+  "type": "attraction",
+  "name": "Bornean Sun Bear Conservation Centre",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-014",
+  "type": "attraction",
+  "name": "Sepilok Rainforest Discovery Centre",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-015",
+  "type": "attraction",
+  "name": "Lower Kinabatangan Wildlife Sanctuary",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-016",
+  "type": "attraction",
+  "name": "Danum Valley Conservation Area",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-017",
+  "type": "attraction",
+  "name": "Gaya Island",
+  "llm_nearest_transit": {
+   "name": "Jesselton Point Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-018",
+  "type": "attraction",
+  "name": "Signal Hill Observatory Platform",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Water Taxi and Boat Transport",
+   "type": "Ferry",
+   "distance_m": 235
+  }
+ },
+ {
+  "id": "att-sbh-019",
+  "type": "attraction",
+  "name": "Kota Kinabalu City Mosque",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-020",
+  "type": "attraction",
+  "name": "Sabah State Museum",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-021",
+  "type": "attraction",
+  "name": "Atkinson Clock Tower",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Jesselton Point Waterfront",
+   "type": "Ferry",
+   "distance_m": 401
+  }
+ },
+ {
+  "id": "att-sbh-022",
+  "type": "attraction",
+  "name": "Gaya Street Sunday Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Public boat to island villages 3 rm",
+   "type": "Ferry",
+   "distance_m": 321
+  }
+ },
+ {
+  "id": "att-sbh-023",
+  "type": "attraction",
+  "name": "Sandakan Heritage Trail",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-024",
+  "type": "attraction",
+  "name": "Sandakan Memorial Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-025",
+  "type": "attraction",
+  "name": "Puu Jih Shih Buddhist Temple",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-026",
+  "type": "attraction",
+  "name": "Tawau Hills Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-027",
+  "type": "attraction",
+  "name": "Tabin Wildlife Reserve",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-028",
+  "type": "attraction",
+  "name": "Tip of Borneo",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-029",
+  "type": "attraction",
+  "name": "Tanjung Aru Beach",
+  "llm_nearest_transit": {
+   "name": "Kota Kinabalu International Airport",
+   "type": "Airport",
+   "distance_m": 2500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sbh-030",
+  "type": "attraction",
+  "name": "Mari-Mari Cultural Village",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-001",
+  "type": "restaurant",
+  "name": "Yee Fung Laksa",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Public boat to island villages 3 rm",
+   "type": "Ferry",
+   "distance_m": 492
+  }
+ },
+ {
+  "id": "res-sbh-002",
+  "type": "restaurant",
+  "name": "Fook Yuen Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Public boat to island villages 3 rm",
+   "type": "Ferry",
+   "distance_m": 254
+  }
+ },
+ {
+  "id": "res-sbh-003",
+  "type": "restaurant",
+  "name": "Welcome Seafood Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Public boat to island villages 3 rm",
+   "type": "Ferry",
+   "distance_m": 651
+  }
+ },
+ {
+  "id": "res-sbh-004",
+  "type": "restaurant",
+  "name": "Port View Seafood Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Public boat to island villages 3 rm",
+   "type": "Ferry",
+   "distance_m": 423
+  }
+ },
+ {
+  "id": "res-sbh-005",
+  "type": "restaurant",
+  "name": "Ocean Seafood Village",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-006",
+  "type": "restaurant",
+  "name": "Kampung Nelayan Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-007",
+  "type": "restaurant",
+  "name": "KK Filipino Market grill stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Water Taxi and Boat Transport",
+   "type": "Ferry",
+   "distance_m": 311
+  }
+ },
+ {
+  "id": "res-sbh-008",
+  "type": "restaurant",
+  "name": "Gaya Street Sunday Market stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Public boat to island villages 3 rm",
+   "type": "Ferry",
+   "distance_m": 321
+  }
+ },
+ {
+  "id": "res-sbh-009",
+  "type": "restaurant",
+  "name": "Pasar Besar KK food stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Water Taxi and Boat Transport",
+   "type": "Ferry",
+   "distance_m": 165
+  }
+ },
+ {
+  "id": "res-sbh-010",
+  "type": "restaurant",
+  "name": "Tanjung Aru Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-011",
+  "type": "restaurant",
+  "name": "Little Italy Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Public boat to island villages 3 rm",
+   "type": "Ferry",
+   "distance_m": 527
+  }
+ },
+ {
+  "id": "res-sbh-012",
+  "type": "restaurant",
+  "name": "Tuaran Sunday Tamu stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-013",
+  "type": "restaurant",
+  "name": "Tamparuli Tamu stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-014",
+  "type": "restaurant",
+  "name": "Kota Belud Tamu Besar",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-015",
+  "type": "restaurant",
+  "name": "Liwagu Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-016",
+  "type": "restaurant",
+  "name": "Kundasang Market stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-017",
+  "type": "restaurant",
+  "name": "Desa Dairy Farm Cafe",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-018",
+  "type": "restaurant",
+  "name": "Poring Hot Springs canteen",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-019",
+  "type": "restaurant",
+  "name": "English Tea House & Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-020",
+  "type": "restaurant",
+  "name": "Sim-Sim Water Village seafood",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-021",
+  "type": "restaurant",
+  "name": "Sandakan Central Market stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-022",
+  "type": "restaurant",
+  "name": "Sandakan Fish Market grill",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-023",
+  "type": "restaurant",
+  "name": "Tawau Fish Market grill",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Tawau Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 840
+  }
+ },
+ {
+  "id": "res-sbh-024",
+  "type": "restaurant",
+  "name": "Tawau Town Market stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Tawau Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 777
+  }
+ },
+ {
+  "id": "res-sbh-025",
+  "type": "restaurant",
+  "name": "Semporna Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Semporna Port",
+   "type": "Ferry",
+   "distance_m": 379
+  }
+ },
+ {
+  "id": "res-sbh-026",
+  "type": "restaurant",
+  "name": "Kudat Waterfront seafood stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pelabuhan Kudat",
+   "type": "Ferry",
+   "distance_m": 1439
+  }
+ },
+ {
+  "id": "res-sbh-027",
+  "type": "restaurant",
+  "name": "Kudat Town kopitiam",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pelabuhan Kudat",
+   "type": "Ferry",
+   "distance_m": 1593
+  }
+ },
+ {
+  "id": "res-sbh-028",
+  "type": "restaurant",
+  "name": "Keningau Tamu Besar",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sbh-029",
+  "type": "restaurant",
+  "name": "Kota Kinabalu Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Public boat to island villages 3 rm",
+   "type": "Ferry",
+   "distance_m": 1721
+  }
+ },
+ {
+  "id": "res-sbh-030",
+  "type": "restaurant",
+  "name": "Suria Sabah food court",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Public boat to island villages 3 rm",
+   "type": "Ferry",
+   "distance_m": 816
+  }
+ },
+ {
+  "id": "att-sgr-001",
+  "type": "attraction",
+  "name": "Batu Caves",
+  "llm_nearest_transit": {
+   "name": "Batu Caves",
+   "type": "KTM",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sgr-002",
+  "type": "attraction",
+  "name": "Sunway Lagoon",
+  "llm_nearest_transit": {
+   "name": "Sunway Lagoon BRT",
+   "type": "BRT",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sgr-003",
+  "type": "attraction",
+  "name": "Sultan Salahuddin Abdul Aziz Shah Mosque (Blue Mosque)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sgr-004",
+  "type": "attraction",
+  "name": "i-City Shah Alam",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sgr-005",
+  "type": "attraction",
+  "name": "Sekinchan Paddy Fields",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sgr-006",
+  "type": "attraction",
+  "name": "Kampung Kuantan Fireflies",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sgr-007",
+  "type": "attraction",
+  "name": "Bukit Melawati",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sgr-008",
+  "type": "attraction",
+  "name": "Pulau Ketam",
+  "llm_nearest_transit": {
+   "name": "Pelabuhan Klang",
+   "type": "KTM",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": {
+   "name": "Jeti Pulau Ketam",
+   "type": "Ferry",
+   "distance_m": 1244
+  }
+ },
+ {
+  "id": "att-sgr-009",
+  "type": "attraction",
+  "name": "Templer Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-sgr-010",
+  "type": "attraction",
+  "name": "Galeri Diraja Sultan Abdul Aziz, Klang",
+  "llm_nearest_transit": {
+   "name": "Klang",
+   "type": "KTM",
+   "distance_m": 800
+  },
+  "osm_nearest_transit": {
+   "name": "Stesen KTMB Klang (KD14)",
+   "type": "KTM/Rail",
+   "distance_m": 116
+  }
+ },
+ {
+  "id": "res-sgr-001",
+  "type": "restaurant",
+  "name": "Klang Bak Kut Teh Teluk Pulai",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Stesen KTMB Klang (KD14)",
+   "type": "KTM/Rail",
+   "distance_m": 1082
+  }
+ },
+ {
+  "id": "res-sgr-002",
+  "type": "restaurant",
+  "name": "Sekinchan Seafood Restaurants",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sgr-003",
+  "type": "restaurant",
+  "name": "Kuala Selangor Seafood (Pasir Penambang)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sgr-004",
+  "type": "restaurant",
+  "name": "Batu Caves Banana Leaf Restaurants",
+  "llm_nearest_transit": {
+   "name": "Batu Caves",
+   "type": "KTM",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sgr-005",
+  "type": "restaurant",
+  "name": "SS2 Petaling Jaya Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sgr-006",
+  "type": "restaurant",
+  "name": "Sunway Pyramid Food Court",
+  "llm_nearest_transit": {
+   "name": "Sunway Pyramid BRT",
+   "type": "BRT",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sgr-007",
+  "type": "restaurant",
+  "name": "Mamak Restaurant Shah Alam",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sgr-008",
+  "type": "restaurant",
+  "name": "Mee Bandung & Malay Stalls Shah Alam",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sgr-009",
+  "type": "restaurant",
+  "name": "Klang Ah Pek Wanton Mee Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Stesen KTMB Klang (KD14)",
+   "type": "KTM/Rail",
+   "distance_m": 609
+  }
+ },
+ {
+  "id": "res-sgr-010",
+  "type": "restaurant",
+  "name": "Seksyen 7 Shah Alam Medan Selera",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sgr-011",
+  "type": "restaurant",
+  "name": "Kuala Selangor Ikan Bakar Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-sgr-012",
+  "type": "restaurant",
+  "name": "Pulau Ketam Seafood Restaurants",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Jeti Pulau Ketam",
+   "type": "Ferry",
+   "distance_m": 1396
+  }
+ },
+ {
+  "id": "att-swk-001",
+  "type": "attraction",
+  "name": "Kuching Waterfront",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 224
+  }
+ },
+ {
+  "id": "att-swk-002",
+  "type": "attraction",
+  "name": "Old Courthouse Complex",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 205
+  }
+ },
+ {
+  "id": "att-swk-003",
+  "type": "attraction",
+  "name": "Sarawak Museum (Old Building)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 285
+  }
+ },
+ {
+  "id": "att-swk-004",
+  "type": "attraction",
+  "name": "Fort Margherita",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pangkalan Sapi",
+   "type": "Ferry",
+   "distance_m": 62
+  }
+ },
+ {
+  "id": "att-swk-005",
+  "type": "attraction",
+  "name": "The Astana",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 166
+  }
+ },
+ {
+  "id": "att-swk-006",
+  "type": "attraction",
+  "name": "Semenggoh Nature Reserve",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-007",
+  "type": "attraction",
+  "name": "Bako National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Jeti Taman Negara Bako",
+   "type": "Ferry",
+   "distance_m": 476
+  }
+ },
+ {
+  "id": "att-swk-008",
+  "type": "attraction",
+  "name": "Gunung Mulu National Park",
+  "llm_nearest_transit": {
+   "name": "Mulu Airport",
+   "type": "Airport",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Batu Bungan",
+   "type": "Ferry",
+   "distance_m": 1625
+  }
+ },
+ {
+  "id": "att-swk-009",
+  "type": "attraction",
+  "name": "Niah National Park (Niah Caves)",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pengkalan Lobang",
+   "type": "Ferry",
+   "distance_m": 889
+  }
+ },
+ {
+  "id": "att-swk-010",
+  "type": "attraction",
+  "name": "Petroleum Museum and Grand Old Lady, Miri",
+  "llm_nearest_transit": {
+   "name": "Miri Airport",
+   "type": "Airport",
+   "distance_m": 9000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-011",
+  "type": "attraction",
+  "name": "Tua Pek Kong Temple, Sibu",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Sibu",
+   "type": "Ferry",
+   "distance_m": 725
+  }
+ },
+ {
+  "id": "att-swk-012",
+  "type": "attraction",
+  "name": "Bario Highlands",
+  "llm_nearest_transit": {
+   "name": "Bario Airport",
+   "type": "Airport",
+   "distance_m": 1500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-013",
+  "type": "attraction",
+  "name": "Sarawak Cultural Village",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-014",
+  "type": "attraction",
+  "name": "Annah Rais Longhouse",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-015",
+  "type": "attraction",
+  "name": "Cat Museum Kuching",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Jetty Kampong Tanjung",
+   "type": "Ferry",
+   "distance_m": 1640
+  }
+ },
+ {
+  "id": "att-swk-016",
+  "type": "attraction",
+  "name": "Sarawak State Legislative Assembly Building",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pangkalan Sapi",
+   "type": "Ferry",
+   "distance_m": 281
+  }
+ },
+ {
+  "id": "att-swk-017",
+  "type": "attraction",
+  "name": "Kubah National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-018",
+  "type": "attraction",
+  "name": "Fairy Cave and Wind Cave Nature Reserve",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-019",
+  "type": "attraction",
+  "name": "Damai Beach",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-020",
+  "type": "attraction",
+  "name": "Satok Weekend Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Jetty Kampong Tanjung",
+   "type": "Ferry",
+   "distance_m": 1643
+  }
+ },
+ {
+  "id": "att-swk-021",
+  "type": "attraction",
+  "name": "Gunung Gading National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-022",
+  "type": "attraction",
+  "name": "Lambir Hills National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-023",
+  "type": "attraction",
+  "name": "Similajau National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-024",
+  "type": "attraction",
+  "name": "Tua Pek Kong Temple, Kuching",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pangkalan Panjang",
+   "type": "Ferry",
+   "distance_m": 251
+  }
+ },
+ {
+  "id": "att-swk-025",
+  "type": "attraction",
+  "name": "Chinese History Museum Kuching",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 264
+  }
+ },
+ {
+  "id": "att-swk-026",
+  "type": "attraction",
+  "name": "Kuching Wetlands National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-027",
+  "type": "attraction",
+  "name": "Batang Ai National Park",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-swk-028",
+  "type": "attraction",
+  "name": "Borneo Cultures Museum",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 49
+  }
+ },
+ {
+  "id": "att-swk-029",
+  "type": "attraction",
+  "name": "India Street Pedestrian Mall",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pangkalan Panjang",
+   "type": "Ferry",
+   "distance_m": 316
+  }
+ },
+ {
+  "id": "att-swk-030",
+  "type": "attraction",
+  "name": "Mount Santubong",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-001",
+  "type": "restaurant",
+  "name": "Top Spot Food Court",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Boyan-Gersik Jetty",
+   "type": "Ferry",
+   "distance_m": 405
+  }
+ },
+ {
+  "id": "res-swk-002",
+  "type": "restaurant",
+  "name": "Lau Ya Keng Food Court",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Fort Margherita Jetty",
+   "type": "Ferry",
+   "distance_m": 191
+  }
+ },
+ {
+  "id": "res-swk-003",
+  "type": "restaurant",
+  "name": "Choon Hui Cafe",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 220
+  }
+ },
+ {
+  "id": "res-swk-004",
+  "type": "restaurant",
+  "name": "Chong Choon Cafe",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 320
+  }
+ },
+ {
+  "id": "res-swk-005",
+  "type": "restaurant",
+  "name": "The Junk Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pangkalan Panjang",
+   "type": "Ferry",
+   "distance_m": 366
+  }
+ },
+ {
+  "id": "res-swk-006",
+  "type": "restaurant",
+  "name": "Lepau Restaurant",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-007",
+  "type": "restaurant",
+  "name": "Siniawan Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-008",
+  "type": "restaurant",
+  "name": "Sunny Hill Ice Cream",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pangkalan Panjang",
+   "type": "Ferry",
+   "distance_m": 236
+  }
+ },
+ {
+  "id": "res-swk-009",
+  "type": "restaurant",
+  "name": "Medan Pelita Kuching",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 67
+  }
+ },
+ {
+  "id": "res-swk-010",
+  "type": "restaurant",
+  "name": "Kenyalang Park Food Centre",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-011",
+  "type": "restaurant",
+  "name": "Satok Weekend Market Food Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Jetty Kampong Tanjung",
+   "type": "Ferry",
+   "distance_m": 1643
+  }
+ },
+ {
+  "id": "res-swk-012",
+  "type": "restaurant",
+  "name": "Kuching Waterfront Food Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 224
+  }
+ },
+ {
+  "id": "res-swk-013",
+  "type": "restaurant",
+  "name": "Carpenter Street Kopitiams",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Jetty",
+   "type": "Ferry",
+   "distance_m": 178
+  }
+ },
+ {
+  "id": "res-swk-014",
+  "type": "restaurant",
+  "name": "Gambier Street Hawker Stalls",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Pangkalan Haji Omar",
+   "type": "Ferry",
+   "distance_m": 158
+  }
+ },
+ {
+  "id": "res-swk-015",
+  "type": "restaurant",
+  "name": "Sibu Central Market Food Centre",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Sibu",
+   "type": "Ferry",
+   "distance_m": 400
+  }
+ },
+ {
+  "id": "res-swk-016",
+  "type": "restaurant",
+  "name": "Sibu Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Sibu",
+   "type": "Ferry",
+   "distance_m": 633
+  }
+ },
+ {
+  "id": "res-swk-017",
+  "type": "restaurant",
+  "name": "Taman Selera Miri",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-018",
+  "type": "restaurant",
+  "name": "Miri Central Market Food Court",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-019",
+  "type": "restaurant",
+  "name": "Miri Tamu Muhibbah",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-020",
+  "type": "restaurant",
+  "name": "Miri Waterfront Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-021",
+  "type": "restaurant",
+  "name": "Bintulu Tamu",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-022",
+  "type": "restaurant",
+  "name": "Medan Selera Bintulu",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-023",
+  "type": "restaurant",
+  "name": "Mukah Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-024",
+  "type": "restaurant",
+  "name": "Kapit Bazaar Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-025",
+  "type": "restaurant",
+  "name": "Limbang Tamu",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Limbang",
+   "type": "Ferry",
+   "distance_m": 997
+  }
+ },
+ {
+  "id": "res-swk-026",
+  "type": "restaurant",
+  "name": "Sarikei Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Sarikei",
+   "type": "Ferry",
+   "distance_m": 1801
+  }
+ },
+ {
+  "id": "res-swk-027",
+  "type": "restaurant",
+  "name": "Bario Asal Lodge Dining",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-028",
+  "type": "restaurant",
+  "name": "Mulu Marriott Resort Dining",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": {
+   "name": "Batu Bungan",
+   "type": "Ferry",
+   "distance_m": 1788
+  }
+ },
+ {
+  "id": "res-swk-029",
+  "type": "restaurant",
+  "name": "Serian Tamu",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-swk-030",
+  "type": "restaurant",
+  "name": "Sri Aman Night Market",
+  "llm_nearest_transit": null,
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-trg-001",
+  "type": "attraction",
+  "name": "Taman Tamadun Islam (Islamic Civilisation Park) and Masjid Kristal",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 5000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-trg-002",
+  "type": "attraction",
+  "name": "Masjid Terapung (Floating Mosque)",
+  "llm_nearest_transit": {
+   "name": "Kuala Ibai bus stop",
+   "type": "Bus",
+   "distance_m": 800
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-trg-003",
+  "type": "attraction",
+  "name": "Pasar Payang (Payang Market)",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": {
+   "name": "Kuala Terengganu",
+   "type": "Ferry",
+   "distance_m": 730
+  }
+ },
+ {
+  "id": "att-trg-004",
+  "type": "attraction",
+  "name": "Terengganu State Museum",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 4000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-trg-005",
+  "type": "attraction",
+  "name": "Chinatown Kuala Terengganu (Kampung Cina)",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": {
+   "name": "Kuala Terengganu",
+   "type": "Ferry",
+   "distance_m": 574
+  }
+ },
+ {
+  "id": "att-trg-006",
+  "type": "attraction",
+  "name": "Pulau Redang",
+  "llm_nearest_transit": {
+   "name": "Merang jetty",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-trg-007",
+  "type": "attraction",
+  "name": "Pulau Perhentian",
+  "llm_nearest_transit": {
+   "name": "Kuala Besut jetty",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-trg-008",
+  "type": "attraction",
+  "name": "Pulau Kapas",
+  "llm_nearest_transit": {
+   "name": "Marang jetty",
+   "type": "Ferry",
+   "distance_m": 0
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-trg-009",
+  "type": "attraction",
+  "name": "Tasik Kenyir (Kenyir Lake)",
+  "llm_nearest_transit": {
+   "name": "Kuala Berang bus stop",
+   "type": "Bus",
+   "distance_m": 15000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "att-trg-010",
+  "type": "attraction",
+  "name": "Setiu Wetlands",
+  "llm_nearest_transit": {
+   "name": "Setiu town bus stop",
+   "type": "Bus",
+   "distance_m": 5000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-trg-001",
+  "type": "restaurant",
+  "name": "Nasi Dagang Pak Malau",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 1000
+  },
+  "osm_nearest_transit": {
+   "name": "Kuala Terengganu",
+   "type": "Ferry",
+   "distance_m": 419
+  }
+ },
+ {
+  "id": "res-trg-002",
+  "type": "restaurant",
+  "name": "Nasi Dagang Atas Tol",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-trg-003",
+  "type": "restaurant",
+  "name": "Medan Selera Pasar Payang",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 600
+  },
+  "osm_nearest_transit": {
+   "name": "Kuala Terengganu",
+   "type": "Ferry",
+   "distance_m": 730
+  }
+ },
+ {
+  "id": "res-trg-004",
+  "type": "restaurant",
+  "name": "Gerai Keropok Lekor Losong",
+  "llm_nearest_transit": {
+   "name": "Losong bus stop",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-trg-005",
+  "type": "restaurant",
+  "name": "Medan Selera Batu Buruk",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 3000
+  },
+  "osm_nearest_transit": {
+   "name": "Kuala Terengganu Support Base (KTSB)",
+   "type": "Ferry",
+   "distance_m": 785
+  }
+ },
+ {
+  "id": "res-trg-006",
+  "type": "restaurant",
+  "name": "Kopitiam Jalan Bendahara (Chinatown KT)",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": {
+   "name": "Kuala Terengganu",
+   "type": "Ferry",
+   "distance_m": 569
+  }
+ },
+ {
+  "id": "res-trg-007",
+  "type": "restaurant",
+  "name": "Gerai Satar Marang",
+  "llm_nearest_transit": {
+   "name": "Marang jetty",
+   "type": "Ferry",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-trg-008",
+  "type": "restaurant",
+  "name": "Restoran Seafood Merang Jetty",
+  "llm_nearest_transit": {
+   "name": "Merang jetty",
+   "type": "Ferry",
+   "distance_m": 300
+  },
+  "osm_nearest_transit": {
+   "name": "Jeti Merang",
+   "type": "Ferry",
+   "distance_m": 1570
+  }
+ },
+ {
+  "id": "res-trg-009",
+  "type": "restaurant",
+  "name": "Gerai Makanan Kuala Besut Jetty",
+  "llm_nearest_transit": {
+   "name": "Kuala Besut jetty",
+   "type": "Ferry",
+   "distance_m": 200
+  },
+  "osm_nearest_transit": {
+   "name": "Marriott Private Jetty",
+   "type": "Ferry",
+   "distance_m": 722
+  }
+ },
+ {
+  "id": "res-trg-010",
+  "type": "restaurant",
+  "name": "Gerai Makanan Kuala Berang (Kenyir)",
+  "llm_nearest_transit": {
+   "name": "Kuala Berang bus stop",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-trg-011",
+  "type": "restaurant",
+  "name": "Gerai Makanan Setiu",
+  "llm_nearest_transit": {
+   "name": "Setiu town bus stop",
+   "type": "Bus",
+   "distance_m": 500
+  },
+  "osm_nearest_transit": null
+ },
+ {
+  "id": "res-trg-012",
+  "type": "restaurant",
+  "name": "Gerai Laksam Kuala Terengganu",
+  "llm_nearest_transit": {
+   "name": "Kuala Terengganu bus terminal",
+   "type": "Bus",
+   "distance_m": 800
+  },
+  "osm_nearest_transit": {
+   "name": "Kuala Terengganu",
+   "type": "Ferry",
+   "distance_m": 974
+  }
+ }
+]

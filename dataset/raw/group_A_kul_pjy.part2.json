@@ -1,0 +1,2615 @@
+{
+ "attractions": [],
+ "restaurants": [
+  {
+   "id": "res-kul-001",
+   "name": "Wong Ah Wah Restaurant (Jalan Alor)",
+   "region": "KUL",
+   "city": "Bukit Bintang, Kuala Lumpur",
+   "lat": 3.1459,
+   "lng": 101.7084,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese open-air restaurant serving pork dishes",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 50
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 4.30pm-3am",
+   "description": {
+    "en": "A famous open-air Jalan Alor stall known for its charcoal-grilled chicken wings marinated in soy and spices. Also serves stir-fried noodles and satay.",
+    "ms": "Gerai terbuka terkenal di Jalan Alor dengan kepak ayam bakar arang yang diperap kicap dan rempah. Turut menjual mi goreng dan sate.",
+    "zh": "阿罗街著名露天档口,以酱油香料腌制的炭烧鸡翅闻名,另有炒面和沙爹。"
+   },
+   "menu": [
+    {
+     "dish": "grilled-chicken-wings",
+     "local_name": "Sayap Ayam Bakar",
+     "price_myr": 4
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 16
+    },
+    {
+     "dish": "satay",
+     "local_name": "Sate Ayam",
+     "price_myr": 15
+    }
+   ],
+   "allergens": [
+    "soy",
+    "gluten",
+    "egg",
+    "shellfish",
+    "peanut"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "famous",
+    "late_night",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Bukit Bintang MRT/Monorail",
+    "type": "MRT",
+    "distance_m": 400
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-002",
+   "name": "Nasi Kandar Pelita (Jalan Ampang)",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1566,
+   "lng": 101.7106,
+   "cuisine": [
+    "indian",
+    "mamak"
+   ],
+   "venue_type": "mamak",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-owned Indian-Muslim restaurant chain; verify current certification",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "24 hours (approximate)",
+   "description": {
+    "en": "A large open-air nasi kandar restaurant near KLCC, serving rice with a choice of curries, fried chicken and seafood. Open round the clock and busy after midnight.",
+    "ms": "Restoran nasi kandar besar berhampiran KLCC, menyajikan nasi dengan pilihan kari, ayam goreng dan makanan laut. Dibuka 24 jam dan sibuk selepas tengah malam.",
+    "zh": "位于KLCC附近的大型露天咖喱饭餐厅,提供配多种咖喱的米饭、炸鸡与海鲜,24小时营业,深夜人潮不断。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-kandar",
+     "local_name": "Nasi Kandar",
+     "price_myr": 14
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2.5
+    },
+    {
+     "dish": "murtabak",
+     "local_name": "Murtabak",
+     "price_myr": 14
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3.5
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "dairy",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "late_night",
+    "supper",
+    "local_favourite",
+    "lively"
+   ],
+   "nearest_transit": {
+    "name": "KLCC LRT",
+    "type": "LRT",
+    "distance_m": 700
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-003",
+   "name": "Yut Kee",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1517,
+   "lng": 101.7046,
+   "cuisine": [
+    "chinese",
+    "western"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Hainanese kopitiam famous for roti babi (pork)",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Tue-Sun approx 7.30am-4pm; closed Mondays (approximate)",
+   "description": {
+    "en": "One of KL's oldest Hainanese kopitiams, founded in 1928 on Jalan Dang Wangi. Known for roti babi, Hainanese chicken chop and thick kaya toast with soft-boiled eggs.",
+    "ms": "Antara kopitiam Hainan tertua di KL, diasaskan pada 1928 di Jalan Dang Wangi. Terkenal dengan roti babi, chop ayam Hainan dan roti bakar kaya dengan telur separuh masak.",
+    "zh": "吉隆坡最古老的海南咖啡店之一,1928年创立于文良港路,以猪肉面包、海南鸡扒、咖椰吐司配半生熟蛋闻名。"
+   },
+   "menu": [
+    {
+     "dish": "roti-babi",
+     "local_name": "Roti Babi",
+     "price_myr": 13
+    },
+    {
+     "dish": "hainanese-chicken-chop",
+     "local_name": "Hainanese Chicken Chop",
+     "price_myr": 19
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 5
+    },
+    {
+     "dish": "half-boiled-eggs",
+     "local_name": "Telur Separuh Masak",
+     "price_myr": 4
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 3.5
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "breakfast",
+    "local_favourite",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Dang Wangi LRT",
+    "type": "LRT",
+    "distance_m": 600
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-004",
+   "name": "Nasi Lemak Antarabangsa (Kampung Baru)",
+   "region": "KUL",
+   "city": "Kampung Baru, Kuala Lumpur",
+   "lat": 3.1625,
+   "lng": 101.705,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Malay-run stall in Kampung Baru",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 6,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings to late night (approximate)",
+   "description": {
+    "en": "A Kampung Baru nasi lemak stall known for fragrant coconut rice with sambal and fried chicken. A late-night local staple.",
+    "ms": "Gerai nasi lemak di Kampung Baru yang terkenal dengan nasi lemak wangi bersama sambal dan ayam goreng. Pilihan tempatan lewat malam.",
+    "zh": "新村著名椰浆饭档口,米饭香浓,配参巴和炸鸡,是本地人宵夜首选。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak Ayam",
+     "price_myr": 9
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak Biasa",
+     "price_myr": 4
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "fish",
+    "egg",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "late_night",
+    "supper",
+    "budget",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Kampung Baru LRT",
+    "type": "LRT",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-005",
+   "name": "Madras Lane Curry Mee",
+   "region": "KUL",
+   "city": "Petaling Street, Kuala Lumpur",
+   "lat": 3.1431,
+   "lng": 101.698,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Hawker lane stall; certification not confirmed",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 7,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mornings until sold out (approximate)",
+   "description": {
+    "en": "A hawker stall in Madras Lane behind Petaling Street serving curry mee with a rich, spicy coconut broth. Queues form at breakfast time.",
+    "ms": "Gerai penjaja di Lorong Madras belakang Jalan Petaling yang menjual mi kari berkuah santan pedas. Beratur pada waktu sarapan.",
+    "zh": "茨厂街后巷马德拉斯巷的小贩摊,供应浓郁香辣椰汁咖喱面,早餐时段常有人排队。"
+   },
+   "menu": [
+    {
+     "dish": "curry-mee",
+     "local_name": "Curry Mee",
+     "price_myr": 9
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "shellfish",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "breakfast",
+    "budget",
+    "famous"
+   ],
+   "nearest_transit": {
+    "name": "Pasar Seni LRT/MRT",
+    "type": "LRT",
+    "distance_m": 400
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-006",
+   "name": "Kim Lian Kee Hokkien Mee",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1445,
+   "lng": 101.699,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves pork lard and pork dishes",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 11am-10pm",
+   "description": {
+    "en": "A long-running KL institution for dark soy Hokkien mee fried with pork lard and thick soy sauce. Started as a hawker stall near Petaling Street.",
+    "ms": "Institusi KL untuk mi Hokkien kicap hitam yang digoreng dengan minyak babi. Bermula sebagai gerai penjaja berhampiran Jalan Petaling.",
+    "zh": "吉隆坡老字号,以猪油和浓黑酱油炒的福建面闻名,起初是茨厂街附近的小贩摊。"
+   },
+   "menu": [
+    {
+     "dish": "hokkien-mee",
+     "local_name": "Hokkien Mee",
+     "price_myr": 16
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 16
+    },
+    {
+     "dish": "claypot-chicken-rice",
+     "local_name": "Claypot Chicken Rice",
+     "price_myr": 22
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "soy",
+    "egg",
+    "shellfish",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Pasar Seni LRT/MRT",
+    "type": "LRT",
+    "distance_m": 600
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-007",
+   "name": "Old China Cafe",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1446,
+   "lng": 101.6976,
+   "cuisine": [
+    "nyonya",
+    "peranakan"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Check with the restaurant",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 45
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily approx 11.30am-10pm",
+   "description": {
+    "en": "A Nyonya restaurant in a former Chinese guild hall on Jalan Balai Polis, decorated with antiques and old photos. Known for ayam pongteh, otak-otak and Nyonya kuih.",
+    "ms": "Restoran Nyonya dalam bekas dewan persatuan Cina di Jalan Balai Polis, dihias barangan antik. Terkenal dengan ayam pongteh, otak-otak dan kuih Nyonya.",
+    "zh": "位于车辆警局路旧华人会馆的娘惹餐厅,装饰古董,以娘惹鸡、乌达和娘惹糕点著称。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-pongteh",
+     "local_name": "Ayam Pongteh",
+     "price_myr": 28
+    },
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 14
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 18
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 9
+    }
+   ],
+   "allergens": [
+    "soy",
+    "fish",
+    "shellfish",
+    "peanut",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "instagrammable",
+    "famous",
+    "family",
+    "photography"
+   ],
+   "nearest_transit": {
+    "name": "Pasar Seni LRT/MRT",
+    "type": "LRT",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-008",
+   "name": "Bijan Bar & Restaurant",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1521,
+   "lng": 101.7062,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "fine_dining",
+   "halal_status": "unknown",
+   "halal_note": "Serves alcohol; check pork-free status with restaurant",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 50,
+    "max": 120
+   },
+   "reservation": "recommended",
+   "opening_hours": "Daily approx 12pm-3pm, 6pm-11pm",
+   "description": {
+    "en": "A well-known upscale Malay restaurant near KLCC in a tropical garden setting. Serves refined versions of rendang, grilled fish and sambal prawns.",
+    "ms": "Restoran Melayu mewah berhampiran KLCC dalam suasana taman tropika. Menghidangkan rendang, ikan bakar dan sambal udang versi halus.",
+    "zh": "KLCC附近高档马来餐厅,热带花园氛围,供应精致版仁当、烤鱼与参巴虾。"
+   },
+   "menu": [
+    {
+     "dish": "rendang",
+     "local_name": "Rendang Daging",
+     "price_myr": 38
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 48
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Udang",
+     "price_myr": 45
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "romantic",
+    "luxury",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Bukit Nanas Monorail",
+    "type": "Monorail",
+    "distance_m": 600
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-009",
+   "name": "Kin Kin Chilli Pan Mee",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1587,
+   "lng": 101.7003,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Serves minced pork and pork-based items",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 10,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mornings to early afternoon; closed some days (approximate)",
+   "description": {
+    "en": "A well-known kopitiam for dry chilli pan mee: hand-torn noodles with minced pork, anchovies, a soft egg and chilli flakes.",
+    "ms": "Kopitiam terkenal untuk pan mee kering pedas: mi tarik tangan dengan daging cincang, ikan bilis, telur separuh masak dan cili kisar.",
+    "zh": "知名咖啡店,以干捞辣椒板面著称:手撕面条配肉末、江鱼仔、半熟蛋和辣椒粉。"
+   },
+   "menu": [
+    {
+     "dish": "pan-mee",
+     "local_name": "Dry Chilli Pan Mee",
+     "price_myr": 13
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "fish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "breakfast",
+    "famous",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Chow Kit Monorail",
+    "type": "Monorail",
+    "distance_m": 700
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-010",
+   "name": "Madam Kwan's (Suria KLCC)",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1535,
+   "lng": 101.7125,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Reported pork-free; verify directly",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 30,
+    "max": 60
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily approx 11am-10pm",
+   "description": {
+    "en": "A casual restaurant chain serving Malaysian comfort food, started in KL. Popular for nasi lemak, Nyonya laksa and rendang.",
+    "ms": "Rangkaian restoran santai yang menghidangkan makanan Malaysia, bermula di KL. Digemari untuk nasi lemak, laksa Nyonya dan rendang.",
+    "zh": "源自吉隆坡的休闲连锁餐厅,供应马来西亚家常菜,椰浆饭、娘惹叻沙和仁当很受欢迎。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 25
+    },
+    {
+     "dish": "laksa-curry",
+     "local_name": "Nyonya Curry Laksa",
+     "price_myr": 24
+    },
+    {
+     "dish": "rendang",
+     "local_name": "Beef Rendang",
+     "price_myr": 30
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "fish",
+    "egg",
+    "shellfish",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "famous",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "KLCC LRT",
+    "type": "LRT",
+    "distance_m": 150
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-011",
+   "name": "Sri Nirwana Maju (Bangsar)",
+   "region": "KUL",
+   "city": "Bangsar, Kuala Lumpur",
+   "lat": 3.1296,
+   "lng": 101.671,
+   "cuisine": [
+    "indian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Indian restaurant; check status",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-10pm",
+   "description": {
+    "en": "A popular Bangsar Indian restaurant famous for banana leaf rice with unlimited vegetable sides, fish head curry and thosai.",
+    "ms": "Restoran India popular di Bangsar yang terkenal dengan nasi daun pisang berserta sayur tambah, kari kepala ikan dan thosai.",
+    "zh": "孟沙著名印度餐厅,以香蕉叶饭(配菜可续)、鱼头咖喱和多莎饼闻名。"
+   },
+   "menu": [
+    {
+     "dish": "banana-leaf-rice",
+     "local_name": "Banana Leaf Rice",
+     "price_myr": 14
+    },
+    {
+     "dish": "fish-head-curry",
+     "local_name": "Fish Head Curry",
+     "price_myr": 38
+    },
+    {
+     "dish": "thosai",
+     "local_name": "Thosai",
+     "price_myr": 3.5
+    }
+   ],
+   "allergens": [
+    "fish",
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "local_favourite",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Bangsar LRT",
+    "type": "LRT",
+    "distance_m": 600
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-012",
+   "name": "Devi's Corner (Bangsar)",
+   "region": "KUL",
+   "city": "Bangsar, Kuala Lumpur",
+   "lat": 3.1307,
+   "lng": 101.6718,
+   "cuisine": [
+    "indian",
+    "mamak"
+   ],
+   "venue_type": "mamak",
+   "halal_status": "muslim_owned",
+   "halal_note": "Indian-Muslim restaurant; verify certification",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 6,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "24 hours (approximate)",
+   "description": {
+    "en": "A popular Bangsar mamak open round the clock, known for roti canai, thosai and murtabak. Busy during meal times and late at night.",
+    "ms": "Restoran mamak popular di Bangsar yang buka 24 jam, terkenal dengan roti canai, thosai dan murtabak.",
+    "zh": "孟沙人气嘛嘛档,24小时营业,以印度煎饼、多莎饼和玛塔巴闻名。"
+   },
+   "menu": [
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2.5
+    },
+    {
+     "dish": "thosai",
+     "local_name": "Thosai",
+     "price_myr": 3.5
+    },
+    {
+     "dish": "murtabak",
+     "local_name": "Murtabak",
+     "price_myr": 12
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "late_night",
+    "supper",
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Bangsar LRT",
+    "type": "LRT",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-013",
+   "name": "Lot 10 Hutong",
+   "region": "KUL",
+   "city": "Bukit Bintang, Kuala Lumpur",
+   "lat": 3.1496,
+   "lng": 101.713,
+   "cuisine": [
+    "chinese",
+    "fusion"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; many serve pork",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A food court in the basement of Lot 10 mall that gathers famous Malaysian hawker stalls from across the country, giving a quick sampling of local noodles.",
+    "ms": "Medan selera di bawah tanah Lot 10 yang menghimpunkan gerai penjaja terkenal dari seluruh negara, sesuai untuk merasa mi tempatan.",
+    "zh": "位于Lot 10购物中心地下的美食街,汇集全国知名小贩档口,可一次品尝多种本地面食。"
+   },
+   "menu": [
+    {
+     "dish": "hokkien-mee",
+     "local_name": "Hokkien Mee",
+     "price_myr": 15
+    },
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wantan Mee",
+     "price_myr": 12
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 14
+    },
+    {
+     "dish": "ais-kacang",
+     "local_name": "Ais Kacang",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "soy",
+    "egg",
+    "shellfish",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "famous",
+    "lively"
+   ],
+   "nearest_transit": {
+    "name": "Bukit Bintang MRT/Monorail",
+    "type": "MRT",
+    "distance_m": 150
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-014",
+   "name": "Sek Yuen",
+   "region": "KUL",
+   "city": "Pudu, Kuala Lumpur",
+   "lat": 3.1408,
+   "lng": 101.7133,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Cantonese restaurant serving pork",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 35,
+    "max": 80
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Tue-Sun approx 11am-2pm, 6pm-9pm; closed Mondays (approximate)",
+   "description": {
+    "en": "An old-school Cantonese restaurant in Pudu operating since the 1940s, still using charcoal and wood-fired woks. Known for claypot dishes and traditional recipes.",
+    "ms": "Restoran Kantonis lama di Pudu sejak 1940-an yang masih menggunakan kuali arang dan kayu api. Terkenal dengan hidangan periuk tanah.",
+    "zh": "富都的老牌粤菜馆,自1940年代营业,仍用炭火与柴火大锅,以砂锅菜和传统食谱闻名。"
+   },
+   "menu": [
+    {
+     "dish": "claypot-chicken-rice",
+     "local_name": "Claypot Chicken Rice",
+     "price_myr": 28
+    },
+    {
+     "dish": "sweet-sour-pork",
+     "local_name": "Sweet and Sour Pork",
+     "price_myr": 32
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew Rice",
+     "price_myr": 15
+    }
+   ],
+   "allergens": [
+    "soy",
+    "sesame",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "family",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Pudu MRT",
+    "type": "MRT",
+    "distance_m": 600
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-015",
+   "name": "Restoran Saravanaa Bhavan (Brickfields)",
+   "region": "KUL",
+   "city": "Brickfields, Kuala Lumpur",
+   "lat": 3.1286,
+   "lng": 101.6862,
+   "cuisine": [
+    "indian",
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "pork_free",
+   "halal_note": "Fully vegetarian restaurant; no meat served",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-10.30pm",
+   "description": {
+    "en": "A South Indian vegetarian chain restaurant in Little India Brickfields, serving thosai, thali meals and sweets without meat or egg.",
+    "ms": "Restoran vegetarian India Selatan di Little India Brickfields yang menghidangkan thosai, hidangan thali dan manisan tanpa daging atau telur.",
+    "zh": "位于小印度茨厂街的南印素食连锁餐厅,供应多莎饼、套餐和甜点,不含肉蛋。"
+   },
+   "menu": [
+    {
+     "dish": "thosai",
+     "local_name": "Masala Dosai",
+     "price_myr": 11
+    },
+    {
+     "dish": "vegetarian-thali",
+     "local_name": "Meals (Thali)",
+     "price_myr": 18
+    },
+    {
+     "dish": "banana-leaf-rice",
+     "local_name": "Banana Leaf Meals",
+     "price_myr": 16
+    }
+   ],
+   "allergens": [
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "KL Sentral LRT/MRT/KTM",
+    "type": "LRT",
+    "distance_m": 900
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-016",
+   "name": "Annalakshmi Restaurant",
+   "region": "KUL",
+   "city": "Brickfields, Kuala Lumpur",
+   "lat": 3.1268,
+   "lng": 101.684,
+   "cuisine": [
+    "indian",
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "pork_free",
+   "halal_note": "Vegetarian restaurant; no meat",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily approx 11.30am-3pm, 6.30pm-9pm (verify)",
+   "description": {
+    "en": "A pay-as-you-wish vegetarian Indian restaurant run by volunteers of the Temple of Fine Arts, with buffet-style lunches and classical arts events nearby.",
+    "ms": "Restoran vegetarian India bayar mengikut kemampuan yang dikendalikan sukarelawan Temple of Fine Arts, dengan bufet tengah hari dan acara seni klasik berdekatan.",
+    "zh": "由艺术殿堂义工经营的印度素食餐厅,午餐自助,按心意付费,附近常有古典艺术活动。"
+   },
+   "menu": [
+    {
+     "dish": "vegetarian-thali",
+     "local_name": "Vegetarian Meals",
+     "price_myr": 25
+    },
+    {
+     "dish": "thosai",
+     "local_name": "Thosai",
+     "price_myr": 8
+    },
+    {
+     "dish": "banana-leaf-rice",
+     "local_name": "Banana Leaf Rice",
+     "price_myr": 22
+    }
+   ],
+   "allergens": [
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "quiet",
+    "relaxing",
+    "local_favourite",
+    "spiritual"
+   ],
+   "nearest_transit": {
+    "name": "KL Sentral LRT/MRT/KTM",
+    "type": "LRT",
+    "distance_m": 1100
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-017",
+   "name": "Sushi Zanmai (Pavilion KL)",
+   "region": "KUL",
+   "city": "Bukit Bintang, Kuala Lumpur",
+   "lat": 3.1492,
+   "lng": 101.7135,
+   "cuisine": [
+    "japanese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Chain; serves alcohol at some outlets; check outlet",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 100
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily approx 11am-10pm",
+   "description": {
+    "en": "A Japanese sushi chain with sushi sets, rolls and hot dishes. Popular with families for affordable sushi and bento sets.",
+    "ms": "Rangkaian restoran sushi Jepun dengan set sushi, gulung dan hidangan panas. Digemari keluarga untuk sushi dan set bento berpatutan.",
+    "zh": "日本寿司连锁店,提供寿司套餐、卷物和热食,价格亲民,适合家庭。"
+   },
+   "menu": [
+    {
+     "dish": "sushi",
+     "local_name": "Sushi Set",
+     "price_myr": 45
+    },
+    {
+     "dish": "ramen",
+     "local_name": "Ramen",
+     "price_myr": 28
+    },
+    {
+     "dish": "sushi",
+     "local_name": "Salmon Nigiri",
+     "price_myr": 12
+    }
+   ],
+   "allergens": [
+    "fish",
+    "soy",
+    "gluten",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Bukit Bintang MRT/Monorail",
+    "type": "MRT",
+    "distance_m": 250
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-018",
+   "name": "Seoul Garden (Mid Valley Megamall)",
+   "region": "KUL",
+   "city": "Mid Valley City, Kuala Lumpur",
+   "lat": 3.1177,
+   "lng": 101.677,
+   "cuisine": [
+    "korean"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Chain; outlets often halal; verify per outlet",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 75
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily approx 11am-10pm",
+   "description": {
+    "en": "A Korean buffet chain with a grill-your-own barbecue, kimchi, soups and side dishes. Popular for group meals.",
+    "ms": "Rangkaian bufet Korea dengan barbeku bakar sendiri, kimchi, sup dan lauk sampingan. Digemari untuk makan berkumpulan.",
+    "zh": "韩式自助餐连锁店,自助烧烤、泡菜、汤品与小菜,适合团体用餐。"
+   },
+   "menu": [
+    {
+     "dish": "korean-bbq",
+     "local_name": "BBQ Buffet",
+     "price_myr": 58
+    },
+    {
+     "dish": "bibimbap",
+     "local_name": "Bibimbap",
+     "price_myr": 24
+    },
+    {
+     "dish": "kimchi-jjigae",
+     "local_name": "Kimchi Jjigae",
+     "price_myr": 22
+    }
+   ],
+   "allergens": [
+    "soy",
+    "sesame",
+    "gluten",
+    "egg",
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "lively"
+   ],
+   "nearest_transit": {
+    "name": "Mid Valley KTM",
+    "type": "KTM",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-019",
+   "name": "Alexis Bistro (Bangsar)",
+   "region": "KUL",
+   "city": "Bangsar, Kuala Lumpur",
+   "lat": 3.1301,
+   "lng": 101.671,
+   "cuisine": [
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Western bistro that serves alcohol and pork",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 45,
+    "max": 110
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily approx 11am-11pm",
+   "description": {
+    "en": "A casual Western bistro in Bangsar serving steaks, pastas and fish dishes in a relaxed setting. Popular for brunch and dinners.",
+    "ms": "Bistro Barat santai di Bangsar yang menghidangkan stik, pasta dan ikan. Sesuai untuk brunch dan makan malam.",
+    "zh": "孟沙休闲西式餐厅,提供牛排、意面和鱼类料理,适合早午餐与晚餐。"
+   },
+   "menu": [
+    {
+     "dish": "steak",
+     "local_name": "Ribeye Steak",
+     "price_myr": 78
+    },
+    {
+     "dish": "pasta",
+     "local_name": "Pasta",
+     "price_myr": 38
+    },
+    {
+     "dish": "fish-and-chips",
+     "local_name": "Fish and Chips",
+     "price_myr": 36
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "gluten",
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "couples",
+    "relaxing"
+   ],
+   "nearest_transit": {
+    "name": "Bangsar LRT",
+    "type": "LRT",
+    "distance_m": 600
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-020",
+   "name": "Nobu Kuala Lumpur",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1597,
+   "lng": 101.7192,
+   "cuisine": [
+    "japanese",
+    "fusion"
+   ],
+   "venue_type": "fine_dining",
+   "halal_status": "non_halal",
+   "halal_note": "Serves alcohol and mirin-based dishes",
+   "price_tier": 4,
+   "price_range_myr": {
+    "min": 150,
+    "max": 450
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily dinner; lunch some days (verify)",
+   "description": {
+    "en": "The KL branch of the international Japanese-Peruvian fusion restaurant. Known for black cod with miso, sushi and wagyu steaks.",
+    "ms": "Cawangan KL restoran gabungan Jepun-Peru antarabangsa. Terkenal dengan ikan kod hitam miso, sushi dan stik wagyu.",
+    "zh": "国际日秘融合餐厅的吉隆坡分店,以味噌黑鳕鱼、寿司与和牛牛排闻名。"
+   },
+   "menu": [
+    {
+     "dish": "black-cod-miso",
+     "local_name": "Black Cod Miso",
+     "price_myr": 150
+    },
+    {
+     "dish": "sushi",
+     "local_name": "Sushi Selection",
+     "price_myr": 120
+    },
+    {
+     "dish": "steak",
+     "local_name": "Wagyu Steak",
+     "price_myr": 220
+    }
+   ],
+   "allergens": [
+    "fish",
+    "soy",
+    "dairy",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "luxury",
+    "romantic",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Ampang Park LRT/MRT",
+    "type": "LRT",
+    "distance_m": 900
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-021",
+   "name": "VCR Cafe",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1411,
+   "lng": 101.7106,
+   "cuisine": [
+    "cafe",
+    "western"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Cafe; check pork content",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 50
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 8am-10pm",
+   "description": {
+    "en": "A trendy brunch cafe in a converted shophouse, serving eggs, pasta, nasi lemak and coffee.",
+    "ms": "Kafe brunch trendi dalam rumah kedai yang diubahsuai, menghidangkan telur, pasta, nasi lemak dan kopi.",
+    "zh": "位于改建店屋的潮流早午餐咖啡馆,供应蛋类、意面、椰浆饭和咖啡。"
+   },
+   "menu": [
+    {
+     "dish": "pasta",
+     "local_name": "Pasta",
+     "price_myr": 28
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 24
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg",
+    "peanut",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "instagrammable",
+    "breakfast",
+    "couples",
+    "relaxing"
+   ],
+   "nearest_transit": {
+    "name": "Pudu MRT",
+    "type": "MRT",
+    "distance_m": 700
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-022",
+   "name": "Merchant's Lane",
+   "region": "KUL",
+   "city": "Petaling Street, Kuala Lumpur",
+   "lat": 3.1444,
+   "lng": 101.6976,
+   "cuisine": [
+    "cafe",
+    "fusion"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Cafe; check with outlet",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A cafe in a restored shophouse in Chinatown, serving coffee, light bites and local desserts.",
+    "ms": "Kafe dalam rumah kedai yang dipulihara di Chinatown, menghidangkan kopi, hidangan ringan dan pencuci mulut tempatan.",
+    "zh": "位于唐人街修复店屋内的咖啡馆,提供咖啡、轻食与本地甜品。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 18
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 7
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 10
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "fish",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "instagrammable",
+    "relaxing",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Pasar Seni LRT/MRT",
+    "type": "LRT",
+    "distance_m": 400
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-023",
+   "name": "Dragon-i (Pavilion KL)",
+   "region": "KUL",
+   "city": "Bukit Bintang, Kuala Lumpur",
+   "lat": 3.1491,
+   "lng": 101.7131,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese restaurant serving pork",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 25,
+    "max": 55
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily approx 11am-10pm",
+   "description": {
+    "en": "A chain known for hand-made dumplings, xiao long bao and noodles. Popular among families and office workers.",
+    "ms": "Rangkaian yang terkenal dengan ladu buatan tangan, xiao long bao dan mi.",
+    "zh": "以手工饺子、小笼包和面食闻名的连锁餐厅,深受家庭与上班族喜爱。"
+   },
+   "menu": [
+    {
+     "dish": "xiao-long-bao",
+     "local_name": "Xiao Long Bao",
+     "price_myr": 16
+    },
+    {
+     "dish": "dim-sum",
+     "local_name": "Chilli Wontons",
+     "price_myr": 15
+    },
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wantan Mee",
+     "price_myr": 17
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "soy",
+    "egg",
+    "shellfish",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Bukit Bintang MRT/Monorail",
+    "type": "MRT",
+    "distance_m": 250
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-024",
+   "name": "Din Tai Fung (Pavilion KL)",
+   "region": "KUL",
+   "city": "Bukit Bintang, Kuala Lumpur",
+   "lat": 3.1492,
+   "lng": 101.7133,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves pork dishes",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 80
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily approx 11am-10pm",
+   "description": {
+    "en": "The Taiwanese dumpling chain famed for xiao long bao with thin skins and soup centres. Queues at peak hours.",
+    "ms": "Rangkaian ladu Taiwan terkenal dengan xiao long bao berkulit nipis berkuah. Beratur pada waktu puncak.",
+    "zh": "台湾知名点心连锁品牌,以皮薄汤汁多的小笼包闻名,用餐高峰需排队。"
+   },
+   "menu": [
+    {
+     "dish": "xiao-long-bao",
+     "local_name": "Pork Xiao Long Bao",
+     "price_myr": 23
+    },
+    {
+     "dish": "dim-sum",
+     "local_name": "Spicy Wontons",
+     "price_myr": 18
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Fried Rice with Pork",
+     "price_myr": 25
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "soy",
+    "sesame",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "famous",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Bukit Bintang MRT/Monorail",
+    "type": "MRT",
+    "distance_m": 250
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-025",
+   "name": "Ippudo (Pavilion KL)",
+   "region": "KUL",
+   "city": "Bukit Bintang, Kuala Lumpur",
+   "lat": 3.149,
+   "lng": 101.7134,
+   "cuisine": [
+    "japanese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves pork-based tonkotsu ramen",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 35,
+    "max": 70
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 11am-10pm",
+   "description": {
+    "en": "The Japanese tonkotsu ramen chain with rich pork bone broth. Popular for ramen and gyoza.",
+    "ms": "Rangkaian ramen tonkotsu Jepun dengan kuah tulang babi pekat.",
+    "zh": "日本豚骨拉面连锁店,浓郁猪骨汤底,拉面与煎饺很受欢迎。"
+   },
+   "menu": [
+    {
+     "dish": "ramen",
+     "local_name": "Shiromaru Motoaji",
+     "price_myr": 32
+    },
+    {
+     "dish": "ramen",
+     "local_name": "Akamaru Shinaji",
+     "price_myr": 35
+    },
+    {
+     "dish": "dim-sum",
+     "local_name": "Gyoza",
+     "price_myr": 18
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "soy",
+    "egg",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Bukit Bintang MRT/Monorail",
+    "type": "MRT",
+    "distance_m": 250
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-026",
+   "name": "Kenny Rogers Roasters (Suria KLCC)",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1538,
+   "lng": 101.7122,
+   "cuisine": [
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "jakim_certified",
+   "halal_note": "Chain generally holds halal certification in Malaysia; verify outlet",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 45
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A halal rotisserie chicken chain with Malaysian roots, serving roast chicken with sides such as mashed potatoes and cornbread.",
+    "ms": "Rangkaian ayam panggang halal dengan akar Malaysia, menghidangkan ayam panggang bersama lauk sampingan.",
+    "zh": "源自马来西亚的清真烤鸡连锁店,提供烤鸡与薯泥、玉米面包等配菜。"
+   },
+   "menu": [
+    {
+     "dish": "roast-chicken",
+     "local_name": "Quarter Chicken Meal",
+     "price_myr": 24
+    },
+    {
+     "dish": "roast-chicken",
+     "local_name": "Half Chicken Meal",
+     "price_myr": 38
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak Chicken",
+     "price_myr": 19
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "peanut",
+    "fish",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "kids"
+   ],
+   "nearest_transit": {
+    "name": "KLCC LRT",
+    "type": "LRT",
+    "distance_m": 200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-027",
+   "name": "Nasi Lemak Tanglin",
+   "region": "KUL",
+   "city": "Tanglin, Kuala Lumpur",
+   "lat": 3.1445,
+   "lng": 101.6845,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Malay-run stall; verify",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 14
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mornings until sold out (approximate)",
+   "description": {
+    "en": "A popular nasi lemak stall near the Lake Gardens, serving breakfast portions with sambal, fried chicken or other sides.",
+    "ms": "Gerai nasi lemak popular berhampiran Taman Tasik, menghidangkan sarapan dengan sambal, ayam goreng atau lauk lain.",
+    "zh": "湖滨公园附近人气椰浆饭摊,早餐时段供应配参巴、炸鸡等的椰浆饭。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak Biasa",
+     "price_myr": 4
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak Ayam Goreng",
+     "price_myr": 10
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 2
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "fish",
+    "egg",
+    "gluten",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite",
+    "budget",
+    "famous"
+   ],
+   "nearest_transit": {
+    "name": "Muzium Negara MRT",
+    "type": "MRT",
+    "distance_m": 900
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-028",
+   "name": "Nasi Lemak Wanjo",
+   "region": "KUL",
+   "city": "Kampung Baru, Kuala Lumpur",
+   "lat": 3.1637,
+   "lng": 101.706,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "muslim_owned",
+   "halal_note": "Malay-run restaurant in Kampung Baru",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily; late evening to early morning (approximate)",
+   "description": {
+    "en": "A well-known Kampung Baru nasi lemak spot open into the small hours. Offers many side dishes such as rendang, fried chicken and grilled fish.",
+    "ms": "Tempat nasi lemak terkenal di Kampung Baru yang buka hingga lewat malam. Banyak lauk seperti rendang, ayam goreng dan ikan bakar.",
+    "zh": "新村著名椰浆饭店,营业至深夜,配菜丰富,有仁当、炸鸡和烤鱼。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak Rendang",
+     "price_myr": 14
+    },
+    {
+     "dish": "rendang",
+     "local_name": "Rendang Daging",
+     "price_myr": 12
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "fish",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "late_night",
+    "supper",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Kampung Baru LRT",
+    "type": "LRT",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-029",
+   "name": "Marini's on 57",
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "lat": 3.1579,
+   "lng": 101.7116,
+   "cuisine": [
+    "western",
+    "fusion"
+   ],
+   "venue_type": "fine_dining",
+   "halal_status": "non_halal",
+   "halal_note": "Rooftop lounge and restaurant that serves alcohol",
+   "price_tier": 4,
+   "price_range_myr": {
+    "min": 120,
+    "max": 300
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Evenings; check hours (approximate)",
+   "description": {
+    "en": "A high-end rooftop lounge and restaurant on level 57 of Petronas Tower 3 with views of the Twin Towers. Dress code and reservations are advised.",
+    "ms": "Restoran dan lounge atas bumbung mewah di aras 57 Menara 3 Petronas dengan pemandangan Menara Berkembar. Kod pakaian dan tempahan disyorkan.",
+    "zh": "位于国油大厦3座57楼的高档天台酒廊餐厅,可眺望双子塔,建议预约并注意着装。"
+   },
+   "menu": [
+    {
+     "dish": "steak",
+     "local_name": "Steak",
+     "price_myr": 180
+    },
+    {
+     "dish": "pasta",
+     "local_name": "Pasta",
+     "price_myr": 95
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 55
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "gluten",
+    "egg",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "romantic",
+    "luxury",
+    "couples",
+    "instagrammable"
+   ],
+   "nearest_transit": {
+    "name": "KLCC LRT",
+    "type": "LRT",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kul-030",
+   "name": "Food Republic (Pavilion KL)",
+   "region": "KUL",
+   "city": "Bukit Bintang, Kuala Lumpur",
+   "lat": 3.1488,
+   "lng": 101.7136,
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; some serve pork",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A themed food court in Pavilion KL with a variety of stalls selling Chinese, Malay and Southeast Asian dishes.",
+    "ms": "Medan selera bertema di Pavilion KL dengan pelbagai gerai menjual hidangan Cina, Melayu dan Asia Tenggara.",
+    "zh": "柏威年广场内的主题美食广场,汇集华、巫及东南亚各式料理摊位。"
+   },
+   "menu": [
+    {
+     "dish": "hainanese-chicken-rice",
+     "local_name": "Chicken Rice",
+     "price_myr": 14
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 14
+    },
+    {
+     "dish": "laksa-curry",
+     "local_name": "Curry Laksa",
+     "price_myr": 14
+    },
+    {
+     "dish": "ais-kacang",
+     "local_name": "Ais Kacang",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "soy",
+    "sesame",
+    "gluten",
+    "egg",
+    "shellfish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "budget",
+    "lively"
+   ],
+   "nearest_transit": {
+    "name": "Bukit Bintang MRT/Monorail",
+    "type": "MRT",
+    "distance_m": 250
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "extra_dishes": [
+  {
+   "slug": "grilled-chicken-wings",
+   "name": {
+    "en": "Grilled Chicken Wings",
+    "ms": "Kepak Ayam Bakar",
+    "zh": "炭烧鸡翅"
+   },
+   "type": "grill",
+   "origin_region": "KUL",
+   "description": {
+    "en": "Chicken wings marinated in soy and spices and grilled over charcoal until smoky and slightly sweet.",
+    "ms": "Kepak ayam diperap kicap dan rempah, dibakar atas arang sehingga berasap dan sedikit manis.",
+    "zh": "以酱油和香料腌制,炭火烤至带烟香微甜的鸡翅。"
+   },
+   "ingredients": [
+    "chicken wings",
+    "soy sauce",
+    "honey",
+    "spices"
+   ],
+   "allergens": [
+    "soy",
+    "gluten"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 3,
+    "max": 6
+   },
+   "tags": [
+    "street_food",
+    "famous",
+    "late_night"
+   ]
+  },
+  {
+   "slug": "xiao-long-bao",
+   "name": {
+    "en": "Xiao Long Bao",
+    "ms": "Xiao Long Bao",
+    "zh": "小笼包"
+   },
+   "type": "snack",
+   "origin_region": "national",
+   "description": {
+    "en": "Steamed dumplings with thin skins filled with pork and hot savoury soup.",
+    "ms": "Ladu kukus berkulit nipis berisi daging babi dan sup panas.",
+    "zh": "薄皮蒸饺,内含猪肉馅和滚烫鲜汤。"
+   },
+   "ingredients": [
+    "wheat flour",
+    "pork",
+    "pork broth",
+    "ginger"
+   ],
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 14,
+    "max": 25
+   },
+   "tags": [
+    "dim_sum",
+    "famous"
+   ]
+  },
+  {
+   "slug": "ramen",
+   "name": {
+    "en": "Ramen",
+    "ms": "Ramen",
+    "zh": "拉面"
+   },
+   "type": "noodle",
+   "origin_region": "national",
+   "description": {
+    "en": "Japanese wheat noodles in rich broth, typically pork bone, with sliced pork and egg.",
+    "ms": "Mi gandum Jepun dalam kuah pekat, biasanya tulang babi, dengan daging babi dan telur.",
+    "zh": "日式小麦面条配浓郁汤底,常见为豚骨汤,配叉烧与蛋。"
+   },
+   "ingredients": [
+    "wheat noodles",
+    "pork bone broth",
+    "chashu pork",
+    "egg",
+    "spring onion"
+   ],
+   "allergens": [
+    "gluten",
+    "soy",
+    "egg",
+    "sesame"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 22,
+    "max": 40
+   },
+   "tags": [
+    "japanese",
+    "lunch"
+   ]
+  },
+  {
+   "slug": "sushi",
+   "name": {
+    "en": "Sushi",
+    "ms": "Sushi",
+    "zh": "寿司"
+   },
+   "type": "set_meal",
+   "origin_region": "national",
+   "description": {
+    "en": "Vinegared rice topped or rolled with raw or cooked fish and vegetables, served with soy sauce and wasabi.",
+    "ms": "Nasi cuka dengan ikan mentah atau masak dan sayur, dihidang dengan kicap dan wasabi.",
+    "zh": "醋饭配生鱼或熟鱼及蔬菜,蘸酱油与芥末食用。"
+   },
+   "ingredients": [
+    "rice",
+    "rice vinegar",
+    "raw fish",
+    "nori",
+    "wasabi"
+   ],
+   "allergens": [
+    "fish",
+    "soy",
+    "gluten"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 8,
+    "max": 150
+   },
+   "tags": [
+    "japanese"
+   ]
+  },
+  {
+   "slug": "korean-bbq",
+   "name": {
+    "en": "Korean BBQ",
+    "ms": "BBQ Korea",
+    "zh": "韩式烤肉"
+   },
+   "type": "grill",
+   "origin_region": "national",
+   "description": {
+    "en": "Marinated beef, pork or chicken grilled at the table and wrapped in lettuce with banchan.",
+    "ms": "Daging lembu, babi atau ayam perap dibakar di meja dan dibungkus daun salad dengan banchan.",
+    "zh": "腌制牛肉、猪肉或鸡肉在桌上烤,用生菜包裹并配小菜。"
+   },
+   "ingredients": [
+    "beef",
+    "pork",
+    "soy marinade",
+    "garlic",
+    "lettuce",
+    "kimchi"
+   ],
+   "allergens": [
+    "soy",
+    "sesame",
+    "gluten"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 40,
+    "max": 90
+   },
+   "tags": [
+    "korean",
+    "group"
+   ]
+  },
+  {
+   "slug": "bibimbap",
+   "name": {
+    "en": "Bibimbap",
+    "ms": "Bibimbap",
+    "zh": "韩式拌饭"
+   },
+   "type": "rice",
+   "origin_region": "national",
+   "description": {
+    "en": "Rice topped with seasoned vegetables, meat, a fried egg and gochujang, mixed before eating.",
+    "ms": "Nasi dengan sayur perap, daging, telur goreng dan gochujang, dikacau sebelum dimakan.",
+    "zh": "米饭上铺调味蔬菜、肉、煎蛋与辣酱,拌匀后食用。"
+   },
+   "ingredients": [
+    "rice",
+    "vegetables",
+    "beef",
+    "egg",
+    "gochujang",
+    "sesame oil"
+   ],
+   "allergens": [
+    "egg",
+    "soy",
+    "sesame",
+    "gluten"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 18,
+    "max": 35
+   },
+   "tags": [
+    "korean"
+   ]
+  },
+  {
+   "slug": "kimchi-jjigae",
+   "name": {
+    "en": "Kimchi Jjigae",
+    "ms": "Kimchi Jjigae",
+    "zh": "泡菜汤"
+   },
+   "type": "soup",
+   "origin_region": "national",
+   "description": {
+    "en": "A spicy Korean stew of fermented kimchi, tofu and pork.",
+    "ms": "Sup pedas Korea dengan kimchi ditapai, tauhu dan daging babi.",
+    "zh": "以发酵泡菜、豆腐和猪肉熬成的韩式辣汤。"
+   },
+   "ingredients": [
+    "kimchi",
+    "tofu",
+    "pork",
+    "gochugaru",
+    "spring onion"
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "soy",
+    "sesame"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 2,
+   "typical_price_myr": {
+    "min": 18,
+    "max": 30
+   },
+   "tags": [
+    "korean"
+   ]
+  },
+  {
+   "slug": "black-cod-miso",
+   "name": {
+    "en": "Black Cod with Miso",
+    "ms": "Ikan Kod Hitam Miso",
+    "zh": "味噌黑鳕鱼"
+   },
+   "type": "seafood",
+   "origin_region": "national",
+   "description": {
+    "en": "Black cod marinated in sweet miso and baked until caramelised, with soft, buttery flesh.",
+    "ms": "Ikan kod hitam diperap miso manis dan dibakar sehingga karamel, isi lembut.",
+    "zh": "黑鳕鱼以甜味噌腌制后烤至焦糖色,肉质软嫩油润。"
+   },
+   "ingredients": [
+    "black cod",
+    "miso",
+    "mirin",
+    "sugar"
+   ],
+   "allergens": [
+    "fish",
+    "soy"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 100,
+    "max": 180
+   },
+   "tags": [
+    "japanese",
+    "fine_dining"
+   ]
+  },
+  {
+   "slug": "steak",
+   "name": {
+    "en": "Steak",
+    "ms": "Stik",
+    "zh": "牛排"
+   },
+   "type": "grill",
+   "origin_region": "national",
+   "description": {
+    "en": "Grilled beef cut served with fries or vegetables and a pepper or mushroom sauce.",
+    "ms": "Daging lembu bakar dengan kentang goreng atau sayur dan sos lada hitam atau cendawan.",
+    "zh": "烤牛肉配薯条或蔬菜及黑胡椒或蘑菇酱。"
+   },
+   "ingredients": [
+    "beef",
+    "butter",
+    "pepper",
+    "potato"
+   ],
+   "allergens": [
+    "dairy",
+    "gluten"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 40,
+    "max": 250
+   },
+   "tags": [
+    "western"
+   ]
+  },
+  {
+   "slug": "pasta",
+   "name": {
+    "en": "Pasta",
+    "ms": "Pasta",
+    "zh": "意大利面"
+   },
+   "type": "noodle",
+   "origin_region": "national",
+   "description": {
+    "en": "Italian wheat pasta in tomato, cream or oil-based sauces, often with chicken or seafood.",
+    "ms": "Pasta gandum Itali dalam sos tomato, krim atau minyak, selalunya dengan ayam atau makanan laut.",
+    "zh": "意式小麦面,配番茄、奶油或橄榄油酱,常搭鸡肉或海鲜。"
+   },
+   "ingredients": [
+    "wheat pasta",
+    "cream",
+    "tomato",
+    "cheese"
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 22,
+    "max": 70
+   },
+   "tags": [
+    "western"
+   ]
+  },
+  {
+   "slug": "fish-and-chips",
+   "name": {
+    "en": "Fish and Chips",
+    "ms": "Fish and Chips",
+    "zh": "炸鱼薯条"
+   },
+   "type": "seafood",
+   "origin_region": "national",
+   "description": {
+    "en": "Battered deep-fried fish fillet with chips and tartare sauce.",
+    "ms": "Fillet ikan bersalut tepung dan digoreng dengan kentang dan sos tartar.",
+    "zh": "裹粉油炸鱼柳配薯条与塔塔酱。"
+   },
+   "ingredients": [
+    "fish fillet",
+    "batter",
+    "potato",
+    "tartare sauce"
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "egg"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 22,
+    "max": 45
+   },
+   "tags": [
+    "western"
+   ]
+  },
+  {
+   "slug": "roti-babi",
+   "name": {
+    "en": "Roti Babi",
+    "ms": "Roti Babi",
+    "zh": "猪肉面包"
+   },
+   "type": "bread",
+   "origin_region": "KUL",
+   "description": {
+    "en": "Bread stuffed with minced pork and vegetables, dipped in egg and fried, served with Worcestershire sauce.",
+    "ms": "Roti berintikan daging babi cincang dan sayur, dicelup telur dan digoreng, dihidang dengan sos Worcestershire.",
+    "zh": "夹猪肉碎和蔬菜的面包,裹蛋液油炸,蘸伍斯特酱食用。"
+   },
+   "ingredients": [
+    "bread",
+    "minced pork",
+    "egg",
+    "vegetables"
+   ],
+   "allergens": [
+    "gluten",
+    "egg"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 10,
+    "max": 16
+   },
+   "tags": [
+    "hainanese",
+    "breakfast"
+   ]
+  },
+  {
+   "slug": "hainanese-chicken-chop",
+   "name": {
+    "en": "Hainanese Chicken Chop",
+    "ms": "Chop Ayam Hainan",
+    "zh": "海南鸡扒"
+   },
+   "type": "set_meal",
+   "origin_region": "national",
+   "description": {
+    "en": "Breaded fried chicken cutlet in a sweet-tangy brown sauce with peas, potatoes and fries.",
+    "ms": "Potongan ayam bersalut tepung goreng dalam sos perang masam manis dengan kacang pis dan kentang.",
+    "zh": "炸鸡扒淋酸甜棕色酱汁,配青豆与薯条。"
+   },
+   "ingredients": [
+    "chicken",
+    "breadcrumbs",
+    "worcestershire sauce",
+    "peas",
+    "potato"
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 15,
+    "max": 28
+   },
+   "tags": [
+    "hainanese",
+    "western_style"
+   ]
+  },
+  {
+   "slug": "thosai",
+   "name": {
+    "en": "Thosai",
+    "ms": "Thosai",
+    "zh": "多莎饼"
+   },
+   "type": "bread",
+   "origin_region": "national",
+   "description": {
+    "en": "A thin crispy South Indian crepe made from fermented rice and lentil batter, served with chutneys and dhal.",
+    "ms": "Lempeng nipis rangup India Selatan daripada adunan beras dan dhal ditapai, dihidang dengan cutni dan dhal.",
+    "zh": "南印度薄脆煎饼,以发酵米浆和扁豆浆制成,配酸辣酱与扁豆汤。"
+   },
+   "ingredients": [
+    "rice",
+    "urad dal",
+    "ghee",
+    "coconut chutney"
+   ],
+   "allergens": [],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "tags": [
+    "breakfast",
+    "indian"
+   ]
+  },
+  {
+   "slug": "vegetarian-thali",
+   "name": {
+    "en": "Vegetarian Thali",
+    "ms": "Thali Vegetarian",
+    "zh": "素食套餐"
+   },
+   "type": "set_meal",
+   "origin_region": "national",
+   "description": {
+    "en": "A South Indian meal of rice with several vegetable curries, dhal, rasam, yoghurt and papadum.",
+    "ms": "Hidangan India Selatan: nasi dengan beberapa kari sayur, dhal, rasam, yogurt dan papadum.",
+    "zh": "南印度套餐:米饭配多款蔬菜咖喱、扁豆汤、酸辣汤、酸奶和印度脆饼。"
+   },
+   "ingredients": [
+    "rice",
+    "vegetable curry",
+    "dhal",
+    "yoghurt",
+    "papadum"
+   ],
+   "allergens": [
+    "dairy"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 12,
+    "max": 28
+   },
+   "tags": [
+    "indian",
+    "vegetarian"
+   ]
+  },
+  {
+   "slug": "roast-chicken",
+   "name": {
+    "en": "Roast Chicken",
+    "ms": "Ayam Panggang",
+    "zh": "烤鸡"
+   },
+   "type": "grill",
+   "origin_region": "national",
+   "description": {
+    "en": "Rotisserie chicken seasoned with herbs and spices, served with sides such as mashed potatoes.",
+    "ms": "Ayam panggang berempah dihidang dengan lauk sampingan seperti kentang tumbuk.",
+    "zh": "香料烤鸡,配薯泥等配菜。"
+   },
+   "ingredients": [
+    "chicken",
+    "herbs",
+    "spices"
+   ],
+   "allergens": [],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 18,
+    "max": 40
+   },
+   "tags": [
+    "western",
+    "family"
+   ]
+  },
+  {
+   "slug": "sweet-sour-pork",
+   "name": {
+    "en": "Sweet and Sour Pork",
+    "ms": "Daging Babi Masam Manis",
+    "zh": "咕噜肉"
+   },
+   "type": "set_meal",
+   "origin_region": "national",
+   "description": {
+    "en": "Fried battered pork pieces in a tangy sweet-and-sour tomato sauce with pineapple and peppers.",
+    "ms": "Daging babi bersalut tepung goreng dalam sos tomato masam manis dengan nanas dan lada benggala.",
+    "zh": "裹粉炸猪肉块,配酸甜番茄酱、菠萝和青椒。"
+   },
+   "ingredients": [
+    "pork",
+    "batter",
+    "tomato sauce",
+    "pineapple",
+    "pepper"
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "soy"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 22,
+    "max": 40
+   },
+   "tags": [
+    "chinese",
+    "cantonese"
+   ]
+  },
+  {
+   "slug": "pan-mee",
+   "name": {
+    "en": "Pan Mee",
+    "ms": "Pan Mee",
+    "zh": "板面"
+   },
+   "type": "noodle",
+   "origin_region": "KUL",
+   "description": {
+    "en": "Hand-torn or cut wheat noodles served in anchovy soup or dry with chilli flakes, minced pork and a soft egg.",
+    "ms": "Mi gandum koyak tangan atau dipotong dalam sup ikan bilis atau kering dengan cili kisar, daging cincang dan telur.",
+    "zh": "手撕或切条面,可配江鱼仔汤或干捞,加辣椒粉、肉末与半熟蛋。"
+   },
+   "ingredients": [
+    "wheat noodles",
+    "minced pork",
+    "anchovies",
+    "egg",
+    "chilli flakes"
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "fish",
+    "soy"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 2,
+   "typical_price_myr": {
+    "min": 9,
+    "max": 18
+   },
+   "tags": [
+    "hakka",
+    "breakfast",
+    "famous"
+   ]
+  }
+ ]
+}

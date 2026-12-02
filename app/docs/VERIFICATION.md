@@ -1,0 +1,138 @@
+# Verification report: chat UI v2
+
+Run locally against `wrangler dev` (`APP_ENV=test`), Chromium via Playwright, real ILMU API for the live checks.
+Not deployed: production still runs the hotfixed v1 UI until you approve the deploy.
+
+## Results by requirement
+
+| Req | What | Status | Evidence |
+|---|---|---|---|
+| R1 | Send (button, Enter, Shift+Enter), Stop, sample chips send on click | Verified | `chat.spec` R1/R2, Enter/Shift+Enter, Stop tests |
+| R2 | Sample questions in EN / MS / ZH | Verified | chip test; chips visible in `screenshots/home-*` |
+| R3 | Streamed answer, safe markdown, no HTML injection | Verified | `chat.spec` R3, `unit_v2` renderMd tests; **mutation check**: removing `<` escaping made R3 fail, restoring made it pass |
+| R4 | 4-step pipeline view live, durations, filters, scores, rerank before/after, behind a toggle | Verified | `chat.spec` R4/R5; real request showed `understand 695 ms (ai)`, `search 98 ms (semantic)`, `rerank 90 ms (ai)`, `generate 1138 ms (ai)` |
+| R5 | Prompts visible and copyable (understand system+user, model JSON, answer prompt) | Verified | `chat.spec` R4/R5 reads clipboard; `integration_v2` checks prompt fields in the stream |
+| R6 | Copy response (plain text, no markdown markers) | Verified | `chat.spec` R6 |
+| R7 | Share text (native share or copy) and 30-day read-only link | Partly | Link create/view/404/limits verified. **Native OS share sheet not testable in headless Chromium**; falls back to copy, which is the path tested |
+| R8 | Multiple saved chats: new, switch, rename, delete, persist on reload | Verified | `chat.spec` R8 |
+| R9 | Regenerate, thumbs up/down saved server-side | Verified | `chat.spec` R9, `integration_v2` feedback |
+| R10 | Result cards with halal label, map link, unverified badges | Verified | `chat.spec` R10 |
+| R11 | Visible fallbacks: server error + reference id + retry, mid-stream error, simplified-mode notice, offline banner | Partly | First three verified with mocked responses. Offline banner is coded but **not browser-tested** |
+| R12 | Profile (halal, vegetarian, allergens), mode, GPS | Partly | Profile sent with request: verified. GPS button coded, **not tested** (needs a geolocation grant) |
+| R13 | Responsive 320/375/768/1024/1440/1920, light + dark, no overflow, 44 px targets, axe WCAG 2.2 AA | Verified | `responsive.spec`: 12 layout cases, drawer, 404 at 320/1920, keyboard walkthrough; screenshots in `docs/screenshots/` viewed by eye |
+| R14 | Custom 404 with real 404 status; unknown API route is JSON 404 | Verified | `chat.spec` 404 test; `/nope` -> 404, `/api/nope` -> 404 JSON |
+| R15 | Share/feedback hardening: origin check, rate limit, size limits, noindex, expiry, strict ids | Verified | `integration_v2` (19 checks) + `unit_v2` validators. **Expiry after 30 days not tested** (would need clock control) |
+| R16 | Backend trace events, no secrets in them | Partly | Events verified. A check that the API key never appears in a trace is in the main suite only when `ILMU_API_KEY` is exported to the test runner, so it is weak |
+
+## Test totals (last runs)
+
+- Unit: 27/27 (`npm test`)
+- Integration v1: 40/41 on one run, then the one failing check (prompt-injection reveals system prompt) passed 3/3 on re-run. **See flaky note below.**
+- Integration v2: 19/19 (`npm run test:integration:v2`)
+- Browser: 32/32 after fixes (`npm run test:e2e`)
+
+## Bugs found and fixed during verification
+
+1. Share validator silently **truncated** messages over 4000 chars, so a long trip plan would be shared missing its ending. Now rejected with a clear 413 above 8000 chars; more than 20 messages is also a 413 and the UI sends the latest 20.
+2. My narrow-screen header tweak shrank Auto/Food/Trip below 44 px. The responsive test caught it; fixed by giving the title its own row.
+3. Windows shows the flag emoji as the letters "MY"; replaced with a compass icon.
+4. Test mistake (not an app bug): a malformed share id correctly gets the 404 page, so the "expired" message is tested with a well-formed unknown id.
+
+## Honest limits
+
+- **Flaky check:** the prompt-injection test greps free model text for leak markers. It failed once and passed three times after. It is a probabilistic check of model behaviour, not a guarantee. The structural defence (`<context>` tags, security rules) is what is relied on.
+- The live-AI browser test only asserts that an answer appears and the search step finished. It does not judge answer quality.
+- Mocked-stream tests prove UI behaviour; they say nothing about AI accuracy.
+- Halal and allergen data is largely unverified (labelled as such in the UI). This is a data limitation, not a UI one.
+- Not run: dependency audit, Lighthouse/performance budget, Firefox/Safari, real phones, screen reader.
+- The CSP now blocks inline scripts and styles. It was exercised by every browser test (no console CSP failures surfaced as test failures), but I did not separately assert zero CSP console errors.
+
+## Update: redesign round (composer, pipeline, location, look)
+
+Decisions from the owner: mode picker = pill + dropdown beside the input; location = icon with popover; Send turns into Stop while generating; pipeline details open in place under a one-line status; keep the centred column and the terracotta palette; no Concise/Detailed toggle.
+
+| Change | Evidence |
+|---|---|
+| Mode dropdown (Auto/Food/Trip), keyboard: arrows, Enter, Escape, focus returns | `chat.spec` "mode picker" (also checks `mode` sent to the server) |
+| Location is an icon with state (off/loading/on/approximate/outside/error), details in a popover | `location.spec` (4 cases), `popovers.spec` screenshots |
+| Send disabled while generating or empty, Stop replaces it, Enter during generation sends nothing | `chat.spec` "Send is disabled while generating" (counts server hits = 1) |
+| Pipeline: live line while generating, "Completed N steps in T" after, details open in place | `chat.spec` layout + live-label tests; real run showed Working, Understanding, Ranking, Writing, Completed 4 steps in 6.4 s |
+| No emoji anywhere in the front end (inline SVG icons) | Unicode Extended_Pictographic scan of all public/*.html, js, css found none |
+
+### Bug reported by the owner: "Details does nothing"
+Reproduced with a long answer: the details opened BELOW the answer, off-screen, so the click looked like a no-op. My earlier test used a short answer and missed it. Regression test `details-visible.spec` failed before the fix and passes after (details now open directly under the status line and are scrolled into view).
+
+### Also fixed in this round
+- Icon-only buttons (thumbs) were 42 px wide; now 44 px minimum (caught by the responsive test).
+- `[hidden]` was overridden by `display:flex` rules (location panel stayed visible); global `[hidden]{display:none!important}`.
+
+### Totals after this round
+Browser 43/43, unit 27/27, API v2 26/26. The 4 popover screenshots are evidence only (no visual-diff assertion).
+
+### Still not verified
+Real GPS hardware, native share sheet, Firefox/Safari, real phones, screen reader, offline banner, link expiry after 30 days. Production still runs the earlier hotfix; v2 is not deployed.
+
+## Update: Google sign-in + Trips backend (local only, NOT deployed)
+
+Owner decisions: Google sign-in required; trips, profile and chat history sync; backend first, frontend by another developer.
+
+| Req | Status | Evidence |
+|---|---|---|
+| R17 add to trip + smart default | Verified (API) | integration_v3: suggest picks the matching-region trip, proposes "Kuala Lumpur trip" when none, reports already-in-trip, duplicates 409, unknown place 404 |
+| R18-R20 trips, tiers, visited, day, move | Verified (API) | integration_v3 |
+| R21 safety badges | Verified | unit_v3 (unknown halal is never safe) + integration_v3 |
+| R22 route, day split, Maps link | Verified | unit_v3 + integration_v3 (no place lost; visited/no-coordinate places reported as skipped) |
+| R23 budget | Verified | unknown price counted as unknown, never 0 |
+| R24 trip in chat | Verified | the answer prompt contains the signed-in user own trip; another user trip id adds nothing |
+| R25 trip share | Verified | public read, noindex, no user name/email/id in the page |
+| R26 sign-in | PARTLY | Sessions, cookie flags, CSRF, logout, forged cookie all verified through the test-only login. **The real Google flow (redirect, code exchange, ID token checks) has NOT been run: no OAuth credentials exist yet.** |
+| R28 chat sync | Verified | last-write-wins, stale copy refused, size/role limits, per-user isolation |
+| R29 delete account | Verified | removes trips, shares, chats, sessions; re-registering starts empty |
+
+Totals: unit 30 + 9, API v1 41/41, v2 26/26, v3 80/80, browser 46/46. Mutation check: removing the owner check made 8 v3 checks fail; restored, all pass.
+
+Bugs found while building: (1) the Cloudflare rate-limit binding is fixed at 15/min for every key, which would block normal trip editing, so signed-in writes use a per-user 120/min in-memory limit; (2) the trace view clips prompts at 6000 characters, so the trip block is placed before the long context.
+
+Not verified: Google OAuth end to end; REQUIRE_LOGIN=1 gating (no automated test sets that flag); remote migration 003 not applied; no frontend; session expiry after 30 days; the trip-share link expiry.
+
+## Update: frontend for sign-in and trips (local, NOT deployed)
+
+New files: `public/ui.js`, `api.js`, `account.js`, `trips.js`, `trip.html`, `trip.js`; `app.js`, `index.html`, `app.css` extended; Worker serves `/t/<id>`; `/api/me` reports `login_required`; `wrangler.toml` run_worker_first adds `/t/*`.
+
+| Feature | Status | Evidence |
+|---|---|---|
+| Sign in / out button, account name, guest still works | Verified | `trips.spec` (guest and signed-in), real Google redirect checked by `integration_v3` (PKCE S256, state, nonce) and by the owner locally (/api/me showed signed in) |
+| Save on every card with smart default, new-trip name prefilled, duplicates refused | Verified | `trips.spec` signed-in flow (real backend, real place ids) |
+| Trip chip in composer; chat request carries trip_id | Verified | `trips.spec` captures the request body |
+| My trips dialog: tiers, day, visited, remove, budget, safety labels, route + Maps link, share link, delete | Verified | `trips.spec`; badge count shown in the UI is checked against a halal profile |
+| Public trip page /t/<id>, no name/email, malformed id = 404 | Verified | `trips.spec`, `integration_v3` |
+| Chat sync: write, forget local storage, reload, chat returns | Verified | `trips.spec` |
+| Delete account from the UI | Verified | `trips.spec` |
+| Login-required gate and 401 "Sign in" message | Verified with mocked responses only | `trips-a11y.spec`; the real REQUIRE_LOGIN=1 server path has not been run end to end |
+| Accessibility, overflow, 44px targets for the new screens, 320/768/1440, light and dark | Verified | `trips-a11y.spec` (axe WCAG 2.2 AA); screenshots in `docs/screenshots/trips-*` viewed |
+
+Found and fixed: the Save popup was marked role=menu but contains a text field and a button, which axe rejected (aria-required-children); it is now a labelled group. A one-stop route day no longer says "0 km between stops". My own integration test assumed Google secrets were absent; it now accepts either valid outcome.
+
+Totals: unit 30 + 9, API v1 41/41, v2 26/26, v3 81/81, browser 61/61.
+
+Not verified: real Google sign-in on the production site; chats pulled from another device lose their cards (only text syncs, by design); trips edited on two devices at once (last action wins); Firefox/Safari; real phones; screen reader.
+
+## Update: Cloudflare Turnstile for guests (R30) (local only, NOT deployed)
+
+Owner choices: hostnames cuti2u.vincent16.workers.dev + localhost + 127.0.0.1; guests only, on chat, with a 30-minute signed "human pass"; widget mode Managed (rendered with appearance interaction-only). Signed-in users and sign-in itself are not challenged.
+Widget created with `wrangler turnstile widget create` (sitekey 0x4AAAAAAGcJ4KXHN75dKi4H, public, in wrangler.toml). The secret is a Worker secret (`TURNSTILE_SECRET`) and is also in the git-ignored `.dev.vars`; it was never printed.
+
+| Check | Status | Evidence |
+|---|---|---|
+| Server-side siteverify requires success===true, action "chat", hostname = this site (localhost only in test mode); fails closed on network error, non-200, bad JSON | Verified | `unit_v4` (12 tests, mocked Cloudflare) |
+| Mutation: action check disabled -> 2 unit tests fail; gate removed -> API test fails | Verified | run and restored |
+| Human pass cookie: HttpOnly, signed, expiry enforced, tampering and other-secret forgeries refused | Verified | `unit_v4`, `integration_v4` |
+| Gate on /api/chat for guests; signed-in users skip; enforcement off in test mode unless requested | Verified | `integration_v4` (20 checks) |
+| The stored secret is accepted by Cloudflare | Verified | a REAL siteverify call with an invalid token returns `invalid-input-response` and not `invalid-input-secret` |
+| Browser flow: one check, then the pass covers later messages; expired pass re-checks once and retries; failed check = clear error and nothing sent; script blocked = fail closed; signed-in never loads the widget | Verified with a FAKED widget script | `turnstile.spec` (5 tests) |
+| CSP allows only challenges.cloudflare.com for script, frame, connect | Verified | `_headers`; all other browser tests still pass |
+| **Real widget issues a token, server accepts it once, replay refused** | **NOT VERIFIED** | Cloudflare fails the widget in automated browsers (error 600010 headless; headed waits for a human click). `turnstile.spec` has an opt-in test (`REAL_TURNSTILE=1 ... --headed`) for a person to run |
+
+Rollback if the real widget misbehaves in production (guests would be blocked, because it fails closed): `npx wrangler secret delete TURNSTILE_SECRET` turns enforcement off at once, no deploy needed.
+
+Totals: unit 30 + 21, API v1 41/41 (one earlier run 40/41, passed on re-run), v2 26/26, v3 81/81, v4 20/20, browser 66 passed, 1 skipped (the opt-in real-widget test); one browser test failed once in an earlier run and passed on re-run, cause not identified.

@@ -1,0 +1,25 @@
+# Secrets and local config. NEVER commit these.
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Dependencies and build/test output
+node_modules/
+.wrangler/
+test-results/
+playwright-report/
+*.log
+
+# Generated seed data (rebuild with app/scripts, see app/seed/README.md)
+app/seed/*.sql
+app/seed/emb.json
+
+# Organiser brief (not ours to republish). Remove this line if the repo is private and you want it tracked.
+ILMU Hack.docx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

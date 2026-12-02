@@ -1,0 +1,20 @@
+{
+  "name": "cuti2u",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/unit.test.mjs tests/unit_v2.test.mjs",
+    "test:integration": "node tests/integration.mjs",
+    "test:integration:v2": "node tests/integration_v2.mjs",
+    "test:e2e": "playwright test",
+    "test:integration:v3": "node tests/integration_v3.mjs",
+    "test:integration:v4": "node tests/integration_v4.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "wrangler": "^4"
+  }
+}

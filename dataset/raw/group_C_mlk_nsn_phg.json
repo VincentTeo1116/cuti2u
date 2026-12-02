@@ -1,0 +1,4884 @@
+{
+ "attractions": [
+  {
+   "id": "att-mlk-001",
+   "name": {
+    "en": "A Famosa",
+    "ms": "A Famosa",
+    "zh": "A Famosa (法摩萨城堡)"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "The surviving Porta de Santiago gatehouse of a 16th-century Portuguese fortress, and one of Southeast Asia's oldest European structures. A short, free stop at the foot of St Paul's Hill.",
+    "ms": "Pintu gerbang Porta de Santiago yang masih tersisa daripada kota Portugis abad ke-16 dan antara struktur Eropah tertua di Asia Tenggara. Singgahan pendek percuma di kaki Bukit St Paul.",
+    "zh": "16世纪葡萄牙要塞仅存的圣地亚哥城门，是东南亚现存最古老的欧洲建筑之一。位于圣保罗山脚，可免费参观。"
+   },
+   "history_note": "Built by Afonso de Albuquerque after the Portuguese captured Melaka in 1511, the fortress was expanded with walls and bastions. The Dutch attacked it in 1641 and later modified it; the British ordered its demolition in the early 1800s, and Stamford Raffles is credited with saving the remaining gate.",
+   "lat": 2.192,
+   "lng": 102.25,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours (exterior)",
+   "best_time": "Early morning or evening",
+   "duration_min": 20,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2900
+   },
+   "tags": [
+    "educational",
+    "photography",
+    "budget",
+    "instagrammable"
+   ],
+   "nearby_dishes": [
+    "cendol-melaka",
+    "chicken-rice-ball"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/A_Famosa",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-002",
+   "name": {
+    "en": "Stadthuys",
+    "ms": "Stadthuys",
+    "zh": "荷兰红屋 (Stadthuys)"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "The salmon-red Dutch colonial town hall in Dutch Square, now housing the History and Ethnography Museum. An icon of Melaka's UNESCO World Heritage core.",
+    "ms": "Dewan bandar kolonial Belanda berwarna merah jambu di Dataran Belanda, kini menempatkan Muzium Sejarah dan Etnografi. Ikon kawasan warisan dunia UNESCO Melaka.",
+    "zh": "荷兰广场上的红色荷兰殖民时期市政厅，现为历史与民族学博物馆，是马六甲世界遗产的标志。"
+   },
+   "history_note": "Completed around 1650 as the residence of the Dutch governor and other officials, it is often cited as one of the oldest surviving Dutch buildings in the East. It has thick walls, heavy doors and louvred windows adapted for tropical heat.",
+   "lat": 2.1944,
+   "lng": 102.2492,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5:30pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Modest dress appreciated in museums",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2900
+   },
+   "tags": [
+    "educational",
+    "instagrammable",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "cendol-melaka"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Stadthuys",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-003",
+   "name": {
+    "en": "Christ Church Melaka",
+    "ms": "Gereja Christ Melaka",
+    "zh": "马六甲基督教堂"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A terracotta-red Dutch Reformed church facing Dutch Square, with original pews and Dutch-era tombstones. A peaceful stop beside the Stadthuys.",
+    "ms": "Gereja Reformasi Belanda berwarna bata di Dataran Belanda dengan bangku asal dan batu nisan era Belanda. Tempat tenang bersebelahan Stadthuys.",
+    "zh": "荷兰广场前的红色荷兰归正教堂，保留原有长椅与荷兰时期墓碑，环境宁静，毗邻荷兰红屋。"
+   },
+   "history_note": "Built between 1741 and 1753 to mark 100 years of Dutch rule, using Dutch-brought bricks and local laterite. Its ceiling beams were each cut from a single tree, and a Dutch-era inscription survives inside.",
+   "lat": 2.1943,
+   "lng": 102.2494,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 20,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Active church; dress modestly and keep quiet",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2900
+   },
+   "tags": [
+    "quiet",
+    "educational",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Christ_Church,_Malacca",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-004",
+   "name": {
+    "en": "Jonker Street",
+    "ms": "Jalan Hang Jebat (Jonker Walk)",
+    "zh": "鸡场街 (Jonker Walk)"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage",
+    "market",
+    "shopping"
+   ],
+   "description": {
+    "en": "Melaka's famous Chinatown street lined with antique shops, kopitiams and heritage houses, which turns into a lively night market on weekend evenings. A must for street food and souvenirs.",
+    "ms": "Jalan Chinatown terkenal Melaka dengan kedai antik, kopitiam dan rumah warisan, bertukar menjadi pasar malam meriah pada hujung minggu. Wajib untuk makanan jalanan dan cenderamata.",
+    "zh": "马六甲著名的唐人街，两旁是古董店、咖啡店和老屋，周末夜晚变身热闹夜市，是品尝小吃和买纪念品的必到之处。"
+   },
+   "history_note": "The street was historically a centre of Chinese merchants and Peranakan families, and the old shophouses date mainly from the Dutch and British periods. The weekend night market began in the early 2000s.",
+   "lat": 2.196,
+   "lng": 102.2484,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily daytime; night market Fri-Sun about 6pm-midnight",
+   "best_time": "Weekend evenings",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Very crowded on weekend nights; watch belongings",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "tags": [
+    "lively",
+    "instagrammable",
+    "local_life",
+    "couples"
+   ],
+   "nearby_dishes": [
+    "chicken-rice-ball",
+    "cendol-melaka",
+    "satay-celup",
+    "popiah"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Jonker_Street",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-005",
+   "name": {
+    "en": "Melaka River Cruise",
+    "ms": "Pelayaran Sungai Melaka",
+    "zh": "马六甲河游船"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage",
+    "nature"
+   ],
+   "description": {
+    "en": "A 45-minute boat ride along the restored Melaka River past old godowns, colourful murals, Kampung Morten and the city's bridges. Lovely at dusk when the banks light up.",
+    "ms": "Pelayaran bot 45 minit menyusuri Sungai Melaka yang dipulihara melepasi gudang lama, mural berwarna-warni dan Kampung Morten. Cantik pada waktu senja apabila tebing berlampu.",
+    "zh": "沿着整修后的马六甲河乘船45分钟，途经旧货仓、彩绘壁画和莫顿村。黄昏灯光亮起时尤其迷人。"
+   },
+   "history_note": "The river was the lifeline of the Malacca Sultanate's trading port and later of the Portuguese, Dutch and British. After becoming heavily polluted, it was cleaned and landscaped in the 2000s to become a heritage and tourism corridor.",
+   "lat": 2.1946,
+   "lng": 102.249,
+   "entry_fee_myr": {
+    "min": 25,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily about 9am-11pm",
+   "best_time": "Sunset or evening",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Cruise may pause during heavy rain",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "tags": [
+    "relaxing",
+    "romantic",
+    "couples",
+    "instagrammable"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Malacca_River",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-006",
+   "name": {
+    "en": "Baba & Nyonya Heritage Museum",
+    "ms": "Muzium Warisan Baba & Nyonya",
+    "zh": "峇峇娘惹文化馆"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A guided tour through a preserved three-house Peranakan townhouse on Heeren Street filled with carved furniture, beadwork and porcelain. Shows daily life of a wealthy Straits Chinese family.",
+    "ms": "Lawatan berpandu ke rumah teres Peranakan tiga unit yang dipelihara di Jalan Tun Tan Cheng Lock, penuh perabot berukir, manik dan porselin. Memaparkan kehidupan keluarga Cina Selat yang kaya.",
+    "zh": "位于荷伦街的三栋相连娘惹老宅，设导览参观，展示雕花家具、串珠与瓷器，呈现富裕海峡华人家庭的生活。"
+   },
+   "history_note": "The house has been in the Chan family since the 19th century and reflects the Peranakan fusion of Chinese, Malay and European tastes. It has a deep layout with air wells and a long central corridor typical of Melaka shophouses.",
+   "lat": 2.197,
+   "lng": 102.2477,
+   "entry_fee_myr": {
+    "min": 16,
+    "max": 20
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 10am-4:30pm (approximate; guided tours)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Guided tour only; photography restricted in some areas",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "ayam-pongteh",
+    "otak-otak",
+    "kuih-muih"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Baba_%26_Nyonya_Heritage_Museum",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-007",
+   "name": {
+    "en": "Menara Taming Sari",
+    "ms": "Menara Taming Sari",
+    "zh": "塔明沙利塔 (Taming Sari Tower)"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "modern_city",
+    "adventure"
+   ],
+   "description": {
+    "en": "A 110 m revolving gyro tower that lifts a glass cabin for a 360-degree view of Melaka, the strait and the old town. Good for first-time orientation.",
+    "ms": "Menara gyro 110 m yang menaikkan kabin kaca berputar untuk pemandangan 360 darjah Melaka, selat dan bandar lama. Sesuai untuk orientasi pertama.",
+    "zh": "高110米的旋转观景塔，玻璃舱缓缓升起，可360度俯瞰马六甲古城与海峡，适合初访者了解全城。"
+   },
+   "history_note": "Opened in 2008, it is named after the legendary kris Taming Sari of the warrior Hang Tuah. It is a gyro tower with a ride of about seven minutes.",
+   "lat": 2.1917,
+   "lng": 102.2509,
+   "entry_fee_myr": {
+    "min": 23,
+    "max": 35
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily about 10am-10pm",
+   "best_time": "Sunset",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Ride may be halted in strong wind or storm",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "tags": [
+    "instagrammable",
+    "couples",
+    "sunset",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Menara_Taming_Sari",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-008",
+   "name": {
+    "en": "St Paul's Hill and Church",
+    "ms": "Bukit St Paul dan Gereja",
+    "zh": "圣保罗山与教堂遗址"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A hilltop ruin of the oldest known European church in Southeast Asia, with a statue of St Francis Xavier and sweeping views. A short walk from Dutch Square.",
+    "ms": "Runtuhan gereja di puncak bukit, gereja Eropah tertua yang diketahui di Asia Tenggara, dengan patung St Francis Xavier dan pemandangan luas. Dekat Dataran Belanda.",
+    "zh": "山顶上的教堂遗址，被认为是东南亚现存最古老的欧洲教堂，立有圣方济各·沙勿略像，视野开阔，距荷兰广场步行即达。"
+   },
+   "history_note": "The chapel was built in 1521 by a Portuguese nobleman and later became the Dutch burial ground, with tombstones set into its walls. St Francis Xavier's body rested here briefly in 1553 before being taken to Goa.",
+   "lat": 2.1939,
+   "lng": 102.2496,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-6pm (approximate)",
+   "best_time": "Late afternoon",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Uneven steps; slippery when wet",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2900
+   },
+   "tags": [
+    "photography",
+    "educational",
+    "sunset"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/St._Paul%27s_Church,_Malacca",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-009",
+   "name": {
+    "en": "Dutch Square (Red Square)",
+    "ms": "Dataran Belanda",
+    "zh": "荷兰广场（红色广场）"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "The red-painted central square ringed by Stadthuys, Christ Church and the Queen Victoria Fountain, busy with decorated trishaws. Melaka's most photographed spot.",
+    "ms": "Dataran berwarna merah yang dikelilingi Stadthuys, Gereja Christ dan Air Pancut Queen Victoria, meriah dengan beca berhias. Lokasi paling banyak digambar di Melaka.",
+    "zh": "红色建筑环绕的中心广场，有荷兰红屋、基督教堂和维多利亚女王喷泉，彩饰三轮车穿梭，是马六甲最热门的拍照点。"
+   },
+   "history_note": "The square formed the administrative heart of Dutch Melaka. The Queen Victoria Fountain was added in 1904 to commemorate her diamond jubilee, and the buildings were later painted red.",
+   "lat": 2.1944,
+   "lng": 102.2494,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Early morning",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2900
+   },
+   "tags": [
+    "instagrammable",
+    "photography",
+    "lively"
+   ],
+   "nearby_dishes": [
+    "cendol-melaka"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Dutch_Square",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-010",
+   "name": {
+    "en": "Cheng Hoon Teng Temple",
+    "ms": "Tokong Cheng Hoon Teng",
+    "zh": "青云亭"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "Malaysia's oldest functioning Chinese temple, with ornate roof ridges, carved beams and a Guan Yin hall. Worth a visit for its craftsmanship and calm atmosphere.",
+    "ms": "Tokong Cina tertua yang masih berfungsi di Malaysia, dengan perabung bumbung berhias, tiang berukir dan dewan Guan Yin. Berbaloi dilawati kerana seni binaannya.",
+    "zh": "马来西亚现存最古老的华人寺庙，屋脊雕饰精美，梁柱雕刻细腻，设有观音殿，环境宁静。"
+   },
+   "history_note": "Founded in 1645 by Kapitan Li Kap, who was appointed by the Dutch. Materials such as tiles and wood were reportedly imported from China. It honours Guan Yin and other deities, and is a landmark in Melaka's UNESCO World Heritage zone.",
+   "lat": 2.1987,
+   "lng": 102.2486,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily about 7am-7pm",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; remove hats; do not point at statues",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3200
+   },
+   "tags": [
+    "spiritual",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Cheng_Hoon_Teng",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-011",
+   "name": {
+    "en": "Kampung Kling Mosque",
+    "ms": "Masjid Kampung Kling",
+    "zh": "甘榜吉宁清真寺"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "An 18th-century mosque with a pagoda-like minaret and a roof blending Sumatran, Hindu and Chinese influences. A quiet architectural highlight of Harmony Street.",
+    "ms": "Masjid abad ke-18 dengan menara berbentuk pagoda dan bumbung berunsur Sumatera, Hindu dan Cina. Mercu seni bina yang tenang di Jalan Harmoni.",
+    "zh": "18世纪的清真寺，宣礼塔形似宝塔，屋顶融合苏门答腊、印度教与中式风格，是和谐街上宁静的建筑亮点。"
+   },
+   "history_note": "The original mosque was built around 1748 by Indian Muslim traders; the present structure dates from later rebuilding. It sits on Jalan Tukang Emas (Harmony Street) near the Chinese temple and Hindu temple.",
+   "lat": 2.1979,
+   "lng": 102.2482,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; visitors outside prayer times",
+   "best_time": "Morning",
+   "duration_min": 20,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly (covered arms and legs); avoid prayer times; remove shoes",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3200
+   },
+   "tags": [
+    "quiet",
+    "spiritual",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kampung_Kling_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-012",
+   "name": {
+    "en": "Sultanate Palace (Melaka Cultural Museum)",
+    "ms": "Istana Kesultanan Melaka",
+    "zh": "马六甲苏丹王宫文化博物馆"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A wooden replica of the 15th-century palace of Sultan Mansur Shah, displaying Malay Sultanate history, costumes and artefacts. Built without nails in traditional style.",
+    "ms": "Replika istana kayu Sultan Mansur Shah abad ke-15, mempamerkan sejarah Kesultanan Melayu, pakaian dan artifak. Dibina tanpa paku mengikut gaya tradisional.",
+    "zh": "依据15世纪苏丹曼苏沙王宫复建的木造宫殿，展示马六甲苏丹王朝的历史、服饰与文物，以传统工艺无钉建造。"
+   },
+   "history_note": "The palace is based on descriptions in the Malay Annals (Sejarah Melayu) and was completed in the 1980s. It reflects the golden age of the Malacca Sultanate, when the port was a major Asian trading hub.",
+   "lat": 2.1944,
+   "lng": 102.2503,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5:30pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Remove shoes at the entrance",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2800
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Malacca_Sultanate_Palace",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-013",
+   "name": {
+    "en": "Maritime Museum (Flor de la Mar)",
+    "ms": "Muzium Samudera",
+    "zh": "海事博物馆（Flor de la Mar）"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A full-size replica of the Portuguese carrack Flor de la Mar that houses exhibits on Melaka's seafaring and trade history. Kids enjoy walking on the ship's decks.",
+    "ms": "Replika bersaiz penuh kapal Portugis Flor de la Mar yang menempatkan pameran sejarah pelayaran dan perdagangan Melaka. Kanak-kanak seronok berjalan di dek kapal.",
+    "zh": "葡萄牙大帆船Flor de la Mar的等比例复制品，内设展览介绍马六甲航海与贸易史，孩子们喜欢登上甲板游览。"
+   },
+   "history_note": "The original ship sank off Sumatra in 1511 carrying treasure looted from Melaka. The replica houses exhibits on Melaka's role as a spice-trade port.",
+   "lat": 2.1925,
+   "lng": 102.2469,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5:30pm (approximate)",
+   "best_time": "Late morning",
+   "duration_min": 45,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Steep staircases on the ship",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2800
+   },
+   "tags": [
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Flor_de_la_Mar",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-014",
+   "name": {
+    "en": "Proclamation of Independence Memorial",
+    "ms": "Memorial Pengisytiharan Kemerdekaan",
+    "zh": "独立宣言纪念馆"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A museum in a restored colonial building that tells the story of Tunku Abdul Rahman's independence journey. Displays documents and photographs from the era.",
+    "ms": "Muzium dalam bangunan kolonial yang dipulihara menceritakan perjalanan kemerdekaan Tunku Abdul Rahman. Memaparkan dokumen dan gambar era tersebut.",
+    "zh": "位于修复殖民时期建筑内的博物馆，讲述东姑阿都拉曼的独立之路，展出当年的文件与照片。"
+   },
+   "history_note": "The building was originally the Malacca Club, built in the early 20th century. Tunku Abdul Rahman announced the date of independence here on 20 February 1956, and it later became a memorial museum.",
+   "lat": 2.1931,
+   "lng": 102.2499,
+   "entry_fee_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5:30pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 40,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2800
+   },
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Proclamation_of_Independence_Memorial",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-015",
+   "name": {
+    "en": "Portuguese Settlement",
+    "ms": "Perkampungan Portugis",
+    "zh": "葡萄牙村"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A community of Eurasian descendants of the Portuguese who still speak Kristang. Come in the evening for seafood at Medan Portugis and folk dance shows.",
+    "ms": "Komuniti keturunan Portugis Serani yang masih bertutur bahasa Kristang. Datang waktu petang untuk makanan laut di Medan Portugis dan persembahan tarian rakyat.",
+    "zh": "葡萄牙后裔欧亚混血社区，至今仍讲克里斯坦语。傍晚适合到葡萄牙广场品尝海鲜并观赏民俗舞蹈。"
+   },
+   "history_note": "The settlement was established in the 1930s as a place for Portuguese-Eurasians, a community whose heritage goes back to Portuguese Melaka. The Portuguese Square hosts the St Peter's Festival every June.",
+   "lat": 2.1747,
+   "lng": 102.2665,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; evenings busiest",
+   "best_time": "Evening",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly at the church",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 5500
+   },
+   "tags": [
+    "lively",
+    "local_life",
+    "couples"
+   ],
+   "nearby_dishes": [
+    "sambal-udang",
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Portuguese_Settlement_(Malacca)",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-016",
+   "name": {
+    "en": "Kampung Morten",
+    "ms": "Kampung Morten",
+    "zh": "莫顿村"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A preserved Malay village of traditional houses beside the Melaka River, with the Villa Sentosa museum open to visitors. A calm contrast to the city centre.",
+    "ms": "Perkampungan Melayu terpelihara berhampiran Sungai Melaka dengan Villa Sentosa yang dibuka kepada pengunjung. Suasana tenang berbanding pusat bandar.",
+    "zh": "马六甲河畔保存完好的马来村落，传统高脚屋林立，Villa Sentosa博物馆开放参观，与市区的喧嚣形成对比。"
+   },
+   "history_note": "The village is named after a British official, Morten, who set aside land for local Malays. Villa Sentosa, built in the 1920s, preserves a traditional Malay house with period artefacts.",
+   "lat": 2.2004,
+   "lng": 102.2469,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily; Villa Sentosa about 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Respect residents; remove shoes at houses",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3500
+   },
+   "tags": [
+    "quiet",
+    "local_life",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kampung_Morten",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-017",
+   "name": {
+    "en": "Selat Melaka Mosque",
+    "ms": "Masjid Selat Melaka",
+    "zh": "马六甲海峡清真寺"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A mosque built on stilts over the sea at Pulau Melaka, which appears to float at high tide. A popular sunset photo stop.",
+    "ms": "Masjid di atas tiang di atas laut di Pulau Melaka yang kelihatan terapung semasa air pasang. Lokasi popular untuk gambar matahari terbenam.",
+    "zh": "建在马六甲岛海面上的清真寺，涨潮时仿佛漂浮于海上，是热门的日落拍摄地。"
+   },
+   "history_note": "Opened in 2006 and designed with Middle Eastern and Malay architectural elements. It was built on an artificial island connected by a walkway.",
+   "lat": 2.1853,
+   "lng": 102.2386,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; visitors outside prayer times",
+   "best_time": "Sunset",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; avoid prayer times; remove shoes",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 5000
+   },
+   "tags": [
+    "instagrammable",
+    "sunset",
+    "photography",
+    "spiritual"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Selat_Melaka_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-018",
+   "name": {
+    "en": "Bukit China",
+    "ms": "Bukit Cina",
+    "zh": "三宝山（中国山）"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "The largest Chinese cemetery outside China, spread across a green hill with winding walking trails and the Sam Poh temple. Peaceful for a historical stroll.",
+    "ms": "Tanah perkuburan Cina terbesar di luar China yang terbentang di atas bukit hijau dengan denai berjalan kaki dan tokong Sam Poh. Sesuai untuk berjalan santai bersejarah.",
+    "zh": "中国以外最大的华人墓地，青山上有蜿蜒步道与三宝庙，适合安静地漫步探访历史。"
+   },
+   "history_note": "Said to date from the 15th century, the hill is associated with the legend of Princess Hang Li Poh's entourage. The Dutch protected it in 1685 when Chinese graves were threatened by development.",
+   "lat": 2.204,
+   "lng": 102.2515,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours (daytime recommended)",
+   "best_time": "Early morning",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Respect graves and tombs; avoid noise",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3500
+   },
+   "tags": [
+    "quiet",
+    "educational",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Bukit_China",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-019",
+   "name": {
+    "en": "Melaka Zoo",
+    "ms": "Zoo Melaka",
+    "zh": "马六甲动物园"
+   },
+   "region": "MLK",
+   "city": "Ayer Keroh",
+   "categories": [
+    "wildlife"
+   ],
+   "description": {
+    "en": "One of Malaysia's older zoos in Ayer Keroh with Malayan tapirs, sun bears and a night safari option. Popular family day out.",
+    "ms": "Salah satu zoo tertua Malaysia di Ayer Keroh dengan tapir Malaya, beruang madu dan pilihan safari malam. Destinasi keluarga yang popular.",
+    "zh": "位于亚依格罗的马来西亚较早成立的动物园，有马来貘、马来熊，也提供夜间野生动物园行程，是热门亲子景点。"
+   },
+   "history_note": "Melaka Zoo opened in the 1960s on a hillside near Ayer Keroh and is one of the older zoos in Malaysia. It also runs a night safari section.",
+   "lat": 2.2796,
+   "lng": 102.3071,
+   "entry_fee_myr": {
+    "min": 21,
+    "max": 40
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-5pm; night safari evenings (approximate)",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Follow feeding rules; keep quiet near animals",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 12000
+   },
+   "tags": [
+    "kids",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Melaka_Zoo",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-020",
+   "name": {
+    "en": "Melaka Butterfly and Reptile Sanctuary",
+    "ms": "Taman Rama-rama dan Reptilia Melaka",
+    "zh": "马六甲蝴蝶与爬虫公园"
+   },
+   "region": "MLK",
+   "city": "Ayer Keroh",
+   "categories": [
+    "wildlife",
+    "nature"
+   ],
+   "description": {
+    "en": "A small garden-aviary of free-flying butterflies, reptiles and insects at Ayer Keroh. Good for a short family visit combined with the zoo.",
+    "ms": "Taman kecil rama-rama bebas terbang, reptilia dan serangga di Ayer Keroh. Sesuai untuk lawatan keluarga ringkas bersama zoo.",
+    "zh": "位于亚依格罗的小型蝴蝶、爬虫和昆虫园，蝴蝶自由飞舞，适合与动物园一并规划的亲子行程。"
+   },
+   "history_note": "The sanctuary is part of Ayer Keroh's tourism cluster and exhibits Malaysian butterflies alongside a collection of snakes, lizards and turtles.",
+   "lat": 2.2745,
+   "lng": 102.3045,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 20
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5:30pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 12000
+   },
+   "tags": [
+    "kids",
+    "educational",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-021",
+   "name": {
+    "en": "Taman Mini Malaysia and ASEAN",
+    "ms": "Taman Mini Malaysia dan ASEAN",
+    "zh": "马来西亚与东盟缩影公园"
+   },
+   "region": "MLK",
+   "city": "Ayer Keroh",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A cultural park with traditional houses from Malaysian states and ASEAN countries on one site. A convenient overview of regional architecture and crafts.",
+    "ms": "Taman budaya dengan rumah tradisional dari negeri Malaysia dan negara ASEAN dalam satu lokasi. Gambaran ringkas seni bina dan kraf serantau.",
+    "zh": "文化公园内集中展示马来西亚各州及东盟国家的传统民居，可一次了解区域建筑与工艺。"
+   },
+   "history_note": "The park in Ayer Keroh showcases Malaysia's regional culture through replica traditional houses. Cultural performances are sometimes staged at the venue.",
+   "lat": 2.2759,
+   "lng": 102.299,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 12000
+   },
+   "tags": [
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-022",
+   "name": {
+    "en": "Pulau Besar",
+    "ms": "Pulau Besar",
+    "zh": "大岛（Pulau Besar）"
+   },
+   "region": "MLK",
+   "city": "Melaka Coast",
+   "categories": [
+    "island",
+    "beach",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A quiet island reached by boat from Umbai with sandy coves and Malay shrines. Good for a half-day escape.",
+    "ms": "Pulau tenang yang boleh dicapai dengan bot dari Umbai, ada pantai berpasir dan makam keramat. Sesuai untuk pelarian separuh hari.",
+    "zh": "从乌穆拜搭船可达的宁静小岛，有沙滩和马来圣墓，适合半天的度假行程。"
+   },
+   "history_note": "Local lore holds that the island has keramat tombs of Muslim saints, drawing pilgrims for generations. Tourism is modest and facilities are basic.",
+   "lat": 2.1,
+   "lng": 102.299,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily; boats from Umbai about 8am-5pm",
+   "best_time": "Weekday morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Modest dress at shrines; some shrines are active worship sites",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "quiet",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-023",
+   "name": {
+    "en": "Pantai Klebang",
+    "ms": "Pantai Klebang",
+    "zh": "克巴岸海滩"
+   },
+   "region": "MLK",
+   "city": "Klebang",
+   "categories": [
+    "beach"
+   ],
+   "description": {
+    "en": "A local beach and sunset spot north of Melaka city, famous for its coconut shake stalls and open skies. Casual and breezy rather than resort-like.",
+    "ms": "Pantai tempatan dan lokasi matahari terbenam di utara bandar Melaka, terkenal dengan gerai minuman kelapa. Santai dan berangin, bukan gaya resort.",
+    "zh": "位于马六甲市北面的本地海滩与日落点，以椰子奶昔摊闻名，气氛休闲通风。"
+   },
+   "history_note": "Klebang's coastline was historically a fishing village. Its coconut shakes are a well-known local treat, and the shoreline has since been developed with a seafront promenade.",
+   "lat": 2.2397,
+   "lng": 102.2072,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Sunset",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "sunset",
+    "relaxing",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "cendol-melaka",
+    "coconut-shake"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-024",
+   "name": {
+    "en": "Malay and Islamic World Museum",
+    "ms": "Muzium Dunia Melayu Dunia Islam",
+    "zh": "马来与伊斯兰世界博物馆"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A museum about the Malay world and Islamic civilisation, covering trade, scholarship and artefacts across the region. Quiet and air-conditioned.",
+    "ms": "Muzium tentang dunia Melayu dan tamadun Islam, meliputi perdagangan, ilmu dan artifak serantau. Tenang dan berhawa dingin.",
+    "zh": "介绍马来世界与伊斯兰文明的博物馆，涵盖贸易、学术和区域文物，环境安静并有冷气。"
+   },
+   "history_note": "The museum is known by the Malay acronym DMDI (Dunia Melayu Dunia Islam). Displays trace the Malay Sultanate's links across the Islamic world.",
+   "lat": 2.1971,
+   "lng": 102.2523,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Late morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-025",
+   "name": {
+    "en": "Cheng Ho Cultural Museum",
+    "ms": "Muzium Budaya Cheng Ho",
+    "zh": "郑和文化馆"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A museum on Admiral Zheng He's voyages and the Ming-era ties with the Malacca Sultanate, near Jonker Street. Compact and easy to combine with Harmony Street.",
+    "ms": "Muzium tentang pelayaran Laksamana Zheng He dan hubungan era Ming dengan Kesultanan Melaka, berhampiran Jonker Street. Kecil dan mudah digabungkan dengan lawatan Jalan Harmoni.",
+    "zh": "介绍郑和下西洋及明朝与马六甲苏丹王朝关系的博物馆，邻近鸡场街，规模不大，适合与古街游览合并。"
+   },
+   "history_note": "Zheng He's fleets visited Melaka in the early 15th century, helping establish the port's trade and political protection from Siam. The museum showcases maps, ship models and trade items.",
+   "lat": 2.1944,
+   "lng": 102.2481,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily about 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-026",
+   "name": {
+    "en": "Hang Tuah Centre",
+    "ms": "Pusat Hang Tuah",
+    "zh": "汉都亚中心"
+   },
+   "region": "MLK",
+   "city": "Kampung Duyong",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A small cultural centre in Kampung Duyong, associated with the legendary Malay warrior Hang Tuah. Worth visiting if you enjoy Malay legends.",
+    "ms": "Pusat budaya kecil di Kampung Duyong yang dikaitkan dengan pahlawan Melayu Hang Tuah. Berbaloi untuk peminat legenda Melayu.",
+    "zh": "位于杜永村的小型文化中心，与马来传奇英雄汉都亚有关，适合对马来传说感兴趣的游客。"
+   },
+   "history_note": "Hang Tuah's story is told in the Hikayat Hang Tuah and Sejarah Melayu; historians debate how much is legend. The centre displays exhibition items related to the warrior.",
+   "lat": 2.215,
+   "lng": 102.247,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily about 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 40,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-027",
+   "name": {
+    "en": "Heeren Street (Jalan Tun Tan Cheng Lock)",
+    "ms": "Jalan Tun Tan Cheng Lock",
+    "zh": "荷伦街（Jalan Tun Tan Cheng Lock）"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "A row of 18th- and 19th-century Peranakan townhouses with tiled facades and tall doors. Known locally as Millionaire's Row.",
+    "ms": "Barisan rumah teres Peranakan abad ke-18 dan ke-19 dengan fasad berjubin dan pintu tinggi. Dikenali tempatan sebagai Millionaire's Row.",
+    "zh": "两旁是18至19世纪的娘惹老宅，立面饰有瓷砖，门高而雅致，当地称为“富翁街”。"
+   },
+   "history_note": "The street was home to wealthy Baba-Nyonya merchants during the Dutch and British periods. The Dutch called it Heeren Street, meaning Gentlemen's Street.",
+   "lat": 2.1971,
+   "lng": 102.2476,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Respect private homes",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "tags": [
+    "photography",
+    "quiet",
+    "instagrammable"
+   ],
+   "nearby_dishes": [
+    "ayam-pongteh"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Heeren_Street",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-028",
+   "name": {
+    "en": "Sri Poyatha Vinayaga Moorthi Temple",
+    "ms": "Tokong Sri Poyatha Vinayaga Moorthi",
+    "zh": "斯里波雅塔毗那亚加神庙"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "The oldest Hindu temple in Malaysia, dedicated to Lord Ganesha, on Harmony Street. Pastel-coloured and welcoming to respectful visitors.",
+    "ms": "Tokong Hindu tertua di Malaysia yang dikhaskan kepada Dewa Ganesha di Jalan Harmoni. Berwarna pastel dan mesra pengunjung yang menghormati adab.",
+    "zh": "马来西亚最古老的印度教寺庙，供奉象神迦尼萨，位于和谐街，色调柔和，欢迎尊重礼仪的访客。"
+   },
+   "history_note": "Built in 1781 and generally regarded as the oldest Hindu temple in Malaysia, on land granted during Dutch rule to the local Indian community. It has been repaired several times.",
+   "lat": 2.1981,
+   "lng": 102.2479,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily about 7am-8pm",
+   "best_time": "Morning",
+   "duration_min": 20,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Remove shoes; dress modestly",
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3200
+   },
+   "tags": [
+    "spiritual",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-029",
+   "name": {
+    "en": "Hang Kasturi Mausoleum",
+    "ms": "Makam Hang Kasturi",
+    "zh": "汉嘉斯杜里陵墓"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "The tomb of Hang Kasturi, one of the five legendary warriors of the Malay Sultanate, in a shaded small compound. A quick detour for history buffs.",
+    "ms": "Makam Hang Kasturi, salah seorang daripada lima pahlawan legenda Kesultanan Melayu, dalam kawasan kecil yang redup. Singgahan pantas untuk peminat sejarah.",
+    "zh": "马六甲苏丹王朝五大传奇勇士之一汉嘉斯杜里的陵墓，位于树荫下的小园区，适合历史爱好者顺道参观。"
+   },
+   "history_note": "Hang Kasturi appears in the Malay Annals as a companion of Hang Tuah. The mausoleum is a protected site in the Kampung Duyong area.",
+   "lat": 2.222,
+   "lng": 102.2425,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily daylight hours",
+   "best_time": "Morning",
+   "duration_min": 15,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Respect the grave site",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "educational",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-mlk-030",
+   "name": {
+    "en": "Hang Li Poh's Well",
+    "ms": "Perigi Hang Li Poh",
+    "zh": "汉丽宝井"
+   },
+   "region": "MLK",
+   "city": "Melaka City",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "A historic well near Bukit China linked to Hang Li Poh, the Chinese princess said to have married Sultan Mansur Shah. Local tradition holds that tossing a coin brings luck.",
+    "ms": "Perigi bersejarah berhampiran Bukit Cina yang dikaitkan dengan Hang Li Poh, puteri Cina yang dikatakan berkahwin dengan Sultan Mansur Shah. Tradisi tempatan: lemparkan syiling untuk tuah.",
+    "zh": "靠近三宝山的古井，与传说中下嫁苏丹曼苏沙的中国公主汉丽宝有关，传说投币可带来好运。"
+   },
+   "history_note": "Legend says the well was dug in the 15th century for Hang Li Poh's entourage and has never run dry. It is also called the King's Well. Historians question the princess's historicity.",
+   "lat": 2.2025,
+   "lng": 102.2529,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily daylight hours",
+   "best_time": "Morning",
+   "duration_min": 15,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3500
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-001",
+   "name": {
+    "en": "Istana Lama Seri Menanti",
+    "ms": "Istana Lama Seri Menanti",
+    "zh": "旧王宫 (Seri Menanti)"
+   },
+   "region": "NSN",
+   "city": "Kuala Pilah",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A four-storey wooden palace built without nails in traditional Minangkabau style, now the Royal Museum. Set in the royal town of Seri Menanti.",
+    "ms": "Istana kayu empat tingkat tanpa paku dalam gaya Minangkabau tradisional, kini Muzium Diraja. Terletak di bandar diraja Seri Menanti.",
+    "zh": "四层楼的木造宫殿，以传统米南加保风格无钉建造，现为皇家博物馆，位于王城色利美南地。"
+   },
+   "history_note": "Completed in 1908 for the ruler of Negeri Sembilan, it served as the royal residence until the 1930s. Its carved wooden panels highlight Minangkabau craftsmanship.",
+   "lat": 2.7075,
+   "lng": 102.2,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm; Fri closes midday (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Remove shoes; dress modestly",
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "masak-lemak-cili-api",
+    "rendang"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Istana_Lama_Seri_Menanti",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-002",
+   "name": {
+    "en": "Teluk Kemang Beach",
+    "ms": "Pantai Teluk Kemang",
+    "zh": "直落吉冷海滩"
+   },
+   "region": "NSN",
+   "city": "Port Dickson",
+   "categories": [
+    "beach"
+   ],
+   "description": {
+    "en": "Port Dickson's best-known beach with calm water, shaded seating and resort access. Popular for weekend swimming and kayaking.",
+    "ms": "Pantai paling terkenal di Port Dickson dengan air tenang, tempat teduh dan akses ke resort. Popular untuk berenang dan berkayak hujung minggu.",
+    "zh": "波德申最知名的海滩，水面平静，设有遮荫座位与度假村，周末适合游泳、划独木舟。"
+   },
+   "history_note": "Port Dickson has been a seaside getaway for Klang Valley residents since the colonial era. Teluk Kemang is one of the beaches along its long coastline.",
+   "lat": 2.4572,
+   "lng": 101.8582,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Morning or sunset",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Currents and seasonal jellyfish; take care at dusk",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sunset",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar",
+    "satay"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Port_Dickson",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-003",
+   "name": {
+    "en": "Cape Rachado (Tanjung Tuan) Lighthouse",
+    "ms": "Rumah Api Tanjung Tuan",
+    "zh": "拉查多角（Tanjung Tuan）灯塔"
+   },
+   "region": "NSN",
+   "city": "Port Dickson",
+   "categories": [
+    "nature",
+    "heritage"
+   ],
+   "description": {
+    "en": "A forest reserve and migratory raptor watch site with a historic lighthouse and a rocky headland trail. Good for short hikes and sea views.",
+    "ms": "Hutan simpan dan lokasi pemerhatian burung pemangsa migrasi dengan rumah api bersejarah dan denai tanjung berbatu. Sesuai untuk hiking pendek dan pemandangan laut.",
+    "zh": "森林保护区兼候鸟猛禽观测点，设有历史灯塔和岬角步道，适合短途健行与观海。"
+   },
+   "history_note": "A lighthouse stands on the cape, with the present structure dating from the 19th century. Each March large flocks of raptors migrate over the cape.",
+   "lat": 2.4182,
+   "lng": 101.8493,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Wear sturdy shoes; monkeys present, do not feed",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "relaxing"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Cape_Rachado_Lighthouse",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-004",
+   "name": {
+    "en": "Lukut Fort and Museum",
+    "ms": "Kota Lukut dan Muzium Lukut",
+    "zh": "卢克特古堡及博物馆"
+   },
+   "region": "NSN",
+   "city": "Port Dickson",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "Ruins of a 19th-century fort and a small museum telling the story of Lukut's tin-mining boom. Quiet and informative.",
+    "ms": "Runtuhan kota abad ke-19 dan muzium kecil tentang kegemilangan lombong bijih timah Lukut. Tenang dan bermaklumat.",
+    "zh": "19世纪古堡遗迹与小型博物馆，讲述卢克特锡矿繁荣的历史，环境安静，信息丰富。"
+   },
+   "history_note": "Lukut was a prosperous tin-mining district in the mid-19th century, governed by Raja Jumaat of Selangor. The fort was built in the 1860s and later fell into ruins.",
+   "lat": 2.5322,
+   "lng": 101.8082,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-005",
+   "name": {
+    "en": "Seremban Lake Gardens",
+    "ms": "Taman Tasik Seremban",
+    "zh": "芙蓉湖滨公园"
+   },
+   "region": "NSN",
+   "city": "Seremban",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "A spacious lakeside park with jogging paths, a lake and rental boats, ideal for evening strolls. Locals gather here for exercise.",
+    "ms": "Taman tasik luas dengan denai joging, tasik dan bot sewa, sesuai untuk berjalan petang. Penduduk tempatan berkumpul untuk bersenam.",
+    "zh": "宽敞的湖滨公园，设有慢跑道和租借船，傍晚漫步宜人，也是当地人运动的聚点。"
+   },
+   "history_note": "The lake was developed from former mining pools in the colonial period and turned into a recreation park, now the landmark green lung of Seremban.",
+   "lat": 2.716,
+   "lng": 101.9373,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Early morning or evening",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Seremban KTM",
+    "type": "KTM",
+    "distance_m": 2800
+   },
+   "tags": [
+    "relaxing",
+    "local_life",
+    "sporty"
+   ],
+   "nearby_dishes": [
+    "siew-pao"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-006",
+   "name": {
+    "en": "Negeri Sembilan State Museum",
+    "ms": "Muzium Negeri Sembilan",
+    "zh": "森美兰州立博物馆"
+   },
+   "region": "NSN",
+   "city": "Seremban",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A museum complex with Minangkabau-style buildings displaying state history, crafts and traditional wedding costumes. Easy half-day for culture lovers.",
+    "ms": "Kompleks muzium dengan bangunan gaya Minangkabau yang memaparkan sejarah negeri, kraf dan pakaian pengantin tradisional. Sesuai untuk separuh hari bagi peminat budaya.",
+    "zh": "米南加保风格的博物馆建筑群，展示州历史、工艺与传统婚礼服饰，适合文化爱好者半日游。"
+   },
+   "history_note": "The museum showcases Adat Perpatih heritage, a matrilineal custom unique to Negeri Sembilan. Minangkabau-style roofs reflect the Sumatran origins of the state's settlers.",
+   "lat": 2.7305,
+   "lng": 101.9435,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Seremban KTM",
+    "type": "KTM",
+    "distance_m": 4500
+   },
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [
+    "masak-lemak-cili-api"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-007",
+   "name": {
+    "en": "Army Museum Port Dickson",
+    "ms": "Muzium Tentera Darat",
+    "zh": "军事博物馆（波德申）"
+   },
+   "region": "NSN",
+   "city": "Port Dickson",
+   "categories": [
+    "museum_art"
+   ],
+   "description": {
+    "en": "A museum about the Malaysian Army with tanks, aircraft and weaponry displays across outdoor grounds. Popular with kids and history fans.",
+    "ms": "Muzium Tentera Darat dengan kereta kebal, pesawat dan senjata dipamerkan di kawasan terbuka. Digemari kanak-kanak dan peminat sejarah.",
+    "zh": "马来西亚陆军博物馆，户外展场陈列坦克、飞机与武器，深受孩子和历史爱好者欢迎。"
+   },
+   "history_note": "The museum is located in Port Dickson's military area and exhibits cover Malaya's wartime history and the Emergency period.",
+   "lat": 2.539,
+   "lng": 101.8075,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm; may close some days (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-008",
+   "name": {
+    "en": "Ulu Bendul Recreational Forest",
+    "ms": "Hutan Rekreasi Ulu Bendul",
+    "zh": "乌鲁本多休闲森林"
+   },
+   "region": "NSN",
+   "city": "Kuala Pilah",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A forest recreation area with a cool river and rocky pools, popular for picnics and short trails. Near Seremban.",
+    "ms": "Kawasan hutan rekreasi dengan sungai sejuk dan kolam berbatu, popular untuk berkelah dan denai pendek. Berhampiran Seremban.",
+    "zh": "凉爽河流与岩石水潭点缀的休闲森林，适合野餐与短途步道，距芙蓉不远。"
+   },
+   "history_note": "The forest is maintained by the Forestry Department and lies close to Gunung Angsi. Water level can rise suddenly in rainy weather.",
+   "lat": 2.6495,
+   "lng": 102.0035,
+   "entry_fee_myr": {
+    "min": 2,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-6pm (approximate)",
+   "best_time": "Weekday morning",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Do not swim during heavy rain",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "relaxing",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-009",
+   "name": {
+    "en": "Jeram Toi Waterfall",
+    "ms": "Air Terjun Jeram Toi",
+    "zh": "杰兰多伊瀑布"
+   },
+   "region": "NSN",
+   "city": "Jelebu",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A multi-tier waterfall with clear pools in Jelebu, reached by a short walk. Quiet on weekdays.",
+    "ms": "Air terjun berperingkat dengan kolam jernih di Jelebu, boleh dicapai dengan berjalan kaki pendek. Tenang pada hari biasa.",
+    "zh": "位于日叻务的多层瀑布，水潭清澈，步行不久即达，平日较为幽静。"
+   },
+   "history_note": "The waterfall is in the forested hills of Jelebu district at the Titiwangsa foothills. It has become a local picnic spot popular with day trippers.",
+   "lat": 2.94,
+   "lng": 102.06,
+   "entry_fee_myr": {
+    "min": 2,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily daylight hours",
+   "best_time": "Weekday morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Slippery rocks; avoid after heavy rain",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "relaxing",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-nsn-010",
+   "name": {
+    "en": "Pedas Hot Spring",
+    "ms": "Kolam Air Panas Pedas",
+    "zh": "柏达斯温泉"
+   },
+   "region": "NSN",
+   "city": "Rembau",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "A natural hot spring with pools of different temperatures and a rural setting. Good for a relaxing soak.",
+    "ms": "Mata air panas semula jadi dengan kolam pelbagai suhu dalam suasana kampung. Sesuai untuk berendam santai.",
+    "zh": "天然温泉，设有不同水温的池子，环境乡野，适合放松泡汤。"
+   },
+   "history_note": "The spring is in Pedas, Rembau district, and has been developed as a public recreational area. Its water is geothermally heated groundwater.",
+   "lat": 2.594,
+   "lng": 102.134,
+   "entry_fee_myr": {
+    "min": 2,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily about 8am-6pm",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; avoid prolonged soaking if unwell",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "local_life",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-001",
+   "name": {
+    "en": "BOH Sungei Palas Tea Centre",
+    "ms": "Pusat Teh BOH Sungei Palas",
+    "zh": "BOH 双溪巴拉斯茶园"
+   },
+   "region": "PHG",
+   "city": "Cameron Highlands",
+   "categories": [
+    "nature",
+    "heritage"
+   ],
+   "description": {
+    "en": "A tea plantation and factory visit with sweeping green terraces and a cafe. Walk the tea rows and sip tea overlooking the valley.",
+    "ms": "Lawatan ladang dan kilang teh dengan teres hijau luas serta kafe. Berjalan di barisan pokok teh dan minum teh sambil menikmati lembah.",
+    "zh": "茶园与茶厂参观，满山绿色梯田，设有咖啡厅，可在茶行间漫步并边品茶边观赏山谷。"
+   },
+   "history_note": "BOH was founded in 1929 by J.A. Russell in the Cameron Highlands and became Malaysia's best-known tea brand. The Sungei Palas estate is among its plantations.",
+   "lat": 4.5251,
+   "lng": 101.4034,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Tue-Sun 9am-4:30pm (approximate); Mon closed",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "instagrammable",
+    "photography",
+    "couples"
+   ],
+   "nearby_dishes": [
+    "scones-with-cream"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/BOH_Plantations",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-002",
+   "name": {
+    "en": "Mossy Forest (Gunung Brinchang)",
+    "ms": "Hutan Berlumut (Gunung Brinchang)",
+    "zh": "苔藓森林（布林仓山）"
+   },
+   "region": "PHG",
+   "city": "Cameron Highlands",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A cool cloud forest of moss-draped trees and orchids reached by boardwalk near the summit of Gunung Brinchang. Misty and otherworldly.",
+    "ms": "Hutan kabus berlumut dengan pokok dilitupi lumut dan orkid, boleh dilawati melalui jejantas berhampiran puncak Gunung Brinchang. Berkabus dan menakjubkan.",
+    "zh": "云雾森林，树木披满苔藓并长有兰花，可沿栈道游览，位于布林仓山顶附近，朦胧如仙境。"
+   },
+   "history_note": "The forest lies about 2,000 metres above sea level, with high humidity and moss-covered ancient trees. Access roads are steep, and guided tours are common.",
+   "lat": 4.5232,
+   "lng": 101.3835,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily about 7am-6pm; conditions vary",
+   "best_time": "Early morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Stay on boardwalk; cold and wet; wear a jacket",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-003",
+   "name": {
+    "en": "Taman Negara",
+    "ms": "Taman Negara",
+    "zh": "国家公园 (Taman Negara)"
+   },
+   "region": "PHG",
+   "city": "Kuala Tahan",
+   "categories": [
+    "nature",
+    "wildlife",
+    "adventure"
+   ],
+   "description": {
+    "en": "One of the world's oldest rainforests with canopy walkway, river rapids and jungle trekking. Gateway at Kuala Tahan.",
+    "ms": "Salah satu hutan hujan tertua di dunia dengan jejantas kanopi, jeram sungai dan trek hutan. Pintu masuk di Kuala Tahan.",
+    "zh": "世界最古老雨林之一，有树冠步道、河流急滩和丛林健行，入口位于瓜拉达汉。"
+   },
+   "history_note": "Established in 1938 as King George V National Park and renamed Taman Negara after independence. It covers over 4,000 square kilometres across Pahang, Kelantan and Terengganu, and includes Gunung Tahan.",
+   "lat": 4.3858,
+   "lng": 102.4,
+   "entry_fee_myr": {
+    "min": 1,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Park office daily about 8am-6pm",
+   "best_time": "Dry season (Mar-Sep)",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Hire guides for overnight treks; carry leech socks",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "relaxing"
+   ],
+   "nearby_dishes": [
+    "ikan-patin-tempoyak",
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Taman_Negara",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-004",
+   "name": {
+    "en": "Genting Highlands",
+    "ms": "Genting Highlands",
+    "zh": "云顶高原"
+   },
+   "region": "PHG",
+   "city": "Genting Highlands",
+   "categories": [
+    "theme_park",
+    "modern_city",
+    "shopping"
+   ],
+   "description": {
+    "en": "A cool highland resort with casinos, malls, indoor and outdoor theme parks and cable cars. Popular for family getaways.",
+    "ms": "Resort tanah tinggi sejuk dengan kasino, pusat membeli-belah, taman tema dan kereta kabel. Popular untuk percutian keluarga.",
+    "zh": "凉爽的高原度假胜地，有赌场、购物中心、室内外主题乐园和缆车，适合家庭出游。"
+   },
+   "history_note": "Genting Highlands was developed by Lim Goh Tong from the 1960s and opened its first hotel in 1971. The Awana SkyWay cable car links the resort to the foothills.",
+   "lat": 3.424,
+   "lng": 101.794,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 100
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily 24 hours; attractions vary",
+   "best_time": "Weekday",
+   "duration_min": 300,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Casino entry is age-restricted; dress code at some venues",
+   "nearest_transit": null,
+   "tags": [
+    "lively",
+    "kids",
+    "romantic"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Genting_Highlands",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-005",
+   "name": {
+    "en": "Teluk Cempedak Beach",
+    "ms": "Pantai Teluk Cempedak",
+    "zh": "直落仙美地海滩"
+   },
+   "region": "PHG",
+   "city": "Kuantan",
+   "categories": [
+    "beach"
+   ],
+   "description": {
+    "en": "A popular urban beach in Kuantan with food stalls, a boardwalk and sunrise views. Good for families.",
+    "ms": "Pantai bandar popular di Kuantan dengan gerai makanan, jejantas dan pemandangan matahari terbit. Sesuai untuk keluarga.",
+    "zh": "关丹市区内的热门海滩，设有小吃摊、木栈道，可看日出，适合家庭游。"
+   },
+   "history_note": "Teluk Cempedak is Kuantan's main seaside destination and has been a recreation beach for decades.",
+   "lat": 3.8128,
+   "lng": 103.372,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Sunrise or evening",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Observe warning flags",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "local_life",
+    "sunset"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar",
+    "satay"
+   ],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-006",
+   "name": {
+    "en": "Pulau Tioman",
+    "ms": "Pulau Tioman",
+    "zh": "刁曼岛"
+   },
+   "region": "PHG",
+   "city": "Rompin",
+   "categories": [
+    "island",
+    "beach",
+    "nature"
+   ],
+   "description": {
+    "en": "A tropical island with snorkelling, diving and jungle trails reachable by ferry from Mersing or Tanjung Gemok. Duty-free and relaxed vibe.",
+    "ms": "Pulau tropika dengan snorkeling, menyelam dan denai hutan yang boleh dicapai dengan feri dari Mersing atau Tanjung Gemok. Bebas cukai dan santai.",
+    "zh": "热带岛屿，可浮潜、潜水和丛林健行，可从丰盛港或Tanjung Gemok搭渡轮前往，免税且氛围悠闲。"
+   },
+   "history_note": "Tioman was once listed by an American magazine among the world's most beautiful islands. It is within a marine park area and has traditional villages such as Kampung Juara and Tekek.",
+   "lat": 2.8,
+   "lng": 104.15,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily; ferry schedule varies by season",
+   "best_time": "March-October (dry season)",
+   "duration_min": 1440,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Monsoon months (Nov-Feb) may stop ferries",
+   "nearest_transit": {
+    "name": "Tanjung Gemok Jetty",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "tags": [
+    "relaxing",
+    "adventurous",
+    "romantic"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tioman_Island",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-007",
+   "name": {
+    "en": "Fraser's Hill",
+    "ms": "Bukit Fraser",
+    "zh": "福隆港（Fraser's Hill）"
+   },
+   "region": "PHG",
+   "city": "Raub",
+   "categories": [
+    "nature",
+    "heritage",
+    "adventure"
+   ],
+   "description": {
+    "en": "A quiet British-era hill station known for birdwatching, jungle trails and a clock tower. Cooler and less crowded than Genting.",
+    "ms": "Stesen bukit era British yang tenang, terkenal untuk memerhati burung, denai hutan dan menara jam. Lebih sejuk dan kurang sesak berbanding Genting.",
+    "zh": "英殖民时期的宁静高原避暑地，以观鸟、丛林步道和钟楼闻名，比云顶更凉爽清静。"
+   },
+   "history_note": "Named after Louis James Fraser, an early tin trader who disappeared in the early 20th century. The hill station was developed by the British as a retreat.",
+   "lat": 3.71,
+   "lng": 101.737,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "photography",
+    "relaxing"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Fraser%27s_Hill",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-008",
+   "name": {
+    "en": "Sungai Lembing Tin Mine Museum",
+    "ms": "Muzium Lombong Bijih Timah Sungai Lembing",
+    "zh": "双溪林明锡矿博物馆"
+   },
+   "region": "PHG",
+   "city": "Kuantan",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A museum in a former mining town with a visit to the old underground tin mine tunnel. Quiet valley with misty mornings.",
+    "ms": "Muzium di bekas pekan lombong dengan lawatan ke terowong lombong bawah tanah. Lembah yang tenang dengan pagi berkabus.",
+    "zh": "位于旧矿镇的博物馆，可参观旧地下锡矿隧道，山谷宁静，清晨常见薄雾。"
+   },
+   "history_note": "Sungai Lembing was once one of the largest underground tin mines in the world, operating from the late 19th century until the 1980s.",
+   "lat": 3.93,
+   "lng": 103.03,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 120,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Mine tunnels are cool and damp",
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "hidden_gem",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sungai_Lembing",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-009",
+   "name": {
+    "en": "Tasik Chini",
+    "ms": "Tasik Chini",
+    "zh": "知知湖 (Tasik Chini)"
+   },
+   "region": "PHG",
+   "city": "Pekan",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "A system of freshwater lakes covered with lotus in season, reached by boat. Home to indigenous Jakun communities.",
+    "ms": "Rangkaian tasik air tawar yang dipenuhi teratai mengikut musim, boleh dicapai dengan bot. Kediaman komuniti Orang Asli Jakun.",
+    "zh": "由淡水湖组成，荷花依季节盛开，可乘船游览，也是原住民Jakun族的家园。"
+   },
+   "history_note": "Tasik Chini is a UNESCO Biosphere Reserve. Folklore tells of a lost Khmer city and a dragon beneath the lake. The lotus bloom has reduced in recent years.",
+   "lat": 3.423,
+   "lng": 102.925,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 20
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily daylight hours",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Respect the Orang Asli villages",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "photography",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tasik_Chini",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-phg-010",
+   "name": {
+    "en": "Sultan Ahmad Shah State Mosque",
+    "ms": "Masjid Negeri Sultan Ahmad Shah",
+    "zh": "苏丹艾哈迈德沙州立清真寺"
+   },
+   "region": "PHG",
+   "city": "Kuantan",
+   "categories": [
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A landmark mosque in Kuantan with a blue dome and modern Islamic architecture. Open to visitors outside prayer times.",
+    "ms": "Masjid mercu tanda di Kuantan dengan kubah biru dan seni bina Islam moden. Dibuka kepada pelawat di luar waktu solat.",
+    "zh": "关丹地标清真寺，蓝色圆顶与现代伊斯兰建筑风格，非礼拜时间开放参观。"
+   },
+   "history_note": "Named after the Sultan of Pahang, it is the state mosque of Pahang and a Kuantan landmark.",
+   "lat": 3.81,
+   "lng": 103.335,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; visitors outside prayer times",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; avoid prayer times; remove shoes",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "res-mlk-001",
+   "name": "Capitol Satay Celup",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.2014,
+   "lng": 102.25,
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm on site",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5pm-12am (approximate)",
+   "description": {
+    "en": "Melaka's best-known satay celup restaurant where diners dip skewers into a bubbling peanut-based sauce pot. Expect queues at dinner.",
+    "ms": "Restoran satay celup paling terkenal di Melaka, pelanggan mencelup lidi ke dalam periuk sos kacang. Jangkakan beratur pada waktu makan malam.",
+    "zh": "马六甲最知名的沙爹朱律餐馆，客人把串烧放入沸腾的花生酱锅中涮煮，晚餐时段常需排队。"
+   },
+   "menu": [
+    {
+     "dish": "satay-celup",
+     "local_name": "Satay Celup (per stick)",
+     "price_myr": 1.0
+    },
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 3.0
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "shellfish",
+    "fish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite",
+    "family",
+    "late_night"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3200
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-002",
+   "name": "Ban Lee Siang Satay Celup",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.203,
+   "lng": 102.2517,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 4pm-11pm (approximate)",
+   "description": {
+    "en": "A long-running satay celup restaurant serving skewers cooked in a communal peanut sauce pot. Fresh seafood and meat skewers.",
+    "ms": "Restoran satay celup lama yang menyediakan lidi dimasak dalam periuk sos kacang bersama. Lidi makanan laut dan daging segar.",
+    "zh": "老字号沙爹朱律餐馆，串烧在共享花生酱锅里涮煮，有新鲜海鲜与肉类串烧。"
+   },
+   "menu": [
+    {
+     "dish": "satay-celup",
+     "local_name": "Satay Celup (per stick)",
+     "price_myr": 1.2
+    },
+    {
+     "dish": "rojak-buah",
+     "local_name": "Rojak",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "ais-kacang",
+     "local_name": "Ais kacang",
+     "price_myr": 6.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "shellfish",
+    "soy",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-003",
+   "name": "Hoe Kee Chicken Rice Ball",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1946,
+   "lng": 102.248,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Pork may be served; confirm",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 9am-4pm (approximate)",
+   "description": {
+    "en": "A popular shop on Jonker Walk for Hainanese chicken rice served in golf-ball-sized rice balls. Light, fragrant and filling.",
+    "ms": "Kedai popular di Jonker Walk menyajikan nasi ayam Hainan dalam bebola nasi sebesar bola golf. Ringan, wangi dan mengenyangkan.",
+    "zh": "鸡场街上的热门店铺，海南鸡饭做成高尔夫球大小的饭团，清香而饱足。"
+   },
+   "menu": [
+    {
+     "dish": "chicken-rice-ball",
+     "local_name": "Chicken Rice Ball",
+     "price_myr": 10.0
+    },
+    {
+     "dish": "popiah",
+     "local_name": "Popiah",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "soy",
+    "sesame",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-004",
+   "name": "Famosa Chicken Rice Ball",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1951,
+   "lng": 102.2495,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Check halal status",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 9am-3pm (approximate)",
+   "description": {
+    "en": "A well-known chicken rice ball house near the Stadthuys. Rice balls come with roast or steamed chicken and chilli sauce.",
+    "ms": "Kedai nasi ayam bebola terkenal berhampiran Stadthuys. Bebola nasi disajikan dengan ayam panggang atau kukus dan sos cili.",
+    "zh": "红屋附近的知名鸡饭粒餐馆，饭团配烧鸡或白斩鸡及辣椒酱。"
+   },
+   "menu": [
+    {
+     "dish": "chicken-rice-ball",
+     "local_name": "Chicken Rice Ball",
+     "price_myr": 10.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.5
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char siew rice",
+     "price_myr": 9.0
+    }
+   ],
+   "allergens": [
+    "soy",
+    "sesame",
+    "gluten",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-005",
+   "name": "Jonker 88",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1953,
+   "lng": 102.2477,
+   "cuisine": [
+    "chinese",
+    "dessert"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves pork items",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 8,
+    "max": 22
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-10pm (approximate)",
+   "description": {
+    "en": "A popular dessert and noodle shop on Jonker Street known for its cendol with gula Melaka and its laksa. Casual and often crowded.",
+    "ms": "Kedai pencuci mulut dan mi popular di Jonker Street terkenal dengan cendol gula Melaka dan laksa. Santai dan sering penuh.",
+    "zh": "鸡场街上的甜品兼面食店，以椰糖煎蕊和叻沙闻名，随意休闲，常常人多。"
+   },
+   "menu": [
+    {
+     "dish": "cendol-melaka",
+     "local_name": "Cendol Durian",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "laksa-curry",
+     "local_name": "Nyonya Laksa",
+     "price_myr": 10.0
+    },
+    {
+     "dish": "ais-kacang",
+     "local_name": "Ais Kacang",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Nyonya Kuih",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "soy",
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "local_favourite",
+    "instagrammable"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-006",
+   "name": "Mamee Jonker House",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1957,
+   "lng": 102.2475,
+   "cuisine": [
+    "nyonya",
+    "peranakan"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Menu includes pork",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 55
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily 10am-6pm (approximate)",
+   "description": {
+    "en": "A Peranakan restaurant in a heritage house on Jonker Street, serving nyonya classics in an antique-filled setting.",
+    "ms": "Restoran Peranakan di rumah warisan di Jonker Street yang menghidangkan masakan nyonya klasik dalam suasana penuh barang antik.",
+    "zh": "鸡场街老宅中的娘惹餐厅，古董装饰环绕，供应经典娘惹菜。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-pongteh",
+     "local_name": "Ayam pongteh",
+     "price_myr": 18.0
+    },
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "laksa-curry",
+     "local_name": "Nyonya laksa",
+     "price_myr": 14.0
+    },
+    {
+     "dish": "cendol-melaka",
+     "local_name": "Cendol",
+     "price_myr": 8.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "soy",
+    "egg",
+    "peanut"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-007",
+   "name": "Nancy's Kitchen",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1957,
+   "lng": 102.2505,
+   "cuisine": [
+    "nyonya",
+    "peranakan"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Pork on the menu",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 20,
+    "max": 45
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-6pm (approximate)",
+   "description": {
+    "en": "A cosy home-style Nyonya restaurant on Jalan KL known for ayam pongteh, curry and kuih. Seating is simple, with a nostalgic setting.",
+    "ms": "Restoran nyonya gaya rumah di Jalan KL yang terkenal dengan ayam pongteh, kari dan kuih. Suasana ringkas dan nostalgia.",
+    "zh": "位于Jalan KL的家常娘惹餐厅，以娘惹焖鸡、咖喱和糕点闻名，布置简朴怀旧。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-pongteh",
+     "local_name": "Ayam pongteh",
+     "price_myr": 15.0
+    },
+    {
+     "dish": "asam-pedas",
+     "local_name": "Asam pedas fish",
+     "price_myr": 20.0
+    },
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "soy",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-008",
+   "name": "Nyonya Makko",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1888,
+   "lng": 102.2493,
+   "cuisine": [
+    "nyonya",
+    "peranakan"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Nyonya menu with pork dishes",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 50
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily 11am-9pm (approximate)",
+   "description": {
+    "en": "A popular nyonya restaurant in Taman Melaka Raya known for ayam buah keluak-style and asam fish dishes. Family-friendly dining.",
+    "ms": "Restoran nyonya popular di Taman Melaka Raya terkenal dengan masakan ayam buah keluak dan ikan asam. Sesuai untuk keluarga.",
+    "zh": "位于马六甲拉雅花园的热门娘惹餐厅，招牌有黑果鸡和酸辣鱼，适合家庭用餐。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-pongteh",
+     "local_name": "Ayam pongteh",
+     "price_myr": 18.0
+    },
+    {
+     "dish": "asam-pedas",
+     "local_name": "Asam pedas",
+     "price_myr": 22.0
+    },
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "pie-tee",
+     "local_name": "Pie tee",
+     "price_myr": 8.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "soy",
+    "gluten",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "famous"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-009",
+   "name": "Donald & Lily's Nyonya Restaurant",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.2166,
+   "lng": 102.2547,
+   "cuisine": [
+    "nyonya",
+    "peranakan"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Pork dishes available",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 20,
+    "max": 45
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily 11am-9pm (approximate)",
+   "description": {
+    "en": "A family-run Nyonya restaurant serving traditional dishes in a relaxed dining room. Known for pongteh and otak-otak.",
+    "ms": "Restoran nyonya keluarga yang menyajikan masakan tradisional dalam suasana santai. Terkenal dengan pongteh dan otak-otak.",
+    "zh": "家族经营的娘惹餐厅，环境轻松，以娘惹焖鸡与乌达闻名。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-pongteh",
+     "local_name": "Ayam pongteh",
+     "price_myr": 16.0
+    },
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "laksa-curry",
+     "local_name": "Nyonya laksa",
+     "price_myr": 12.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "soy",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-010",
+   "name": "Restoran Selvam",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1951,
+   "lng": 102.2501,
+   "cuisine": [
+    "indian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Banana leaf restaurant; verify halal",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 22
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-10pm (approximate)",
+   "description": {
+    "en": "A long-time banana leaf rice and fish head curry restaurant in the city centre. Generous portions and lively lunch crowds.",
+    "ms": "Restoran nasi daun pisang dan kari kepala ikan lama di tengah bandar. Hidangan banyak dan ramai pada waktu makan tengah hari.",
+    "zh": "市中心老牌的香蕉叶饭与咖喱鱼头餐馆，分量充足，午餐时段人潮热闹。"
+   },
+   "menu": [
+    {
+     "dish": "banana-leaf-rice",
+     "local_name": "Banana Leaf Rice",
+     "price_myr": 9.0
+    },
+    {
+     "dish": "fish-head-curry",
+     "local_name": "Fish head curry",
+     "price_myr": 35.0
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti canai",
+     "price_myr": 2.5
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "fish",
+    "dairy",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "family",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-011",
+   "name": "Pak Putra Tandoori & Naan",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.191,
+   "lng": 102.2488,
+   "cuisine": [
+    "indian",
+    "middle_eastern"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Pakistani-run tandoori restaurant; verify halal certification",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 20,
+    "max": 45
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-12am (approximate)",
+   "description": {
+    "en": "A Pakistani-style tandoori restaurant famed for charcoal-roasted chicken and naan. Casual dining with outdoor seating.",
+    "ms": "Restoran tandoori gaya Pakistan yang terkenal dengan ayam panggang arang dan naan. Makan santai dengan tempat duduk luar.",
+    "zh": "巴基斯坦风格的唐杜里餐厅，以炭烤鸡与印度烤饼闻名，设户外座位，环境休闲。"
+   },
+   "menu": [
+    {
+     "dish": "tandoori-chicken",
+     "local_name": "Tandoori chicken",
+     "price_myr": 18.0
+    },
+    {
+     "dish": "murtabak",
+     "local_name": "Murtabak",
+     "price_myr": 12.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh tarik",
+     "price_myr": 3.0
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "gluten",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2100
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-012",
+   "name": "The Geographer Cafe",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1957,
+   "lng": 102.2483,
+   "cuisine": [
+    "cafe",
+    "western"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "non_halal",
+   "halal_note": "Alcohol and pork served",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 60
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-1am (approximate)",
+   "description": {
+    "en": "A well-known cafe-bar on Jonker Walk with live music and river-view tables. Good for evening drinks and Western dishes.",
+    "ms": "Kafe-bar terkenal di Jonker Walk dengan muzik langsung dan meja tepi sungai. Sesuai untuk minuman petang dan hidangan Barat.",
+    "zh": "鸡场街上的知名咖啡酒吧，有现场音乐与河景座位，适合傍晚小酌与西式餐点。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-curry",
+     "local_name": "Nyonya Laksa",
+     "price_myr": 16.0
+    },
+    {
+     "dish": "hainanese-chicken-rice",
+     "local_name": "Chicken rice",
+     "price_myr": 14.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Coffee",
+     "price_myr": 6.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "soy",
+    "sesame",
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "lively",
+    "couples",
+    "famous"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-013",
+   "name": "Calanthe Art Cafe",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.196,
+   "lng": 102.2484,
+   "cuisine": [
+    "cafe",
+    "western",
+    "dessert"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Not halal-certified",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-6pm (approximate)",
+   "description": {
+    "en": "An art-filled cafe in a restored shophouse near Jonker Street, offering cakes, coffee and light meals. Quiet and photogenic.",
+    "ms": "Kafe bernuansa seni dalam rumah kedai yang dipulihara berhampiran Jonker Street, menyajikan kek, kopi dan hidangan ringan. Tenang dan menarik untuk bergambar.",
+    "zh": "鸡场街附近老店屋改造的艺术咖啡馆，提供蛋糕、咖啡和轻食，安静且适合拍照。"
+   },
+   "menu": [
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya toast",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 8.0
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "quiet",
+    "instagrammable",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-014",
+   "name": "Daily Fix Cafe",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1962,
+   "lng": 102.248,
+   "cuisine": [
+    "cafe",
+    "western"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Not halal-certified",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 45
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 9am-9pm (approximate)",
+   "description": {
+    "en": "A trendy cafe on Jalan Hang Jebat known for brunch dishes and cakes. Cozy seating, popular with travellers.",
+    "ms": "Kafe bergaya di Jalan Hang Jebat terkenal dengan hidangan brunch dan kek. Tempat duduk selesa dan popular dengan pelancong.",
+    "zh": "鸡场街上的时尚咖啡馆，以早午餐与蛋糕闻名，座位舒适，受旅客欢迎。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya toast set",
+     "price_myr": 9.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi lemak",
+     "price_myr": 11.0
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "dairy",
+    "peanut",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "instagrammable",
+    "breakfast"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-015",
+   "name": "Jonker Walk Night Market Food Stalls",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.196,
+   "lng": 102.2486,
+   "cuisine": [
+    "chinese",
+    "malay",
+    "dessert"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; halal varies",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Fri-Sun 6pm-12am (approximate)",
+   "description": {
+    "en": "A weekend night market with stalls selling grilled seafood, satay, coconut shakes and cendol. Fun but very crowded.",
+    "ms": "Pasar malam hujung minggu dengan gerai makanan laut bakar, satay, minuman kelapa dan cendol. Meriah tetapi sangat sesak.",
+    "zh": "周末夜市，摊位售卖烤海鲜、沙爹、椰子奶昔和煎蕊，气氛热闹但十分拥挤。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "cendol-melaka",
+     "local_name": "Cendol",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "popiah",
+     "local_name": "Popiah",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled fish",
+     "price_myr": 15.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "shellfish",
+    "fish",
+    "gluten",
+    "soy",
+    "sesame",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "lively",
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-016",
+   "name": "Medan Makan Umbai",
+   "region": "MLK",
+   "city": "Umbai",
+   "lat": 2.166,
+   "lng": 102.343,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "muslim_owned",
+   "halal_note": "Local Malay stalls; verify",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5pm-11pm (approximate)",
+   "description": {
+    "en": "A seafood and local food court in Umbai village by the coast, known for grilled fish, asam pedas and sambal prawns. Casual open-air dining.",
+    "ms": "Medan makan makanan laut dan hidangan tempatan di Kampung Umbai berhampiran pantai, terkenal dengan ikan bakar, asam pedas dan sambal udang. Makan santai di udara terbuka.",
+    "zh": "位于沿海乌穆拜村的海鲜美食中心，以烤鱼、酸辣鱼和参巴虾闻名，露天用餐，气氛轻松。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan bakar",
+     "price_myr": 20.0
+    },
+    {
+     "dish": "asam-pedas",
+     "local_name": "Asam pedas",
+     "price_myr": 22.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal udang",
+     "price_myr": 18.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-017",
+   "name": "Medan Portugis (Portuguese Square)",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.175,
+   "lng": 102.265,
+   "cuisine": [
+    "seafood",
+    "fusion"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; halal varies",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 45
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5pm-11pm (approximate)",
+   "description": {
+    "en": "A row of seafood restaurants at the Portuguese Settlement serving grilled stingray, sambal prawns and Portuguese-Eurasian dishes. Good for sunset dinners.",
+    "ms": "Deretan restoran makanan laut di Perkampungan Portugis yang menyajikan pari bakar, udang sambal dan hidangan Serani Portugis. Sesuai untuk makan malam waktu senja.",
+    "zh": "葡萄牙村的海鲜餐厅街，供应烤魔鬼鱼、参巴虾及葡裔欧亚菜肴，适合傍晚用餐。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled stingray",
+     "price_myr": 20.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal prawns",
+     "price_myr": 25.0
+    },
+    {
+     "dish": "cincalok",
+     "local_name": "Cincalok",
+     "price_myr": 5.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "sunset",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 5500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-018",
+   "name": "Nadeje Cake House",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1894,
+   "lng": 102.2487,
+   "cuisine": [
+    "dessert",
+    "cafe"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Check halal status",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-9pm (approximate)",
+   "description": {
+    "en": "A Melaka bakery-cafe popular for pastries, cakes and egg tarts. A comfortable break between sights.",
+    "ms": "Kafe roti Melaka yang popular dengan pastri, kek dan tart telur. Tempat rehat selesa antara lawatan.",
+    "zh": "马六甲知名烘焙咖啡厅，糕点、蛋糕和蛋挞受欢迎，适合游览间歇小憩。"
+   },
+   "menu": [
+    {
+     "dish": "kuih-muih",
+     "local_name": "Pastries",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Coffee",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya toast",
+     "price_myr": 7.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "quiet",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2300
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-019",
+   "name": "Klebang Original Coconut Shake",
+   "region": "MLK",
+   "city": "Klebang",
+   "lat": 2.24,
+   "lng": 102.207,
+   "cuisine": [
+    "dessert"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Coconut drinks; confirm",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-8pm (approximate)",
+   "description": {
+    "en": "A roadside drink shop famed for a thick, creamy coconut shake served over ice cream. Perfect cool-down after a beach walk.",
+    "ms": "Kedai minuman tepi jalan terkenal dengan shek kelapa pekat dan berkrim yang disajikan bersama aiskrim. Sesuai untuk menyejukkan badan selepas berjalan di pantai.",
+    "zh": "路边饮品摊，以浓稠的椰子奶昔搭配冰淇淋闻名，海滩散步后最适合消暑。"
+   },
+   "menu": [
+    {
+     "dish": "coconut-shake",
+     "local_name": "Coconut shake",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "ais-kacang",
+     "local_name": "Ais kacang",
+     "price_myr": 5.0
+    }
+   ],
+   "allergens": [
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "local_favourite",
+    "kids"
+   ],
+   "nearest_transit": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-020",
+   "name": "Mahkota Parade Food Court",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1868,
+   "lng": 102.2491,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; halal varies by stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-10pm (approximate)",
+   "description": {
+    "en": "A shopping mall food court offering Malay, Chinese and Indian dishes at affordable prices. Air-conditioned and convenient.",
+    "ms": "Medan selera pusat beli-belah dengan hidangan Melayu, Cina dan India pada harga berpatutan. Berhawa dingin dan mudah.",
+    "zh": "购物中心美食广场，提供马来、华人与印度料理，价格实惠，冷气舒适。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi campur",
+     "price_myr": 9.0
+    },
+    {
+     "dish": "hainanese-chicken-rice",
+     "local_name": "Chicken rice",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee goreng",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh tarik",
+     "price_myr": 3.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy",
+    "peanut",
+    "fish",
+    "dairy",
+    "sesame",
+    "shellfish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2400
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-021",
+   "name": "Dataran Pahlawan Food Court",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.191,
+   "lng": 102.249,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-10pm (approximate)",
+   "description": {
+    "en": "A mall food court in the Dataran Pahlawan complex with local fast meals. Handy in hot or wet weather.",
+    "ms": "Medan selera dalam kompleks Dataran Pahlawan dengan makanan cepat saji tempatan. Berguna ketika panas atau hujan.",
+    "zh": "达兰巴拉旺购物中心内的美食广场，供应各式快餐，炎热或下雨时很方便。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi lemak",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wantan mee",
+     "price_myr": 9.0
+    },
+    {
+     "dish": "laksa-curry",
+     "local_name": "Curry laksa",
+     "price_myr": 10.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "egg",
+    "gluten",
+    "shellfish",
+    "fish",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 2400
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-022",
+   "name": "Restoran Peranakan",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.1965,
+   "lng": 102.248,
+   "cuisine": [
+    "nyonya",
+    "peranakan"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Nyonya food with pork",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 50
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily 11am-9pm (approximate)",
+   "description": {
+    "en": "A Peranakan restaurant in the heritage core serving classic nyonya dishes. Good for first-time nyonya diners.",
+    "ms": "Restoran Peranakan di kawasan warisan yang menyajikan masakan nyonya klasik. Sesuai untuk yang pertama kali mencuba nyonya.",
+    "zh": "位于古城区的娘惹餐厅，供应经典娘惹菜，适合初次尝试娘惹料理的游客。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-pongteh",
+     "local_name": "Ayam pongteh",
+     "price_myr": 18.0
+    },
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "asam-pedas",
+     "local_name": "Asam pedas",
+     "price_myr": 22.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "soy",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-023",
+   "name": "Tamarind Hill",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.205,
+   "lng": 102.261,
+   "cuisine": [
+    "fusion",
+    "western"
+   ],
+   "venue_type": "fine_dining",
+   "halal_status": "non_halal",
+   "halal_note": "Alcohol served",
+   "price_tier": 4,
+   "price_range_myr": {
+    "min": 80,
+    "max": 200
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 12pm-10pm (approximate)",
+   "description": {
+    "en": "A garden fine-dining restaurant in a colonial-style house known for fusion dishes. Good for special occasions.",
+    "ms": "Restoran santapan mewah dalam rumah gaya kolonial berhampiran taman dengan hidangan fusion. Sesuai untuk majlis istimewa.",
+    "zh": "殖民式洋房花园餐厅，供应融合菜式，适合特别场合。"
+   },
+   "menu": [
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 18.0
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled fish",
+     "price_myr": 45.0
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 18.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "romantic",
+    "couples",
+    "luxury"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-024",
+   "name": "Asam Pedas Pak Berahim",
+   "region": "MLK",
+   "city": "Melaka",
+   "lat": 2.21,
+   "lng": 102.24,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Malay-owned; verify",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 28
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-9pm (approximate)",
+   "description": {
+    "en": "A Malay eatery serving Melaka's signature asam pedas fish in hot-sour tamarind gravy. Rice and sides are simple and homely.",
+    "ms": "Kedai makan Melayu yang menyajikan asam pedas ikan signature Melaka dengan kuah asam pedas. Nasi dan lauk ringkas bergaya kampung.",
+    "zh": "供应马六甲招牌酸辣鱼的马来餐馆，酸辣浓汤，米饭与配菜家常朴实。"
+   },
+   "menu": [
+    {
+     "dish": "asam-pedas",
+     "local_name": "Asam pedas ikan",
+     "price_myr": 16.0
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi putih",
+     "price_myr": 3.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal udang",
+     "price_myr": 12.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-mlk-025",
+   "name": "Restoran De Lisbon",
+   "region": "MLK",
+   "city": "Melaka City",
+   "lat": 2.175,
+   "lng": 102.266,
+   "cuisine": [
+    "fusion",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Check halal",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 55
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-10pm (approximate)",
+   "description": {
+    "en": "A Portuguese-Eurasian restaurant at the Portuguese Settlement serving devil curry-style dishes and seafood. Waterfront views.",
+    "ms": "Restoran Serani Portugis di Perkampungan Portugis dengan kari devil dan makanan laut. Pemandangan tepi laut.",
+    "zh": "葡萄牙村的葡裔欧亚餐厅，供应魔鬼咖喱与海鲜，海滨景观。"
+   },
+   "menu": [
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal prawns",
+     "price_myr": 22.0
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled fish",
+     "price_myr": 28.0
+    },
+    {
+     "dish": "cincalok",
+     "local_name": "Cincalok",
+     "price_myr": 5.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "sunset",
+    "couples"
+   ],
+   "nearest_transit": {
+    "name": "Melaka Sentral",
+    "type": "Bus",
+    "distance_m": 5500
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-nsn-001",
+   "name": "Pasar Besar Seremban Hawker Stalls",
+   "region": "NSN",
+   "city": "Seremban",
+   "lat": 2.719,
+   "lng": 101.936,
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-2pm (approximate)",
+   "description": {
+    "en": "A busy market hall with breakfast stalls serving local noodle, rice and kuih dishes. Good for a local breakfast.",
+    "ms": "Dewan pasar sibuk dengan gerai sarapan mi, nasi dan kuih tempatan. Sesuai untuk sarapan tempatan.",
+    "zh": "热闹的市场摊位，早餐供应面、饭与糕点，适合体验本地早餐。"
+   },
+   "menu": [
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee goreng",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi lemak",
+     "price_myr": 3.5
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 1.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "peanut",
+    "soy",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "breakfast",
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Seremban KTM",
+    "type": "KTM",
+    "distance_m": 2500
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-nsn-002",
+   "name": "Seremban Siew Pao Stalls",
+   "region": "NSN",
+   "city": "Seremban",
+   "lat": 2.721,
+   "lng": 101.94,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Pork buns",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-5pm (approximate)",
+   "description": {
+    "en": "Seremban's signature siew pao baked buns with minced pork filling. Eat warm with kopi.",
+    "ms": "Siew pao panggang Seremban dengan inti daging babi cincang. Makan hangat bersama kopi.",
+    "zh": "芙蓉特色烧包，烤得酥软，内馅为猪肉碎，趁热配咖啡享用。"
+   },
+   "menu": [
+    {
+     "dish": "siew-pao",
+     "local_name": "Siew pao",
+     "price_myr": 2.5
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.2
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya toast",
+     "price_myr": 4.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Seremban KTM",
+    "type": "KTM",
+    "distance_m": 3000
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-nsn-003",
+   "name": "Teluk Kemang Seafood Stalls",
+   "region": "NSN",
+   "city": "Port Dickson",
+   "lat": 2.456,
+   "lng": 101.858,
+   "cuisine": [
+    "seafood",
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-10pm (approximate)",
+   "description": {
+    "en": "Beachfront stalls near Teluk Kemang selling grilled fish, squid and satay. Casual, breezy, family-friendly.",
+    "ms": "Gerai tepi pantai berhampiran Teluk Kemang menjual ikan bakar, sotong dan satay. Santai, berangin dan mesra keluarga.",
+    "zh": "直落吉冷海滩旁的摊位，售烤鱼、鱿鱼与沙爹，休闲通风，适合家庭。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan bakar",
+     "price_myr": 18.0
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi goreng kampung",
+     "price_myr": 8.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "peanut",
+    "shellfish",
+    "soy",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "sunset"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-nsn-004",
+   "name": "Kuala Pilah Masak Lemak Cili Api Eateries",
+   "region": "NSN",
+   "city": "Kuala Pilah",
+   "lat": 2.738,
+   "lng": 102.248,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Local Malay eateries",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-4pm (approximate)",
+   "description": {
+    "en": "Local Malay eateries in Kuala Pilah serving Negeri Sembilan's fiery coconut-milk curry dishes. A taste of Minang-influenced cooking.",
+    "ms": "Kedai makan Melayu di Kuala Pilah yang menyajikan gulai lemak cili api khas Negeri Sembilan. Citarasa masakan berunsur Minang.",
+    "zh": "瓜拉庇劳的马来餐馆，供应森美兰特色椰浆辣咖喱，带米南加保风味。"
+   },
+   "menu": [
+    {
+     "dish": "masak-lemak-cili-api",
+     "local_name": "Masak lemak cili api",
+     "price_myr": 16.0
+    },
+    {
+     "dish": "rendang",
+     "local_name": "Rendang",
+     "price_myr": 14.0
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi putih",
+     "price_myr": 3.0
+    }
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-phg-001",
+   "name": "BOH Sungei Palas Tea Centre Cafe",
+   "region": "PHG",
+   "city": "Cameron Highlands",
+   "lat": 4.5251,
+   "lng": 101.4034,
+   "cuisine": [
+    "cafe"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Not halal-certified",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Tue-Sun 9am-4:30pm (approximate)",
+   "description": {
+    "en": "A tea-centre cafe with a view of the tea slopes serving tea, scones and light meals.",
+    "ms": "Kafe pusat teh dengan pemandangan lereng teh yang menyajikan teh, skon dan hidangan ringan.",
+    "zh": "茶园中心咖啡厅，面向茶园山坡，供应茶、司康和轻食。"
+   },
+   "menu": [
+    {
+     "dish": "scones-with-cream",
+     "local_name": "Scones with cream",
+     "price_myr": 12.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Coffee",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya toast",
+     "price_myr": 9.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "relaxing",
+    "instagrammable",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-phg-002",
+   "name": "Ye Olde Smokehouse",
+   "region": "PHG",
+   "city": "Cameron Highlands",
+   "lat": 4.47,
+   "lng": 101.377,
+   "cuisine": [
+    "western",
+    "cafe"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Pork and alcohol served",
+   "price_tier": 4,
+   "price_range_myr": {
+    "min": 60,
+    "max": 140
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 10am-10pm (approximate)",
+   "description": {
+    "en": "A Tudor-style colonial inn with afternoon tea and roast dishes by a fireplace. Classic Cameron Highlands experience.",
+    "ms": "Rumah penginapan kolonial gaya Tudor dengan teh petang dan hidangan panggang di tepi perapian. Pengalaman klasik Cameron Highlands.",
+    "zh": "都铎式殖民旅店，下午茶和烤肉在壁炉旁享用，是金马仑的经典体验。"
+   },
+   "menu": [
+    {
+     "dish": "scones-with-cream",
+     "local_name": "Afternoon tea scones",
+     "price_myr": 18.0
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Roast pork",
+     "price_myr": 35.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg",
+    "soy",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "romantic",
+    "couples",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-phg-003",
+   "name": "Tanah Rata Night Market Stalls",
+   "region": "PHG",
+   "city": "Cameron Highlands",
+   "lat": 4.469,
+   "lng": 101.378,
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Fri-Sun evenings (approximate)",
+   "description": {
+    "en": "A night market of steamboat, grilled corn and snack stalls to ward off the cool evenings. Lively and local.",
+    "ms": "Pasar malam gerai stimbot, jagung bakar dan snek untuk menghangatkan petang sejuk. Meriah dan tempatan.",
+    "zh": "夜市摊位卖火锅、烤玉米与小吃，凉爽夜晚特别合适，气氛热闹有本地味。"
+   },
+   "menu": [
+    {
+     "dish": "steamboat",
+     "local_name": "Steamboat",
+     "price_myr": 30.0
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "soy",
+    "egg",
+    "shellfish",
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "lively",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-phg-004",
+   "name": "Teluk Cempedak Seafood Stalls",
+   "region": "PHG",
+   "city": "Kuantan",
+   "lat": 3.814,
+   "lng": 103.374,
+   "cuisine": [
+    "seafood",
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 4pm-11pm (approximate)",
+   "description": {
+    "en": "Beachside stalls serving grilled seafood and local snacks at Kuantan's main beach. Good for sunset dinner.",
+    "ms": "Gerai tepi pantai dengan makanan laut bakar dan snek tempatan di pantai utama Kuantan. Sesuai untuk makan malam waktu senja.",
+    "zh": "关丹主要海滩边的摊位，供应烤海鲜与地道小吃，适合日落晚餐。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan bakar",
+     "price_myr": 18.0
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok lekor",
+     "price_myr": 5.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "peanut",
+    "shellfish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "sunset",
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-phg-005",
+   "name": "Temerloh Ikan Patin Restaurants",
+   "region": "PHG",
+   "city": "Temerloh",
+   "lat": 3.45,
+   "lng": 102.418,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Malay-owned local eateries",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-9pm (approximate)",
+   "description": {
+    "en": "Riverside restaurants in Temerloh famous for ikan patin cooked in tempoyak (fermented durian) or masak lemak. A Pahang signature.",
+    "ms": "Restoran tepi sungai di Temerloh yang terkenal dengan ikan patin masak tempoyak atau masak lemak. Hidangan istimewa Pahang.",
+    "zh": "淡马鲁河畔餐馆，以榴莲酱煮或椰浆煮的巴丁鱼闻名，是彭亨特色菜。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-patin-tempoyak",
+     "local_name": "Ikan patin tempoyak",
+     "price_myr": 25.0
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi putih",
+     "price_myr": 3.0
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan bakar",
+     "price_myr": 20.0
+    }
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-phg-006",
+   "name": "Lord's Cafe",
+   "region": "PHG",
+   "city": "Cameron Highlands",
+   "lat": 4.471,
+   "lng": 101.378,
+   "cuisine": [
+    "cafe",
+    "western"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Not halal-certified",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-9pm (approximate)",
+   "description": {
+    "en": "A small cafe serving cakes, coffee and simple meals in Tanah Rata. Cozy during cool evenings.",
+    "ms": "Kafe kecil yang menyajikan kek, kopi dan hidangan ringkas di Tanah Rata. Selesa pada petang sejuk.",
+    "zh": "位于丹那拉打的小咖啡馆，供应蛋糕、咖啡与简餐，凉爽夜晚特别舒适。"
+   },
+   "menu": [
+    {
+     "dish": "scones-with-cream",
+     "local_name": "Scones",
+     "price_myr": 9.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Coffee",
+     "price_myr": 6.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "quiet",
+    "relaxing"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-phg-007",
+   "name": "Kuantan Pasar Besar Food Stalls",
+   "region": "PHG",
+   "city": "Kuantan",
+   "lat": 3.807,
+   "lng": 103.326,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-2pm (approximate)",
+   "description": {
+    "en": "Market food stalls in Kuantan serving local breakfast dishes such as nasi lemak, keropok lekor and kuih.",
+    "ms": "Gerai makanan pasar di Kuantan yang menyajikan sarapan tempatan seperti nasi lemak, keropok lekor dan kuih.",
+    "zh": "关丹市场的小吃摊，供应椰浆饭、鱼饼条与糕点等本地早餐。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi lemak",
+     "price_myr": 3.5
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok lekor",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 1.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "fish",
+    "gluten",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "breakfast",
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "extra_dishes": [
+  {
+   "slug": "pie-tee",
+   "name": {
+    "en": "Pie tee",
+    "ms": "Pai ti",
+    "zh": "派蒂（Kuih pie tee）"
+   },
+   "type": "snack",
+   "origin_region": "MLK",
+   "description": {
+    "en": "Crisp thin pastry cups filled with stewed turnip, prawns and egg. A Peranakan party snack.",
+    "ms": "Cawan pastri nipis rangup berisi sengkuang tumis, udang dan telur. Snek majlis Peranakan.",
+    "zh": "酥脆薄皮小杯，内填炖豆薯、虾与蛋，是娘惹宴席小吃。"
+   },
+   "ingredients": [
+    "flour",
+    "turnip",
+    "prawn",
+    "egg",
+    "soy sauce"
+   ],
+   "allergens": [
+    "gluten",
+    "shellfish",
+    "egg",
+    "soy"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "tags": [
+    "nyonya",
+    "snack"
+   ]
+  },
+  {
+   "slug": "siew-pao",
+   "name": {
+    "en": "Seremban siew pao",
+    "ms": "Siew pao Seremban",
+    "zh": "芙蓉烧包"
+   },
+   "type": "bread",
+   "origin_region": "NSN",
+   "description": {
+    "en": "Baked flaky buns filled with seasoned minced pork and a hint of sweetness. A Seremban speciality.",
+    "ms": "Pau panggang berlapis berinti daging babi cincang berperisa dan sedikit manis. Kepakaran Seremban.",
+    "zh": "烘烤酥皮烧包，馅料为调味猪肉碎，微甜，是芙蓉特产。"
+   },
+   "ingredients": [
+    "flour",
+    "pork",
+    "soy sauce",
+    "sugar",
+    "sesame"
+   ],
+   "allergens": [
+    "gluten",
+    "soy",
+    "sesame",
+    "egg"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 2,
+    "max": 4
+   },
+   "tags": [
+    "breakfast",
+    "famous"
+   ]
+  },
+  {
+   "slug": "masak-lemak-cili-api",
+   "name": {
+    "en": "Masak lemak cili api",
+    "ms": "Masak lemak cili api",
+    "zh": "辣椒椰浆咖喱（Masak lemak cili api）"
+   },
+   "type": "curry",
+   "origin_region": "NSN",
+   "description": {
+    "en": "A spicy turmeric coconut-milk curry with bird's-eye chilies, usually with fish, chicken or beef. Fiery and creamy.",
+    "ms": "Kari santan kunyit pedas dengan cili api, biasanya bersama ikan, ayam atau daging. Pedas dan berlemak.",
+    "zh": "以椰浆和姜黄炖煮、加小辣椒的辛辣咖喱，常配鱼、鸡或牛肉，辣而浓郁。"
+   },
+   "ingredients": [
+    "coconut milk",
+    "chili padi",
+    "turmeric",
+    "lemongrass",
+    "fish or meat"
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 3,
+   "typical_price_myr": {
+    "min": 8,
+    "max": 18
+   },
+   "tags": [
+    "negeri_sembilan"
+   ]
+  },
+  {
+   "slug": "steamboat",
+   "name": {
+    "en": "Steamboat",
+    "ms": "Stimbot",
+    "zh": "火锅（Steamboat）"
+   },
+   "type": "soup",
+   "origin_region": "national",
+   "description": {
+    "en": "A communal hot pot where diners cook meat, seafood and vegetables in simmering broth. Warming in cool highland evenings.",
+    "ms": "Hot pot bersama di mana pelanggan memasak daging, makanan laut dan sayur dalam kuah mendidih. Menghangatkan malam tanah tinggi.",
+    "zh": "围炉共享的火锅，自行涮煮肉类、海鲜与蔬菜，高原凉夜尤其暖心。"
+   },
+   "ingredients": [
+    "broth",
+    "meat",
+    "seafood",
+    "vegetables",
+    "noodles",
+    "fishballs"
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "soy",
+    "gluten",
+    "egg"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 25,
+    "max": 45
+   },
+   "tags": [
+    "cameron",
+    "group"
+   ]
+  },
+  {
+   "slug": "scones-with-cream",
+   "name": {
+    "en": "Scones with cream and jam",
+    "ms": "Skon dengan krim dan jem",
+    "zh": "司康配奶油果酱"
+   },
+   "type": "snack",
+   "origin_region": "PHG",
+   "description": {
+    "en": "Soft English-style scones served with whipped cream and strawberry jam, usually with tea. A Cameron Highlands staple.",
+    "ms": "Skon gaya Inggeris yang lembut dengan krim putar dan jem strawberi, biasanya bersama teh. Hidangan utama Cameron Highlands.",
+    "zh": "英式软司康，配鲜奶油与草莓酱，常与茶同享，是金马仑代表点心。"
+   },
+   "ingredients": [
+    "flour",
+    "butter",
+    "milk",
+    "cream",
+    "strawberry jam",
+    "egg"
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 8,
+    "max": 20
+   },
+   "tags": [
+    "tea",
+    "cameron"
+   ]
+  },
+  {
+   "slug": "coconut-shake",
+   "name": {
+    "en": "Coconut shake with ice cream",
+    "ms": "Shek kelapa dengan aiskrim",
+    "zh": "椰子奶昔配冰淇淋"
+   },
+   "type": "drink",
+   "origin_region": "MLK",
+   "description": {
+    "en": "A thick blended coconut drink served over a scoop of vanilla ice cream. Creamy and cooling.",
+    "ms": "Minuman kelapa kisar pekat disajikan dengan satu senduk aiskrim vanila. Berkrim dan menyegarkan.",
+    "zh": "椰肉与椰水搅打成浓稠饮品，配一球香草冰淇淋，香滑清凉。"
+   },
+   "ingredients": [
+    "coconut flesh",
+    "coconut water",
+    "sugar",
+    "ice cream"
+   ],
+   "allergens": [
+    "dairy"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 5,
+    "max": 8
+   },
+   "tags": [
+    "klebang",
+    "famous"
+   ]
+  }
+ ]
+}

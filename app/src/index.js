@@ -1,0 +1,340 @@
+// cuti2u Worker. Request flow (each layer can stop the request):
+//   origin check -> content-type/size -> rate limit (per IP) -> daily cap -> validation  (all return JSON errors)
+//   then the answer streams over SSE and ALWAYS ends with a `done` event; failures inside the stream degrade:
+//   smalltalk (no AI) -> understand (AI, else rules) -> retrieve (SQL filters; embeddings, else keywords)
+//   -> rerank (AI, else similarity order) -> generate (AI, else template).
+// SSE events: trace {step,status,t,...} | meta {cards,query,degraded} | delta {text} | notice | error | done   (R16)
+import { ApiError, errorResponse, jsonResponse, secureHeaders, newId, shortHash } from "./lib/http.js";
+import { clientIp, checkRate, memLimit, dailyCapReached, originOk, requireAdmin, faultsFrom } from "./lib/guard.js";
+import { validateChat, validateShare, validateFeedback, MAX_BODY } from "./lib/validate.js";
+import { smallTalk } from "./lib/smalltalk.js";
+import { handleAuthRoute, getUser, csrfOk } from "./auth.js";
+import { handleTripRoute, handleTripShareGet, tripContext } from "./trips.js";
+import { enforcing, verifyToken, requireHuman, makePass, passCookie } from "./lib/turnstile.js";
+import { tr } from "./lib/i18n.js";
+import { understand } from "./lib/nlu.js";
+import { findFood, findTrip, hav } from "./lib/retrieve.js";
+import { chatStream, streamText, breaker, UpstreamError } from "./lib/ilmu.js";
+import { buildSystemPrompt, wrapUser, templateAnswer } from "./lib/answer.js";
+
+const PIPELINE_BUDGET_MS = 50000; // after this we stop calling the model and answer from the template
+const PROMPT_CLIP = 6000;          // prompts shown in the UI are clipped (the full prompt is still what the model gets)
+const clip = (s, n) => (s.length > n ? s.slice(0, n) : s);
+
+async function readBody(request) {
+  if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json"))
+    throw new ApiError(415, "unsupported_media_type", "Content-Type must be application/json.");
+  const declared = Number(request.headers.get("content-length") || 0);
+  if (declared > MAX_BODY) throw new ApiError(413, "payload_too_large", "Request is too large.");
+  const text = await request.text();
+  if (text.length > MAX_BODY) throw new ApiError(413, "payload_too_large", "Request is too large.");
+  try { return JSON.parse(text); } catch { throw new ApiError(400, "invalid_json", "Request body is not valid JSON."); }
+}
+
+function sse(ctx, run) {
+  const { readable, writable } = new TransformStream();
+  const w = writable.getWriter();
+  const enc = new TextEncoder();
+  const send = (event, data) => w.write(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)).catch(() => {});
+  ctx.waitUntil((async () => {
+    try { await run(send); } catch { await send("error", { code: "internal_error", detail: "Something went wrong.", request_id: "" }); }
+    finally { await send("done", {}); try { await w.close(); } catch { /* client gone */ } }
+  })());
+  return new Response(readable, {
+    headers: secureHeaders(new Headers({ "content-type": "text/event-stream", "cache-control": "no-store", "x-accel-buffering": "no" })),
+  });
+}
+
+async function logUsage(env, row) {
+  console.log(JSON.stringify({ rid: row.rid, intent: row.intent, region: row.region, lang: row.lang, n: row.n, ms: row.ms, degraded: row.degraded, status: row.status }));
+  try {
+    await env.DB.prepare("INSERT INTO usage_log (session, intent, region, lang, n_results, ms, degraded, status, request_id) VALUES (?,?,?,?,?,?,?,?,?)")
+      .bind(row.session, row.intent, row.region, row.lang, row.n, row.ms, row.degraded, row.status, row.rid).run();
+  } catch { /* logging must never affect the user */ }
+}
+
+async function runPipeline(env, req, rid, faults, send) {
+  const t0 = Date.now();
+  const emit = (step, status, data = {}) => send("trace", { step, status, t: Date.now() - t0, ...data });
+  const st = { faults, degraded: new Set(), opts: { faults }, emit };
+  const session = await shortHash(req.session);
+  const done = (q, n, status) => logUsage(env, { rid, session, intent: q.intent, region: q.region || null, lang: q.language, n, ms: Date.now() - t0, degraded: [...st.degraded].join(",") || null, status });
+
+  // 1. greetings etc: fixed reply, no AI call at all
+  const talk = smallTalk(req.message);
+  if (talk) {
+    const q = { intent: "chat", language: talk.lang };
+    await emit("shortcut", "done", { note: "Greeting recognised, so a fixed reply is used. No AI call was needed." });
+    await send("meta", { request_id: rid, query: q, cards: {}, degraded: [] });
+    await send("delta", { text: tr(talk.lang)[talk.kind] });
+    return done(q, 0, "smalltalk");
+  }
+
+  // 2. understand (AI, else rules)
+  await emit("understand", "start", { model: env.CHAT_MODEL });
+  const tU = Date.now();
+  const { q, degraded: nluDown, trace: uTrace } = await understand(env, req.message, req.history, req.profile, req.mode, st.opts);
+  if (nluDown) st.degraded.add("rule_based_understanding");
+  await emit("understand", "done", {
+    ms: Date.now() - tU, ...uTrace,
+    result: { intent: q.intent, region: q.region, language: q.language, halal_required: q.halal_required, avoid_allergens: q.avoid_allergens, vegetarian: q.vegetarian, days: q.days, categories: q.categories, near_me: q.near_me },
+    note: nluDown ? "The AI was unavailable, so deterministic rules extracted the constraints instead." : "Your saved profile (halal, allergies) is always merged in as a safety constraint.",
+  });
+  const t = tr(q.language);
+
+  // 3. off-topic chat or missing region: fixed guidance instead of guessing places
+  const canLocate = q.intent === "food" && q.near_me && req.location;
+  if (q.intent === "chat" || (!q.region && !canLocate)) {
+    await emit("clarify", "done", { note: q.intent === "chat" ? "This is not a Malaysia travel or food question, so no search was run." : "No state or city was found, so I ask instead of guessing places." });
+    await send("meta", { request_id: rid, query: q, cards: {}, degraded: [...st.degraded] });
+    await send("delta", { text: q.intent === "chat" ? t.chat_scope : t.ask_region });
+    return done(q, 0, "clarify");
+  }
+
+  // 4. retrieve + rerank (hard filters always applied; throws ApiError 503 if the database is down). Stages emit their own traces.
+  const data = q.intent === "trip" ? await findTrip(env, q, req.location, st) : await findFood(env, q, req.location, st);
+  const n = q.intent === "trip" ? data.days.reduce((s, d) => s + d.stops.length, 0) : data.items.length;
+  const cards = q.intent === "trip" ? { days: data.days } : { items: data.items, note: data.halalNote };
+  await send("meta", { request_id: rid, query: q, cards, degraded: [...st.degraded] });
+
+  if (n === 0) {
+    await emit("generate", "skipped", { note: "Nothing matched the filters, so no answer was generated." });
+    await send("delta", { text: t.no_results });
+    return done(q, 0, "no_results");
+  }
+
+  // 5. generate (AI stream, else template). A stream that breaks mid-way is NOT retried: that would repeat or garble text.
+  const context = q.intent === "trip" ? data.days : data.items;
+  const system = buildSystemPrompt(q, context, req.tripCtx || null);
+  const gStart = Date.now();
+  const gTrace = { model: env.CHAT_MODEL, prompt: clip(system, PROMPT_CLIP), prompt_chars: system.length, prompt_clipped: system.length > PROMPT_CLIP, history_turns: req.history.length, context_items: n };
+  await emit("generate", "start", gTrace);
+  const fallback = async (why, reason) => {
+    st.degraded.add(why);
+    await send("delta", { text: templateAnswer(q, data) });
+    await send("notice", { code: "fallback_answer" });
+    await emit("generate", "done", { ms: Date.now() - gStart, method: "template", reason, model: null, note: "The AI was unavailable, so a template answer was built directly from the retrieved places." });
+    return done(q, n, "fallback");
+  };
+  if (Date.now() - t0 > PIPELINE_BUDGET_MS) return fallback("time_budget", "time budget exceeded");
+  let upstream;
+  try {
+    upstream = await chatStream(env, [
+      { role: "system", content: system },
+      ...req.history,
+      { role: "user", content: wrapUser(req.message) },
+    ], st.opts);
+  } catch (e) { return fallback("template_answer", String(e?.message || "unavailable").slice(0, 60)); }
+
+  let sent = 0, ttft = null;
+  try {
+    for await (const piece of streamText(upstream, 20000)) {
+      if (ttft === null) ttft = Date.now() - gStart;
+      sent += piece.length;
+      await send("delta", { text: piece });
+      if (faults.has("stream_cut") && sent > 40) throw new UpstreamError("fault:stream_cut");
+    }
+  } catch {
+    if (sent === 0) return fallback("template_answer", "stream failed before the first token");
+    await send("notice", { code: "interrupted", detail: t.interrupted });
+    st.degraded.add("interrupted");
+    await emit("generate", "done", { ms: Date.now() - gStart, ttft_ms: ttft, chars: sent, method: "interrupted", model: env.CHAT_MODEL });
+    return done(q, n, "interrupted");
+  }
+  if (sent === 0) return fallback("template_answer", "empty answer");
+  await emit("generate", "done", { ms: Date.now() - gStart, ttft_ms: ttft, chars: sent, method: "ai", model: env.CHAT_MODEL });
+  return done(q, n, "ok");
+}
+
+async function handleChat(request, env, ctx, rid) {
+  if (!originOk(request, env)) throw new ApiError(403, "forbidden_origin", "Requests from this origin are not allowed.");
+  const ip = clientIp(request, env);
+  if (!(await checkRate(env, "chat:" + ip, 15, 60000)))
+    throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
+  if (await dailyCapReached(env)) throw new ApiError(503, "capacity", tr("en").errors.capacity, { "Retry-After": "3600" });
+  const req = validateChat(await readBody(request));
+  // R26: when REQUIRE_LOGIN=1 the chat needs a signed-in user. The flag stays off until Google sign-in is configured, so production keeps working.
+  const user = await getUser(request, env);
+  if (env.REQUIRE_LOGIN === "1" && !user) throw new ApiError(401, "auth_required", "Please sign in to use cuti2u.");
+  await requireHuman(request, env, user); // R30: guests need the short human pass (Turnstile); signed-in users skip it
+  if (user && req.trip_id) { try { req.tripCtx = await tripContext(env, user.id, req.trip_id); } catch { req.tripCtx = null; } } // a trip that cannot be read must not block the answer
+  const faults = faultsFrom(request, env);
+  return sse(ctx, async (send) => {
+    try {
+      await runPipeline(env, req, rid, faults, send);
+    } catch (e) {
+      // anything unexpected inside the stream: a friendly, localized, non-leaking error event with a reference id
+      const lang = /[㐀-鿿]/.test(req.message) ? "zh" : "en";
+      const code = e instanceof ApiError ? e.code : "internal_error";
+      const detail = tr(lang).errors[code] || tr(lang).errors.internal_error;
+      if (!(e instanceof ApiError)) console.error(JSON.stringify({ rid, level: "error", type: e?.name, msg: String(e?.message || e).slice(0, 200) }));
+      await send("error", { code, detail, request_id: rid });
+    }
+  });
+}
+
+// ---------- share links (R7, R15) ----------
+const SHARE_ID = /^[A-Za-z0-9]{10}$/;
+function randomId(n = 10) {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const b = crypto.getRandomValues(new Uint8Array(n));
+  return [...b].map((x) => chars[x % chars.length]).join("");
+}
+
+async function handleShareCreate(request, env) {
+  if (!originOk(request, env)) throw new ApiError(403, "forbidden_origin", "Requests from this origin are not allowed.");
+  const ip = clientIp(request, env);
+  // two layers: the platform limiter and a stricter per-isolate cap (sharing is rare, so 5/min is plenty)
+  if (!(await checkRate(env, "share:" + ip)) || !memLimit("share:" + ip, 5, 60000))
+    throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
+  const v = validateShare(await readBody(request));
+  const id = randomId();
+  try {
+    await env.DB.prepare("DELETE FROM shares WHERE expires_at < datetime('now')").run().catch(() => {}); // opportunistic expiry cleanup
+    await env.DB.prepare("INSERT INTO shares (id, data, expires_at) VALUES (?, ?, datetime('now','+30 days'))").bind(id, JSON.stringify(v)).run();
+  } catch { throw new ApiError(503, "data_unavailable", "Sharing is temporarily unavailable.", { "Retry-After": "10" }); }
+  return jsonResponse({ id, url: `${new URL(request.url).origin}/s/${id}`, expires_in_days: 30 }, 201);
+}
+
+async function handleShareGet(id, env) {
+  if (!SHARE_ID.test(id)) throw new ApiError(404, "not_found", "This shared link does not exist or has expired.");
+  let row;
+  try { row = await env.DB.prepare("SELECT data, created_at, expires_at FROM shares WHERE id = ? AND expires_at > datetime('now')").bind(id).first(); }
+  catch { throw new ApiError(503, "data_unavailable", "Shared links are temporarily unavailable.", { "Retry-After": "10" }); }
+  if (!row) throw new ApiError(404, "not_found", "This shared link does not exist or has expired.");
+  return jsonResponse({ ...JSON.parse(row.data), created_at: row.created_at, expires_at: row.expires_at }, 200, { "X-Robots-Tag": "noindex" });
+}
+
+async function handleFeedback(request, env) {
+  if (!originOk(request, env)) throw new ApiError(403, "forbidden_origin", "Requests from this origin are not allowed.");
+  if (!(await checkRate(env, "fb:" + clientIp(request, env)))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
+  const v = validateFeedback(await readBody(request));
+  try { await env.DB.prepare("INSERT INTO feedback (request_id, rating) VALUES (?, ?)").bind(v.request_id, v.rating).run(); }
+  catch { throw new ApiError(503, "data_unavailable", "Feedback is temporarily unavailable.", { "Retry-After": "10" }); }
+  return jsonResponse({ ok: true }, 201);
+}
+
+
+// R12: "where am I?" check. Matches coordinates to the nearest places in OUR data (no outside geocoder).
+// Coordinates are used for this one query only: not stored, not logged.
+async function handleWhere(request, env) {
+  if (!originOk(request, env)) throw new ApiError(403, "forbidden_origin", "Requests from this origin are not allowed.");
+  if (!(await checkRate(env, "wh:" + clientIp(request, env)))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
+  const b = await readBody(request);
+  const lat = Number(b?.lat), lng = Number(b?.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) throw new ApiError(422, "invalid_request", "Invalid coordinates.");
+  const inBounds = lat >= 0.5 && lat <= 7.7 && lng >= 99 && lng <= 120; // same box validateChat uses
+  let nearest = [];
+  if (inBounds) {
+    const d = 0.6; // about 65 km box, then exact distance in JS
+    try {
+      const [a, r] = await Promise.all([
+        env.DB.prepare("SELECT name_en AS name, city, region, lat, lng, 'attraction' AS kind FROM attractions WHERE lat BETWEEN ? AND ? AND lng BETWEEN ? AND ?").bind(lat - d, lat + d, lng - d, lng + d).all(),
+        env.DB.prepare("SELECT name, city, region, lat, lng, 'restaurant' AS kind FROM restaurants WHERE lat BETWEEN ? AND ? AND lng BETWEEN ? AND ?").bind(lat - d, lat + d, lng - d, lng + d).all(),
+      ]);
+      nearest = [...a.results, ...r.results]
+        .map((x) => ({ name: x.name, kind: x.kind, city: x.city, region: x.region, dist_km: Math.round(hav(lat, lng, x.lat, x.lng) * 10) / 10 }))
+        .sort((x, y) => x.dist_km - y.dist_km).slice(0, 3);
+    } catch { throw new ApiError(503, "data_unavailable", "Place lookup is temporarily unavailable.", { "Retry-After": "10" }); }
+  }
+  const top = nearest[0];
+  return jsonResponse({
+    in_malaysia_box: inBounds, // rough bounding box, not a border check
+    region: top && top.dist_km <= 60 ? top.region : null,
+    city: top && top.dist_km <= 60 ? top.city : null,
+    nearest,
+  }, 200, { "Cache-Control": "no-store" });
+}
+
+// R30: Turnstile. The browser sends the widget token here; the SERVER verifies it with Cloudflare (siteverify) and, on success, sets a 30-minute signed pass cookie.
+async function handleHuman(request, env) {
+  if (!originOk(request, env)) throw new ApiError(403, "forbidden_origin", "Requests from this origin are not allowed.");
+  const ip = clientIp(request, env);
+  if (!(await checkRate(env, "human:" + ip, 10, 60000))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
+  if (!enforcing(request, env)) return jsonResponse({ ok: true, skipped: true });
+  const b = await readBody(request);
+  const v = await verifyToken(env, b?.token, { ip, host: new URL(request.url).hostname });
+  if (!v.ok) {
+    if (v.reason === "unavailable") throw new ApiError(503, "human_check_unavailable", "The human check is temporarily unavailable. Please try again in a moment.", { "Retry-After": "10" });
+    return jsonResponse({ detail: "We could not verify you are human. Please try again.", code: "human_check_failed", reason: v.reason, error_codes: v.codes }, 403);
+  }
+  const h = secureHeaders(new Headers({ "content-type": "application/json", "cache-control": "no-store" }));
+  h.append("Set-Cookie", passCookie(request, await makePass(env)));
+  return new Response(JSON.stringify({ ok: true }), { status: 200, headers: h });
+}
+
+async function handleStats(request, env) {
+  await requireAdmin(request, env);
+  const q = (sql) => env.DB.prepare(sql).all().then((r) => r.results);
+  const [tot, byIntent, byStatus, last24, fb] = await Promise.all([
+    q("SELECT COUNT(*) AS requests, COUNT(DISTINCT session) AS sessions FROM usage_log"),
+    q("SELECT intent, COUNT(*) AS n FROM usage_log GROUP BY intent"),
+    q("SELECT status, COUNT(*) AS n FROM usage_log GROUP BY status"),
+    q("SELECT COUNT(*) AS requests, COUNT(DISTINCT session) AS sessions FROM usage_log WHERE ts >= datetime('now','-1 day')"),
+    q("SELECT rating, COUNT(*) AS n FROM feedback GROUP BY rating").catch(() => []),
+  ]);
+  return jsonResponse({ total: tot[0], last24h: last24[0], by_intent: byIntent, by_status: byStatus, feedback: fb, ai_breaker: breaker.state() });
+}
+
+async function notFoundPage(env, url) {
+  const res = await env.ASSETS.fetch(new Request(new URL("/404.html", url)));
+  return new Response(res.body, { status: 404, headers: secureHeaders(new Headers({ "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" })) });
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const rid = newId();
+    const url = new URL(request.url);
+    const path = url.pathname;
+    try {
+      if (path === "/api/chat") {
+        if (request.method !== "POST") throw new ApiError(405, "method_not_allowed", "Use POST.", { Allow: "POST" });
+        return await handleChat(request, env, ctx, rid);
+      }
+      if (path === "/api/share") {
+        if (request.method !== "POST") throw new ApiError(405, "method_not_allowed", "Use POST.", { Allow: "POST" });
+        return await handleShareCreate(request, env);
+      }
+      if (path.startsWith("/api/share/")) {
+        if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET.", { Allow: "GET" });
+        return await handleShareGet(path.slice("/api/share/".length), env);
+      }
+      if (path === "/api/feedback") {
+        if (request.method !== "POST") throw new ApiError(405, "method_not_allowed", "Use POST.", { Allow: "POST" });
+        return await handleFeedback(request, env);
+      }
+      if (path === "/api/whereami") {
+        if (request.method !== "POST") throw new ApiError(405, "method_not_allowed", "Use POST.", { Allow: "POST" });
+        return await handleWhere(request, env);
+      }
+      if (path.startsWith("/api/auth/") || path === "/api/me" || path.startsWith("/api/me/") || path === "/api/chats" || path.startsWith("/api/chats/"))
+        return await handleAuthRoute(request, env, path, readBody);
+      if (path === "/api/trips" || path.startsWith("/api/trips/")) return await handleTripRoute(request, env, path, readBody);
+      if (path.startsWith("/api/trip-share/")) {
+        if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET.", { Allow: "GET" });
+        return await handleTripShareGet(path.slice("/api/trip-share/".length), env);
+      }
+      if (path === "/api/human") {
+        if (request.method !== "POST") throw new ApiError(405, "method_not_allowed", "Use POST.", { Allow: "POST" });
+        return await handleHuman(request, env);
+      }
+      if (path === "/api/health") return jsonResponse({ ok: true });
+      if (path === "/api/stats") return await handleStats(request, env);
+      if (path.startsWith("/api/")) throw new ApiError(404, "not_found", "Not found");
+      if (path.startsWith("/s/")) { // shared conversation page; the id is validated when the page fetches /api/share/<id>
+        if (!SHARE_ID.test(path.slice(3))) return await notFoundPage(env, url);
+        const res = await env.ASSETS.fetch(new Request(new URL("/share.html", url)));
+        return new Response(res.body, { status: res.status, headers: secureHeaders(new Headers({ "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "no-store" })) });
+      }
+      if (path.startsWith("/t/")) { // shared trip page; the id is validated when the page fetches /api/trip-share/<id>
+        if (!/^[A-Za-z0-9]{10}$/.test(path.slice(3))) return await notFoundPage(env, url);
+        const res = await env.ASSETS.fetch(new Request(new URL("/trip.html", url)));
+        return new Response(res.body, { status: res.status, headers: secureHeaders(new Headers({ "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "no-store" })) });
+      }
+      const res = await env.ASSETS.fetch(request);
+      return new Response(res.body, { status: res.status, headers: secureHeaders(new Headers(res.headers)) });
+    } catch (e) {
+      return errorResponse(e, rid);
+    }
+  },
+};

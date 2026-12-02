@@ -1,0 +1,4691 @@
+{
+ "attractions": [
+  {
+   "id": "att-swk-001",
+   "name": {
+    "en": "Kuching Waterfront",
+    "ms": "Tebingan Kuching",
+    "zh": "古晋滨水长廊"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "heritage",
+    "modern_city"
+   ],
+   "description": {
+    "en": "A 900-metre riverside promenade along the Sarawak River with gardens, food stalls and views of the Astana and Fort Margherita. Popular for evening strolls and river cruises.",
+    "ms": "Pesisir sungai sepanjang 900 meter di tepi Sungai Sarawak dengan taman, gerai makanan dan pemandangan Astana serta Kota Margherita. Sesuai untuk berjalan kaki petang dan pelayaran sungai.",
+    "zh": "沿砂拉越河而建的900米滨水步道，设有花园和小吃摊，可远眺总督府与玛格丽特堡，适合傍晚散步和乘游船。"
+   },
+   "history_note": "The waterfront was redeveloped in the 1990s along what was the old trading quay of Kuching. It faces the Astana, built by Charles Brooke in 1870, across the river.",
+   "lat": 1.5588,
+   "lng": 110.3447,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Late afternoon to evening",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "romantic",
+    "sunset",
+    "instagrammable",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "laksa-sarawak",
+    "kolo-mee",
+    "sarawak-layered-cake"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kuching_Waterfront",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-002",
+   "name": {
+    "en": "Old Courthouse Complex",
+    "ms": "Kompleks Mahkamah Lama",
+    "zh": "古晋旧法院大楼"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "A restored 19th-century colonial courthouse complex with a clock tower, now used as an arts and cultural venue in the heart of Kuching. Free to wander, with exhibitions and craft shops.",
+    "ms": "Kompleks mahkamah kolonial abad ke-19 yang dipulihkan dengan menara jam, kini menjadi pusat seni dan budaya di tengah bandar Kuching.",
+    "zh": "修复后的19世纪殖民时期法院建筑群，设有钟楼，现为古晋市中心的艺术文化场所，设有展览和手工艺店。"
+   },
+   "history_note": "Completed in 1874 during Rajah Charles Brooke's rule, it housed the courts and government offices for over a century. The adjacent Brooke Memorial clock tower and Ban Hock Road area form Kuching's historic core.",
+   "lat": 1.5594,
+   "lng": 110.3445,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-6pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [
+    "kolo-mee",
+    "laksa-sarawak"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Old_Court_House,_Kuching",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-003",
+   "name": {
+    "en": "Sarawak Museum (Old Building)",
+    "ms": "Muzium Sarawak (Bangunan Lama)",
+    "zh": "砂拉越博物馆（旧馆）"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "One of Borneo's oldest museums, with natural history, ethnology and archaeology collections housed in a Normandy-style building. Check the current opening status as parts have undergone renovation.",
+    "ms": "Salah sebuah muzium tertua di Borneo dengan koleksi sejarah semula jadi, etnologi dan arkeologi dalam bangunan gaya Normandy. Semak status operasi semasa kerana sebahagian ruang dalam pengubahsuaian.",
+    "zh": "婆罗洲最古老的博物馆之一，位于诺曼风格建筑内，藏有自然史、民族学和考古文物。部分区域翻新，参观前请确认开放情况。"
+   },
+   "history_note": "Founded in 1888 by Rajah Charles Brooke, with the building designed to resemble a Normandy town hall. The naturalist Alfred Russel Wallace's Sarawak work influenced early collections; Sarawak's newer Borneo Cultures Museum has since taken over as the main museum.",
+   "lat": 1.5578,
+   "lng": 110.3452,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Check current opening hours (approximate: Daily 9am-4:45pm)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [
+    "sarawak-layered-cake"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sarawak_State_Museum",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-004",
+   "name": {
+    "en": "Fort Margherita",
+    "ms": "Kota Margherita",
+    "zh": "玛格丽特堡"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "A white colonial fort on the north bank of the Sarawak River, now housing the Brooke Gallery with exhibits on the White Rajahs. Reached by a short walk or boat from the waterfront.",
+    "ms": "Kubu kolonial putih di tebing utara Sungai Sarawak yang kini menempatkan Galeri Brooke mengenai Rajah Putih.",
+    "zh": "位于砂拉越河北岸的白色殖民堡垒，现为布鲁克画廊，展示白人拉者的历史，可由滨水区步行或乘船前往。"
+   },
+   "history_note": "Built in 1879 by Charles Brooke and named after his wife Margaret to guard Kuching against pirates. It later served police and military uses before becoming a museum.",
+   "lat": 1.5619,
+   "lng": 110.3465,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [
+    "kolo-mee"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Fort_Margherita",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-005",
+   "name": {
+    "en": "The Astana",
+    "ms": "Astana",
+    "zh": "砂拉越总督府"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "The official residence of the Governor of Sarawak, sitting across the river from the waterfront. Viewed from the riverfront; the grounds are generally closed except for special open days.",
+    "ms": "Kediaman rasmi Yang di-Pertua Negeri Sarawak di seberang sungai dari tebingan. Biasanya dilihat dari luar kecuali pada hari terbuka tertentu.",
+    "zh": "砂拉越州元首官邸，隔河与滨水区相对，通常只能从外围观看，特定开放日才可入内。"
+   },
+   "history_note": "Built in 1870 by Charles Brooke as a wedding gift for his wife Margaret. It combines Malay and European architecture and remains in official use today.",
+   "lat": 1.5612,
+   "lng": 110.3451,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Exterior view only (approximate)",
+   "best_time": "Afternoon",
+   "duration_min": 20,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Restricted access; grounds usually closed to the public.",
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/The_Astana",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-006",
+   "name": {
+    "en": "Semenggoh Nature Reserve",
+    "ms": "Pusat Hidupan Liar Semenggoh",
+    "zh": "西蒙谷自然保护区"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "wildlife",
+    "nature"
+   ],
+   "description": {
+    "en": "A rehabilitation centre where semi-wild orangutans can be seen at feeding times in the rainforest. About 45 minutes from Kuching by road.",
+    "ms": "Pusat pemulihan orang utan separa liar yang boleh dilihat semasa waktu makan di hutan hujan. Kira-kira 45 minit dari Kuching.",
+    "zh": "半野生红毛猩猩复育中心，可在喂食时间于雨林中观赏，距古晋约45分钟车程。"
+   },
+   "history_note": "Established in 1975 to rehabilitate orangutans rescued from captivity and logging areas. The reserve is part of the Semenggoh Wildlife Centre and the orangutans roam free.",
+   "lat": 1.4069,
+   "lng": 110.3242,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-10am and 2pm-4pm (feeding times, approximate)",
+   "best_time": "Morning feeding session",
+   "duration_min": 150,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Keep distance from orangutans; no food in hand; follow ranger guidance.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "educational",
+    "kids",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "ikan-patin-tempoyak"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Semenggoh_Wildlife_Centre",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-007",
+   "name": {
+    "en": "Bako National Park",
+    "ms": "Taman Negara Bako",
+    "zh": "哥打巴古国家公园"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "nature",
+    "wildlife",
+    "adventure"
+   ],
+   "description": {
+    "en": "Sarawak's oldest national park, known for proboscis monkeys, sandstone cliffs, beaches and jungle trails. Reached by boat from Kampung Bako.",
+    "ms": "Taman negara tertua Sarawak yang terkenal dengan monyet belanda, tebing batu pasir, pantai dan denai hutan. Perjalanan dengan bot dari Kampung Bako.",
+    "zh": "砂拉越最古老的国家公园，以长鼻猴、砂岩峭壁、海滩和丛林步道闻名，需从巴哥村乘船前往。"
+   },
+   "history_note": "Gazetted in 1957 as Sarawak's first national park, covering varied habitats including mangrove and heath forest. It is one of the best places to see wild proboscis monkeys.",
+   "lat": 1.7167,
+   "lng": 110.45,
+   "entry_fee_myr": {
+    "min": 20,
+    "max": 20
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Early morning",
+   "duration_min": 300,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Trail shoes recommended; macaques snatch food; weather can affect boat crossings.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "sporty"
+   ],
+   "nearby_dishes": [
+    "kolo-mee"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Bako_National_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-008",
+   "name": {
+    "en": "Gunung Mulu National Park",
+    "ms": "Taman Negara Gunung Mulu",
+    "zh": "姆鲁山国家公园"
+   },
+   "region": "SWK",
+   "city": "Miri",
+   "categories": [
+    "nature",
+    "adventure",
+    "wildlife"
+   ],
+   "description": {
+    "en": "UNESCO World Heritage park with huge limestone caves including Deer Cave and Clearwater Cave, plus the Pinnacles. Reached by flight from Miri or Kuching.",
+    "ms": "Taman Warisan Dunia UNESCO dengan gua batu kapur besar termasuk Gua Rusa dan Gua Air Jernih serta Pinnacles. Boleh dicapai dengan penerbangan dari Miri atau Kuching.",
+    "zh": "联合国教科文组织世界遗产，拥有鹿洞、清水洞等大型石灰岩洞穴及石林，可从美里或古晋搭机前往。"
+   },
+   "history_note": "Inscribed as a UNESCO site in 2000 for its karst and biodiversity. It holds Sarawak Chamber, among the largest known cave chambers in the world.",
+   "lat": 4.05,
+   "lng": 114.8333,
+   "entry_fee_myr": {
+    "min": 30,
+    "max": 100
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily 8am-5pm (approximate; guided tours required for show caves)",
+   "best_time": "Dry season",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Guided access to most caves; bring rain gear; Pinnacles climb is strenuous.",
+   "nearest_transit": {
+    "name": "Mulu Airport",
+    "type": "Airport",
+    "distance_m": 3000
+   },
+   "tags": [
+    "adventurous",
+    "photography",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Gunung_Mulu_National_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-009",
+   "name": {
+    "en": "Niah National Park (Niah Caves)",
+    "ms": "Taman Negara Niah (Gua Niah)",
+    "zh": "尼亚国家公园（尼亚洞）"
+   },
+   "region": "SWK",
+   "city": "Miri",
+   "categories": [
+    "nature",
+    "heritage"
+   ],
+   "description": {
+    "en": "Limestone caves with prehistoric archaeological sites and swiftlet bird-nest harvesting. Visitors walk a plankwalk through rainforest to the Great Cave.",
+    "ms": "Gua batu kapur dengan tapak arkeologi prasejarah dan penuaian sarang burung walet. Pengunjung berjalan di atas titi papan menerusi hutan hujan ke Gua Besar.",
+    "zh": "石灰岩洞穴，设有史前考古遗址和燕窝采集，游客沿木栈道穿越雨林前往大洞。"
+   },
+   "history_note": "Human remains dated to about 40,000 years ago, including the 'Deep Skull', were found here. Swiftlet nests have been collected by local communities for generations.",
+   "lat": 3.8167,
+   "lng": 113.7667,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Bring flashlight; caves may be slippery; avoid entering rain.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "educational",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Niah_Caves",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-010",
+   "name": {
+    "en": "Petroleum Museum and Grand Old Lady, Miri",
+    "ms": "Muzium Petroleum dan Grand Old Lady, Miri",
+    "zh": "美里石油博物馆及老女士油井"
+   },
+   "region": "SWK",
+   "city": "Miri",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A museum on Canada Hill telling the story of Malaysia's oil industry, next to the first oil well. Offers views over Miri.",
+    "ms": "Muzium di Bukit Kanada yang menceritakan industri minyak Malaysia, bersebelahan telaga minyak pertama. Pemandangan bandar Miri.",
+    "zh": "位于加拿大山的博物馆，讲述马来西亚石油业历史，旁边是第一口油井，可眺望美里市景。"
+   },
+   "history_note": "The 'Grand Old Lady' Miri Well No. 1 was drilled in 1910 by Shell and produced oil until 1972. It marks the start of Malaysia's petroleum industry.",
+   "lat": 4.3994,
+   "lng": 113.9961,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Tue-Sun 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Miri Airport",
+    "type": "Airport",
+    "distance_m": 9000
+   },
+   "tags": [
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "laksa-sarawak"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Miri,_Malaysia",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-011",
+   "name": {
+    "en": "Tua Pek Kong Temple, Sibu",
+    "ms": "Tokong Tua Pek Kong Sibu",
+    "zh": "诗巫大伯公庙"
+   },
+   "region": "SWK",
+   "city": "Sibu",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A Chinese temple near the Rajang River waterfront in Sibu, with the Sibu Heritage Centre nearby. Easy to include in a walking tour of the old town.",
+    "ms": "Tokong Cina berhampiran tebing Sungai Rajang di Sibu, berdekatan Pusat Warisan Sibu.",
+    "zh": "位于诗巫拉让江畔的华人庙宇，附近有诗巫文化遗产中心，适合老城步行游览。"
+   },
+   "history_note": "Sibu's Foochow community settled in the early 20th century and built temples along the riverfront. The temple is a centre of local Chinese religious life.",
+   "lat": 2.2917,
+   "lng": 111.831,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 6am-6pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; remove shoes where indicated.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "quiet",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "kampua-mee"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-012",
+   "name": {
+    "en": "Bario Highlands",
+    "ms": "Tanah Tinggi Bario",
+    "zh": "巴里奥高地"
+   },
+   "region": "SWK",
+   "city": "Bario",
+   "categories": [
+    "nature",
+    "religious_cultural",
+    "adventure"
+   ],
+   "description": {
+    "en": "A remote highland plateau home to the Kelabit people, famous for Bario rice and cool weather. Reached by small plane from Miri.",
+    "ms": "Dataran tinggi terpencil kediaman masyarakat Kelabit, terkenal dengan beras Bario dan cuaca sejuk. Boleh dicapai dengan pesawat kecil dari Miri.",
+    "zh": "偏远高原，是克拉比特族的家乡，以巴里奥米和凉爽气候闻名，可从美里搭小飞机抵达。"
+   },
+   "history_note": "The Kelabit Highlands were isolated until recent decades and have longhouse communities. Bario rice carries a geographical indication.",
+   "lat": 3.7333,
+   "lng": 115.4833,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Open access",
+   "best_time": "Dry season",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Respect longhouse customs; ask before photographing people.",
+   "nearest_transit": {
+    "name": "Bario Airport",
+    "type": "Airport",
+    "distance_m": 1500
+   },
+   "tags": [
+    "hidden_gem",
+    "adventurous",
+    "quiet",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "nasi-lemak"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Bario,_Sarawak",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-013",
+   "name": {
+    "en": "Sarawak Cultural Village",
+    "ms": "Kampung Budaya Sarawak",
+    "zh": "砂拉越文化村"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A living museum at the foot of Mount Santubong with replica houses of Sarawak's ethnic groups, daily cultural shows and craft demonstrations. It is the venue of the annual Rainforest World Music Festival.",
+    "ms": "Muzium hidup di kaki Gunung Santubong dengan replika rumah etnik Sarawak, persembahan budaya harian dan demonstrasi kraf. Lokasi Rainforest World Music Festival tahunan.",
+    "zh": "位于圣都邦山脚的活态博物馆，设有各族群传统房屋复制品、每日文化表演和手工艺示范，也是年度热带雨林世界音乐节举办地。"
+   },
+   "history_note": "Opened in 1990 to showcase the traditional houses of the Iban, Bidayuh, Orang Ulu, Melanau, Malay and Chinese. The Rainforest World Music Festival has been held here since 1998.",
+   "lat": 1.705,
+   "lng": 110.317,
+   "entry_fee_myr": {
+    "min": 60,
+    "max": 95
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "photography",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "laksa-sarawak",
+    "umai"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sarawak_Cultural_Village",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-014",
+   "name": {
+    "en": "Annah Rais Longhouse",
+    "ms": "Rumah Panjang Annah Rais",
+    "zh": "安纳赖长屋"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A Bidayuh longhouse village about an hour from Kuching, open to visitors for homestay and cultural experiences. Known for bamboo cooking and rice wine tasting.",
+    "ms": "Kampung rumah panjang Bidayuh kira-kira sejam dari Kuching, terbuka untuk homestay dan pengalaman budaya. Terkenal dengan masakan buluh dan tuak.",
+    "zh": "距古晋约一小时的比达友族长屋村，可体验民宿与文化活动，以竹筒料理和米酒著称。"
+   },
+   "history_note": "Home to the Bidayuh community with a history of headhunting; a headhouse (baruk) still stands. Villagers host visitors through community homestays.",
+   "lat": 1.2,
+   "lng": 110.2167,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 15
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Ask permission before entering homes; dress modestly.",
+   "nearest_transit": null,
+   "tags": [
+    "hidden_gem",
+    "local_life",
+    "educational"
+   ],
+   "nearby_dishes": [
+    "ayam-pongteh"
+   ],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-015",
+   "name": {
+    "en": "Cat Museum Kuching",
+    "ms": "Muzium Kucing Kuching",
+    "zh": "古晋猫博物馆"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "museum_art"
+   ],
+   "description": {
+    "en": "A quirky museum dedicated to cats, with thousands of cat-related items. Stands on Bukit Siol overlooking Kuching North.",
+    "ms": "Muzium unik yang didedikasikan untuk kucing dengan ribuan barangan berkaitan kucing, di Bukit Siol.",
+    "zh": "以猫为主题的趣味博物馆，收藏数千件与猫有关的展品，位于古晋北区的小山上。"
+   },
+   "history_note": "Kuching's name is often linked to the Malay word 'kucing' for cat, though its origin is debated. The museum opened in 1993 under the North City Hall.",
+   "lat": 1.575,
+   "lng": 110.335,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "educational",
+    "instagrammable"
+   ],
+   "nearby_dishes": [
+    "laksa-sarawak"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Cat_Museum_Kuching",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-016",
+   "name": {
+    "en": "Sarawak State Legislative Assembly Building",
+    "ms": "Bangunan Dewan Undangan Negeri Sarawak",
+    "zh": "砂拉越州议会大厦"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "modern_city",
+    "heritage"
+   ],
+   "description": {
+    "en": "A striking riverside building with an umbrella-shaped roof inspired by Sarawak's traditional houses, easily seen from the waterfront. Interiors are not usually open to tourists.",
+    "ms": "Bangunan tepi sungai dengan bumbung berbentuk payung diilhamkan rumah tradisional Sarawak.",
+    "zh": "河畔标志性建筑，伞形屋顶灵感源自砂拉越传统屋舍，通常只在外观参观。"
+   },
+   "history_note": "Opened in 2009 as the new home of the state assembly, it is topped with a tiered golden roof. The design merges modern architecture with Sarawak motifs.",
+   "lat": 1.564,
+   "lng": 110.348,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Exterior view only",
+   "best_time": "Afternoon",
+   "duration_min": 20,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "instagrammable"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-017",
+   "name": {
+    "en": "Kubah National Park",
+    "ms": "Taman Negara Kubah",
+    "zh": "古巴国家公园"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "nature",
+    "adventure",
+    "wildlife"
+   ],
+   "description": {
+    "en": "A forest park with palm collections, waterfalls and frog-spotting night walks. Around 20 km west of Kuching.",
+    "ms": "Taman hutan dengan koleksi palma, air terjun dan lawatan malam melihat katak. Kira-kira 20 km barat Kuching.",
+    "zh": "距古晋以西约20公里的森林公园，有棕榈园、瀑布和夜间观蛙活动。"
+   },
+   "history_note": "Gazetted in 1989, the park is known for its rich frog and palm diversity on the Matang sandstone plateau. It has a small botanical collection near the headquarters.",
+   "lat": 1.6,
+   "lng": 110.1667,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Trail shoes recommended.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kubah_National_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-018",
+   "name": {
+    "en": "Fairy Cave and Wind Cave Nature Reserve",
+    "ms": "Gua Fairy dan Gua Angin",
+    "zh": "仙女洞与风洞自然保护区"
+   },
+   "region": "SWK",
+   "city": "Bau",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "Limestone caves near Bau with a large chamber and rock formations that the locals call Fairy Cave. Wind Cave has plankwalks and bats.",
+    "ms": "Gua batu kapur berhampiran Bau dengan dewan besar dan formasi batu. Gua Angin mempunyai titi papan dan kelawar.",
+    "zh": "靠近石隆门的石灰岩洞穴，仙女洞有大型洞室和钟乳石，风洞有木栈道和蝙蝠。"
+   },
+   "history_note": "Fairy Cave is associated with local folklore of a fairy-like image formed by a rock shape. Bau is a former gold-mining district.",
+   "lat": 1.4,
+   "lng": 110.15,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 120,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Slippery steps; bring flashlight.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-019",
+   "name": {
+    "en": "Damai Beach",
+    "ms": "Pantai Damai",
+    "zh": "达迈海滩"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "beach",
+    "nature"
+   ],
+   "description": {
+    "en": "A sandy beach resort area near Mount Santubong with hotels, golf and a golden sunset view. Good for a relaxed beach day.",
+    "ms": "Kawasan pantai peranginan berhampiran Gunung Santubong dengan hotel, golf dan matahari terbenam.",
+    "zh": "靠近圣都邦山的沙滩度假区，设有酒店和高尔夫球场，可欣赏金色日落。"
+   },
+   "history_note": "The Damai area is a beach resort region of the Santubong peninsula. The Santubong peninsula features folklore about princesses turned to mountains.",
+   "lat": 1.7333,
+   "lng": 110.3167,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Sunset",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sunset",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-020",
+   "name": {
+    "en": "Satok Weekend Market",
+    "ms": "Pasar Minggu Satok",
+    "zh": "沙多周末市集"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "market"
+   ],
+   "description": {
+    "en": "A lively Saturday-Sunday market with local produce, jungle ferns, sago, handicrafts and street food. Best visited early.",
+    "ms": "Pasar mingguan meriah dengan hasil tempatan, pucuk paku, sagu, kraf dan makanan jalanan.",
+    "zh": "热闹的周末市集，售卖当地农产品、野菜、西米、手工艺和街头小吃，宜早到。"
+   },
+   "history_note": "The market began as a traditional gathering for rural farmers and traders to sell goods to city residents. It remains an important place to find Sarawak jungle produce such as midin.",
+   "lat": 1.5472,
+   "lng": 110.333,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Sat 12pm-late and Sun early morning (approximate)",
+   "best_time": "Saturday evening to Sunday morning",
+   "duration_min": 75,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "lively",
+    "local_life",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "midin-belacan",
+    "umai"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-021",
+   "name": {
+    "en": "Gunung Gading National Park",
+    "ms": "Taman Negara Gunung Gading",
+    "zh": "加丁山国家公园"
+   },
+   "region": "SWK",
+   "city": "Lundu",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "Home to Rafflesia flowers that bloom irregularly, with forest trails and waterfalls near Lundu. About 2 hours from Kuching.",
+    "ms": "Taman yang menempatkan bunga Rafflesia dengan denai hutan dan air terjun berhampiran Lundu.",
+    "zh": "拥有不定期开花的大王花，设有森林步道与瀑布，距古晋约2小时车程。"
+   },
+   "history_note": "Established in 1983, it protects rainforest where Rafflesia tuan-mudae blooms. Blooming is unpredictable and short-lived.",
+   "lat": 1.6833,
+   "lng": 109.85,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Check bloom status before travelling.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Gunung_Gading_National_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-022",
+   "name": {
+    "en": "Lambir Hills National Park",
+    "ms": "Taman Negara Lambir Hills",
+    "zh": "兰比尔山国家公园"
+   },
+   "region": "SWK",
+   "city": "Miri",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A forest park known for waterfalls and rich tree diversity, about 30 minutes from Miri. Trails range from easy to moderate.",
+    "ms": "Taman hutan terkenal dengan air terjun dan kepelbagaian pokok, kira-kira 30 minit dari Miri.",
+    "zh": "以瀑布和丰富树种闻名的森林公园，距美里约30分钟。"
+   },
+   "history_note": "Gazetted in 1975 and known among botanists for extraordinary tree diversity. Several waterfalls are reachable by walking trails.",
+   "lat": 4.2,
+   "lng": 114.0333,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Swimming at falls depends on conditions.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "relaxing"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Lambir_Hills_National_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-023",
+   "name": {
+    "en": "Similajau National Park",
+    "ms": "Taman Negara Similajau",
+    "zh": "西米拉乔国家公园"
+   },
+   "region": "SWK",
+   "city": "Bintulu",
+   "categories": [
+    "nature",
+    "wildlife",
+    "beach"
+   ],
+   "description": {
+    "en": "A coastal park north of Bintulu with long beaches, rainforest trails and sightings of Irrawaddy dolphins and crocodiles. Reached by boat across the river from the park gate.",
+    "ms": "Taman pantai utara Bintulu dengan pantai panjang, denai hutan dan peluang melihat ikan lumba-lumba Irrawaddy.",
+    "zh": "位于民都鲁以北的海岸公园，设有长沙滩、雨林步道，可能见到伊洛瓦底海豚。"
+   },
+   "history_note": "Gazetted as a national park in 2000. Its coastal rainforest runs along a sandy shore popular with turtles and sea birds.",
+   "lat": 3.5333,
+   "lng": 113.2,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Be cautious of crocodiles near estuaries.",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "adventurous",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-024",
+   "name": {
+    "en": "Tua Pek Kong Temple, Kuching",
+    "ms": "Tokong Tua Pek Kong Kuching",
+    "zh": "古晋大伯公庙"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A Chinese temple on Kuching's waterfront believed to be among the oldest in the city. Joss sticks and bright interiors make it popular for photography.",
+    "ms": "Tokong Cina di tebingan Kuching yang dipercayai antara tertua di bandar.",
+    "zh": "位于古晋滨水区的华人庙宇，被认为是古晋最古老的庙宇之一，香火鼎盛，适合拍照。"
+   },
+   "history_note": "Founded in the 19th century by early Chinese settlers, who built it to honour Tua Pek Kong. It anchors the old Chinatown near Main Bazaar.",
+   "lat": 1.5588,
+   "lng": 110.3433,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 6am-6pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; do not point feet at altars.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "kolo-mee"
+   ],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-025",
+   "name": {
+    "en": "Chinese History Museum Kuching",
+    "ms": "Muzium Sejarah Cina",
+    "zh": "古晋华族历史博物馆"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A small museum on the Kuching Waterfront detailing the story of Chinese communities in Sarawak, in a former Chinese-style building.",
+    "ms": "Muzium kecil di Tebingan Kuching yang menceritakan sejarah masyarakat Cina di Sarawak.",
+    "zh": "位于古晋滨水区的小型博物馆，介绍砂拉越华人社区历史。"
+   },
+   "history_note": "Housed in a historic building of the Chinese Chamber of Commerce. The museum covers migration waves from China to Sarawak.",
+   "lat": 1.5586,
+   "lng": 110.3444,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-4:30pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 40,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-026",
+   "name": {
+    "en": "Kuching Wetlands National Park",
+    "ms": "Taman Negara Kuching Wetlands",
+    "zh": "古晋湿地国家公园"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "A mangrove and mudflat reserve near Santubong, popular for river cruises to spot crocodiles, fireflies and proboscis monkeys.",
+    "ms": "Kawasan bakau dan lumpur berhampiran Santubong, sesuai untuk pelayaran melihat buaya dan kelip-kelip.",
+    "zh": "靠近圣都邦的红树林和泥滩保护区，可乘船观赏鳄鱼、萤火虫和长鼻猴。"
+   },
+   "history_note": "Declared a Ramsar site and national park around the Salak river system. The area supports mangrove-dwelling wildlife.",
+   "lat": 1.6667,
+   "lng": 110.3667,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Late afternoon",
+   "duration_min": 150,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Mosquito repellent recommended.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-027",
+   "name": {
+    "en": "Batang Ai National Park",
+    "ms": "Taman Negara Batang Ai",
+    "zh": "巴当艾国家公园"
+   },
+   "region": "SWK",
+   "city": "Lubok Antu",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "A remote park surrounding a hydroelectric reservoir with wild orangutans, longhouses and rainforest. Access via Lubok Antu with boat transfers.",
+    "ms": "Taman terpencil mengelilingi takungan hidroelektrik dengan orang utan liar, rumah panjang dan hutan hujan.",
+    "zh": "环绕水电水库的偏远国家公园，拥有野生红毛猩猩、长屋与雨林。"
+   },
+   "history_note": "The reservoir was created in the 1980s. Iban longhouses along the river offer homestays.",
+   "lat": 1.1833,
+   "lng": 112.05,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Dry season",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "hidden_gem",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-028",
+   "name": {
+    "en": "Borneo Cultures Museum",
+    "ms": "Muzium Budaya Borneo",
+    "zh": "婆罗洲文化博物馆"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A modern museum across from the Old Courthouse with galleries on Sarawak's cultures, natural history and history. One of Southeast Asia's largest museum buildings.",
+    "ms": "Muzium moden berhampiran Mahkamah Lama dengan galeri budaya, sejarah dan alam semula jadi Sarawak.",
+    "zh": "位于旧法院对面的现代博物馆，设有砂拉越文化、自然史和历史展厅。"
+   },
+   "history_note": "Opened in 2022 as the new main state museum, it displays collections previously held in the Old Sarawak Museum. Its design is inspired by traditional longhouses.",
+   "lat": 1.5603,
+   "lng": 110.3466,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-6pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 120,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Borneo_Cultures_Museum",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-029",
+   "name": {
+    "en": "India Street Pedestrian Mall",
+    "ms": "Jalan India",
+    "zh": "印度街步行街"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "shopping",
+    "heritage",
+    "market"
+   ],
+   "description": {
+    "en": "A covered pedestrian street of old shophouses selling textiles, souvenirs and local snacks, close to the waterfront.",
+    "ms": "Jalan pejalan kaki berbumbung dengan rumah kedai lama menjual tekstil, cenderamata dan snek tempatan.",
+    "zh": "有顶的步行街，老店铺售卖布料、纪念品和小吃，靠近滨水区。"
+   },
+   "history_note": "Part of Kuching's old bazaar built in the 19th century by Indian and Chinese traders. The pedestrian mall was redeveloped in the 2000s.",
+   "lat": 1.5583,
+   "lng": 110.3436,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-9pm (approximate)",
+   "best_time": "Evening",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "lively",
+    "local_life",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "sarawak-layered-cake",
+    "kolo-mee"
+   ],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-swk-030",
+   "name": {
+    "en": "Mount Santubong",
+    "ms": "Gunung Santubong",
+    "zh": "圣都邦山"
+   },
+   "region": "SWK",
+   "city": "Kuching",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A rainforest mountain on the Santubong peninsula with a strenuous summit trail, plus fishing village and beaches nearby.",
+    "ms": "Gunung hutan hujan di semenanjung Santubong dengan denai mendaki mencabar serta kampung nelayan dan pantai berdekatan.",
+    "zh": "圣都邦半岛上的雨林山峰，登顶步道艰辛，附近有渔村和海滩。"
+   },
+   "history_note": "Local folklore tells of a princess named Santubong turned into a mountain after a dispute with her sister Sejinjang. The peak stands at about 810 metres.",
+   "lat": 1.7167,
+   "lng": 110.3333,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Open access",
+   "best_time": "Early morning",
+   "duration_min": 300,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": false,
+   "accessible": false,
+   "etiquette": "Only for fit hikers; start early.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "sporty"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Mount_Santubong",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-001",
+   "name": {
+    "en": "Kellie's Castle",
+    "ms": "Istana Kellie",
+    "zh": "凯利古堡"
+   },
+   "region": "PRK",
+   "city": "Batu Gajah",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "An unfinished Moorish and Indian style mansion on a hillside near Batu Gajah, popular for exploring its empty halls and tunnels. About 25 minutes from Ipoh.",
+    "ms": "Mahligai gaya Moor dan India yang tidak siap di bukit berhampiran Batu Gajah, popular untuk meneroka dewan kosong dan terowong.",
+    "zh": "位于华都牙也附近山坡上的未完工摩尔印度风格大宅，可探索空旷厅堂和地道，距怡保约25分钟。"
+   },
+   "history_note": "Built by Scottish planter William Kellie Smith from the 1900s, who died in 1926 before completion. Legend says the castle is haunted and has secret tunnels.",
+   "lat": 4.4286,
+   "lng": 101.0828,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-6pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 75,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "educational",
+    "instagrammable"
+   ],
+   "nearby_dishes": [
+    "ipoh-hor-fun"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kellie%27s_Castle",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-002",
+   "name": {
+    "en": "Ipoh Railway Station",
+    "ms": "Stesen Keretapi Ipoh",
+    "zh": "怡保火车站"
+   },
+   "region": "PRK",
+   "city": "Ipoh",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "A colonial-era station with Moorish-style white dome and arches, in the Ipoh old town. Sometimes called the Taj Mahal of Ipoh.",
+    "ms": "Stesen era kolonial dengan kubah putih gaya Moor di bandar lama Ipoh.",
+    "zh": "殖民时期车站，白色摩尔式穹顶与拱门，被称为怡保泰姬陵。"
+   },
+   "history_note": "Completed in 1917 and designed by Arthur Benison Hubback. Later additions such as the Majestic Station Hotel make the complex a heritage landmark.",
+   "lat": 4.5977,
+   "lng": 101.0904,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours (station)",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 0
+   },
+   "tags": [
+    "photography",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "ipoh-hor-fun"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Ipoh_railway_station",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-003",
+   "name": {
+    "en": "Concubine Lane",
+    "ms": "Lorong Panglima",
+    "zh": "二奶巷（Panglima巷）"
+   },
+   "region": "PRK",
+   "city": "Ipoh",
+   "categories": [
+    "heritage",
+    "shopping",
+    "market"
+   ],
+   "description": {
+    "en": "A restored alley in Ipoh old town with cafes, murals and souvenir stalls. Good for photos and snacks.",
+    "ms": "Lorong yang dipulihkan di bandar lama Ipoh dengan kafe, mural dan cenderamata.",
+    "zh": "怡保旧城区修复后的巷子，设有咖啡馆、壁画和纪念品摊。"
+   },
+   "history_note": "Previously Lorong Panglima, a lane where wealthy tin miners kept concubines in the 19th century. It was revitalised for tourism in the 2010s.",
+   "lat": 4.5953,
+   "lng": 101.0793,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-10pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 900
+   },
+   "tags": [
+    "instagrammable",
+    "local_life",
+    "lively"
+   ],
+   "nearby_dishes": [
+    "ipoh-white-coffee",
+    "nga-choi-kai"
+   ],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-004",
+   "name": {
+    "en": "Perak Tong",
+    "ms": "Gua Perak Tong",
+    "zh": "霹雳洞"
+   },
+   "region": "PRK",
+   "city": "Ipoh",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A Buddhist cave temple with a large Buddha statue, murals and a 400-step staircase to a viewing platform.",
+    "ms": "Tokong gua Buddha dengan arca besar, mural dan 400 anak tangga ke pelantar tinjau.",
+    "zh": "佛教洞庙，设有大佛像、壁画，并有400级台阶通往观景台。"
+   },
+   "history_note": "Founded in 1926 by a Chinese Buddhist monk, it is one of Ipoh's best-known cave temples.",
+   "lat": 4.6672,
+   "lng": 101.1031,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 75,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Dress modestly; remove shoes in prayer halls.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-005",
+   "name": {
+    "en": "Kek Lok Tong",
+    "ms": "Gua Kek Lok Tong",
+    "zh": "极乐洞"
+   },
+   "region": "PRK",
+   "city": "Ipoh",
+   "categories": [
+    "religious_cultural",
+    "nature"
+   ],
+   "description": {
+    "en": "A cave temple with gardens and a lake, accessible by steps through limestone caverns.",
+    "ms": "Tokong gua dengan taman dan tasik.",
+    "zh": "石灰岩洞庙，设有花园与湖泊。"
+   },
+   "history_note": "The temple was established in the 1920s and is among the oldest cave temples in Ipoh.",
+   "lat": 4.6,
+   "lng": 101.1,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Dress modestly.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-006",
+   "name": {
+    "en": "Taiping Lake Gardens",
+    "ms": "Taman Tasik Taiping",
+    "zh": "太平湖公园"
+   },
+   "region": "PRK",
+   "city": "Taiping",
+   "categories": [
+    "nature",
+    "heritage"
+   ],
+   "description": {
+    "en": "A lakeside park with old rain trees, boating and a zoo nearby. Often a place for morning walks.",
+    "ms": "Taman tepi tasik dengan pokok hujan lama dan perahu.",
+    "zh": "湖畔公园，雨树成荫，可划船，适合晨间散步。"
+   },
+   "history_note": "Laid out in 1880 by the British, it is Malaysia's oldest public garden. Rain trees line the shores.",
+   "lat": 4.8553,
+   "lng": 100.7406,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Sunrise",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Taiping KTM Station",
+    "type": "KTM",
+    "distance_m": 1700
+   },
+   "tags": [
+    "relaxing",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "cendol"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Taiping_Lake_Gardens",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-007",
+   "name": {
+    "en": "Belum-Temengor Rainforest",
+    "ms": "Hutan Belum-Temengor",
+    "zh": "贝伦-特门格森林"
+   },
+   "region": "PRK",
+   "city": "Gerik",
+   "categories": [
+    "nature",
+    "wildlife",
+    "adventure"
+   ],
+   "description": {
+    "en": "A huge rainforest in northern Perak known for hornbills, rafflesia and Tasik Banding. Access is via Gerik.",
+    "ms": "Hutan hujan luas di utara Perak dengan burung enggang dan tasik besar.",
+    "zh": "霹雳北部大片雨林，以犀鸟、大王花和湖区闻名。"
+   },
+   "history_note": "The Belum-Temengor forest complex is estimated to be 130 million years old. It is home to Malayan tigers and 10 hornbill species.",
+   "lat": 5.5,
+   "lng": 101.3,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Permits required (approximate)",
+   "best_time": "Dry season",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Permits needed for Royal Belum State Park.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "quiet",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Belum-Temengor",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-008",
+   "name": {
+    "en": "Pangkor Island (Teluk Nipah)",
+    "ms": "Pulau Pangkor (Teluk Nipah)",
+    "zh": "邦咯岛（尼帕湾）"
+   },
+   "region": "PRK",
+   "city": "Pangkor",
+   "categories": [
+    "island",
+    "beach"
+   ],
+   "description": {
+    "en": "A small island off Lumut reached by ferry, with beaches and fishing villages. Teluk Nipah and Coral Bay are popular.",
+    "ms": "Pulau kecil dekat Lumut dengan pantai dan kampung nelayan.",
+    "zh": "龙运外海小岛，乘渡轮可达，有海滩和渔村。"
+   },
+   "history_note": "Pangkor has a history of Dutch tin trading and the Pangkor Treaty of 1874. Fishing and dried fish are local industries.",
+   "lat": 4.2167,
+   "lng": 100.55,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Morning or sunset",
+   "duration_min": 360,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Lumut Jetty",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "tags": [
+    "relaxing",
+    "kids",
+    "sunset"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Pangkor_Island",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-009",
+   "name": {
+    "en": "Lost World of Tambun",
+    "ms": "Lost World of Tambun",
+    "zh": "怡保失落的世界"
+   },
+   "region": "PRK",
+   "city": "Ipoh",
+   "categories": [
+    "theme_park"
+   ],
+   "description": {
+    "en": "A theme park with a water park, hot springs and petting zoo set among limestone hills.",
+    "ms": "Taman tema dengan taman air dan mata air panas.",
+    "zh": "石灰岩山区的主题乐园，设有水上乐园和温泉。"
+   },
+   "history_note": "Opened in 2002, it is among Perak's best-known family attractions. It also includes a tin mine museum.",
+   "lat": 4.6361,
+   "lng": 101.1604,
+   "entry_fee_myr": {
+    "min": 60,
+    "max": 100
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily 10am-6pm (approximate)",
+   "best_time": "Weekday",
+   "duration_min": 300,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "adventurous"
+   ],
+   "nearby_dishes": [
+    "ice-kacang"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-prk-010",
+   "name": {
+    "en": "Ubudiah Mosque",
+    "ms": "Masjid Ubudiah",
+    "zh": "乌布迪亚清真寺"
+   },
+   "region": "PRK",
+   "city": "Kuala Kangsar",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A grand royal mosque with golden domes and Moorish architecture in Kuala Kangsar.",
+    "ms": "Masjid diraja dengan kubah emas.",
+    "zh": "金色圆顶的皇家清真寺，摩尔式建筑。"
+   },
+   "history_note": "Built from 1913 under Sultan Idris Murshidul'adzam Shah and completed in 1917. It remains an iconic royal mosque of Perak.",
+   "lat": 4.77,
+   "lng": 100.94,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm (approximate; avoid prayer times)",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; non-Muslims may enter restricted areas only.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "laksa-penang-asam"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Ubudiah_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "res-swk-001",
+   "name": "Top Spot Food Court",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "seafood",
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Seafood-focused rooftop food court; halal status varies by stall.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 70
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5pm-11pm",
+   "description": {
+    "en": "Rooftop seafood court above a Kuching car park, serving fresh seafood and Sarawak vegetables. Often busy at dinner.",
+    "ms": "Medan makan atas bumbung dengan makanan laut segar dan sayur Sarawak.",
+    "zh": "古晋屋顶海鲜美食广场，供应新鲜海鲜和砂拉越野菜，晚餐时人多。"
+   },
+   "menu": [
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin Belacan",
+     "price_myr": 12
+    },
+    {
+     "dish": "umai",
+     "local_name": "Umai",
+     "price_myr": 16
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Prawn",
+     "price_myr": 30
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled Fish",
+     "price_myr": 35
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "lively",
+    "family"
+   ],
+   "lat": 1.5551,
+   "lng": 110.3523,
+   "nearest_transit": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-002",
+   "name": "Lau Ya Keng Food Court",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Food court with mixed stalls including Chinese cuisine.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 6,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-10pm",
+   "description": {
+    "en": "A long-standing Carpenter Street food court famous for kolo mee, laksa and local breakfast. Good for sampling several dishes.",
+    "ms": "Medan selera lama di Jalan Carpenter terkenal dengan kolo mee dan laksa.",
+    "zh": "古晋木匠街老字号美食中心，以干捞面和叻沙等早餐闻名。"
+   },
+   "menu": [
+    {
+     "dish": "kolo-mee",
+     "local_name": "Kolo Mee",
+     "price_myr": 7
+    },
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 9
+    },
+    {
+     "dish": "mee-rebus",
+     "local_name": "Mee Rebus",
+     "price_myr": 8
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "soy",
+    "shellfish",
+    "peanut"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite",
+    "famous"
+   ],
+   "lat": 1.5586,
+   "lng": 110.347,
+   "nearest_transit": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-003",
+   "name": "Choon Hui Cafe",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Reported pork-free, but kolo mee is usually served with pork char siew; unverified, confirm with the stall.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 6,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-3pm",
+   "description": {
+    "en": "A popular kopitiam serving Sarawak laksa and kolo mee. Known for breakfast queues.",
+    "ms": "Kopitiam popular dengan laksa Sarawak dan kolo mee.",
+    "zh": "受欢迎的咖啡店，供应砂拉越叻沙和干捞面，早餐时间常排队。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 9
+    },
+    {
+     "dish": "kolo-mee",
+     "local_name": "Kolo Mee",
+     "price_myr": 8
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "peanut",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "lat": 1.5584,
+   "lng": 110.3453,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-004",
+   "name": "Chong Choon Cafe",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Kopitiam with several stalls; not certified halal.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 6,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-3pm",
+   "description": {
+    "en": "A heritage kopitiam in Kuching's old town serving kolo mee and Sarawak laksa. Draws regular local crowds.",
+    "ms": "Kopitiam warisan di bandar lama Kuching dengan kolo mee dan laksa Sarawak.",
+    "zh": "古晋旧城区老咖啡店，供应干捞面和砂拉越叻沙。"
+   },
+   "menu": [
+    {
+     "dish": "kolo-mee",
+     "local_name": "Kolo Mee",
+     "price_myr": 7
+    },
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 9
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "soy",
+    "shellfish",
+    "peanut"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "lat": 1.5574,
+   "lng": 110.3454,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-005",
+   "name": "The Junk Restaurant",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "fusion",
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Mixed menu; halal status not claimed.",
+   "price_tier": 4,
+   "price_range_myr": {
+    "min": 40,
+    "max": 110
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 11am-10pm (approximate)",
+   "description": {
+    "en": "A Wayang Street restaurant in a shophouse with Sarawak and international dishes. Suits dinner out.",
+    "ms": "Restoran rumah kedai di Wayang Street dengan hidangan Sarawak dan antarabangsa.",
+    "zh": "位于古晋威扬街的店屋餐厅，供应砂拉越及西式菜肴。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 18
+    },
+    {
+     "dish": "umai",
+     "local_name": "Umai",
+     "price_myr": 28
+    },
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin Belacan",
+     "price_myr": 18
+    },
+    {
+     "dish": "sarawak-layered-cake",
+     "local_name": "Layered Cake Slice",
+     "price_myr": 12
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "peanut",
+    "fish",
+    "dairy",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "romantic",
+    "couples"
+   ],
+   "lat": 1.5576,
+   "lng": 110.3425,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-006",
+   "name": "Lepau Restaurant",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "indigenous",
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Mixed menu; check pork usage with staff.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 60
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 11am-10pm (approximate)",
+   "description": {
+    "en": "Restaurant serving Iban and Sarawak dishes such as manok pansuh and midin. A good introduction to Dayak cuisine.",
+    "ms": "Restoran hidangan Iban dan Sarawak seperti manok pansuh dan midin.",
+    "zh": "供应依班及砂拉越菜肴如竹筒鸡和蕨菜，适合初尝达雅克美食。"
+   },
+   "menu": [
+    {
+     "dish": "manok-pansuh",
+     "local_name": "Manok Pansuh",
+     "price_myr": 28
+    },
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin Belacan",
+     "price_myr": 16
+    },
+    {
+     "dish": "umai",
+     "local_name": "Umai",
+     "price_myr": 22
+    },
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 14
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "egg",
+    "peanut"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "local_life"
+   ],
+   "lat": 1.534,
+   "lng": 110.353,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-007",
+   "name": "Siniawan Night Market",
+   "region": "SWK",
+   "city": "Bau",
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Open-air stalls; halal varies.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Fri-Sun 6pm-11pm (approximate)",
+   "description": {
+    "en": "An old-town night market in a historic wooden shophouse street, with Sarawak snacks and street food. Popular weekend outing from Kuching.",
+    "ms": "Pasar malam di jalan rumah kedai kayu lama dengan snek Sarawak.",
+    "zh": "古老木店屋街夜市，售卖砂拉越小吃，是古晋周末热门去处。"
+   },
+   "menu": [
+    {
+     "dish": "umai",
+     "local_name": "Umai",
+     "price_myr": 15
+    },
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin Belacan",
+     "price_myr": 12
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled Fish",
+     "price_myr": 20
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "lively",
+    "local_life",
+    "late_night"
+   ],
+   "lat": 1.4278,
+   "lng": 110.1631,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-008",
+   "name": "Sunny Hill Ice Cream",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "dessert"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "pork_free",
+   "halal_note": "Ice-cream shop; no meat served.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-10pm (approximate)",
+   "description": {
+    "en": "A local ice cream spot known for Sarawak flavours such as pandan and durian. Cool break after walking the old town.",
+    "ms": "Kedai ais krim dengan perisa Sarawak seperti pandan dan durian.",
+    "zh": "古晋本地冰淇淋店，有班兰和榴莲等砂拉越风味。"
+   },
+   "menu": [
+    {
+     "dish": "ais-kacang",
+     "local_name": "Ice Kacang",
+     "price_myr": 6
+    },
+    {
+     "dish": "sarawak-layered-cake",
+     "local_name": "Layered Cake",
+     "price_myr": 8
+    },
+    {
+     "dish": "durian",
+     "local_name": "Durian Ice Cream",
+     "price_myr": 9
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "peanut",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "relaxing",
+    "family"
+   ],
+   "lat": 1.559,
+   "lng": 110.3434,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-009",
+   "name": "Medan Pelita Kuching",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Often has Muslim-owned stalls; check each.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 8,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5pm-11pm",
+   "description": {
+    "en": "Open-air food centre near the waterfront serving Malay and Chinese dishes.",
+    "ms": "Medan selera dekat tebingan dengan hidangan Melayu dan Cina.",
+    "zh": "靠近滨水区的露天美食中心，供应马来与华人美食。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 9
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 18
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 8
+    },
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee Goreng",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "shellfish",
+    "peanut",
+    "soy",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "lively",
+    "family"
+   ],
+   "lat": 1.56,
+   "lng": 110.3456,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-010",
+   "name": "Kenyalang Park Food Centre",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 6,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-9pm (approximate)",
+   "description": {
+    "en": "Neighbourhood hawker centre in Kenyalang Park with breakfast and lunch stalls.",
+    "ms": "Pusat penjaja kejiranan dengan gerai sarapan dan tengah hari.",
+    "zh": "肯雅朗园小贩中心，供应早餐与午餐。"
+   },
+   "menu": [
+    {
+     "dish": "kolo-mee",
+     "local_name": "Kolo Mee",
+     "price_myr": 7
+    },
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 9
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "soy",
+    "shellfish",
+    "peanut"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "breakfast"
+   ],
+   "lat": 1.536,
+   "lng": 110.3333,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-011",
+   "name": "Satok Weekend Market Food Stalls",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "malay",
+    "indigenous"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Variety of stalls; check halal status.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Sat-Sun (approximate)",
+   "description": {
+    "en": "Food stalls within the Satok Weekend Market selling kuih, grilled fish and umai. Best for snacking.",
+    "ms": "Gerai makanan di Pasar Minggu Satok menjual kuih dan ikan bakar.",
+    "zh": "沙多周末市集内的小吃摊，卖糕点、烤鱼和生鱼沙拉。"
+   },
+   "menu": [
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 4
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled Fish",
+     "price_myr": 12
+    },
+    {
+     "dish": "umai",
+     "local_name": "Umai",
+     "price_myr": 12
+    },
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "lat": 1.5472,
+   "lng": 110.333,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-012",
+   "name": "Kuching Waterfront Food Stalls",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 8,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5pm-11pm",
+   "description": {
+    "en": "Evening stalls along the waterfront with satay, laksa and seafood.",
+    "ms": "Gerai petang di tebingan dengan satay dan laksa.",
+    "zh": "滨水区夜间小吃摊，有沙爹、叻沙和海鲜。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    },
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 10
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 18
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "soy",
+    "shellfish",
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "sunset"
+   ],
+   "lat": 1.5588,
+   "lng": 110.3447,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-013",
+   "name": "Carpenter Street Kopitiams",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Row of coffee shops; halal varies.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-4pm",
+   "description": {
+    "en": "A cluster of old kopitiams on Carpenter Street serving kolo mee, kopi and kaya toast. Good for a heritage breakfast.",
+    "ms": "Deretan kopitiam lama dengan kolo mee dan kopi.",
+    "zh": "木匠街老咖啡店群，早餐有干捞面、咖啡和咖椰吐司。"
+   },
+   "menu": [
+    {
+     "dish": "kolo-mee",
+     "local_name": "Kolo Mee",
+     "price_myr": 7
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya Toast",
+     "price_myr": 4
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "soy",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_life"
+   ],
+   "lat": 1.5586,
+   "lng": 110.3465,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-014",
+   "name": "Gambier Street Hawker Stalls",
+   "region": "SWK",
+   "city": "Kuching",
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Stalls vary.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily (approximate)",
+   "description": {
+    "en": "Small stalls near Gambier Street with kueh, noodles and drinks.",
+    "ms": "Gerai kecil dengan kuih dan mi.",
+    "zh": "甘比尔街附近小摊，卖糕点和面食。"
+   },
+   "menu": [
+    {
+     "dish": "kolo-mee",
+     "local_name": "Kolo Mee",
+     "price_myr": 6
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "budget",
+    "local_life"
+   ],
+   "lat": 1.5575,
+   "lng": 110.3475,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-015",
+   "name": "Sibu Central Market Food Centre",
+   "region": "SWK",
+   "city": "Sibu",
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5am-4pm",
+   "description": {
+    "en": "The central market food centre in Sibu, where locals eat kampua mee and kompia for breakfast.",
+    "ms": "Pusat makanan pasar utama Sibu, sarapan kampua mee dan kompia.",
+    "zh": "诗巫中央巴刹美食中心，当地人早餐吃干盘面和光饼。"
+   },
+   "menu": [
+    {
+     "dish": "kampua-mee",
+     "local_name": "Kampua Mee",
+     "price_myr": 6
+    },
+    {
+     "dish": "kompia",
+     "local_name": "Kompia",
+     "price_myr": 1.5
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite",
+    "famous"
+   ],
+   "lat": 2.2889,
+   "lng": 111.83,
+   "nearest_transit": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-016",
+   "name": "Sibu Night Market",
+   "region": "SWK",
+   "city": "Sibu",
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily evenings",
+   "description": {
+    "en": "Evening market in Sibu with grilled fish, noodles and snacks.",
+    "ms": "Pasar malam Sibu dengan ikan bakar dan mi.",
+    "zh": "诗巫夜市，卖烤鱼、面食和小吃。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    },
+    {
+     "dish": "kampua-mee",
+     "local_name": "Kampua Mee",
+     "price_myr": 6
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "gluten",
+    "egg",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "local_life"
+   ],
+   "lat": 2.2908,
+   "lng": 111.8312,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-017",
+   "name": "Taman Selera Miri",
+   "region": "SWK",
+   "city": "Miri",
+   "cuisine": [
+    "malay",
+    "chinese",
+    "seafood"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Food court; check halal per stall.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 8,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5pm-11pm",
+   "description": {
+    "en": "Open-air food court in Miri near the waterfront with seafood and satay.",
+    "ms": "Medan selera terbuka di Miri dengan makanan laut dan satay.",
+    "zh": "美里露天美食广场，有海鲜和沙爹。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled Fish",
+     "price_myr": 18
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    },
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 10
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Prawn",
+     "price_myr": 25
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "peanut",
+    "soy",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "family"
+   ],
+   "lat": 4.3947,
+   "lng": 113.985,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-018",
+   "name": "Miri Central Market Food Court",
+   "region": "SWK",
+   "city": "Miri",
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5am-3pm",
+   "description": {
+    "en": "Wet market food court serving Sarawak breakfast dishes.",
+    "ms": "Medan selera pasar basah dengan sarapan Sarawak.",
+    "zh": "美里中央巴刹美食中心，早餐以砂拉越美食为主。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 9
+    },
+    {
+     "dish": "kolo-mee",
+     "local_name": "Kolo Mee",
+     "price_myr": 8
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "peanut",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "lat": 4.3956,
+   "lng": 113.9925,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-019",
+   "name": "Miri Tamu Muhibbah",
+   "region": "SWK",
+   "city": "Miri",
+   "cuisine": [
+    "indigenous",
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Market stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 4,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily (approximate)",
+   "description": {
+    "en": "Open-air tamu market selling forest produce, jungle vegetables and snacks.",
+    "ms": "Pasar tamu dengan hasil hutan dan sayur.",
+    "zh": "露天塔穆市集，售卖森林食材和野菜。"
+   },
+   "menu": [
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin Belacan",
+     "price_myr": 8
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "umai",
+     "local_name": "Umai",
+     "price_myr": 10
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "gluten",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "lat": 4.3921,
+   "lng": 113.9874,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-020",
+   "name": "Miri Waterfront Night Market",
+   "region": "SWK",
+   "city": "Miri",
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 6,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings",
+   "description": {
+    "en": "Evening street stalls along Miri's waterfront with grilled snacks.",
+    "ms": "Gerai malam di tebingan Miri dengan snek bakar.",
+    "zh": "美里滨水夜市，售卖烧烤小吃。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "soy",
+    "fish",
+    "shellfish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "late_night"
+   ],
+   "lat": 4.392,
+   "lng": 113.98,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-021",
+   "name": "Bintulu Tamu",
+   "region": "SWK",
+   "city": "Bintulu",
+   "cuisine": [
+    "indigenous",
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Market stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 4,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily (approximate)",
+   "description": {
+    "en": "Local market in Bintulu selling forest produce and kueh.",
+    "ms": "Pasar tempatan dengan hasil hutan dan kuih.",
+    "zh": "民都鲁塔穆，售卖森林食材和糕点。"
+   },
+   "menu": [
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin",
+     "price_myr": 8
+    },
+    {
+     "dish": "umai",
+     "local_name": "Umai",
+     "price_myr": 10
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "lat": 3.1667,
+   "lng": 113.0333,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-022",
+   "name": "Medan Selera Bintulu",
+   "region": "SWK",
+   "city": "Bintulu",
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 6,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings",
+   "description": {
+    "en": "Hawker centre in Bintulu serving noodles and grilled fish.",
+    "ms": "Medan selera di Bintulu.",
+    "zh": "民都鲁小贩中心，供应面食和烤鱼。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 9
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 9
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "peanut",
+    "fish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "lively"
+   ],
+   "lat": 3.17,
+   "lng": 113.03,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-023",
+   "name": "Mukah Night Market",
+   "region": "SWK",
+   "city": "Mukah",
+   "cuisine": [
+    "indigenous",
+    "malay"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings",
+   "description": {
+    "en": "Night market in Mukah where umai and sago dishes appear.",
+    "ms": "Pasar malam Mukah dengan umai dan hidangan sagu.",
+    "zh": "木胶夜市，可吃到生鱼沙拉和西米料理。"
+   },
+   "menu": [
+    {
+     "dish": "umai",
+     "local_name": "Umai",
+     "price_myr": 12
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "lat": 2.8969,
+   "lng": 112.0903,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-024",
+   "name": "Kapit Bazaar Market",
+   "region": "SWK",
+   "city": "Kapit",
+   "cuisine": [
+    "indigenous",
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 4,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily (approximate)",
+   "description": {
+    "en": "Riverside bazaar in Kapit with local produce and snacks.",
+    "ms": "Pasar tepi sungai dengan hasil tempatan.",
+    "zh": "卡比河畔市集，售卖当地农产品和小吃。"
+   },
+   "menu": [
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin",
+     "price_myr": 8
+    },
+    {
+     "dish": "manok-pansuh",
+     "local_name": "Bamboo Chicken",
+     "price_myr": 20
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "shellfish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_life"
+   ],
+   "lat": 1.9333,
+   "lng": 112.9333,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-025",
+   "name": "Limbang Tamu",
+   "region": "SWK",
+   "city": "Limbang",
+   "cuisine": [
+    "indigenous",
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Market stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 4,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily (approximate)",
+   "description": {
+    "en": "Market in Limbang selling jungle vegetables and snacks.",
+    "ms": "Pasar di Limbang menjual sayur hutan.",
+    "zh": "林梦塔穆，售卖野菜和小吃。"
+   },
+   "menu": [
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin",
+     "price_myr": 8
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "umai",
+     "local_name": "Umai",
+     "price_myr": 10
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "gluten",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "lat": 4.75,
+   "lng": 115.0,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-026",
+   "name": "Sarikei Night Market",
+   "region": "SWK",
+   "city": "Sarikei",
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings",
+   "description": {
+    "en": "Evening market in Sarikei where pineapple snacks and noodles are sold.",
+    "ms": "Pasar malam Sarikei dengan nanas dan mi.",
+    "zh": "泗里街夜市，卖凤梨小吃和面食。"
+   },
+   "menu": [
+    {
+     "dish": "kampua-mee",
+     "local_name": "Kampua Mee",
+     "price_myr": 6
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy",
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "lat": 2.1167,
+   "lng": 111.5167,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-027",
+   "name": "Bario Asal Lodge Dining",
+   "region": "SWK",
+   "city": "Bario",
+   "cuisine": [
+    "indigenous"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Home-style Kelabit meals; ask about pork.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Meals by arrangement",
+   "description": {
+    "en": "Home-style Kelabit meals with Bario rice and jungle vegetables, served at the lodge.",
+    "ms": "Hidangan Kelabit dengan beras Bario dan sayur hutan.",
+    "zh": "巴里奥Asal旅舍提供克拉比特家常菜，配巴里奥米与野菜。"
+   },
+   "menu": [
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin",
+     "price_myr": 12
+    },
+    {
+     "dish": "manok-pansuh",
+     "local_name": "Bamboo Chicken",
+     "price_myr": 25
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Rice Set",
+     "price_myr": 20
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_life",
+    "hidden_gem"
+   ],
+   "lat": 3.7333,
+   "lng": 115.4833,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-028",
+   "name": "Mulu Marriott Resort Dining",
+   "region": "SWK",
+   "city": "Mulu",
+   "cuisine": [
+    "western",
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Hotel restaurant; ask about halal.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 100
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily meals",
+   "description": {
+    "en": "Resort dining near Gunung Mulu with buffet and local dishes.",
+    "ms": "Restoran resort di Mulu.",
+    "zh": "姆鲁度假村餐厅，供应自助餐和当地菜。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-sarawak",
+     "local_name": "Sarawak Laksa",
+     "price_myr": 18
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Rice Set",
+     "price_myr": 28
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled Fish",
+     "price_myr": 45
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "peanut",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family"
+   ],
+   "lat": 4.0511,
+   "lng": 114.835,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-029",
+   "name": "Serian Tamu",
+   "region": "SWK",
+   "city": "Serian",
+   "cuisine": [
+    "indigenous",
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 4,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Weekend mornings",
+   "description": {
+    "en": "Weekly tamu in Serian with produce, noodles and kuih.",
+    "ms": "Tamu mingguan di Serian.",
+    "zh": "石山每周塔穆，卖农产品、面食和糕点。"
+   },
+   "menu": [
+    {
+     "dish": "kolo-mee",
+     "local_name": "Kolo Mee",
+     "price_myr": 6
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "soy",
+    "shellfish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "lat": 1.1667,
+   "lng": 110.5667,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-swk-030",
+   "name": "Sri Aman Night Market",
+   "region": "SWK",
+   "city": "Sri Aman",
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings",
+   "description": {
+    "en": "Evening market in Sri Aman with grilled fish and noodles.",
+    "ms": "Pasar malam Sri Aman dengan ikan bakar.",
+    "zh": "斯里阿曼夜市，有烤鱼和面食。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 9
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "egg",
+    "gluten",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "lat": 1.2333,
+   "lng": 111.4667,
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-001",
+   "name": "Lou Wong Tauge Ayam",
+   "region": "PRK",
+   "city": "Ipoh",
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves chicken but pork-related items present nearby; not halal certified.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-9pm",
+   "description": {
+    "en": "The famous Ipoh restaurant for bean sprout chicken, served with kway teow. Often crowded at lunch.",
+    "ms": "Restoran terkenal Ipoh untuk ayam tauge.",
+    "zh": "怡保知名芽菜鸡餐厅，午餐时间人多。"
+   },
+   "menu": [
+    {
+     "dish": "nga-choi-kai",
+     "local_name": "Nga Choi Kai",
+     "price_myr": 14
+    },
+    {
+     "dish": "ipoh-hor-fun",
+     "local_name": "Ipoh Hor Fun",
+     "price_myr": 8
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "soy",
+    "sesame",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "lat": 4.5946,
+   "lng": 101.0793,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 1500
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-002",
+   "name": "Onn Kee Tauge Ayam",
+   "region": "PRK",
+   "city": "Ipoh",
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Pork may be served at the restaurant.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-9pm (approximate)",
+   "description": {
+    "en": "Another popular Ipoh tauge ayam shop on Jalan Yau Tet Shin.",
+    "ms": "Satu lagi kedai ayam tauge terkenal di Ipoh.",
+    "zh": "怡保另一家著名芽菜鸡店。"
+   },
+   "menu": [
+    {
+     "dish": "nga-choi-kai",
+     "local_name": "Nga Choi Kai",
+     "price_myr": 14
+    },
+    {
+     "dish": "ipoh-hor-fun",
+     "local_name": "Ipoh Hor Fun",
+     "price_myr": 8
+    },
+    {
+     "dish": "hainanese-chicken-rice",
+     "local_name": "Chicken Rice",
+     "price_myr": 9
+    }
+   ],
+   "allergens": [
+    "soy",
+    "sesame",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous"
+   ],
+   "lat": 4.5956,
+   "lng": 101.0797,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 1500
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-003",
+   "name": "Nasi Ganja Ipoh",
+   "region": "PRK",
+   "city": "Ipoh",
+   "cuisine": [
+    "malay",
+    "mamak"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Nasi kandar restaurant, Muslim-owned.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 9am-4pm (approximate)",
+   "description": {
+    "en": "Nasi kandar with chicken and curries, famous locally.",
+    "ms": "Nasi kandar dengan ayam dan kari, terkenal tempatan.",
+    "zh": "怡保著名咖喱饭餐馆。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-kandar",
+     "local_name": "Nasi Kandar",
+     "price_myr": 15
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "egg",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "lat": 4.5961,
+   "lng": 101.0791,
+   "nearest_transit": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-004",
+   "name": "Funny Mountain Soya Bean",
+   "region": "PRK",
+   "city": "Ipoh",
+   "cuisine": [
+    "dessert",
+    "chinese"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "pork_free",
+   "halal_note": "Soy dessert shop; no meat.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 9am-7pm (approximate)",
+   "description": {
+    "en": "Popular tau fu fah shop in Ipoh with silky tofu pudding.",
+    "ms": "Kedai tauhu fah popular di Ipoh.",
+    "zh": "怡保著名豆腐花店，口感丝滑。"
+   },
+   "menu": [
+    {
+     "dish": "tau-fu-fah",
+     "local_name": "Tau Fu Fah",
+     "price_myr": 3
+    },
+    {
+     "dish": "tau-fu-fah",
+     "local_name": "Tau Fu Fah (large)",
+     "price_myr": 5
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "budget"
+   ],
+   "lat": 4.5954,
+   "lng": 101.0797,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 1200
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-005",
+   "name": "Nam Heong Old Town White Coffee",
+   "region": "PRK",
+   "city": "Ipoh",
+   "cuisine": [
+    "chinese",
+    "cafe"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Kopitiam; halal not certified.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-5pm",
+   "description": {
+    "en": "The original old-town kopitiam famous for Ipoh white coffee and kaya toast.",
+    "ms": "Kopitiam bandar lama terkenal dengan kopi putih.",
+    "zh": "怡保旧街场著名白咖啡茶室。"
+   },
+   "menu": [
+    {
+     "dish": "ipoh-white-coffee",
+     "local_name": "Ipoh White Coffee",
+     "price_myr": 5
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya Toast",
+     "price_myr": 4
+    },
+    {
+     "dish": "half-boiled-eggs",
+     "local_name": "Half Boiled Eggs",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous"
+   ],
+   "lat": 4.5954,
+   "lng": 101.0794,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 800
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-006",
+   "name": "Sin Yoon Loong",
+   "region": "PRK",
+   "city": "Ipoh",
+   "cuisine": [
+    "chinese",
+    "cafe"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Kopitiam; halal not certified.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-5pm",
+   "description": {
+    "en": "Old-town kopitiam known for white coffee since the 1930s.",
+    "ms": "Kopitiam lama terkenal dengan kopi putih.",
+    "zh": "怡保老字号白咖啡店。"
+   },
+   "menu": [
+    {
+     "dish": "ipoh-white-coffee",
+     "local_name": "Ipoh White Coffee",
+     "price_myr": 5
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya Toast",
+     "price_myr": 4
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous"
+   ],
+   "lat": 4.5949,
+   "lng": 101.0794,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 800
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-007",
+   "name": "Thean Chun Coffee Shop",
+   "region": "PRK",
+   "city": "Ipoh",
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Kopitiam; check pork.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-4pm",
+   "description": {
+    "en": "Old-town coffee shop serving curry mee and white coffee.",
+    "ms": "Kedai kopi lama dengan mi kari.",
+    "zh": "怡保旧街场咖啡店，供应咖喱面和白咖啡。"
+   },
+   "menu": [
+    {
+     "dish": "curry-mee",
+     "local_name": "Curry Mee",
+     "price_myr": 8
+    },
+    {
+     "dish": "ipoh-hor-fun",
+     "local_name": "Hor Fun",
+     "price_myr": 8
+    },
+    {
+     "dish": "ipoh-white-coffee",
+     "local_name": "White Coffee",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "gluten",
+    "soy",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "breakfast"
+   ],
+   "lat": 4.595,
+   "lng": 101.0797,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 850
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-008",
+   "name": "Kek Seng Cafe",
+   "region": "PRK",
+   "city": "Ipoh",
+   "cuisine": [
+    "chinese",
+    "dessert"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Shared kopitiam; halal not certified.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-5pm",
+   "description": {
+    "en": "Well-known kopitiam famed for ice kacang and Hainanese-style kopitiam fare.",
+    "ms": "Kopitiam terkenal dengan ais kacang.",
+    "zh": "怡保著名茶室，以红豆冰闻名。"
+   },
+   "menu": [
+    {
+     "dish": "ice-kacang",
+     "local_name": "Ice Kacang",
+     "price_myr": 7
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya Toast",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "peanut",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "lat": 4.604,
+   "lng": 101.0772,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 1100
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-009",
+   "name": "Foh San Dim Sum",
+   "region": "PRK",
+   "city": "Ipoh",
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves pork items.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6:30am-2pm",
+   "description": {
+    "en": "Traditional dim sum restaurant with trolley-style carts.",
+    "ms": "Restoran dim sum tradisional.",
+    "zh": "传统点心店，推车式服务。"
+   },
+   "menu": [
+    {
+     "dish": "dim-sum",
+     "local_name": "Dim Sum",
+     "price_myr": 20
+    },
+    {
+     "dish": "ipoh-white-coffee",
+     "local_name": "White Coffee",
+     "price_myr": 4
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew",
+     "price_myr": 12
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "gluten",
+    "egg",
+    "soy",
+    "sesame",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "breakfast"
+   ],
+   "lat": 4.5922,
+   "lng": 101.075,
+   "nearest_transit": {
+    "name": "Ipoh KTM Station",
+    "type": "KTM",
+    "distance_m": 2000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-010",
+   "name": "Taiping Night Market",
+   "region": "PRK",
+   "city": "Taiping",
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 6,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings",
+   "description": {
+    "en": "Local market with grilled snacks and noodles.",
+    "ms": "Pasar malam tempatan.",
+    "zh": "太平夜市，卖烧烤和面食。"
+   },
+   "menu": [
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 4
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "soy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "local_life"
+   ],
+   "lat": 4.85,
+   "lng": 100.7333,
+   "nearest_transit": {
+    "name": "Taiping KTM Station",
+    "type": "KTM",
+    "distance_m": 1200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-011",
+   "name": "Pangkor Island Seafood Stalls",
+   "region": "PRK",
+   "city": "Pangkor",
+   "cuisine": [
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Seafood eateries; halal varies.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 80
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily lunch and dinner",
+   "description": {
+    "en": "Seafood eateries in Pangkor Town serving fresh catch.",
+    "ms": "Gerai makanan laut di Pangkor.",
+    "zh": "邦咯岛海鲜档，新鲜渔获。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled Fish",
+     "price_myr": 35
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Prawns",
+     "price_myr": 40
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Fried Rice",
+     "price_myr": 10
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "egg",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "local_life"
+   ],
+   "lat": 4.2231,
+   "lng": 100.55,
+   "nearest_transit": {
+    "name": "Lumut Jetty",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-prk-012",
+   "name": "Kuala Kangsar Laksa Stalls",
+   "region": "PRK",
+   "city": "Kuala Kangsar",
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typical Muslim-run laksa stalls.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 8am-4pm",
+   "description": {
+    "en": "Local asam laksa stalls near Kuala Kangsar town.",
+    "ms": "Gerai laksa asam di Kuala Kangsar.",
+    "zh": "瓜拉江沙当地亚参叻沙摊。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-penang-asam",
+     "local_name": "Asam Laksa",
+     "price_myr": 6
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 4
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "peanut",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "breakfast"
+   ],
+   "lat": 4.77,
+   "lng": 100.94,
+   "nearest_transit": {
+    "name": "Kuala Kangsar KTM Station",
+    "type": "KTM",
+    "distance_m": 1000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "extra_dishes": [
+  {
+   "slug": "kampua-mee",
+   "name": {
+    "en": "Kampua Mee",
+    "ms": "Kampua Mee",
+    "zh": "干盘面（甘拿面）"
+   },
+   "type": "noodle",
+   "origin_region": "SWK",
+   "description": {
+    "en": "Dry-tossed Foochow noodles from Sibu with shallot oil and light soy, served with char siu slices. Light and savoury.",
+    "ms": "Mi kering Foochow dari Sibu dengan minyak bawang, kuah ringan dan daging char siu.",
+    "zh": "诗巫福州人的干拌面，配葱油与淡酱油，常加叉烧，口味清淡咸香。"
+   },
+   "ingredients": [
+    "wheat noodles",
+    "shallot oil",
+    "soy sauce",
+    "char siu"
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 4,
+    "max": 8
+   },
+   "tags": [
+    "breakfast",
+    "famous"
+   ]
+  },
+  {
+   "slug": "kompia",
+   "name": {
+    "en": "Kompia",
+    "ms": "Kompia",
+    "zh": "光饼（福州光饼）"
+   },
+   "type": "snack",
+   "origin_region": "SWK",
+   "description": {
+    "en": "Foochow baked bun with a firm, slightly salty crust, baked on the walls of a clay oven, often filled with pork or eaten plain.",
+    "ms": "Roti bulat Foochow yang dibakar dalam tandur, boleh diisi daging atau dimakan begitu sahaja.",
+    "zh": "福州光饼，贴在炉壁烘烤，外皮脆硬微咸，可夹肉或单吃。"
+   },
+   "ingredients": [
+    "wheat flour",
+    "sesame",
+    "salt"
+   ],
+   "allergens": [
+    "gluten",
+    "sesame"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 0.7,
+    "max": 3
+   },
+   "tags": [
+    "breakfast",
+    "street_food"
+   ]
+  },
+  {
+   "slug": "manok-pansuh",
+   "name": {
+    "en": "Manok Pansuh",
+    "ms": "Manok Pansuh",
+    "zh": "竹筒鸡（依班传统）"
+   },
+   "type": "soup",
+   "origin_region": "SWK",
+   "description": {
+    "en": "Iban chicken cooked inside a bamboo tube with lemongrass, ginger and tapioca leaves, giving a light, aromatic broth.",
+    "ms": "Ayam dimasak dalam buluh dengan serai, halia dan daun ubi kayu, rasa ringan dan wangi.",
+    "zh": "依班族传统竹筒鸡，用香茅、姜和木薯叶焖煮，汤清香。"
+   },
+   "ingredients": [
+    "chicken",
+    "bamboo",
+    "lemongrass",
+    "ginger",
+    "tapioca leaves"
+   ],
+   "allergens": [],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 15,
+    "max": 30
+   },
+   "tags": [
+    "famous",
+    "indigenous"
+   ]
+  },
+  {
+   "slug": "ipoh-hor-fun",
+   "name": {
+    "en": "Ipoh Hor Fun",
+    "ms": "Kuey Teow Sup Ipoh",
+    "zh": "怡保河粉"
+   },
+   "type": "noodle",
+   "origin_region": "PRK",
+   "description": {
+    "en": "Flat rice noodles in a sweet prawn-and-chicken broth topped with shredded chicken and prawns. A signature Ipoh dish.",
+    "ms": "Kuey teow dalam sup udang dan ayam yang manis, ditaburi udang dan ayam suir.",
+    "zh": "怡保招牌河粉，米粉浸在鲜甜的虾鸡汤里，配鸡丝和虾。"
+   },
+   "ingredients": [
+    "rice noodles",
+    "chicken",
+    "prawns",
+    "spring onion"
+   ],
+   "allergens": [
+    "shellfish",
+    "soy"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 7,
+    "max": 12
+   },
+   "tags": [
+    "breakfast",
+    "famous"
+   ]
+  },
+  {
+   "slug": "nga-choi-kai",
+   "name": {
+    "en": "Nga Choi Kai (Ipoh Bean Sprout Chicken)",
+    "ms": "Ayam Tauge Ipoh",
+    "zh": "芽菜鸡"
+   },
+   "type": "set_meal",
+   "origin_region": "PRK",
+   "description": {
+    "en": "Poached chicken served with short, crunchy Ipoh bean sprouts and soy-sesame sauce, usually with rice. Light and savoury.",
+    "ms": "Ayam rebus lembut dengan tauge pendek rangup dan sos kicap, biasa dimakan dengan nasi.",
+    "zh": "怡保招牌芽菜鸡，白斩鸡配爽脆短芽菜和酱油麻油，常配饭。"
+   },
+   "ingredients": [
+    "chicken",
+    "bean sprouts",
+    "soy sauce",
+    "sesame oil",
+    "rice"
+   ],
+   "allergens": [
+    "soy",
+    "sesame"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 10,
+    "max": 18
+   },
+   "tags": [
+    "famous"
+   ]
+  },
+  {
+   "slug": "ipoh-white-coffee",
+   "name": {
+    "en": "Ipoh White Coffee",
+    "ms": "Kopi Putih Ipoh",
+    "zh": "怡保白咖啡"
+   },
+   "type": "drink",
+   "origin_region": "PRK",
+   "description": {
+    "en": "Coffee beans roasted with margarine and served with condensed milk. Creamy and mellow.",
+    "ms": "Kopi dipanggang dengan marjerin dan dicampur susu pekat, rasa lembut dan beraroma.",
+    "zh": "咖啡豆以人造奶油烘焙，配炼奶饮用，口感柔和香滑。"
+   },
+   "ingredients": [
+    "coffee",
+    "margarine",
+    "condensed milk"
+   ],
+   "allergens": [
+    "dairy"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 3,
+    "max": 6
+   },
+   "tags": [
+    "breakfast",
+    "famous"
+   ]
+  },
+  {
+   "slug": "tau-fu-fah",
+   "name": {
+    "en": "Tau Fu Fah",
+    "ms": "Tauhu Fah",
+    "zh": "豆腐花"
+   },
+   "type": "dessert",
+   "origin_region": "PRK",
+   "description": {
+    "en": "Silky soft soy pudding served warm or cold with palm sugar or sugar syrup. Light and sweet.",
+    "ms": "Puding tauhu sutera yang lembut disajikan dengan sirap gula merah atau gula nipis.",
+    "zh": "滑嫩豆腐花，配糖水或黑糖浆，可热吃也可冷食。"
+   },
+   "ingredients": [
+    "soy beans",
+    "sugar syrup"
+   ],
+   "allergens": [
+    "soy"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 2.5,
+    "max": 5
+   },
+   "tags": [
+    "dessert",
+    "famous"
+   ]
+  }
+ ]
+}

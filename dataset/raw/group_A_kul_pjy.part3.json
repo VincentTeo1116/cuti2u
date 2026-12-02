@@ -1,0 +1,778 @@
+{
+ "attractions": [
+  {
+   "id": "att-pjy-001",
+   "name": {
+    "en": "Putra Mosque (Masjid Putra)",
+    "ms": "Masjid Putra",
+    "zh": "布城粉红清真寺"
+   },
+   "region": "PJY",
+   "city": "Putrajaya",
+   "categories": [
+    "religious_cultural",
+    "modern_city"
+   ],
+   "description": {
+    "en": "The pink-domed mosque on the edge of Putrajaya Lake, with a 116 m minaret and space for about 15,000 worshippers. Its rose-tinted granite and Persian-influenced architecture make it the best-known landmark of Putrajaya.",
+    "ms": "Masjid berkubah merah jambu di tepi Tasik Putrajaya, dengan menara 116 m dan muat kira-kira 15,000 jemaah. Granit merah jambu dan seni bina berpengaruh Parsi menjadikannya mercu tanda Putrajaya.",
+    "zh": "位于布城湖畔的粉红圆顶清真寺,宣礼塔高116米,可容纳约1.5万人,粉色花岗岩与波斯风格建筑是布城最著名地标。"
+   },
+   "history_note": "Construction began in 1997 and was completed in 1999 as part of the planned administrative capital. The design blends Malay, Middle Eastern and Persian elements, with a main dome in rose-coloured granite from Malaysia.",
+   "lat": 2.9362,
+   "lng": 101.6894,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; visitor hours vary around prayer times (approximate)",
+   "best_time": "Morning or late afternoon",
+   "duration_min": 45,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Modest dress; robes provided; remove shoes; avoid prayer times and Friday midday.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography",
+    "instagrammable",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Putra_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pjy-002",
+   "name": {
+    "en": "Perdana Putra & Dataran Putra",
+    "ms": "Perdana Putra & Dataran Putra",
+    "zh": "首相署与布城广场"
+   },
+   "region": "PJY",
+   "city": "Putrajaya",
+   "categories": [
+    "modern_city",
+    "heritage"
+   ],
+   "description": {
+    "en": "The Prime Minister's Office building with a green dome, set at the top of Putra Square. The wide plaza and boulevard lead down to the lake and are used for national celebrations.",
+    "ms": "Bangunan Pejabat Perdana Menteri dengan kubah hijau di hujung Dataran Putra. Plaza dan lebuh raya luas ini mengalir ke tasik dan digunakan untuk sambutan kebangsaan.",
+    "zh": "绿色圆顶的首相署大楼,位于布城广场尽头,宽阔的广场与大道通向湖边,常举办国家庆典。"
+   },
+   "history_note": "Completed in 1999, it is the administrative centre of the federal government. The architecture blends Malay, Islamic and Mughal elements.",
+   "lat": 2.9398,
+   "lng": 101.696,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Exterior viewing; no interior access (approximate)",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Government complex; photography of guarded areas restricted.",
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "instagrammable",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Perdana_Putra",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pjy-003",
+   "name": {
+    "en": "Seri Wawasan Bridge",
+    "ms": "Jambatan Seri Wawasan",
+    "zh": "智慧大桥(布城斜拉桥)"
+   },
+   "region": "PJY",
+   "city": "Putrajaya",
+   "categories": [
+    "modern_city"
+   ],
+   "description": {
+    "en": "A cable-stayed bridge with a sail-shaped pylon spanning Putrajaya Lake. It is lit up at night and is a favourite for photos and sunset views.",
+    "ms": "Jambatan bertiang kabel dengan pilon berbentuk layar merentangi Tasik Putrajaya. Dilitupi lampu pada waktu malam dan popular untuk bergambar serta panorama matahari terbenam.",
+    "zh": "横跨布城湖的斜拉桥,帆形桥塔,夜间灯光璀璨,是拍照与观看日落的热门地点。"
+   },
+   "history_note": "Opened around 2003, the bridge is one of several distinctive bridges built across the lake in Putrajaya. Its pylon resembles a sail and links two parts of the city.",
+   "lat": 2.9335,
+   "lng": 101.69,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Sunset to evening",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "sunset",
+    "instagrammable",
+    "romantic",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Seri_Wawasan_Bridge",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pjy-004",
+   "name": {
+    "en": "Putrajaya Botanical Garden",
+    "ms": "Taman Botani Putrajaya",
+    "zh": "布城植物园"
+   },
+   "region": "PJY",
+   "city": "Putrajaya",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "A lakeside garden covering about 92 hectares with tropical plants, themed gardens and walking paths. It has a visitor centre and bicycle rental.",
+    "ms": "Taman tepi tasik seluas kira-kira 92 hektar dengan tumbuhan tropika, taman bertema dan laluan berjalan kaki. Ada pusat pelawat dan sewa basikal.",
+    "zh": "面积约92公顷的湖畔植物园,种植热带植物,设主题花园与步道,有访客中心和租借单车服务。"
+   },
+   "history_note": "Developed as part of the Putrajaya master plan from the late 1990s, it showcases tropical flora and landscape design. It sits alongside the main boulevard and lake.",
+   "lat": 2.943,
+   "lng": 101.6895,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 7am-7pm (verify)",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sporty",
+    "quiet",
+    "kids",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Putrajaya_Botanical_Garden",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pjy-005",
+   "name": {
+    "en": "Putrajaya Wetlands Park",
+    "ms": "Taman Wetland Putrajaya",
+    "zh": "布城湿地公园"
+   },
+   "region": "PJY",
+   "city": "Putrajaya",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "One of the largest man-made freshwater wetlands in the tropics, with boardwalks, bird-watching spots and walking trails. It filters water for Putrajaya Lake and supports many bird species.",
+    "ms": "Antara tanah bencah air tawar buatan manusia terbesar di kawasan tropika, dengan titi kayu, tempat meninjau burung dan denai. Ia menapis air untuk Tasik Putrajaya.",
+    "zh": "热带地区最大的人工淡水湿地之一,有木栈道、观鸟点和步道,为布城湖过滤水质,并栖息多种鸟类。"
+   },
+   "history_note": "Created in the late 1990s as part of Putrajaya's lake system to filter stormwater naturally. The wetland covers about 200 hectares across several cells.",
+   "lat": 2.939,
+   "lng": 101.6705,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 7am-6pm (verify)",
+   "best_time": "Early morning for birds",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Stay on marked paths; do not feed wildlife.",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "relaxing",
+    "photography",
+    "hidden_gem",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Putrajaya_Wetlands_Park",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pjy-006",
+   "name": {
+    "en": "Putrajaya Lake Cruise",
+    "ms": "Pelayaran Tasik Putrajaya",
+    "zh": "布城湖游船"
+   },
+   "region": "PJY",
+   "city": "Putrajaya",
+   "categories": [
+    "adventure",
+    "modern_city"
+   ],
+   "description": {
+    "en": "A guided boat ride across the 400-hectare man-made lake, passing the mosque, bridges and government buildings. A relaxing way to see Putrajaya's layout.",
+    "ms": "Pelayaran dengan bot di tasik buatan seluas 400 hektar, melintasi masjid, jambatan dan bangunan kerajaan. Cara santai melihat susun atur Putrajaya.",
+    "zh": "在400公顷人工湖上乘船游览,途经清真寺、桥梁和政府大楼,是了解布城布局的轻松方式。"
+   },
+   "history_note": "The lake was created by damming the Chuau River and is central to the city's cooling and landscape design. Cruise operators run from jetties around Presint 3.",
+   "lat": 2.938,
+   "lng": 101.6925,
+   "entry_fee_myr": {
+    "min": 25,
+    "max": 40
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily approx 10am-6pm; schedules vary (approximate)",
+   "best_time": "Late afternoon",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "photography",
+    "couples",
+    "sunset",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "res-pjy-001",
+   "name": "Alamanda Food Court",
+   "region": "PJY",
+   "city": "Putrajaya",
+   "lat": 2.93,
+   "lng": 101.67,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "muslim_owned",
+   "halal_note": "Stalls in a government-area mall are typically Muslim-run; verify per stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A food court inside Alamanda Shopping Centre offering a range of local dishes, popular with government workers and visitors.",
+    "ms": "Medan selera dalam Pusat Beli-belah Alamanda yang menawarkan pelbagai hidangan tempatan, popular dengan penjawat awam dan pelawat.",
+    "zh": "位于Alamanda购物中心内的美食广场,提供各式本地菜肴,深受公务员与游客欢迎。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 10
+    },
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee Goreng",
+     "price_myr": 8
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng Kampung",
+     "price_myr": 8
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "soy",
+    "gluten",
+    "egg",
+    "fish",
+    "shellfish",
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "budget",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pjy-002",
+   "name": "Secret Recipe (Alamanda)",
+   "region": "PJY",
+   "city": "Putrajaya",
+   "lat": 2.9301,
+   "lng": 101.6702,
+   "cuisine": [
+    "cafe",
+    "western",
+    "fusion"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "jakim_certified",
+   "halal_note": "Chain generally halal-certified in Malaysia; verify outlet",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 45
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A Malaysian cafe chain serving cakes, pasta and rice dishes. A reliable family stop.",
+    "ms": "Rangkaian kafe Malaysia menyajikan kek, pasta dan hidangan nasi. Pilihan keluarga.",
+    "zh": "马来西亚连锁咖啡馆,供应蛋糕、意面和饭类,适合家庭用餐。"
+   },
+   "menu": [
+    {
+     "dish": "pasta",
+     "local_name": "Pasta",
+     "price_myr": 24
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 16
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 7
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg",
+    "peanut",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "relaxing"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pjy-003",
+   "name": "Kenny Rogers Roasters (Alamanda)",
+   "region": "PJY",
+   "city": "Putrajaya",
+   "lat": 2.9299,
+   "lng": 101.6699,
+   "cuisine": [
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "jakim_certified",
+   "halal_note": "Chain generally holds halal certification in Malaysia; verify outlet",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 18,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A roast chicken chain with quarter and half chicken meals plus sides.",
+    "ms": "Rangkaian ayam panggang dengan set suku dan separuh ayam beserta lauk sampingan.",
+    "zh": "烤鸡连锁店,有四分之一和半只鸡套餐及配菜。"
+   },
+   "menu": [
+    {
+     "dish": "roast-chicken",
+     "local_name": "Quarter Chicken Meal",
+     "price_myr": 24
+    },
+    {
+     "dish": "roast-chicken",
+     "local_name": "Half Chicken Meal",
+     "price_myr": 38
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak Chicken",
+     "price_myr": 19
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "peanut",
+    "fish",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "kids"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pjy-004",
+   "name": "Old Town White Coffee (Alamanda)",
+   "region": "PJY",
+   "city": "Putrajaya",
+   "lat": 2.9298,
+   "lng": 101.6701,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "jakim_certified",
+   "halal_note": "Chain generally halal-certified in Malaysia; verify outlet",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 8am-10pm",
+   "description": {
+    "en": "An Ipoh-origin kopitiam chain serving white coffee, kaya toast, curry mee and nasi lemak.",
+    "ms": "Rangkaian kopitiam dari Ipoh yang menghidangkan kopi putih, roti bakar kaya, mi kari dan nasi lemak.",
+    "zh": "源自怡保的咖啡店连锁品牌,提供白咖啡、咖椰吐司、咖喱面和椰浆饭。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya Toast",
+     "price_myr": 6
+    },
+    {
+     "dish": "curry-mee",
+     "local_name": "Curry Mee",
+     "price_myr": 14
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 13
+    },
+    {
+     "dish": "half-boiled-eggs",
+     "local_name": "Half-Boiled Eggs",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "dairy",
+    "shellfish",
+    "peanut",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "breakfast",
+    "family",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pjy-005",
+   "name": "The Chicken Rice Shop (Alamanda)",
+   "region": "PJY",
+   "city": "Putrajaya",
+   "lat": 2.9302,
+   "lng": 101.6698,
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "jakim_certified",
+   "halal_note": "Chain generally halal-certified in Malaysia; verify outlet",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 10,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A casual halal chain serving Hainanese-style chicken rice with chilli and ginger sauces.",
+    "ms": "Rangkaian halal santai yang menghidangkan nasi ayam gaya Hainan dengan sos cili dan halia.",
+    "zh": "休闲清真连锁店,供应海南风味鸡饭,配辣椒酱和姜蓉。"
+   },
+   "menu": [
+    {
+     "dish": "hainanese-chicken-rice",
+     "local_name": "Chicken Rice",
+     "price_myr": 12
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 12
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "soy",
+    "sesame",
+    "peanut",
+    "fish",
+    "egg",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pjy-006",
+   "name": "Sushi King (Alamanda)",
+   "region": "PJY",
+   "city": "Putrajaya",
+   "lat": 2.9297,
+   "lng": 101.6703,
+   "cuisine": [
+    "japanese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Chain is generally halal-certified in Malaysia, but ramen is pork-based by default and the outlet's variant is unverified; confirm on site.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 25,
+    "max": 55
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 11am-10pm",
+   "description": {
+    "en": "A conveyor-belt sushi chain with plates, rolls and hot dishes. A halal Japanese option for families.",
+    "ms": "Rangkaian sushi tali sawat dengan pinggan, gulung dan hidangan panas. Pilihan Jepun halal untuk keluarga.",
+    "zh": "回转寿司连锁店,提供寿司盘、卷物和热食,是适合家庭的清真日餐选择。"
+   },
+   "menu": [
+    {
+     "dish": "sushi",
+     "local_name": "Salmon Sushi Plate",
+     "price_myr": 8
+    },
+    {
+     "dish": "sushi",
+     "local_name": "Sushi Set",
+     "price_myr": 35
+    },
+    {
+     "dish": "ramen",
+     "local_name": "Ramen",
+     "price_myr": 22
+    }
+   ],
+   "allergens": [
+    "fish",
+    "soy",
+    "gluten",
+    "egg",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "kids"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pjy-007",
+   "name": "A&W (Alamanda)",
+   "region": "PJY",
+   "city": "Putrajaya",
+   "lat": 2.9303,
+   "lng": 101.6704,
+   "cuisine": [
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "jakim_certified",
+   "halal_note": "Chain generally halal-certified in Malaysia; verify outlet",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A fast-food chain known for root beer floats, burgers and curly fries.",
+    "ms": "Rangkaian makanan segera terkenal dengan root beer float, burger dan kentang goreng kerinting.",
+    "zh": "以根汁汽水漂浮冰淇淋、汉堡和卷薯条闻名的快餐连锁。"
+   },
+   "menu": [
+    {
+     "dish": "roast-chicken",
+     "local_name": "Chicken Meal",
+     "price_myr": 18
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Coffee",
+     "price_myr": 5
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak Chicken",
+     "price_myr": 14
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg",
+    "peanut",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "kids",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pjy-008",
+   "name": "Marrybrown (Alamanda)",
+   "region": "PJY",
+   "city": "Putrajaya",
+   "lat": 2.9296,
+   "lng": 101.6697,
+   "cuisine": [
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "jakim_certified",
+   "halal_note": "Malaysian chain generally halal-certified; verify outlet",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-10pm",
+   "description": {
+    "en": "A Malaysian-born fast-food chain known for fried chicken, burgers and Malaysian-style rice meals.",
+    "ms": "Rangkaian makanan segera Malaysia yang terkenal dengan ayam goreng, burger dan nasi gaya Malaysia.",
+    "zh": "马来西亚本土快餐连锁,以炸鸡、汉堡和马来风味饭餐闻名。"
+   },
+   "menu": [
+    {
+     "dish": "roast-chicken",
+     "local_name": "Fried Chicken Meal",
+     "price_myr": 15
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 10
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg",
+    "peanut",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "kids",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "extra_dishes": []
+}

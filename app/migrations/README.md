@@ -1,0 +1,27 @@
+# migrations: changes to a live database
+
+SQL files that change an **existing** D1 database without deleting data. Every file here must be **additive and safe to run twice** (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`). Never use `DROP` or destructive `ALTER` in this folder.
+
+| File | Adds |
+|---|---|
+| `002_share_feedback.sql` | `shares` (30-day read-only chat links) and `feedback` (thumbs up/down). Already included in `../schema.sql`, kept for databases created earlier. |
+| `003_auth_trips.sql` | `users`, `sessions` (stores only a hash of the token), `oauth_tx` (sign-in state, single use), `user_chats`, `trips`, `trip_places`, `trip_shares`. |
+
+## Apply a migration
+
+```bash
+# local database
+npx wrangler d1 execute cuti2u --local  --file=migrations/003_auth_trips.sql
+# live database (do this BEFORE deploying code that needs the tables)
+npx wrangler d1 execute cuti2u --remote --file=migrations/003_auth_trips.sql
+```
+
+Verify: `npx wrangler d1 execute cuti2u --remote --command "SELECT name FROM sqlite_master WHERE type='table'"`.
+
+## Adding a new migration
+
+1. Name it `NNN_short_description.sql` (next number, lower-case, underscores).
+2. Start with a comment that says what it is for and how to run it. Keep it additive.
+3. Put personal-data rules in the comment: store the minimum, and make sure account deletion (`DELETE /api/me` in `../src/auth.js`) removes the new rows.
+4. Apply it locally, run all test suites, then apply it remotely, then deploy the code.
+5. A brand-new database is built from `../schema.sql` plus the migrations after it. If you change a table that `schema.sql` creates, update `schema.sql` as well.

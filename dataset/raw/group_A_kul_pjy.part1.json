@@ -1,0 +1,1533 @@
+{
+ "attractions": [
+  {
+   "id": "att-kul-001",
+   "name": {
+    "en": "KL Tower (Menara Kuala Lumpur)",
+    "ms": "Menara Kuala Lumpur",
+    "zh": "吉隆坡塔"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "modern_city"
+   ],
+   "description": {
+    "en": "A 421 m telecommunications tower on Bukit Nanas with an indoor observation deck, an open-air Sky Deck and a revolving restaurant. It gives a wide view over the city and the Petronas Twin Towers.",
+    "ms": "Menara telekomunikasi setinggi 421 m di Bukit Nanas dengan dek pemerhatian dalaman, Sky Deck terbuka dan restoran berputar. Pemandangan luas ke seluruh bandar dan Menara Berkembar Petronas.",
+    "zh": "位于福隆山的421米通讯塔,设有室内观景台、露天天空平台和旋转餐厅,可俯瞰全城及双子塔。"
+   },
+   "history_note": "Completed in 1995 and opened in 1996, it is one of the tallest telecommunications towers in the world. Its design draws on Islamic architecture, with a spire rising from a faceted base on the Bukit Nanas forest reserve.",
+   "lat": 3.1528,
+   "lng": 101.7037,
+   "entry_fee_myr": {
+    "min": 57,
+    "max": 105
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily 9am-10pm (approximate)",
+   "best_time": "Late afternoon to catch sunset and city lights",
+   "duration_min": 90,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Bukit Nanas Monorail",
+    "type": "Monorail",
+    "distance_m": 500
+   },
+   "tags": [
+    "instagrammable",
+    "sunset",
+    "photography",
+    "couples",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "nasi-lemak",
+    "satay"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kuala_Lumpur_Tower",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-002",
+   "name": {
+    "en": "Petronas Twin Towers",
+    "ms": "Menara Berkembar Petronas",
+    "zh": "双子塔"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "modern_city"
+   ],
+   "description": {
+    "en": "The 88-storey twin towers linked by a double-deck Skybridge on levels 41-42, with an observation deck on level 86. Timed tickets are limited so booking ahead is wise.",
+    "ms": "Menara berkembar 88 tingkat yang dihubungkan Skybridge dua tingkat di aras 41-42, dengan dek pemerhatian di aras 86. Tiket bermasa terhad, jadi tempahan awal digalakkan.",
+    "zh": "88层双子塔,41至42层有空中天桥,86层设观景台。入场为限时票,建议提前预订。"
+   },
+   "history_note": "Designed by Cesar Pelli and completed in 1998, the towers were the tallest buildings in the world until 2004. The floor plan is based on an eight-pointed star motif from Islamic geometry.",
+   "lat": 3.1579,
+   "lng": 101.7116,
+   "entry_fee_myr": {
+    "min": 98,
+    "max": 146
+   },
+   "price_tier": 3,
+   "opening_hours": "Tue-Sun approx 9am-9pm, closed Mondays (approximate)",
+   "best_time": "Visit the KLCC Park at dusk for photos; book Skybridge early morning",
+   "duration_min": 90,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Smart casual dress; security screening at entrance.",
+   "nearest_transit": {
+    "name": "KLCC LRT",
+    "type": "LRT",
+    "distance_m": 300
+   },
+   "tags": [
+    "instagrammable",
+    "photography",
+    "luxury",
+    "lively"
+   ],
+   "nearby_dishes": [
+    "nasi-lemak",
+    "roti-canai"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Petronas_Towers",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-003",
+   "name": {
+    "en": "Merdeka 118",
+    "ms": "Merdeka 118",
+    "zh": "独立118大厦"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "modern_city"
+   ],
+   "description": {
+    "en": "A 678.9 m skyscraper next to Stadium Merdeka, the tallest building in Malaysia and among the tallest in the world. Its crystal-like facade is inspired by traditional Malaysian songket patterns. Observation deck access and ticketing details may change, so check before visiting.",
+    "ms": "Pencakar langit setinggi 678.9 m bersebelahan Stadium Merdeka, bangunan tertinggi di Malaysia. Fasad seperti kristalnya diilhamkan corak songket. Akses dek pemerhatian dan tiket mungkin berubah, semak dahulu sebelum melawat.",
+    "zh": "毗邻独立体育场的678.9米摩天大楼,为马来西亚最高建筑,外墙灵感来自传统织锦图案。观景台开放与票务可能有变动,出发前请先确认。"
+   },
+   "history_note": "Built by PNB near the historic Stadium Merdeka where independence was proclaimed in 1957. The tower topped out in 2021 and its spire crown was designed by Fender Katsalidis. It anchors the Merdeka Heritage Zone.",
+   "lat": 3.1417,
+   "lng": 101.7,
+   "entry_fee_myr": {
+    "min": 50,
+    "max": 150
+   },
+   "price_tier": 3,
+   "opening_hours": "Observation deck hours vary; check official site (approximate)",
+   "best_time": "Clear afternoon or evening",
+   "duration_min": 90,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Merdeka MRT",
+    "type": "MRT",
+    "distance_m": 250
+   },
+   "tags": [
+    "instagrammable",
+    "photography",
+    "sunset",
+    "lively"
+   ],
+   "nearby_dishes": [
+    "char-siew-rice",
+    "hokkien-mee"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Merdeka_118",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-004",
+   "name": {
+    "en": "KL Forest Eco Park (Bukit Nanas)",
+    "ms": "Taman Eko Rimba Kuala Lumpur (Bukit Nanas)",
+    "zh": "吉隆坡森林生态公园(福隆山)"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "A pocket of tropical rainforest in the middle of the city with shaded trails and a 200 m canopy walkway. It is one of the oldest permanent forest reserves in Malaysia, with monkeys, birds and tall dipterocarps.",
+    "ms": "Hutan hujan tropika di tengah bandar dengan denai teduh dan titi kanopi 200 m. Salah satu hutan simpan kekal tertua di Malaysia, didiami monyet, burung dan pokok dipterokarpa tinggi.",
+    "zh": "位于市中心的热带雨林,有林荫步道和200米树冠步道,是马来西亚最古老的永久保留林之一,可见猴子与鸟类。"
+   },
+   "history_note": "Gazetted as a forest reserve in 1906, Bukit Nanas (Pineapple Hill) is one of the oldest in the country. The canopy walk is a small-scale elevated trail added to let visitors see the forest crowns.",
+   "lat": 3.151,
+   "lng": 101.704,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 7am-5pm (canopy walk hours may vary)",
+   "best_time": "Early morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Do not feed monkeys; wear walking shoes; canopy walk may close after rain.",
+   "nearest_transit": {
+    "name": "Bukit Nanas Monorail",
+    "type": "Monorail",
+    "distance_m": 300
+   },
+   "tags": [
+    "quiet",
+    "relaxing",
+    "sporty",
+    "adventurous",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Bukit_Nanas",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-005",
+   "name": {
+    "en": "Batu Caves",
+    "ms": "Gua Batu",
+    "zh": "黑风洞"
+   },
+   "region": "KUL",
+   "city": "Gombak (Kuala Lumpur border)",
+   "categories": [
+    "religious_cultural",
+    "nature",
+    "heritage"
+   ],
+   "description": {
+    "en": "A limestone hill with a large Hindu temple cave reached by 272 rainbow-coloured steps, guarded by a 42.7 m golden statue of Lord Murugan. Wild macaques roam the stairs. Thaipusam in January or February draws huge crowds.",
+    "ms": "Bukit batu kapur dengan gua kuil Hindu besar yang dicapai melalui 272 anak tangga berwarna-warni, dikawal patung emas Dewa Murugan setinggi 42.7 m. Monyet liar berkeliaran. Thaipusam menarik ribuan jemaah.",
+    "zh": "石灰岩山中的印度教洞穴神庙,需登272级彩色阶梯,入口有42.7米高金色慕鲁甘神像,猴子众多。大宝森节期间人潮极多。"
+   },
+   "history_note": "The caves were popularised as a Hindu shrine in 1891 by Tamil trader K. Thamboosamy Pillay, who dedicated the Sri Subramaniar Swamy temple to Murugan. The limestone is around 400 million years old.",
+   "lat": 3.2379,
+   "lng": 101.684,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 6am-9pm",
+   "best_time": "Early morning to avoid heat and crowds",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Modest dress (shoulders and knees covered); secure food and phones from monkeys; remove shoes inside temple areas.",
+   "nearest_transit": {
+    "name": "Batu Caves KTM",
+    "type": "KTM",
+    "distance_m": 150
+   },
+   "tags": [
+    "spiritual",
+    "instagrammable",
+    "photography",
+    "lively",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "banana-leaf-rice",
+    "roti-canai",
+    "teh-tarik"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Batu_Caves",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-006",
+   "name": {
+    "en": "Sultan Abdul Samad Building & Merdeka Square",
+    "ms": "Bangunan Sultan Abdul Samad & Dataran Merdeka",
+    "zh": "苏丹阿都沙末大厦与独立广场"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "The Moorish-style colonial administrative building with a 41 m clock tower, facing the open Merdeka Square where the Malayan flag was first raised. A good starting point for a heritage walk through old KL.",
+    "ms": "Bangunan pentadbiran kolonial gaya Moor dengan menara jam 41 m, menghadap Dataran Merdeka tempat bendera Malaya dinaikkan buat pertama kali. Titik mula yang baik untuk berjalan kaki warisan.",
+    "zh": "摩尔式殖民地行政大楼,设41米钟楼,正对独立广场,马来亚国旗曾在此首次升起,是游览老城区的好起点。"
+   },
+   "history_note": "Designed by A.C. Norman and completed in 1897 under British rule, it housed government offices. On 31 August 1957 the Union Jack was lowered and the Malayan flag raised on the adjacent square.",
+   "lat": 3.148,
+   "lng": 101.6934,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Square open 24 hours; building exterior viewing (interior is government offices)",
+   "best_time": "Early morning or evening when it is lit up",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Masjid Jamek LRT",
+    "type": "LRT",
+    "distance_m": 450
+   },
+   "tags": [
+    "photography",
+    "instagrammable",
+    "educational",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sultan_Abdul_Samad_Building",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-007",
+   "name": {
+    "en": "National Mosque (Masjid Negara)",
+    "ms": "Masjid Negara",
+    "zh": "国家清真寺"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "Malaysia's national mosque with a 73 m minaret and a distinctive 16-point star-shaped concrete roof. Non-Muslim visitors are welcome outside prayer times and robes are provided.",
+    "ms": "Masjid kebangsaan Malaysia dengan menara 73 m dan bumbung konkrit bentuk bintang 16 bucu. Pelawat bukan Islam dialu-alukan di luar waktu solat dan jubah disediakan.",
+    "zh": "马来西亚国家清真寺,有73米宣礼塔和16角星形混凝土屋顶。非穆斯林可在祈祷时间之外参观,现场提供长袍。"
+   },
+   "history_note": "Completed in 1965 as a symbol of the new independent nation, it was designed in a modernist style with an umbrella-like roof rather than a traditional dome. It can hold about 15,000 worshippers.",
+   "lat": 3.142,
+   "lng": 101.6916,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; non-Muslim visits approx 9am-12pm, 3pm-4pm, 5.30pm-6.30pm; closed to visitors during prayers",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Cover arms and legs (robes provided); remove shoes; avoid prayer times and Friday midday.",
+   "nearest_transit": {
+    "name": "KL Sentral KTM/LRT/MRT",
+    "type": "KTM",
+    "distance_m": 1200
+   },
+   "tags": [
+    "spiritual",
+    "quiet",
+    "photography",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/National_Mosque_of_Malaysia",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-008",
+   "name": {
+    "en": "Central Market (Pasar Seni)",
+    "ms": "Pasar Seni",
+    "zh": "中央艺术坊"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "market",
+    "shopping",
+    "heritage"
+   ],
+   "description": {
+    "en": "An Art Deco market building turned handicraft centre selling batik, songket, pewter, wood carvings and souvenirs, with a food court upstairs. Kasturi Walk next door hosts street snacks and evening stalls.",
+    "ms": "Bangunan pasar Art Deco yang kini pusat kraftangan menjual batik, songket, piutar, ukiran kayu dan cenderamata, dengan medan selera di tingkat atas. Kasturi Walk bersebelahan menawarkan jajanan.",
+    "zh": "装饰艺术风格的旧市场,现为手工艺中心,售卖蜡染、织锦、锡器、木雕和纪念品,楼上有美食阁,旁边的卡斯图里步行街有小吃摊。"
+   },
+   "history_note": "Built in 1888 as a wet market and rebuilt in its current Art Deco form in 1937. It was saved from demolition in the 1980s and reopened as an arts and crafts centre in 1986.",
+   "lat": 3.1451,
+   "lng": 101.6955,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 10am-9pm",
+   "best_time": "Late morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Bargaining is common at stalls.",
+   "nearest_transit": {
+    "name": "Pasar Seni LRT/MRT",
+    "type": "LRT",
+    "distance_m": 200
+   },
+   "tags": [
+    "lively",
+    "budget",
+    "local_life",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "cendol",
+    "rojak-buah",
+    "nasi-lemak"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Central_Market,_Kuala_Lumpur",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-009",
+   "name": {
+    "en": "Petaling Street (Chinatown)",
+    "ms": "Jalan Petaling (Chinatown)",
+    "zh": "茨厂街(唐人街)"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "market",
+    "heritage"
+   ],
+   "description": {
+    "en": "KL's Chinatown, a covered pedestrian street of souvenirs, watches, clothing and street food, busiest at night. Side lanes hold old coffee shops, herbal shops and hawker stalls.",
+    "ms": "Chinatown KL, lorong pejalan kaki berbumbung dengan cenderamata, jam, pakaian dan makanan jalanan, paling meriah malam hari. Lorong sampingnya penuh kedai kopi lama dan gerai penjaja.",
+    "zh": "吉隆坡唐人街,有顶棚的步行街,售卖纪念品、手表、服饰与街头小吃,夜间最热闹。小巷中有老咖啡店、药材铺和小贩摊。"
+   },
+   "history_note": "The area grew around tin-mining Chinese settlers in the 1870s, and Petaling Street became the hub of Chinese commerce. The green-roofed archways were added in the 2000s for pedestrianisation.",
+   "lat": 3.1436,
+   "lng": 101.697,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 10am-11pm",
+   "best_time": "Evening",
+   "duration_min": 90,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Bargain politely; watch for counterfeit goods and pickpockets.",
+   "nearest_transit": {
+    "name": "Pasar Seni LRT/MRT",
+    "type": "LRT",
+    "distance_m": 350
+   },
+   "tags": [
+    "lively",
+    "local_life",
+    "budget",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "hokkien-mee",
+    "curry-mee",
+    "char-kway-teow",
+    "cendol"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Petaling_Street",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-010",
+   "name": {
+    "en": "Sri Mahamariamman Temple",
+    "ms": "Kuil Sri Mahamariamman",
+    "zh": "斯里马哈马里亚曼印度庙"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "The oldest functioning Hindu temple in KL, with a colourful five-tier gopuram covered in sculpted deities. It is the starting point of the Thaipusam procession to Batu Caves.",
+    "ms": "Kuil Hindu tertua yang masih beroperasi di KL, dengan gopuram lima tingkat berwarna-warni berhias patung dewa. Titik mula perarakan Thaipusam ke Batu Caves.",
+    "zh": "吉隆坡现存最古老的印度教寺庙,五层彩色塔门布满神像雕塑,是大宝森节前往黑风洞游行的起点。"
+   },
+   "history_note": "Founded in 1873 by K. Thamboosamy Pillay, a Tamil Ceylonese immigrant. The present structure with its Dravidian-style gopuram dates from later rebuilding, and the temple holds a silver chariot used in the Thaipusam procession.",
+   "lat": 3.1445,
+   "lng": 101.6965,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 6am-8.30pm",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Remove shoes; dress modestly; small fee may apply for camera use.",
+   "nearest_transit": {
+    "name": "Pasar Seni LRT/MRT",
+    "type": "LRT",
+    "distance_m": 450
+   },
+   "tags": [
+    "spiritual",
+    "photography",
+    "instagrammable",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "banana-leaf-rice"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sri_Mahamariamman_Temple,_Kuala_Lumpur",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-011",
+   "name": {
+    "en": "Thean Hou Temple",
+    "ms": "Kuil Thean Hou",
+    "zh": "天后宫"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A six-tier Chinese temple on Robson Hill dedicated to Mazu, the sea goddess, with red lanterns, prayer halls, a zodiac garden and city views. It is especially striking during Chinese New Year and Mid-Autumn.",
+    "ms": "Kuil Cina enam tingkat di Bukit Robson, dipersembahkan kepada Mazu, dewi laut, dengan tanglung merah, dewan sembahyang, taman zodiak dan pemandangan bandar.",
+    "zh": "位于罗伯森山的六层华人寺庙,供奉海上女神妈祖,红灯笼、祈祷殿、生肖园和城市景观,春节与中秋尤为壮观。"
+   },
+   "history_note": "Built by the Hainanese community and completed in 1989, it blends Taoist, Buddhist and Confucian traditions. It is among the largest Chinese temples in Southeast Asia.",
+   "lat": 3.1195,
+   "lng": 101.687,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 8am-10pm",
+   "best_time": "Evening during festive seasons",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; avoid pointing feet at altars; photography allowed outside prayer halls.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography",
+    "instagrammable",
+    "couples"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Thean_Hou_Temple",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-012",
+   "name": {
+    "en": "Perdana Botanical Garden (Lake Gardens)",
+    "ms": "Taman Botani Perdana (Taman Tasik Perdana)",
+    "zh": "国家植物园(湖滨公园)"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "A large landscaped park with lake views, orchid and hibiscus gardens, a deer park and jogging paths. It is the green lung of the city and sits beside several museums and the bird park.",
+    "ms": "Taman landskap luas dengan pemandangan tasik, taman orkid dan bunga raya, taman rusa dan laluan joging. Paru-paru hijau bandar yang bersebelahan beberapa muzium dan taman burung.",
+    "zh": "大型景观公园,有湖景、兰花园、芙蓉园、鹿园和慢跑道,是市区绿肺,邻近多个博物馆和飞禽公园。"
+   },
+   "history_note": "Established in 1888 as the Lake Gardens by British administrator Alfred Venning, on former tin mining land, it was one of the first public parks in Malaysia.",
+   "lat": 3.143,
+   "lng": 101.687,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 7am-8pm",
+   "best_time": "Early morning",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Muzium Negara MRT",
+    "type": "MRT",
+    "distance_m": 1000
+   },
+   "tags": [
+    "quiet",
+    "relaxing",
+    "sporty",
+    "kids",
+    "elderly_friendly",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "nasi-lemak"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Perdana_Botanical_Garden",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-013",
+   "name": {
+    "en": "KL Bird Park",
+    "ms": "Taman Burung Kuala Lumpur",
+    "zh": "吉隆坡飞禽公园"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "wildlife",
+    "nature"
+   ],
+   "description": {
+    "en": "A large walk-in aviary covering about 20 acres in Lake Gardens, with hornbills, peacocks, storks and flamingos flying free under the netting. Feeding times and bird shows add to the experience.",
+    "ms": "Taman burung walk-in seluas kira-kira 20 ekar di Taman Tasik, dengan burung enggang, merak, bangau dan flamingo terbang bebas di bawah jaring. Waktu pemberian makan dan pertunjukan burung menambah keseronokan.",
+    "zh": "位于湖滨公园内的大型步入式鸟舍,约20英亩,犀鸟、孔雀、鹳和火烈鸟在网内自由飞翔,另有喂食和表演时段。"
+   },
+   "history_note": "Opened in 1991, it is billed as one of the largest free-flight walk-in aviaries in the world. It keeps over 3,000 birds of about 200 species.",
+   "lat": 3.1428,
+   "lng": 101.6893,
+   "entry_fee_myr": {
+    "min": 39,
+    "max": 67
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily approx 9am-6pm",
+   "best_time": "Morning, bird feeding times",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Do not touch or chase birds.",
+   "nearest_transit": {
+    "name": "Muzium Negara MRT",
+    "type": "MRT",
+    "distance_m": 1200
+   },
+   "tags": [
+    "kids",
+    "photography",
+    "relaxing",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kuala_Lumpur_Bird_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-014",
+   "name": {
+    "en": "Islamic Arts Museum Malaysia",
+    "ms": "Muzium Kesenian Islam Malaysia",
+    "zh": "马来西亚伊斯兰艺术博物馆"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "museum_art",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "The largest museum of Islamic art in Southeast Asia, with 12 galleries of manuscripts, ceramics, textiles, jewellery and architectural models, plus a scale model of the Masjid al-Haram. Its turquoise domes and tiled interior are worth a visit in themselves.",
+    "ms": "Muzium seni Islam terbesar di Asia Tenggara dengan 12 galeri manuskrip, seramik, tekstil, perhiasan dan model seni bina, termasuk model Masjidil Haram. Kubah pirus dan dalaman berjubin menarik.",
+    "zh": "东南亚最大的伊斯兰艺术博物馆,12个展厅陈列手稿、陶瓷、纺织品、珠宝和建筑模型,并有禁寺模型,蓝绿色圆顶与瓷砖内饰也很精美。"
+   },
+   "history_note": "Opened in December 1998, the museum holds more than 7,000 artefacts and a large reference library on Islamic art. The building was designed with Islamic geometric motifs and a prominent central dome.",
+   "lat": 3.142,
+   "lng": 101.6906,
+   "entry_fee_myr": {
+    "min": 14,
+    "max": 20
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily approx 10am-6pm",
+   "best_time": "Weekday morning",
+   "duration_min": 120,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; cafe on site serves halal food.",
+   "nearest_transit": {
+    "name": "Muzium Negara MRT",
+    "type": "MRT",
+    "distance_m": 1300
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "photography",
+    "elderly_friendly"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Islamic_Arts_Museum_Malaysia",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-015",
+   "name": {
+    "en": "National Museum (Muzium Negara)",
+    "ms": "Muzium Negara",
+    "zh": "国家博物馆"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "Malaysia's national museum, with galleries on prehistory, the Malay sultanates, the colonial period and independence. The Malay-style facade features large murals, and a traditional wooden house collection sits outside.",
+    "ms": "Muzium kebangsaan Malaysia dengan galeri prasejarah, kesultanan Melayu, zaman penjajahan dan kemerdekaan. Fasad bergaya Melayu berhias mural besar dan koleksi rumah kayu tradisional di luar.",
+    "zh": "马来西亚国家博物馆,展厅涵盖史前、马来苏丹王朝、殖民时期与独立,马来风格外墙有大型壁画,户外陈列传统木屋。"
+   },
+   "history_note": "Opened in 1963 on the site of the Selangor Museum, which was destroyed in WWII. The facade murals by Cheong Laitong and Hein Hein depict Malaysian history and culture.",
+   "lat": 3.1371,
+   "lng": 101.6874,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 9am-6pm",
+   "best_time": "Morning",
+   "duration_min": 120,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Muzium Negara MRT",
+    "type": "MRT",
+    "distance_m": 100
+   },
+   "tags": [
+    "educational",
+    "budget",
+    "kids",
+    "elderly_friendly"
+   ],
+   "nearby_dishes": [
+    "nasi-lemak"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/National_Museum_of_Malaysia",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-016",
+   "name": {
+    "en": "National Textile Museum",
+    "ms": "Muzium Tekstil Negara",
+    "zh": "国家纺织博物馆"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A Moorish-style museum with four galleries on Malaysian textiles, batik, songket, ikat and traditional costumes from different ethnic groups. Good for understanding the craft behind items sold at Central Market.",
+    "ms": "Muzium gaya Moor dengan empat galeri tentang tekstil Malaysia, batik, songket, ikat dan pakaian tradisional pelbagai kaum.",
+    "zh": "摩尔式博物馆,四个展厅介绍马来西亚织物、蜡染、织锦、扎染及各族传统服饰。"
+   },
+   "history_note": "The building was completed in 1905 as the headquarters of the Federated Malay States Railways. It became a textile museum in 2010 after restoration.",
+   "lat": 3.1482,
+   "lng": 101.6955,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 9am-6pm",
+   "best_time": "Weekday morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Masjid Jamek LRT",
+    "type": "LRT",
+    "distance_m": 600
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "budget",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/National_Textile_Museum",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-017",
+   "name": {
+    "en": "Pavilion Kuala Lumpur & Bukit Bintang",
+    "ms": "Pavilion Kuala Lumpur & Bukit Bintang",
+    "zh": "柏威年广场与武吉免登"
+   },
+   "region": "KUL",
+   "city": "Bukit Bintang, Kuala Lumpur",
+   "categories": [
+    "shopping",
+    "modern_city"
+   ],
+   "description": {
+    "en": "The main shopping and entertainment district of KL, with Pavilion mall, Lot 10, Fahrenheit88 and Jalan Bukit Bintang. Expect international brands, big food courts and street performers, especially at weekends.",
+    "ms": "Daerah beli-belah dan hiburan utama KL, dengan Pavilion, Lot 10, Fahrenheit88 dan Jalan Bukit Bintang. Jenama antarabangsa, medan selera besar dan persembahan jalanan.",
+    "zh": "吉隆坡主要购物与娱乐区,有柏威年广场、Lot 10、Fahrenheit88等,汇集国际品牌、大型美食广场和街头表演。"
+   },
+   "history_note": "Bukit Bintang (Star Hill) was a rubber and market-garden area that developed into a shopping district from the 1980s. Pavilion KL opened in 2007 on the site of the former Bukit Bintang Girls' School.",
+   "lat": 3.149,
+   "lng": 101.7134,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Mall daily approx 10am-10pm",
+   "best_time": "Evening",
+   "duration_min": 180,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Bukit Bintang MRT/Monorail",
+    "type": "MRT",
+    "distance_m": 200
+   },
+   "tags": [
+    "lively",
+    "luxury",
+    "kids",
+    "instagrammable"
+   ],
+   "nearby_dishes": [
+    "char-kway-teow",
+    "wantan-mee"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Pavilion_Kuala_Lumpur",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-018",
+   "name": {
+    "en": "KLCC Park & Lake Symphony",
+    "ms": "Taman KLCC & Lake Symphony",
+    "zh": "KLCC公园与音乐喷泉"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "nature",
+    "modern_city"
+   ],
+   "description": {
+    "en": "A 20-hectare park at the foot of the Petronas Towers, with a jogging track, children's playground, a wading pool and a musical fountain show in the evenings.",
+    "ms": "Taman 20 hektar di kaki Menara Berkembar Petronas, dengan trek joging, taman permainan kanak-kanak, kolam renang dan pertunjukan air pancut muzikal pada waktu malam.",
+    "zh": "双子塔脚下的20公顷公园,有慢跑道、儿童游乐场、戏水池,傍晚有音乐喷泉表演。"
+   },
+   "history_note": "Designed by Brazilian landscape architect Roberto Burle Marx and opened in 1998 with the towers. It contains about 1,900 trees across 60 species.",
+   "lat": 3.1537,
+   "lng": 101.7126,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 7am-10pm; fountain shows in evenings",
+   "best_time": "Evening",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "KLCC LRT",
+    "type": "LRT",
+    "distance_m": 300
+   },
+   "tags": [
+    "relaxing",
+    "kids",
+    "photography",
+    "couples",
+    "sunset",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/KLCC_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-019",
+   "name": {
+    "en": "Aquaria KLCC",
+    "ms": "Aquaria KLCC",
+    "zh": "KLCC水族馆"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "wildlife"
+   ],
+   "description": {
+    "en": "An aquarium beneath the KL Convention Centre with a 90 m underwater tunnel, sharks, rays, sea turtles and freshwater exhibits. Diver feeding shows and touch pools suit families.",
+    "ms": "Akuarium di bawah Pusat Konvensyen KL dengan terowong bawah air 90 m, jerung, pari, penyu dan pameran air tawar. Pertunjukan penyelam dan kolam sentuh sesuai untuk keluarga.",
+    "zh": "位于吉隆坡会议中心下方的水族馆,有90米海底隧道、鲨鱼、魟鱼、海龟及淡水展区,有潜水员喂食表演,适合亲子。"
+   },
+   "history_note": "Opened in 2005, the aquarium houses over 5,000 aquatic animals of about 150 species. Its tunnel gallery is a signature feature.",
+   "lat": 3.1534,
+   "lng": 101.7119,
+   "entry_fee_myr": {
+    "min": 55,
+    "max": 75
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily approx 10am-8pm",
+   "best_time": "Weekday",
+   "duration_min": 90,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "KLCC LRT",
+    "type": "LRT",
+    "distance_m": 300
+   },
+   "tags": [
+    "kids",
+    "educational",
+    "couples"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Aquaria_KLCC",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-020",
+   "name": {
+    "en": "Jalan Alor Food Street",
+    "ms": "Jalan Alor",
+    "zh": "阿罗街美食街"
+   },
+   "region": "KUL",
+   "city": "Bukit Bintang, Kuala Lumpur",
+   "categories": [
+    "market"
+   ],
+   "description": {
+    "en": "A neon-lit street of open-air seafood restaurants, grill stalls and hawkers that fills with tables after dark. It is the most famous food street in KL, popular with tourists and locals.",
+    "ms": "Jalan penuh lampu neon dengan restoran makanan laut terbuka, gerai bakar dan penjaja yang dipenuhi meja selepas gelap. Jalan makanan paling terkenal di KL.",
+    "zh": "霓虹灯闪烁的露天海鲜餐厅、烧烤摊和小贩街,入夜后摆满桌椅,是吉隆坡最著名的美食街。"
+   },
+   "history_note": "The street was once a red-light and residential area near Bukit Bintang and was transformed into a food hub from the 1990s onward. Many stalls are run by Chinese Malaysian families with decades of experience.",
+   "lat": 3.1459,
+   "lng": 101.7087,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 5pm-3am",
+   "best_time": "Evening",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Check prices before ordering; many stalls serve pork and are non-halal.",
+   "nearest_transit": {
+    "name": "Bukit Bintang MRT/Monorail",
+    "type": "MRT",
+    "distance_m": 400
+   },
+   "tags": [
+    "lively",
+    "local_life",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "char-kway-teow",
+    "hokkien-mee",
+    "satay",
+    "durian"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Jalan_Alor",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-021",
+   "name": {
+    "en": "Chow Kit Market",
+    "ms": "Pasar Chow Kit",
+    "zh": "秋杰市场"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "market"
+   ],
+   "description": {
+    "en": "A traditional wet market and street market selling fresh produce, spices, meat, fish and local kuih. It shows everyday KL life and is best before noon.",
+    "ms": "Pasar basah dan pasar jalanan tradisional menjual sayur, rempah, daging, ikan dan kuih tempatan. Gambaran kehidupan harian KL, terbaik sebelum tengah hari.",
+    "zh": "传统湿巴刹与街市,售卖新鲜蔬果、香料、肉类、鱼类和本地糕点,展现吉隆坡日常生活,上午最佳。"
+   },
+   "history_note": "Named after Loke Chow Kit, a prominent Chinese businessman, who developed the area in the early 20th century. It remains one of the oldest markets in the city.",
+   "lat": 3.1666,
+   "lng": 101.6987,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 6am-6pm (street stalls later)",
+   "best_time": "Early morning",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": false,
+   "accessible": false,
+   "etiquette": "Wet floors; busy and crowded; watch belongings.",
+   "nearest_transit": {
+    "name": "Chow Kit Monorail",
+    "type": "Monorail",
+    "distance_m": 100
+   },
+   "tags": [
+    "local_life",
+    "lively",
+    "budget",
+    "photography",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [
+    "nasi-lemak",
+    "kuih-muih"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Chow_Kit",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-022",
+   "name": {
+    "en": "Kampung Baru",
+    "ms": "Kampung Baru",
+    "zh": "新村(甘榜峇鲁)"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "heritage",
+    "market"
+   ],
+   "description": {
+    "en": "A traditional Malay village right beside the skyscrapers, with wooden stilt houses and a lively night market on Saturdays. Famous for Malay food stalls such as nasi lemak and bakar dishes.",
+    "ms": "Perkampungan Melayu tradisional bersebelahan pencakar langit, dengan rumah kayu bertiang dan pasar malam meriah pada hujung minggu. Terkenal dengan gerai makanan Melayu seperti nasi lemak dan hidangan bakar.",
+    "zh": "紧邻摩天大楼的传统马来村落,保留高脚木屋,周末夜市热闹,以椰浆饭和烧烤等马来美食闻名。"
+   },
+   "history_note": "Established in 1899 as a Malay agricultural settlement by the Selangor Sultan to preserve Malay land ownership in the growing city. It is still protected as a Malay Reserve.",
+   "lat": 3.164,
+   "lng": 101.704,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Always accessible; food stalls evenings; Saturday night market",
+   "best_time": "Evening",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly out of respect for the local community.",
+   "nearest_transit": {
+    "name": "Kampung Baru LRT",
+    "type": "LRT",
+    "distance_m": 300
+   },
+   "tags": [
+    "local_life",
+    "lively",
+    "photography",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "nasi-lemak",
+    "satay",
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kampung_Baru,_Kuala_Lumpur",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-023",
+   "name": {
+    "en": "National Planetarium",
+    "ms": "Planetarium Negara",
+    "zh": "国家天文馆"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "museum_art"
+   ],
+   "description": {
+    "en": "A science centre with a domed star theatre, astronomy galleries and a space exhibition area, set next to the National Monument. Good for children and rainy days.",
+    "ms": "Pusat sains dengan teater bintang berkubah, galeri astronomi dan ruang pameran angkasa, bersebelahan Tugu Negara. Sesuai untuk kanak-kanak dan hari hujan.",
+    "zh": "设有圆顶星象厅、天文展厅和太空展区的科学馆,邻近国家纪念碑,适合带孩子、雨天参观。"
+   },
+   "history_note": "Opened in 1993 to promote astronomy and space science. Its design resembles an astronomical dome and observatory.",
+   "lat": 3.1405,
+   "lng": 101.6885,
+   "entry_fee_myr": {
+    "min": 4,
+    "max": 8
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 9am-4.30pm (closed some Fridays - verify)",
+   "best_time": "Weekday morning",
+   "duration_min": 90,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Muzium Negara MRT",
+    "type": "MRT",
+    "distance_m": 1000
+   },
+   "tags": [
+    "educational",
+    "kids",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/National_Planetarium_(Malaysia)",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-024",
+   "name": {
+    "en": "Tugu Negara (National Monument)",
+    "ms": "Tugu Negara",
+    "zh": "国家纪念碑"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "A large bronze sculpture of soldiers beside a reflecting pool, honouring those who died in the Malayan Emergency and wars. It stands in a quiet park next to the Lake Gardens.",
+    "ms": "Patung gangsa besar askar di tepi kolam, memperingati mereka yang terkorban dalam Darurat Malaya dan peperangan. Berdiri di taman yang tenang bersebelahan Taman Tasik.",
+    "zh": "水池旁的大型青铜士兵雕塑,纪念在马来亚紧急状态及战争中牺牲者,位于湖滨公园旁的安静公园。"
+   },
+   "history_note": "Unveiled in 1966 and sculpted by American Felix de Weldon, who also made the Iwo Jima Memorial in the USA. At 15 m tall it is among the tallest freestanding bronze sculptures in the world.",
+   "lat": 3.1436,
+   "lng": 101.6883,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; guarded area approx 7am-6pm",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Respectful behaviour; ceremonies held on Warriors' Day (31 July).",
+   "nearest_transit": {
+    "name": "Muzium Negara MRT",
+    "type": "MRT",
+    "distance_m": 1000
+   },
+   "tags": [
+    "quiet",
+    "photography",
+    "educational",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/National_Monument_(Malaysia)",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-025",
+   "name": {
+    "en": "Petrosains Discovery Centre",
+    "ms": "Pusat Penemuan Petrosains",
+    "zh": "国油科学探索馆"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "museum_art"
+   ],
+   "description": {
+    "en": "An interactive science museum inside Suria KLCC with hands-on exhibits about energy, oil and gas, space and everyday science. A reliable family activity in wet weather.",
+    "ms": "Muzium sains interaktif dalam Suria KLCC dengan pameran praktikal tentang tenaga, minyak dan gas, angkasa dan sains harian. Aktiviti keluarga sesuai ketika hujan.",
+    "zh": "位于Suria KLCC内的互动科学馆,有能源、油气、太空和日常科学的动手展品,是雨天亲子好去处。"
+   },
+   "history_note": "Opened in 1998 by Petronas as an educational centre. Its signature attractions include a simulated oil rig and a dark ride.",
+   "lat": 3.1546,
+   "lng": 101.7125,
+   "entry_fee_myr": {
+    "min": 20,
+    "max": 40
+   },
+   "price_tier": 2,
+   "opening_hours": "Tue-Sun approx 9.30am-5.30pm (verify)",
+   "best_time": "Weekday",
+   "duration_min": 120,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "KLCC LRT",
+    "type": "LRT",
+    "distance_m": 100
+   },
+   "tags": [
+    "kids",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Petrosains",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-026",
+   "name": {
+    "en": "KL Butterfly Park",
+    "ms": "Taman Rama-Rama Kuala Lumpur",
+    "zh": "吉隆坡蝴蝶园"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "wildlife",
+    "nature"
+   ],
+   "description": {
+    "en": "A walk-in butterfly garden with over 5,000 butterflies of about 120 species, plus insect displays, koi ponds and a small deer area. Located next to the Perdana Botanical Garden.",
+    "ms": "Taman rama-rama walk-in dengan lebih 5,000 rama-rama daripada kira-kira 120 spesies, paparan serangga dan kolam koi. Terletak bersebelahan Taman Botani Perdana.",
+    "zh": "步入式蝴蝶园,超过5000只、约120种蝴蝶,另有昆虫展示与锦鲤池,位于国家植物园旁。"
+   },
+   "history_note": "Opened in 1991 and billed as among the largest butterfly gardens in the world. It is arranged as a landscaped enclosure with rainforest plants.",
+   "lat": 3.1425,
+   "lng": 101.6875,
+   "entry_fee_myr": {
+    "min": 15,
+    "max": 25
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily approx 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Do not touch butterflies.",
+   "nearest_transit": {
+    "name": "Muzium Negara MRT",
+    "type": "MRT",
+    "distance_m": 1300
+   },
+   "tags": [
+    "kids",
+    "photography",
+    "relaxing"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-027",
+   "name": {
+    "en": "Titiwangsa Lake Gardens",
+    "ms": "Taman Tasik Titiwangsa",
+    "zh": "蒂蒂旺沙湖滨公园"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "A lakeside park with jogging tracks, rowing boats, a skyline view of KLCC and a weekend market nearby. Quieter than central KL and popular with local families.",
+    "ms": "Taman tepi tasik dengan trek joging, bot dayung, pemandangan latar KLCC dan pasar hujung minggu berdekatan. Lebih tenang daripada pusat KL dan digemari keluarga tempatan.",
+    "zh": "湖畔公园,有慢跑道、划艇和KLCC天际线景观,附近有周末市集,比市中心安静,深受本地家庭喜爱。"
+   },
+   "history_note": "Developed in the 1980s as a recreational park around a former mining lake. The adjacent National Art Gallery and Taman Tasik Titiwangsa host events throughout the year.",
+   "lat": 3.181,
+   "lng": 101.704,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 6am-10pm",
+   "best_time": "Late afternoon to sunset",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Titiwangsa LRT/Monorail/MRT",
+    "type": "LRT",
+    "distance_m": 500
+   },
+   "tags": [
+    "relaxing",
+    "sporty",
+    "sunset",
+    "local_life",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-028",
+   "name": {
+    "en": "Kuala Lumpur Railway Station",
+    "ms": "Stesen Keretapi Kuala Lumpur",
+    "zh": "吉隆坡火车站"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "A white Mughal-Moorish style railway station with arches, domes and minarets, still used by KTM Komuter and intercity services. The nearby Malaysian Railway headquarters is equally elegant.",
+    "ms": "Stesen keretapi putih bergaya Mughal-Moor dengan gerbang, kubah dan menara kecil, masih digunakan KTM Komuter dan perkhidmatan antara bandar.",
+    "zh": "白色莫卧儿-摩尔式火车站,拱门、圆顶与小尖塔,至今仍有KTM通勤列车及长途列车使用。"
+   },
+   "history_note": "Designed by A.B. Hubback and completed in 1910, replacing an earlier station. It blends Indian and Islamic architectural elements that were popular in colonial buildings.",
+   "lat": 3.1393,
+   "lng": 101.6869,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily during train operating hours",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Kuala Lumpur KTM Station",
+    "type": "KTM",
+    "distance_m": 0
+   },
+   "tags": [
+    "photography",
+    "instagrammable",
+    "budget",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kuala_Lumpur_railway_station",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-029",
+   "name": {
+    "en": "Jamek Mosque (Masjid Jamek)",
+    "ms": "Masjid Jamek",
+    "zh": "嘉美清真寺"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A Moorish-style mosque at the confluence of the Klang and Gombak rivers, with red-and-white domes and minarets. It is the city's oldest mosque and sits in a peaceful courtyard.",
+    "ms": "Masjid gaya Moor di pertemuan Sungai Klang dan Gombak, dengan kubah dan menara merah-putih. Masjid tertua di bandar dalam halaman yang aman.",
+    "zh": "位于巴生河与鹅唛河交汇处的摩尔式清真寺,红白相间的圆顶与宣礼塔,是市内最古老的清真寺,院落宁静。"
+   },
+   "history_note": "Designed by A.B. Hubback and opened in 1909 on the spot where KL was founded by tin miners in 1857. It is one of the oldest mosques in the city.",
+   "lat": 3.1495,
+   "lng": 101.6965,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; non-Muslim visits approx 8.30am-12.30pm (verify)",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Modest dress; robes provided; remove shoes; avoid prayer times.",
+   "nearest_transit": {
+    "name": "Masjid Jamek LRT",
+    "type": "LRT",
+    "distance_m": 100
+   },
+   "tags": [
+    "spiritual",
+    "quiet",
+    "photography",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Jamek_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kul-030",
+   "name": {
+    "en": "National Art Gallery (Balai Seni Negara)",
+    "ms": "Balai Seni Negara",
+    "zh": "国家美术馆"
+   },
+   "region": "KUL",
+   "city": "Kuala Lumpur",
+   "categories": [
+    "museum_art"
+   ],
+   "description": {
+    "en": "Malaysia's national art gallery with permanent and rotating exhibitions of modern and contemporary Malaysian art. The building features a Malay-inspired roof and public sculpture outside.",
+    "ms": "Galeri seni kebangsaan Malaysia dengan pameran tetap dan bergilir seni moden dan kontemporari Malaysia. Bangunan bumbung berilham Melayu dan patung awam di luar.",
+    "zh": "马来西亚国家美术馆,展出现代与当代马来西亚艺术,建筑带有马来屋顶设计,户外有公共雕塑。"
+   },
+   "history_note": "The National Art Gallery was established in 1958 and moved to its current building in 1998. Its collection spans modern art from the 1950s onward including works by Malaysian masters.",
+   "lat": 3.173,
+   "lng": 101.698,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 10am-6pm (verify)",
+   "best_time": "Weekday",
+   "duration_min": 90,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Titiwangsa LRT/Monorail/MRT",
+    "type": "LRT",
+    "distance_m": 1500
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "budget",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/National_Visual_Arts_Gallery",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "restaurants": [],
+ "extra_dishes": []
+}

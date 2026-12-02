@@ -1,0 +1,31 @@
+name = "cuti2u"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/s/*", "/t/*"]
+
+[vars]
+ILMU_BASE = "https://api.ilmu.ai/v1"
+CHAT_MODEL = "ilmu-mini-v3.3"
+EMBED_MODEL = "bge-m3"
+RERANK_MODEL = "bge-reranker"
+DAILY_CAP = "5000"
+TURNSTILE_SITEKEY = "0x4AAAAAAGcJ4KXHN75dKi4H"   # public by design; the secret is a Worker secret (TURNSTILE_SECRET)
+# ALLOWED_ORIGINS = "https://cuti2u.vincent16.workers.dev/"   (same-origin requests are always allowed)
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cuti2u"
+database_id = "bba26af2-45d5-437c-b4f5-d297862aedb2"
+
+# Cloudflare rate limiting (per client IP). Falls back to an in-memory limiter if the binding is unavailable.
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 15
+  period = 60

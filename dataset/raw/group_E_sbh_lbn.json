@@ -1,0 +1,4105 @@
+{
+ "attractions": [
+  {
+   "id": "att-sbh-001",
+   "name": {
+    "en": "Kinabalu Park",
+    "ms": "Taman Kinabalu",
+    "zh": "京那巴鲁公园"
+   },
+   "region": "SBH",
+   "city": "Ranau",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "UNESCO World Heritage park at the foot of Mount Kinabalu with montane forest trails, a botanical garden and a canopy walkway. Home to rafflesia, orchids and pitcher plants.",
+    "ms": "Taman warisan dunia UNESCO di kaki Gunung Kinabalu dengan denai hutan, taman botani dan jambatan kanopi. Terkenal dengan rafflesia, orkid dan periuk kera.",
+    "zh": "位于京那巴鲁山脚下的联合国教科文组织世界遗产公园，设有山林步道、植物园和树冠走道，拥有大王花、兰花和猪笼草。"
+   },
+   "history_note": "Established in 1964 as one of Malaysia's first national parks and inscribed as a UNESCO World Heritage Site in 2000 for its exceptional botanical diversity. The park protects thousands of plant species across a wide altitude range.",
+   "lat": 6.01,
+   "lng": 116.544,
+   "entry_fee_myr": {
+    "min": 15,
+    "max": 50
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 7am-5pm",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Wear sturdy shoes and bring rain gear; weather changes quickly.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "umai"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kinabalu_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-002",
+   "name": {
+    "en": "Mount Kinabalu",
+    "ms": "Gunung Kinabalu",
+    "zh": "京那巴鲁山"
+   },
+   "region": "SBH",
+   "city": "Ranau",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "Borneo's highest peak at 4,095 m, climbed over two days via Laban Rata with a pre-dawn push to Low's Peak. Requires a permit and registered guide booked well ahead.",
+    "ms": "Puncak tertinggi Borneo setinggi 4,095 m, didaki dua hari melalui Laban Rata dengan pendakian subuh ke Low's Peak. Memerlukan permit dan pemandu berdaftar.",
+    "zh": "婆罗洲最高峰，海拔4,095米，需两天攀登，经拉班拉达山屋并于黎明冲顶洛氏峰，须提前预订许可证和持证向导。"
+   },
+   "history_note": "Named Low's Peak after Hugh Low, who made the first recorded ascent in 1851. Local Kadazan-Dusun people consider the mountain a sacred resting place of spirits. The 2015 earthquake changed the summit profile and damaged the Donkey Ears peak.",
+   "lat": 6.0753,
+   "lng": 116.5583,
+   "entry_fee_myr": {
+    "min": 600,
+    "max": 2000
+   },
+   "price_tier": 3,
+   "opening_hours": "Climb permits by advance booking only",
+   "best_time": "Dry season Mar-Sep",
+   "duration_min": 2880,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": false,
+   "accessible": false,
+   "etiquette": "Permit and guide required; package fees are approximate. Respect local beliefs and avoid loud behaviour.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "sporty",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Mount_Kinabalu",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-003",
+   "name": {
+    "en": "Poring Hot Springs",
+    "ms": "Air Panas Poring",
+    "zh": "波令温泉"
+   },
+   "region": "SBH",
+   "city": "Ranau",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "Hot spring baths, a canopy walkway and a butterfly farm at the edge of Kinabalu Park. Also a gateway to jungle waterfall trails.",
+    "ms": "Mandi air panas, jambatan kanopi dan taman rama-rama di pinggir Taman Kinabalu. Pintu masuk ke denai air terjun.",
+    "zh": "京那巴鲁公园边缘的温泉浴池、树冠走道和蝴蝶园，亦是前往瀑布步道的起点。"
+   },
+   "history_note": "Developed as a bathing place by Japanese forces during the Second World War, Poring is now managed by Sabah Parks. It is also known for giant Rafflesia blooms in the surrounding forest.",
+   "lat": 6.0447,
+   "lng": 116.7048,
+   "entry_fee_myr": {
+    "min": 15,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 7am-5pm",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Bring swimwear and a towel for the hot spring tubs.",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "adventurous",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Poring_Hot_Spring",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-004",
+   "name": {
+    "en": "Kundasang War Memorial",
+    "ms": "Tugu Peringatan Perang Kundasang",
+    "zh": "昆达山战争纪念园"
+   },
+   "region": "SBH",
+   "city": "Ranau",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "Memorial gardens with Australian, British, English and Borneo sections honouring Sandakan death march prisoners. Views of Mount Kinabalu on clear days.",
+    "ms": "Taman peringatan dengan seksyen Australia, British, Inggeris dan Borneo untuk mangsa Perarakan Maut Sandakan. Pemandangan Gunung Kinabalu pada hari cerah.",
+    "zh": "设有澳洲、英国、英格兰和婆罗洲花园的纪念园，悼念山打根死亡行军的战俘，晴天可远眺京那巴鲁山。"
+   },
+   "history_note": "Built in 1962 to commemorate Allied prisoners of war who died in the 1945 Sandakan Death Marches to Ranau. Only six Australians are known to have survived. The gardens have Australian, English and Borneo themed memorial areas.",
+   "lat": 5.9936,
+   "lng": 116.5833,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Quiet, respectful behaviour expected.",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "educational",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kundasang_War_Memorial",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-005",
+   "name": {
+    "en": "Desa Dairy Farm",
+    "ms": "Ladang Tenusu Desa",
+    "zh": "沙巴德沙牧场"
+   },
+   "region": "SBH",
+   "city": "Kundasang",
+   "categories": [
+    "nature",
+    "market"
+   ],
+   "description": {
+    "en": "Highland dairy farm with grazing cows, fresh milk and ice cream, set under Mount Kinabalu. Often compared to New Zealand pastures.",
+    "ms": "Ladang tenusu tanah tinggi dengan lembu meragut, susu segar dan aiskrim di bawah Gunung Kinabalu.",
+    "zh": "高原牧场，在京那巴鲁山下放牧乳牛，可品尝新鲜牛奶和冰淇淋，景色常被比作新西兰。"
+   },
+   "history_note": "Developed with New Zealand-bred Holstein-Friesian cattle to start a dairy industry in the Sabah highlands. The cool climate at Kundasang suits dairy cattle.",
+   "lat": 6.01,
+   "lng": 116.58,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "kids",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-006",
+   "name": {
+    "en": "Sabah Tea Garden",
+    "ms": "Ladang Teh Sabah",
+    "zh": "沙巴茶园"
+   },
+   "region": "SBH",
+   "city": "Ranau",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "Highland tea plantation on slopes near Ranau with plantation views and tea tasting. Cool climate and views toward Mount Kinabalu.",
+    "ms": "Ladang teh tanah tinggi berhampiran Ranau dengan pemandangan ladang dan sesi merasa teh.",
+    "zh": "拉瑙附近高原茶园，可观赏茶园风光并品茶，气候凉爽。"
+   },
+   "history_note": "Sabah Tea grows on the cool slopes around Ranau as part of a small local tea industry. Exact plantation coordinates are approximate.",
+   "lat": 6.03,
+   "lng": 116.65,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 15
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-007",
+   "name": {
+    "en": "Tunku Abdul Rahman Park",
+    "ms": "Taman Tunku Abdul Rahman",
+    "zh": "东姑阿都拉曼公园"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "island",
+    "beach",
+    "nature"
+   ],
+   "description": {
+    "en": "Marine park of five islands (Gaya, Sapi, Manukan, Mamutik, Sulug) a short boat ride from Kota Kinabalu. Snorkelling, diving and beach days.",
+    "ms": "Taman marin lima pulau (Gaya, Sapi, Manukan, Mamutik, Sulug) yang dekat dengan Kota Kinabalu. Menyelam, snorkel dan pantai.",
+    "zh": "由五个岛屿（加雅、沙比、玛奴干、马目迪、苏禄）组成的海洋公园，距亚庇仅一小段船程，可浮潜、潜水和享受海滩。"
+   },
+   "history_note": "Gazetted in 1974 and named after Malaysia's first prime minister. The islands protect coral reefs and mangroves and are managed by Sabah Parks.",
+   "lat": 5.9667,
+   "lng": 116.0167,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 35
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 8am-4pm (boats from Jesselton Point)",
+   "best_time": "Morning",
+   "duration_min": 300,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Boat transfers from Jesselton Point; conservation fees apply.",
+   "nearest_transit": {
+    "name": "Jesselton Point Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "tags": [
+    "relaxing",
+    "kids",
+    "couples"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tunku_Abdul_Rahman_National_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-008",
+   "name": {
+    "en": "Manukan Island",
+    "ms": "Pulau Manukan",
+    "zh": "玛奴干岛"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "island",
+    "beach"
+   ],
+   "description": {
+    "en": "Second largest island in the park, with a long white beach, snorkelling and picnic spots. The easiest island for a day trip.",
+    "ms": "Pulau kedua terbesar dalam taman dengan pantai putih, snorkel dan tempat berkelah.",
+    "zh": "公园内第二大岛，拥有长白沙滩，可浮潜、野餐，是最方便的一日游岛屿。"
+   },
+   "history_note": "Part of the Tunku Abdul Rahman Park group, Manukan has the most developed visitor facilities among the islands. Reef protection is ongoing.",
+   "lat": 5.9753,
+   "lng": 115.9967,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 35
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 8am-4pm",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Jesselton Point Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "tags": [
+    "relaxing",
+    "kids",
+    "couples"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Manukan_Island",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-009",
+   "name": {
+    "en": "Sapi Island",
+    "ms": "Pulau Sapi",
+    "zh": "沙比岛"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "island",
+    "beach"
+   ],
+   "description": {
+    "en": "Small island with white sand, snorkelling and a zip-line to neighbouring Gaya. Water monitor lizards roam freely.",
+    "ms": "Pulau kecil berpasir putih, snorkel dan zipline. Biawak berkeliaran bebas.",
+    "zh": "白沙小岛，可浮潜和玩飞索，岛上常见水巨蜥。"
+   },
+   "history_note": "Sapi is part of the marine park group and a popular snorkel stop next to Gaya Island.",
+   "lat": 5.9745,
+   "lng": 116.02,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 35
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 8am-4pm",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Do not feed monitor lizards.",
+   "nearest_transit": {
+    "name": "Jesselton Point Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "tags": [
+    "relaxing",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-010",
+   "name": {
+    "en": "Sipadan Island",
+    "ms": "Pulau Sipadan",
+    "zh": "西巴丹岛"
+   },
+   "region": "SBH",
+   "city": "Semporna",
+   "categories": [
+    "island",
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "World-class diving island rising from deep ocean with turtles, barracuda tornadoes and reef sharks. Visits restricted by daily permits.",
+    "ms": "Pulau selam bertaraf dunia dengan penyu, barakuda dan jerung karang. Lawatan dihadkan melalui permit harian.",
+    "zh": "世界级潜水胜地，海龟、梭鱼风暴和礁鲨云集，每日实行限额许可。"
+   },
+   "history_note": "Sipadan's sovereignty was awarded to Malaysia by the International Court of Justice in 2002. Resorts on the island were removed, so divers now stay on nearby Mabul or in Semporna.",
+   "lat": 4.1148,
+   "lng": 118.6285,
+   "entry_fee_myr": {
+    "min": 200,
+    "max": 800
+   },
+   "price_tier": 3,
+   "opening_hours": "Dive permit only",
+   "best_time": "Apr-Dec",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": false,
+   "accessible": false,
+   "etiquette": "Daily permits are limited; costs are approximate and bundled with dive packages.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "sporty",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sipadan",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-011",
+   "name": {
+    "en": "Mabul Island",
+    "ms": "Pulau Mabul",
+    "zh": "马布岛"
+   },
+   "region": "SBH",
+   "city": "Semporna",
+   "categories": [
+    "island",
+    "beach"
+   ],
+   "description": {
+    "en": "Stilt resorts and a Bajau Laut community, with muck-diving and house reefs. Common base for Sipadan visits.",
+    "ms": "Resort atas air dan komuniti Bajau Laut, sesuai untuk menyelam. Pangkalan lawatan ke Sipadan.",
+    "zh": "高脚屋度假村和海上游牧民族巴瑶族社区，适合潜水，是前往西巴丹的据点。"
+   },
+   "history_note": "Mabul is a small island off Semporna that developed as a dive base. Bajau Laut and Suluk communities live nearby.",
+   "lat": 4.248,
+   "lng": 118.631,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 1,
+   "opening_hours": "24 hours",
+   "best_time": "Morning",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Respect local communities.",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "adventurous",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Mabul_Island",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-012",
+   "name": {
+    "en": "Sepilok Orangutan Rehabilitation Centre",
+    "ms": "Pusat Pemulihan Orang Utan Sepilok",
+    "zh": "西必洛红毛猩猩保护中心"
+   },
+   "region": "SBH",
+   "city": "Sandakan",
+   "categories": [
+    "wildlife",
+    "nature"
+   ],
+   "description": {
+    "en": "World-famous centre for orphaned orangutans, with feeding platforms and boardwalks in rainforest. Visitors can often see them at feeding time.",
+    "ms": "Pusat terkenal untuk orang utan yatim dengan platform makan dan denai kayu di hutan. Waktu makan ialah masa terbaik.",
+    "zh": "世界知名孤儿红毛猩猩保护中心，雨林中设有喂食平台和木栈道，喂食时间最易观察到。"
+   },
+   "history_note": "Founded in 1964 as one of the first orangutan rehabilitation projects in the world, within the Kabili-Sepilok Forest Reserve. It is run by the Sabah Wildlife Department.",
+   "lat": 5.874,
+   "lng": 117.944,
+   "entry_fee_myr": {
+    "min": 30,
+    "max": 60
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-4pm (midday closure approx)",
+   "best_time": "Morning feeding 10am",
+   "duration_min": 150,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Do not touch or feed animals; no flash photography.",
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "kids",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sepilok_Orangutan_Rehabilitation_Centre",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-013",
+   "name": {
+    "en": "Bornean Sun Bear Conservation Centre",
+    "ms": "Pusat Pemuliharaan Beruang Madu Borneo",
+    "zh": "婆罗洲马来熊保育中心"
+   },
+   "region": "SBH",
+   "city": "Sandakan",
+   "categories": [
+    "wildlife"
+   ],
+   "description": {
+    "en": "Sanctuary for rescued sun bears next to Sepilok, with raised walkway and viewing platforms. Sun bears are the smallest bear species in the world.",
+    "ms": "Pusat perlindungan beruang madu terselamat berhampiran Sepilok dengan denai tinggi.",
+    "zh": "毗邻西必洛的马来熊保育所，设有高架步道和观景台，马来熊是世界上最小的熊种。"
+   },
+   "history_note": "Opened in 2014 by the Bornean Sun Bear Conservation Centre to rescue and rehabilitate sun bears from captivity or illegal trade. It sits beside the Sepilok forest.",
+   "lat": 5.87,
+   "lng": 117.95,
+   "entry_fee_myr": {
+    "min": 30,
+    "max": 40
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-3:30pm",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Bornean_Sun_Bear_Conservation_Centre",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-014",
+   "name": {
+    "en": "Sepilok Rainforest Discovery Centre",
+    "ms": "Pusat Penerokaan Hutan Hujan Sepilok",
+    "zh": "西必洛雨林探索中心"
+   },
+   "region": "SBH",
+   "city": "Sandakan",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "Canopy walkway and educational trails inside the Sepilok forest reserve. Good for birdwatching.",
+    "ms": "Jambatan kanopi dan denai pendidikan di rizab hutan Sepilok. Sesuai untuk memerhati burung.",
+    "zh": "西必洛森林保护区内的树冠走道和教育步道，适合观鸟。"
+   },
+   "history_note": "Opened in the 2000s to educate visitors on rainforest ecology. It lies inside the Sepilok-Kabili Forest Reserve.",
+   "lat": 5.866,
+   "lng": 117.938,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-4pm",
+   "best_time": "Early morning",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-015",
+   "name": {
+    "en": "Lower Kinabatangan Wildlife Sanctuary",
+    "ms": "Santuari Hidupan Liar Kinabatangan Hilir",
+    "zh": "下京那巴当野生动物保护区"
+   },
+   "region": "SBH",
+   "city": "Sukau",
+   "categories": [
+    "wildlife",
+    "nature"
+   ],
+   "description": {
+    "en": "Riverine rainforest where river cruises spot proboscis monkeys, orangutans, hornbills and pygmy elephants. Classic Borneo wildlife trip.",
+    "ms": "Hutan sungai tempat pelayaran sungai melihat monyet belanda, orang utan, kenyalang dan gajah kerdil.",
+    "zh": "河岸雨林，乘船可观赏长鼻猴、红毛猩猩、犀鸟和侏儒象，是经典婆罗洲野生动物之旅。"
+   },
+   "history_note": "Protected along the Kinabatangan, Sabah's longest river. Oil palm expansion fragmented the surrounding forest, making the sanctuary a key refuge for wildlife.",
+   "lat": 5.45,
+   "lng": 118.2,
+   "entry_fee_myr": {
+    "min": 30,
+    "max": 100
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily tours dawn and dusk",
+   "best_time": "Dawn or dusk",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Keep quiet during cruises.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "educational"
+   ],
+   "nearby_dishes": [
+    "umai"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Lower_Kinabatangan_Wildlife_Sanctuary",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-016",
+   "name": {
+    "en": "Danum Valley Conservation Area",
+    "ms": "Kawasan Pemuliharaan Lembah Danum",
+    "zh": "丹浓谷保护区"
+   },
+   "region": "SBH",
+   "city": "Lahad Datu",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "One of the oldest untouched lowland rainforests in Borneo with canopy walkway, night drives and trekking. Home to orangutans and clouded leopards.",
+    "ms": "Hutan hujan dataran rendah yang tidak terusik dengan jambatan kanopi dan trek.",
+    "zh": "婆罗洲最古老的原始低地雨林之一，设有树冠走道、夜间观察和徒步，栖息着红毛猩猩和云豹。"
+   },
+   "history_note": "Established as a conservation area in 1976 and home to the Danum Valley Field Centre for research. Access is via Lahad Datu along a logging road.",
+   "lat": 4.96,
+   "lng": 117.8,
+   "entry_fee_myr": {
+    "min": 100,
+    "max": 500
+   },
+   "price_tier": 3,
+   "opening_hours": "Lodge bookings required",
+   "best_time": "Dry season",
+   "duration_min": 1440,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": false,
+   "accessible": false,
+   "etiquette": "Access via lodge arrangements only; costs approximate.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "educational",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Danum_Valley_Conservation_Area",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-017",
+   "name": {
+    "en": "Gaya Island",
+    "ms": "Pulau Gaya",
+    "zh": "加雅岛"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "island",
+    "nature"
+   ],
+   "description": {
+    "en": "Largest island in Tunku Abdul Rahman Park, with mangroves, hiking and stilt villages.",
+    "ms": "Pulau terbesar dalam taman marin dengan hutan bakau dan kampung air.",
+    "zh": "公园内最大岛屿，有红树林、徒步路线和水上村落。"
+   },
+   "history_note": "Gaya has a large water village community and an eco-resort. It is the biggest island of the marine park group.",
+   "lat": 5.99,
+   "lng": 116.04,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 35
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 8am-5pm",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Jesselton Point Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "tags": [
+    "adventurous",
+    "local_life"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Gaya_Island,_Malaysia",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-018",
+   "name": {
+    "en": "Signal Hill Observatory Platform",
+    "ms": "Platform Pemerhatian Bukit Signal",
+    "zh": "信号山观景台"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "modern_city",
+    "nature"
+   ],
+   "description": {
+    "en": "City viewpoint over Kota Kinabalu and the South China Sea. Good for sunset and city photos.",
+    "ms": "Pemandangan Kota Kinabalu dan Laut China Selatan. Sesuai untuk matahari terbenam.",
+    "zh": "俯瞰亚庇市区和南中国海的观景台，适合日落和城市摄影。"
+   },
+   "history_note": "The hill carried a signal station in the colonial era, hence its name. It is a local landmark close to downtown.",
+   "lat": 5.9857,
+   "lng": 116.072,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-6pm (approximate)",
+   "best_time": "Sunset",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "sunset",
+    "photography",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-019",
+   "name": {
+    "en": "Kota Kinabalu City Mosque",
+    "ms": "Masjid Bandaraya Kota Kinabalu",
+    "zh": "亚庇市政清真寺"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "Iconic floating mosque on a lagoon at Likas, with a blue and white design. Non-Muslims may visit outside prayer times with proper dress.",
+    "ms": "Masjid terapung di lagun Likas dengan reka bentuk biru dan putih. Orang bukan Islam boleh melawat dengan pakaian sopan.",
+    "zh": "位于里卡斯的标志性水上清真寺，蓝白设计，非穆斯林可在祈祷时间之外着装得体参观。"
+   },
+   "history_note": "Completed in the 1990s, the mosque is built on a man-made lagoon and is among the most visited in Sabah.",
+   "lat": 6.0225,
+   "lng": 116.1117,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm (closed during prayers)",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Modest dress required; robes provided. Closed to visitors during prayer times.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kota_Kinabalu_City_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-020",
+   "name": {
+    "en": "Sabah State Museum",
+    "ms": "Muzium Negeri Sabah",
+    "zh": "沙巴州立博物馆"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "Large museum complex with ethnographic and natural history galleries, a heritage village and a science centre. Good for learning about Sabah's tribes.",
+    "ms": "Kompleks muzium besar dengan galeri etnografi dan sejarah semula jadi serta kampung warisan.",
+    "zh": "大型博物馆建筑群，设有民族学和自然史展厅、传统村落和科学中心，适合了解沙巴各族文化。"
+   },
+   "history_note": "Opened in 1984 with architecture inspired by the Murut longhouse. It houses archaeological finds and tribal artefacts.",
+   "lat": 5.9535,
+   "lng": 116.059,
+   "entry_fee_myr": {
+    "min": 2,
+    "max": 15
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 150,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sabah_State_Museum",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-021",
+   "name": {
+    "en": "Atkinson Clock Tower",
+    "ms": "Menara Jam Atkinson",
+    "zh": "阿特金森钟楼"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "Small wooden clock tower on a hill above downtown Kota Kinabalu, one of the few structures to survive WWII.",
+    "ms": "Menara jam kayu di atas bukit di tengah Kota Kinabalu.",
+    "zh": "亚庇市中心山丘上的小木钟楼，二战中幸存的少数建筑之一。"
+   },
+   "history_note": "Built in 1905 in memory of Francis George Atkinson, the first District Officer of Jesselton, who died aged 28. It is one of the few pre-war structures that survived Allied bombing.",
+   "lat": 5.987,
+   "lng": 116.077,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Always viewable from outside",
+   "best_time": "Morning",
+   "duration_min": 20,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Atkinson_Clock_Tower",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-022",
+   "name": {
+    "en": "Gaya Street Sunday Market",
+    "ms": "Pasar Tani Jalan Gaya",
+    "zh": "加雅街星期日市集"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "market"
+   ],
+   "description": {
+    "en": "Sunday morning street market with plants, crafts, local snacks and souvenirs along historic Gaya Street.",
+    "ms": "Pasar Ahad dengan tumbuhan, kraf dan snek tempatan di Jalan Gaya.",
+    "zh": "每周日清晨在加雅街举行的街头市集，有植物、手工艺和小吃。"
+   },
+   "history_note": "Gaya Street was the commercial centre of colonial-era Jesselton and was rebuilt after wartime destruction. The Sunday market has run for many years.",
+   "lat": 5.9808,
+   "lng": 116.072,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Sunday 6am-1pm",
+   "best_time": "Early morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "lively",
+    "local_life",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "kuih-muih",
+    "tuaran-mee"
+   ],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-023",
+   "name": {
+    "en": "Sandakan Heritage Trail",
+    "ms": "Laluan Warisan Sandakan",
+    "zh": "山打根古迹步道"
+   },
+   "region": "SBH",
+   "city": "Sandakan",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "Self-guided trail around Sandakan's old town, including the 100 Steps, Agnes Keith House and colonial shophouses.",
+    "ms": "Laluan warisan di pusat bandar lama Sandakan termasuk Tangga 100 dan Rumah Agnes Keith.",
+    "zh": "沙巴山打根旧城区步道，沿途有百步梯、艾格尼丝·基思故居和殖民时期店屋。"
+   },
+   "history_note": "Sandakan was the capital of British North Borneo until the 1940s and was heavily damaged during WWII. Notable sites on the trail include the Agnes Keith House and the English Tea House.",
+   "lat": 5.84,
+   "lng": 118.115,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily (sites vary)",
+   "best_time": "Morning",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-024",
+   "name": {
+    "en": "Sandakan Memorial Park",
+    "ms": "Taman Peringatan Sandakan",
+    "zh": "山打根纪念公园"
+   },
+   "region": "SBH",
+   "city": "Sandakan",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "Memorial park on the site of a WWII Japanese prisoner-of-war camp, with gardens and a pavilion honouring prisoners.",
+    "ms": "Taman peringatan di bekas kem tawanan perang Jepun.",
+    "zh": "建于二战日军战俘营旧址的纪念公园，设有花园和纪念亭。"
+   },
+   "history_note": "Site of the Sandakan POW camp where Allied soldiers were held. Of about 2,400 prisoners, only six survived the death marches.",
+   "lat": 5.853,
+   "lng": 118.095,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Respectful conduct.",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sandakan_Memorial_Park",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-025",
+   "name": {
+    "en": "Puu Jih Shih Buddhist Temple",
+    "ms": "Kuil Buddha Puu Jih Shih",
+    "zh": "普济寺"
+   },
+   "region": "SBH",
+   "city": "Sandakan",
+   "categories": [
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "Hilltop Buddhist temple with ornate halls and views over Sandakan bay.",
+    "ms": "Kuil Buddha atas bukit dengan pemandangan teluk Sandakan.",
+    "zh": "山顶佛寺，可俯瞰山打根湾。"
+   },
+   "history_note": "Built by the local Chinese community in the late 20th century, the temple reflects Sandakan's Chinese heritage.",
+   "lat": 5.8581,
+   "lng": 118.082,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "best_time": "Sunset",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; remove shoes at shrines.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-026",
+   "name": {
+    "en": "Tawau Hills Park",
+    "ms": "Taman Bukit Tawau",
+    "zh": "斗湖山公园"
+   },
+   "region": "SBH",
+   "city": "Tawau",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "Rainforest park with hot springs, waterfalls and hiking trails centred on Mount Magdalena.",
+    "ms": "Taman hutan hujan dengan air panas, air terjun dan trek menuju Gunung Magdalena.",
+    "zh": "雨林公园，有温泉、瀑布和通往马格达莱纳山的登山步道。"
+   },
+   "history_note": "Gazetted in 1979, the park protects lowland dipterocarp forest. Mount Magdalena rises to about 1,310 m.",
+   "lat": 4.386,
+   "lng": 117.88,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 8am-4pm",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "relaxing"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tawau_Hills_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-027",
+   "name": {
+    "en": "Tabin Wildlife Reserve",
+    "ms": "Rizab Hidupan Liar Tabin",
+    "zh": "塔宾野生动物保护区"
+   },
+   "region": "SBH",
+   "city": "Lahad Datu",
+   "categories": [
+    "wildlife",
+    "nature"
+   ],
+   "description": {
+    "en": "Large lowland reserve for Borneo elephants, Sumatran rhinos and banteng with lodge-based tours and a mud volcano.",
+    "ms": "Rizab hidupan liar besar untuk gajah Borneo, badak dan tembadau.",
+    "zh": "大型低地保护区，栖息着婆罗洲象、苏门答腊犀牛和野牛，设有泥火山。"
+   },
+   "history_note": "Gazetted in the 1980s on formerly logged forest, Tabin is one of the few places in Sabah where Sumatran rhinos have been recorded. Access is through lodge tours.",
+   "lat": 5.28,
+   "lng": 118.85,
+   "entry_fee_myr": {
+    "min": 100,
+    "max": 500
+   },
+   "price_tier": 3,
+   "opening_hours": "Lodge bookings required",
+   "best_time": "Dry season",
+   "duration_min": 1440,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": false,
+   "accessible": false,
+   "etiquette": "Access via lodge tours only; costs approximate.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tabin_Wildlife_Reserve",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-028",
+   "name": {
+    "en": "Tip of Borneo",
+    "ms": "Tanjung Simpang Mengayau",
+    "zh": "婆罗洲最北端"
+   },
+   "region": "SBH",
+   "city": "Kudat",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "Rocky headland marking the northernmost point of Borneo, where the South China Sea meets the Sulu Sea. Popular for sunset.",
+    "ms": "Tanjung berbatu di hujung utara Borneo, tempat Laut China Selatan bertemu Laut Sulu.",
+    "zh": "婆罗洲最北端的岩岬，南中国海与苏禄海在此交汇，日落非常出名。"
+   },
+   "history_note": "Known as Tanjung Simpang Mengayau, the cape is the northernmost point of Borneo. The Kudat region is home to the Rungus people.",
+   "lat": 6.975,
+   "lng": 116.738,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Sunset",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "sunset",
+    "photography",
+    "romantic"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tip_of_Borneo",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-029",
+   "name": {
+    "en": "Tanjung Aru Beach",
+    "ms": "Pantai Tanjung Aru",
+    "zh": "丹绒亚路海滩"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "beach"
+   ],
+   "description": {
+    "en": "Public beach near the airport, famous for sunsets with Gaya Island silhouettes and evening food stalls.",
+    "ms": "Pantai awam berhampiran lapangan terbang yang terkenal dengan matahari terbenam.",
+    "zh": "机场附近的公共海滩，以日落闻名，傍晚有小吃摊。"
+   },
+   "history_note": "Tanjung Aru has long been a leisure beach for Kota Kinabalu residents and is close to the city airport.",
+   "lat": 5.95,
+   "lng": 116.048,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Sunset",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Kota Kinabalu International Airport",
+    "type": "Airport",
+    "distance_m": 2500
+   },
+   "tags": [
+    "sunset",
+    "relaxing",
+    "couples"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tanjung_Aru",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sbh-030",
+   "name": {
+    "en": "Mari-Mari Cultural Village",
+    "ms": "Kampung Budaya Mari-Mari",
+    "zh": "玛里玛里文化村"
+   },
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "Living cultural village showing Bajau, Rungus, Lundayeh, Murut and Dusun traditions with demonstrations and a dinner.",
+    "ms": "Kampung budaya hidup yang menunjukkan tradisi Bajau, Rungus, Lundayeh, Murut dan Dusun.",
+    "zh": "活态文化村，展示巴瑶、伦古斯、伦达叶、姆如和杜顺族传统。"
+   },
+   "history_note": "A privately run cultural village reconstructing traditional longhouses and houses of several Sabah ethnic groups for educational visits.",
+   "lat": 5.993,
+   "lng": 116.19,
+   "entry_fee_myr": {
+    "min": 100,
+    "max": 140
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily tours (booking recommended)",
+   "best_time": "Daytime",
+   "duration_min": 180,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "hinava",
+    "ambuyat"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-lbn-001",
+   "name": {
+    "en": "Labuan War Cemetery",
+    "ms": "Perkuburan Perang Labuan",
+    "zh": "纳闽战争公墓"
+   },
+   "region": "LBN",
+   "city": "Labuan",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "Well kept Commonwealth war graves site with rows of headstones among lawns. A peaceful and moving place.",
+    "ms": "Perkuburan perang Komanwel yang terjaga dengan nisan sepanjang laman.",
+    "zh": "保养良好的英联邦战争公墓，草坪上排列整齐的墓碑，肃穆宁静。"
+   },
+   "history_note": "Created after WWII to hold Allied dead from the Borneo campaign, including prisoners of war who died on the Sandakan death marches. Managed by the Commonwealth War Graves Commission.",
+   "lat": 5.283,
+   "lng": 115.242,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-6pm",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Respectful conduct.",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Labuan_War_Cemetery",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-lbn-002",
+   "name": {
+    "en": "Labuan Peace Park",
+    "ms": "Taman Keamanan Labuan",
+    "zh": "纳闽和平公园"
+   },
+   "region": "LBN",
+   "city": "Labuan",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "Peace Park near Layang-Layangan commemorating the Japanese surrender in Borneo in 1945.",
+    "ms": "Taman keamanan berhampiran Layang-Layangan, mengingati penyerahan Jepun di Borneo.",
+    "zh": "位于卡拉巴岸附近的和平公园，纪念1945年日军在婆罗洲投降。"
+   },
+   "history_note": "The Japanese surrender of forces in North Borneo and Sarawak took place on Labuan in September 1945. A memorial stands near the beach.",
+   "lat": 5.323,
+   "lng": 115.21,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily (open area)",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-lbn-003",
+   "name": {
+    "en": "The Chimney",
+    "ms": "Cerobong Asap",
+    "zh": "纳闽烟囱"
+   },
+   "region": "LBN",
+   "city": "Labuan",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "Old brick chimney from a former colonial coal mining operation at Tanjung Kubong. Local legends add to its fame.",
+    "ms": "Cerobong bata lama dari lombong arang batu di Tanjung Kubong.",
+    "zh": "塔朱孔邦的旧红砖烟囱，源自殖民时期煤矿。"
+   },
+   "history_note": "Linked to coal mining in Labuan during British administration in the 19th century. A popular legend that it was a ventilation shaft for a tunnel to Brunei is unsupported.",
+   "lat": 5.343,
+   "lng": 115.189,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Open area",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-lbn-004",
+   "name": {
+    "en": "Labuan Museum",
+    "ms": "Muzium Labuan",
+    "zh": "纳闽博物馆"
+   },
+   "region": "LBN",
+   "city": "Labuan",
+   "categories": [
+    "museum_art"
+   ],
+   "description": {
+    "en": "Local museum covering Labuan's history, from coal mining and British colony to WWII. Small and informative.",
+    "ms": "Muzium tempatan sejarah Labuan.",
+    "zh": "本地博物馆，介绍纳闽从煤矿、英国殖民到二战的历史。"
+   },
+   "history_note": "Houses colonial-era and archaeological items relating to Labuan, which was a British colony before joining Malaysia in 1963 and becoming a Federal Territory in 1984.",
+   "lat": 5.278,
+   "lng": 115.24,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-lbn-005",
+   "name": {
+    "en": "Surrender Point",
+    "ms": "Surrender Point",
+    "zh": "投降点"
+   },
+   "region": "LBN",
+   "city": "Labuan",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "Memorial site on the coast marking the Japanese surrender area on Labuan in WWII.",
+    "ms": "Tugu peringatan di pesisir penyerahan Jepun di Labuan.",
+    "zh": "海岸边纪念碑，标记二战日军在纳闽投降的地点。"
+   },
+   "history_note": "Japanese forces surrendered to the Australian Army on Labuan on 10 September 1945 in the Borneo campaign.",
+   "lat": 5.305,
+   "lng": 115.223,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Open area",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-lbn-006",
+   "name": {
+    "en": "Labuan Marine Museum",
+    "ms": "Muzium Marin Labuan",
+    "zh": "纳闽海事博物馆"
+   },
+   "region": "LBN",
+   "city": "Labuan",
+   "categories": [
+    "museum_art"
+   ],
+   "description": {
+    "en": "Museum of marine life and seafaring heritage, with shells, corals and shipwreck artefacts.",
+    "ms": "Muzium hidupan marin dan warisan pelayaran.",
+    "zh": "海洋生物与航海遗产博物馆，展示贝壳、珊瑚和沉船文物。"
+   },
+   "history_note": "Labuan's shipwrecks such as the American Wreck and Cement Wreck are well known to divers; the museum displays marine heritage items.",
+   "lat": 5.28,
+   "lng": 115.248,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm (approximate)",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "res-sbh-001",
+   "name": "Yee Fung Laksa",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.9795,
+   "lng": 116.0745,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Not halal certified; pork may be used in the kitchen.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7:30am-3pm (approximate)",
+   "description": {
+    "en": "Well known downtown kopitiam famed for Sabah-style curry laksa.",
+    "ms": "Kopitiam terkenal untuk laksa kari gaya Sabah.",
+    "zh": "亚庇著名茶室，以沙巴咖喱叻沙闻名。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-curry",
+     "local_name": "Laksa",
+     "price_myr": 11
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 3
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-002",
+   "name": "Fook Yuen Restaurant",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.983,
+   "lng": 116.075,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese kopitiam; not halal certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 6,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-5pm (approximate)",
+   "description": {
+    "en": "Long-running kopitiam with kopi, bread, noodles and local snacks.",
+    "ms": "Kopitiam lama dengan kopi dan roti.",
+    "zh": "历史悠久的茶室，供应咖啡、面包和面食。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 5
+    },
+    {
+     "dish": "half-boiled-eggs",
+     "local_name": "Telur Separuh Masak",
+     "price_myr": 4
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 3
+    },
+    {
+     "dish": "sang-nyuk-mee",
+     "local_name": "Sang Nyuk Mee",
+     "price_myr": 12
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-003",
+   "name": "Welcome Seafood Restaurant",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.978,
+   "lng": 116.071,
+   "cuisine": [
+    "seafood",
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese seafood restaurant; not halal certified.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 100
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 5pm-10pm (approximate)",
+   "description": {
+    "en": "Well known seafood restaurant where you pick live seafood and have it cooked.",
+    "ms": "Restoran makanan laut terkenal dengan pilihan hidup.",
+    "zh": "知名海鲜餐厅，可挑选活海鲜现煮。"
+   },
+   "menu": [
+    {
+     "dish": "grilled-seafood-platter",
+     "local_name": "Seafood Platter",
+     "price_myr": 90
+    },
+    {
+     "dish": "steamed-fish",
+     "local_name": "Steamed Fish",
+     "price_myr": 70
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Fried Rice",
+     "price_myr": 15
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "sesame",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-004",
+   "name": "Port View Seafood Restaurant",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.983,
+   "lng": 116.069,
+   "cuisine": [
+    "seafood",
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese seafood restaurant; not halal certified.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 100
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 5pm-10pm (approximate)",
+   "description": {
+    "en": "Waterfront seafood restaurant with harbour views.",
+    "ms": "Restoran makanan laut tepi laut.",
+    "zh": "海滨海鲜餐厅，可眺望港口。"
+   },
+   "menu": [
+    {
+     "dish": "grilled-seafood-platter",
+     "local_name": "Seafood Platter",
+     "price_myr": 90
+    },
+    {
+     "dish": "steamed-fish",
+     "local_name": "Steamed Fish",
+     "price_myr": 70
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Prawn",
+     "price_myr": 40
+    }
+   ],
+   "allergens": [
+    "fish",
+    "sesame",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-005",
+   "name": "Ocean Seafood Village",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.94,
+   "lng": 116.046,
+   "cuisine": [
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not confirmed.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 100
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 5pm-10pm (approximate)",
+   "description": {
+    "en": "Large seafood restaurant suited to groups and families.",
+    "ms": "Restoran makanan laut besar untuk keluarga.",
+    "zh": "大型海鲜餐厅，适合家庭聚餐。"
+   },
+   "menu": [
+    {
+     "dish": "grilled-seafood-platter",
+     "local_name": "Seafood Platter",
+     "price_myr": 90
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Prawn",
+     "price_myr": 40
+    },
+    {
+     "dish": "steamed-fish",
+     "local_name": "Steamed Fish",
+     "price_myr": 70
+    }
+   ],
+   "allergens": [
+    "fish",
+    "sesame",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-006",
+   "name": "Kampung Nelayan Restaurant",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.902,
+   "lng": 116.057,
+   "cuisine": [
+    "seafood",
+    "indigenous"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not confirmed.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 100
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 11am-10pm (approximate)",
+   "description": {
+    "en": "Seafood and Sabahan dishes in a village-themed setting.",
+    "ms": "Makanan laut dan masakan Sabah bertema kampung.",
+    "zh": "乡村风格餐厅，供应海鲜和沙巴菜。"
+   },
+   "menu": [
+    {
+     "dish": "grilled-seafood-platter",
+     "local_name": "Seafood Platter",
+     "price_myr": 90
+    },
+    {
+     "dish": "hinava",
+     "local_name": "Hinava",
+     "price_myr": 20
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 30
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-007",
+   "name": "KK Filipino Market grill stalls",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.984,
+   "lng": 116.07,
+   "cuisine": [
+    "seafood"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed operators; check each stall.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5pm-late (approximate)",
+   "description": {
+    "en": "Evening seafood grill stalls beside the Filipino Handicraft Market with grilled fish, squid and prawns.",
+    "ms": "Gerai seafood bakar waktu malam di sebelah Pasar Kraftangan.",
+    "zh": "菲律宾手工艺市场旁的夜间海鲜烧烤摊。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 20
+    },
+    {
+     "dish": "grilled-seafood-platter",
+     "local_name": "Seafood Grill",
+     "price_myr": 35
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Prawn",
+     "price_myr": 25
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "late_night",
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-008",
+   "name": "Gaya Street Sunday Market stalls",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.9808,
+   "lng": 116.072,
+   "cuisine": [
+    "indigenous",
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Sunday 6am-1pm",
+   "description": {
+    "en": "Snacks and breakfast stalls at the Gaya Street Sunday market.",
+    "ms": "Gerai sarapan dan snek di pasar Ahad Jalan Gaya.",
+    "zh": "加雅街星期日市集的早餐和小吃摊。"
+   },
+   "menu": [
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "tuaran-mee",
+     "local_name": "Tuaran Mee",
+     "price_myr": 8
+    },
+    {
+     "dish": "hinava",
+     "local_name": "Hinava",
+     "price_myr": 10
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-009",
+   "name": "Pasar Besar KK food stalls",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.985,
+   "lng": 116.072,
+   "cuisine": [
+    "seafood",
+    "indigenous"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-3pm (approximate)",
+   "description": {
+    "en": "Food stalls around the Central Market selling noodles and grilled fish.",
+    "ms": "Gerai makanan sekitar pasar besar.",
+    "zh": "中央市场周边的小吃摊，有面食和烧鱼。"
+   },
+   "menu": [
+    {
+     "dish": "tuaran-mee",
+     "local_name": "Tuaran Mee",
+     "price_myr": 8
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 18
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "breakfast"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-010",
+   "name": "Tanjung Aru Night Market",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.949,
+   "lng": 116.053,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings (approximate)",
+   "description": {
+    "en": "Beachside evening food stalls near Tanjung Aru, good with sunset.",
+    "ms": "Gerai makanan tepi pantai.",
+    "zh": "丹绒亚路海边夜市小吃摊。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 18
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 12
+    },
+    {
+     "dish": "pisang-goreng",
+     "local_name": "Pisang Goreng",
+     "price_myr": 5
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "family",
+    "sunset"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-011",
+   "name": "Little Italy Restaurant",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.979,
+   "lng": 116.074,
+   "cuisine": [
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves pork items.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 30,
+    "max": 70
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily 11am-10pm (approximate)",
+   "description": {
+    "en": "Pizza and pasta restaurant popular with locals and tourists.",
+    "ms": "Restoran pizza dan pasta.",
+    "zh": "受本地人和游客欢迎的披萨意面店。"
+   },
+   "menu": [
+    {
+     "dish": "pizza",
+     "local_name": "Pizza",
+     "price_myr": 35
+    },
+    {
+     "dish": "spaghetti-bolognese",
+     "local_name": "Spaghetti",
+     "price_myr": 28
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-012",
+   "name": "Tuaran Sunday Tamu stalls",
+   "region": "SBH",
+   "city": "Tuaran",
+   "lat": 6.179,
+   "lng": 116.233,
+   "cuisine": [
+    "indigenous",
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Sunday 6am-1pm (approximate)",
+   "description": {
+    "en": "Market food stalls in Tuaran town, home of Tuaran mee.",
+    "ms": "Gerai pasar di Tuaran, tempat asal Tuaran mee.",
+    "zh": "斗亚兰市集小吃摊，斗亚兰面的故乡。"
+   },
+   "menu": [
+    {
+     "dish": "tuaran-mee",
+     "local_name": "Tuaran Mee",
+     "price_myr": 8
+    },
+    {
+     "dish": "hinava",
+     "local_name": "Hinava",
+     "price_myr": 10
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-013",
+   "name": "Tamparuli Tamu stalls",
+   "region": "SBH",
+   "city": "Tamparuli",
+   "lat": 6.138,
+   "lng": 116.332,
+   "cuisine": [
+    "indigenous"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Tamu day (approximate)",
+   "description": {
+    "en": "Tamu market stalls selling local produce and snacks.",
+    "ms": "Gerai pasar tamu.",
+    "zh": "当地农产品市集及小吃摊。"
+   },
+   "menu": [
+    {
+     "dish": "hinava",
+     "local_name": "Hinava",
+     "price_myr": 10
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "lemang",
+     "local_name": "Lemang",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-014",
+   "name": "Kota Belud Tamu Besar",
+   "region": "SBH",
+   "city": "Kota Belud",
+   "lat": 6.35,
+   "lng": 116.431,
+   "cuisine": [
+    "indigenous",
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed traders; verify each stall.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Sunday 6am-1pm (approximate)",
+   "description": {
+    "en": "Famous Sunday market with Bajau and Dusun traders, local food and produce.",
+    "ms": "Pasar tamu Ahad terkenal.",
+    "zh": "著名星期日市集，有巴瑶族和杜顺族商贩及本地美食。"
+   },
+   "menu": [
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "lemang",
+     "local_name": "Lemang",
+     "price_myr": 6
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 5
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "peanut"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-015",
+   "name": "Liwagu Restaurant",
+   "region": "SBH",
+   "city": "Ranau",
+   "lat": 6.01,
+   "lng": 116.544,
+   "cuisine": [
+    "western",
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not confirmed.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 30,
+    "max": 60
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-9pm (approximate)",
+   "description": {
+    "en": "Restaurant inside Kinabalu Park with mountain views.",
+    "ms": "Restoran dalam Taman Kinabalu.",
+    "zh": "京那巴鲁公园内餐厅，可观山景。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 25
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Fried Rice",
+     "price_myr": 22
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-016",
+   "name": "Kundasang Market stalls",
+   "region": "SBH",
+   "city": "Kundasang",
+   "lat": 5.99,
+   "lng": 116.58,
+   "cuisine": [
+    "indigenous"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-5pm (approximate)",
+   "description": {
+    "en": "Highland vegetable market stalls and snacks.",
+    "ms": "Pasar sayur tanah tinggi.",
+    "zh": "高原蔬菜市场及小吃摊。"
+   },
+   "menu": [
+    {
+     "dish": "midin-belacan",
+     "local_name": "Midin Belacan",
+     "price_myr": 12
+    },
+    {
+     "dish": "hinava",
+     "local_name": "Hinava",
+     "price_myr": 10
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "shellfish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-017",
+   "name": "Desa Dairy Farm Cafe",
+   "region": "SBH",
+   "city": "Kundasang",
+   "lat": 6.01,
+   "lng": 116.58,
+   "cuisine": [
+    "cafe",
+    "western"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not confirmed.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 8am-5pm (approximate)",
+   "description": {
+    "en": "Cafe at the dairy farm serving milk and ice cream.",
+    "ms": "Kafe di ladang tenusu.",
+    "zh": "牧场咖啡店，供应鲜奶和冰淇淋。"
+   },
+   "menu": [
+    {
+     "dish": "coconut-shake",
+     "local_name": "Milk Drink",
+     "price_myr": 8
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Toast",
+     "price_myr": 8
+    },
+    {
+     "dish": "pizza",
+     "local_name": "Pizza",
+     "price_myr": 20
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "relaxing"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-018",
+   "name": "Poring Hot Springs canteen",
+   "region": "SBH",
+   "city": "Ranau",
+   "lat": 6.0447,
+   "lng": 116.7048,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not confirmed.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-6pm (approximate)",
+   "description": {
+    "en": "Park canteen near Poring Hot Springs serving rice and drinks.",
+    "ms": "Kantin taman.",
+    "zh": "波令温泉园区餐厅。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 9
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Fried Rice",
+     "price_myr": 8
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-019",
+   "name": "English Tea House & Restaurant",
+   "region": "SBH",
+   "city": "Sandakan",
+   "lat": 5.842,
+   "lng": 118.117,
+   "cuisine": [
+    "western",
+    "cafe"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves pork items.",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 30,
+    "max": 70
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 10am-9pm (approximate)",
+   "description": {
+    "en": "Colonial tea house beside Agnes Keith House with afternoon tea and western dishes.",
+    "ms": "Kedai teh kolonial bersebelahan Rumah Agnes Keith.",
+    "zh": "殖民地风格茶室，位于艾格尼丝·基思故居旁。"
+   },
+   "menu": [
+    {
+     "dish": "english-scones",
+     "local_name": "Scones",
+     "price_myr": 20
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Tea",
+     "price_myr": 8
+    },
+    {
+     "dish": "pizza",
+     "local_name": "Pizza",
+     "price_myr": 30
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "relaxing",
+    "instagrammable"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-020",
+   "name": "Sim-Sim Water Village seafood",
+   "region": "SBH",
+   "city": "Sandakan",
+   "lat": 5.847,
+   "lng": 118.098,
+   "cuisine": [
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Stalls vary.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 60
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-9pm (approximate)",
+   "description": {
+    "en": "Seafood eateries over the water in Sim-Sim village.",
+    "ms": "Gerai seafood kampung air.",
+    "zh": "水上村落海鲜摊。"
+   },
+   "menu": [
+    {
+     "dish": "grilled-seafood-platter",
+     "local_name": "Seafood",
+     "price_myr": 40
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 25
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-021",
+   "name": "Sandakan Central Market stalls",
+   "region": "SBH",
+   "city": "Sandakan",
+   "lat": 5.842,
+   "lng": 118.119,
+   "cuisine": [
+    "indigenous",
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-3pm (approximate)",
+   "description": {
+    "en": "Market food stalls with noodles and snacks.",
+    "ms": "Gerai pasar.",
+    "zh": "中央市场小吃摊。"
+   },
+   "menu": [
+    {
+     "dish": "sang-nyuk-mee",
+     "local_name": "Sang Nyuk Mee",
+     "price_myr": 9
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "breakfast"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-022",
+   "name": "Sandakan Fish Market grill",
+   "region": "SBH",
+   "city": "Sandakan",
+   "lat": 5.843,
+   "lng": 118.121,
+   "cuisine": [
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5am-3pm (approximate)",
+   "description": {
+    "en": "Fresh fish and grill stalls beside the market.",
+    "ms": "Ikan segar dan bakar.",
+    "zh": "新鲜鱼货与烧烤。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 20
+    },
+    {
+     "dish": "grilled-seafood-platter",
+     "local_name": "Seafood Grill",
+     "price_myr": 40
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-023",
+   "name": "Tawau Fish Market grill",
+   "region": "SBH",
+   "city": "Tawau",
+   "lat": 4.244,
+   "lng": 117.892,
+   "cuisine": [
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 5am-3pm (approximate)",
+   "description": {
+    "en": "Grill stalls selling fish and squid by the Tawau waterfront.",
+    "ms": "Gerai bakar ikan.",
+    "zh": "斗湖海边烧鱼摊。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 20
+    },
+    {
+     "dish": "grilled-seafood-platter",
+     "local_name": "Seafood Grill",
+     "price_myr": 40
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-024",
+   "name": "Tawau Town Market stalls",
+   "region": "SBH",
+   "city": "Tawau",
+   "lat": 4.245,
+   "lng": 117.891,
+   "cuisine": [
+    "indigenous",
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-3pm (approximate)",
+   "description": {
+    "en": "Town market with noodle and snack stalls.",
+    "ms": "Pasar bandar.",
+    "zh": "镇市场小吃摊。"
+   },
+   "menu": [
+    {
+     "dish": "kolo-mee",
+     "local_name": "Kolo Mee",
+     "price_myr": 8
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-025",
+   "name": "Semporna Night Market",
+   "region": "SBH",
+   "city": "Semporna",
+   "lat": 4.48,
+   "lng": 118.611,
+   "cuisine": [
+    "seafood",
+    "malay"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed operators; verify each stall.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings (approximate)",
+   "description": {
+    "en": "Night market with grilled seafood and local snacks, popular with divers.",
+    "ms": "Pasar malam dengan seafood bakar.",
+    "zh": "夜市，烧烤海鲜和小吃，潜水客常光顾。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 18
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    },
+    {
+     "dish": "pisang-goreng",
+     "local_name": "Pisang Goreng",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "late_night"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-026",
+   "name": "Kudat Waterfront seafood stalls",
+   "region": "SBH",
+   "city": "Kudat",
+   "lat": 6.887,
+   "lng": 116.835,
+   "cuisine": [
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings (approximate)",
+   "description": {
+    "en": "Waterfront seafood grill stalls near the fishing harbour.",
+    "ms": "Gerai seafood bakar dekat pelabuhan.",
+    "zh": "渔港附近海鲜烧烤摊。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 20
+    },
+    {
+     "dish": "grilled-seafood-platter",
+     "local_name": "Seafood Grill",
+     "price_myr": 40
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-027",
+   "name": "Kudat Town kopitiam",
+   "region": "SBH",
+   "city": "Kudat",
+   "lat": 6.888,
+   "lng": 116.834,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese kopitiam; not halal certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-3pm (approximate)",
+   "description": {
+    "en": "Town kopitiam serving local noodles and coffee.",
+    "ms": "Kopitiam bandar.",
+    "zh": "镇上茶室，面食与咖啡。"
+   },
+   "menu": [
+    {
+     "dish": "sang-nyuk-mee",
+     "local_name": "Sang Nyuk Mee",
+     "price_myr": 9
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 3
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-028",
+   "name": "Keningau Tamu Besar",
+   "region": "SBH",
+   "city": "Keningau",
+   "lat": 5.338,
+   "lng": 116.159,
+   "cuisine": [
+    "indigenous"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Weekend morning (approximate)",
+   "description": {
+    "en": "Large tamu market selling produce, local snacks and cooked food.",
+    "ms": "Pasar tamu besar.",
+    "zh": "大型市集，农产品和小吃。"
+   },
+   "menu": [
+    {
+     "dish": "hinava",
+     "local_name": "Hinava",
+     "price_myr": 10
+    },
+    {
+     "dish": "lemang",
+     "local_name": "Lemang",
+     "price_myr": 6
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-029",
+   "name": "Kota Kinabalu Night Market",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.969,
+   "lng": 116.078,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings (approximate)",
+   "description": {
+    "en": "Open-air night market with street snacks and drinks.",
+    "ms": "Pasar malam dengan snek jalanan.",
+    "zh": "露天夜市，街头小吃与饮料。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 12
+    },
+    {
+     "dish": "pisang-goreng",
+     "local_name": "Pisang Goreng",
+     "price_myr": 4
+    },
+    {
+     "dish": "grilled-chicken-wing",
+     "local_name": "Chicken Wing",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "late_night",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sbh-030",
+   "name": "Suria Sabah food court",
+   "region": "SBH",
+   "city": "Kota Kinabalu",
+   "lat": 5.978,
+   "lng": 116.068,
+   "cuisine": [
+    "fusion"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed vendors.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-10pm (approximate)",
+   "description": {
+    "en": "Food court inside Suria Sabah mall with mixed local and Asian options.",
+    "ms": "Medan selera pusat beli-belah.",
+    "zh": "商场美食广场，多种本地与亚洲选择。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 12
+    },
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wantan Mee",
+     "price_myr": 12
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish",
+    "gluten",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-lbn-001",
+   "name": "Pasar Besar Labuan food stalls",
+   "region": "LBN",
+   "city": "Labuan",
+   "lat": 5.279,
+   "lng": 115.24,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; verify each.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-2pm (approximate)",
+   "description": {
+    "en": "Central market with breakfast stalls and fresh seafood.",
+    "ms": "Pasar besar dengan sarapan dan seafood.",
+    "zh": "中央市场早餐摊和海鲜。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 4
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "peanut"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-lbn-002",
+   "name": "Pasar Malam Labuan",
+   "region": "LBN",
+   "city": "Labuan",
+   "lat": 5.282,
+   "lng": 115.242,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; verify each.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings (approximate)",
+   "description": {
+    "en": "Night market with grilled snacks and Malay dishes.",
+    "ms": "Pasar malam dengan snek bakar.",
+    "zh": "夜市烧烤小吃和马来菜。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "pisang-goreng",
+     "local_name": "Pisang Goreng",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-lbn-003",
+   "name": "Layang-Layangan Beach stalls",
+   "region": "LBN",
+   "city": "Labuan",
+   "lat": 5.321,
+   "lng": 115.209,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; verify each.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings (approximate)",
+   "description": {
+    "en": "Beachside stalls near Layang-Layangan.",
+    "ms": "Gerai tepi pantai.",
+    "zh": "海边摊位。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 18
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    }
+   ],
+   "allergens": [
+    "fish",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "sunset",
+    "relaxing"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-lbn-004",
+   "name": "Financial Park food court",
+   "region": "LBN",
+   "city": "Labuan",
+   "lat": 5.281,
+   "lng": 115.243,
+   "cuisine": [
+    "fusion"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed vendors.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 8,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-9pm (approximate)",
+   "description": {
+    "en": "Mall food court with local dishes.",
+    "ms": "Medan selera pusat beli-belah.",
+    "zh": "购物中心美食广场。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 10
+    },
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee Goreng",
+     "price_myr": 8
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish",
+    "gluten",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-lbn-005",
+   "name": "Dataran Labuan food stalls",
+   "region": "LBN",
+   "city": "Labuan",
+   "lat": 5.278,
+   "lng": 115.2415,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; verify each.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings (approximate)",
+   "description": {
+    "en": "Stalls beside Dataran Labuan with snacks and drinks.",
+    "ms": "Gerai di Dataran Labuan.",
+    "zh": "拉布安广场旁小吃摊。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Fried Rice",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-lbn-006",
+   "name": "Labuan ferry terminal food stalls",
+   "region": "LBN",
+   "city": "Labuan",
+   "lat": 5.275,
+   "lng": 115.247,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily (approximate)",
+   "description": {
+    "en": "Snack stalls near the ferry terminal.",
+    "ms": "Gerai berhampiran jeti.",
+    "zh": "码头附近小吃摊。"
+   },
+   "menu": [
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish",
+    "gluten",
+    "peanut"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast"
+   ],
+   "nearest_transit": {
+    "name": "Labuan Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 100
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-lbn-007",
+   "name": "Batu Manikar Beach stalls",
+   "region": "LBN",
+   "city": "Labuan",
+   "lat": 5.33,
+   "lng": 115.2,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; verify each.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Weekends (approximate)",
+   "description": {
+    "en": "Stalls near Batu Manikar beach.",
+    "ms": "Gerai Pantai Batu Manikar.",
+    "zh": "碧湖玛尼卡海滩小吃摊。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    },
+    {
+     "dish": "pisang-goreng",
+     "local_name": "Pisang Goreng",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "relaxing",
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-lbn-008",
+   "name": "Kampung Patau-Patau stalls",
+   "region": "LBN",
+   "city": "Labuan",
+   "lat": 5.288,
+   "lng": 115.256,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; verify each.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily (approximate)",
+   "description": {
+    "en": "Water village area with seafood.",
+    "ms": "Kawasan kampung air.",
+    "zh": "水上村落区域海鲜小吃。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 15
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "extra_dishes": [
+  {
+   "slug": "grilled-seafood-platter",
+   "name": {
+    "en": "Grilled Seafood Platter",
+    "ms": "Seafood Bakar",
+    "zh": "烧烤海鲜拼盘"
+   },
+   "type": "seafood",
+   "origin_region": "national",
+   "description": {
+    "en": "Mix of grilled fish, prawns and squid with dips.",
+    "ms": "Campuran ikan, udang dan sotong bakar.",
+    "zh": "烧烤鱼虾鱿鱼拼盘。"
+   },
+   "ingredients": [
+    "fish",
+    "prawn",
+    "squid",
+    "chilli"
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "soy"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 25,
+    "max": 100
+   },
+   "tags": [
+    "seafood"
+   ]
+  },
+  {
+   "slug": "ngiu-chap",
+   "name": {
+    "en": "Ngiu Chap",
+    "ms": "Ngiu Chap",
+    "zh": "牛杂面"
+   },
+   "type": "noodle",
+   "origin_region": "national",
+   "description": {
+    "en": "Beef noodle soup with mixed beef cuts.",
+    "ms": "Sup mi daging lembu.",
+    "zh": "牛杂汤面。"
+   },
+   "ingredients": [
+    "noodles",
+    "beef",
+    "offal",
+    "broth"
+   ],
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 8,
+    "max": 15
+   },
+   "tags": [
+    "famous"
+   ]
+  },
+  {
+   "slug": "coconut-shake",
+   "name": {
+    "en": "Coconut Shake",
+    "ms": "Koktel Kelapa",
+    "zh": "椰子奶昔"
+   },
+   "type": "drink",
+   "origin_region": "national",
+   "description": {
+    "en": "Blended coconut drink.",
+    "ms": "Minuman kelapa.",
+    "zh": "椰子奶昔。"
+   },
+   "ingredients": [
+    "coconut",
+    "ice"
+   ],
+   "allergens": [],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "tags": [
+    "drink"
+   ]
+  },
+  {
+   "slug": "pisang-goreng",
+   "name": {
+    "en": "Fried Banana",
+    "ms": "Pisang Goreng",
+    "zh": "炸香蕉"
+   },
+   "type": "snack",
+   "origin_region": "national",
+   "description": {
+    "en": "Battered fried banana.",
+    "ms": "Pisang goreng.",
+    "zh": "炸香蕉。"
+   },
+   "ingredients": [
+    "banana",
+    "flour"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 3,
+    "max": 6
+   },
+   "tags": [
+    "snack"
+   ]
+  },
+  {
+   "slug": "grilled-chicken-wing",
+   "name": {
+    "en": "Grilled Chicken Wing",
+    "ms": "Kepak Ayam Bakar",
+    "zh": "烤鸡翅"
+   },
+   "type": "grill",
+   "origin_region": "national",
+   "description": {
+    "en": "Marinated grilled wings.",
+    "ms": "Kepak ayam bakar.",
+    "zh": "烤鸡翅。"
+   },
+   "ingredients": [
+    "chicken",
+    "marinade"
+   ],
+   "allergens": [
+    "soy"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "tags": [
+    "street_food"
+   ]
+  },
+  {
+   "slug": "steamed-fish",
+   "name": {
+    "en": "Steamed Fish",
+    "ms": "Ikan Kukus",
+    "zh": "清蒸鱼"
+   },
+   "type": "seafood",
+   "origin_region": "national",
+   "description": {
+    "en": "Steamed fish with ginger and soy.",
+    "ms": "Ikan kukus halia.",
+    "zh": "姜葱清蒸鱼。"
+   },
+   "ingredients": [
+    "fish",
+    "ginger",
+    "soy"
+   ],
+   "allergens": [
+    "fish",
+    "soy",
+    "sesame"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 40,
+    "max": 90
+   },
+   "tags": [
+    "seafood"
+   ]
+  },
+  {
+   "slug": "pizza",
+   "name": {
+    "en": "Pizza",
+    "ms": "Piza",
+    "zh": "披萨"
+   },
+   "type": "bread",
+   "origin_region": "national",
+   "description": {
+    "en": "Baked pizza with toppings.",
+    "ms": "Piza.",
+    "zh": "披萨。"
+   },
+   "ingredients": [
+    "dough",
+    "cheese",
+    "tomato"
+   ],
+   "allergens": [
+    "gluten",
+    "dairy"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 20,
+    "max": 40
+   },
+   "tags": [
+    "western"
+   ]
+  },
+  {
+   "slug": "spaghetti-bolognese",
+   "name": {
+    "en": "Spaghetti Bolognese",
+    "ms": "Spageti Bolognese",
+    "zh": "肉酱意面"
+   },
+   "type": "noodle",
+   "origin_region": "national",
+   "description": {
+    "en": "Spaghetti with meat sauce.",
+    "ms": "Spageti sos daging.",
+    "zh": "肉酱意大利面。"
+   },
+   "ingredients": [
+    "pasta",
+    "beef",
+    "tomato"
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "dairy"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 20,
+    "max": 35
+   },
+   "tags": [
+    "western"
+   ]
+  },
+  {
+   "slug": "english-scones",
+   "name": {
+    "en": "English Scones",
+    "ms": "Skon",
+    "zh": "英式司康"
+   },
+   "type": "snack",
+   "origin_region": "national",
+   "description": {
+    "en": "Baked scone with cream and jam.",
+    "ms": "Skon dengan krim.",
+    "zh": "司康。"
+   },
+   "ingredients": [
+    "flour",
+    "butter",
+    "milk",
+    "egg"
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 10,
+    "max": 20
+   },
+   "tags": [
+    "tea"
+   ]
+  }
+ ]
+}

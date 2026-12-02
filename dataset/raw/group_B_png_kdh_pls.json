@@ -1,0 +1,5574 @@
+{
+ "attractions": [
+  {
+   "id": "att-png-001",
+   "name": {
+    "en": "Armenian Street Art and Murals",
+    "ms": "Seni Mural Lorong Armenian",
+    "zh": "亚美尼亚街壁画"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "A walkable trail of murals, wrought-iron caricatures and installations around Armenian Street and nearby lanes, including the famous Little Children on a Bicycle. Great for self-guided photo walks in the UNESCO core zone.",
+    "ms": "Laluan berjalan kaki mural, karikatur besi tempa dan instalasi di sekitar Lebuh Armenian dan lorong berhampiran, termasuk mural Kanak-kanak di Atas Basikal. Sesuai untuk mengambil gambar di zon teras UNESCO.",
+    "zh": "沿亚美尼亚街及周边小巷步行欣赏壁画、铁艺漫画和装置艺术，包括著名的《骑单车的小孩》，适合在联合国教科文组织世遗核心区自助打卡。"
+   },
+   "history_note": "George Town was inscribed as a UNESCO World Heritage Site in 2008 together with Melaka. The street art boom began with the 2012 George Town Festival, when Lithuanian artist Ernest Zacharevic painted murals now icons of the city. Local wrought-iron cartoons by Louis Gan tell stories of old street names.",
+   "lat": 5.4151,
+   "lng": 100.3376,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours (outdoor street art)",
+   "best_time": "Early morning or late afternoon",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "tags": [
+    "instagrammable",
+    "photography",
+    "educational",
+    "lively",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "char-kway-teow",
+    "cendol"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/George_Town,_Penang",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-002",
+   "name": {
+    "en": "Khoo Kongsi",
+    "ms": "Khoo Kongsi",
+    "zh": "邱公司"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "An ornate Hokkien clan temple and association hall of the Khoo family with carved granite, gilded beams and a grand courtyard. One of the most elaborate clan houses in Southeast Asia.",
+    "ms": "Kuil dan dewan persatuan klan Hokkien keluarga Khoo dengan ukiran granit, rasuk bersepuh emas dan halaman yang megah. Antara rumah klan paling mewah di Asia Tenggara.",
+    "zh": "邱氏家族的福建宗祠与会馆，以雕刻花岗岩、镀金梁柱和宏伟庭院闻名，是东南亚最华丽的宗祠之一。"
+   },
+   "history_note": "The Khoo clan hailed from Sin Kang in Fujian. The current temple was completed in 1906 after an earlier hall burned down in 1901, reportedly thought to be an omen for being too grand. Its roofs, murals and stone carvings were crafted by artisans brought from China.",
+   "lat": 5.4146,
+   "lng": 100.3382,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; remove shoes where indicated; closed on some clan ceremony days.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "tags": [
+    "educational",
+    "photography",
+    "spiritual",
+    "quiet"
+   ],
+   "nearby_dishes": [
+    "popiah",
+    "cendol"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Khoo_Kongsi",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-003",
+   "name": {
+    "en": "Pinang Peranakan Mansion",
+    "ms": "Rumah Agam Peranakan Pinang",
+    "zh": "槟榔屿土生华人大宅"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "A restored 19th-century Baba-Nyonya mansion filled with antique furniture, jewellery, porcelain and period interiors. Guided tours explain Peranakan life in old Penang.",
+    "ms": "Rumah agam Baba-Nyonya abad ke-19 yang dipulihkan, penuh perabot antik, perhiasan dan porselin. Lawatan berpandu menerangkan kehidupan Peranakan Pulau Pinang lama.",
+    "zh": "修复后的19世纪峇峇娘惹大宅，陈列古董家具、首饰、瓷器与旧式室内陈设，导览讲解旧槟城土生华人的生活。"
+   },
+   "history_note": "Built in the 1890s for Chung Keng Quee (Kapitan Chung), a Hakka tin-mining magnate and leader of the Hai San secret society. The mansion blends Chinese, Malay and Scottish Victorian elements. It was restored and opened as a museum in 2001.",
+   "lat": 5.4188,
+   "lng": 100.3358,
+   "entry_fee_myr": {
+    "min": 25,
+    "max": 25
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9:30am-5pm",
+   "best_time": "Morning",
+   "duration_min": 75,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Photography restrictions may apply in some rooms; steep stairs.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "tags": [
+    "educational",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [
+    "popiah"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Pinang_Peranakan_Mansion",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-004",
+   "name": {
+    "en": "Cheong Fatt Tze Mansion (The Blue Mansion)",
+    "ms": "Rumah Agam Cheong Fatt Tze (Rumah Biru)",
+    "zh": "张弼士故居（蓝屋）"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "A striking indigo-blue courtyard mansion built by a Hakka merchant and restored to win a UNESCO Asia-Pacific heritage award. Daily guided tours cover feng shui design and family history.",
+    "ms": "Rumah agam berhalaman berwarna biru indigo yang dibina saudagar Hakka dan dipulihkan sehingga memenangi anugerah warisan UNESCO Asia-Pasifik. Lawatan berpandu harian meliputi reka bentuk feng shui dan sejarah keluarga.",
+    "zh": "靛蓝色庭院大宅，由客家商人建造，修复后荣获联合国教科文组织亚太文化遗产奖，每日有导览讲解风水设计与家族历史。"
+   },
+   "history_note": "Built in the 1880s by Cheong Fatt Tze, a Hakka trader dubbed the Rockefeller of the East. It is a rare example of Chinese eclectic architecture with feng shui planning. After decay in the 20th century, it was restored in the 1990s and was a setting in the film Indochine.",
+   "lat": 5.4212,
+   "lng": 100.3417,
+   "entry_fee_myr": {
+    "min": 25,
+    "max": 25
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily; tours at set times (approx 11am, 1:30pm, 3pm)",
+   "best_time": "Tour times",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Guided tours only; some floors have steps.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 250
+   },
+   "tags": [
+    "educational",
+    "photography",
+    "romantic"
+   ],
+   "nearby_dishes": [
+    "char-kway-teow"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Cheong_Fatt_Tze_Mansion",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-005",
+   "name": {
+    "en": "Chew Jetty",
+    "ms": "Jeti Chew",
+    "zh": "姓周桥"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A living stilt village of wooden houses built over the sea along a long walkway, home to Chew clan descendants. Visitors can browse souvenir stalls and see daily life above the water.",
+    "ms": "Kampung atas air daripada rumah kayu di atas laut sepanjang lorong pejalan kaki, didiami keturunan klan Chew. Pengunjung boleh melihat gerai cenderamata dan kehidupan harian di atas air.",
+    "zh": "沿长栈桥建在海上的木屋水上村落，居住着周氏宗亲后裔，游客可逛纪念品摊并观察水上生活。"
+   },
+   "history_note": "The clan jetties were established in the late 19th century by Chinese immigrant dock workers on Weld Quay who built homes over the water. Each jetty is occupied by one surname group. Chew Jetty is the largest and best known, and is part of the UNESCO-listed George Town site.",
+   "lat": 5.413,
+   "lng": 100.3425,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 8am-6pm",
+   "best_time": "Late afternoon for sunset",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Residential area: be quiet, respect privacy, avoid photographing inside homes. Wooden planks can be slippery.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "tags": [
+    "instagrammable",
+    "photography",
+    "local_life",
+    "sunset"
+   ],
+   "nearby_dishes": [
+    "cendol",
+    "char-kway-teow"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Clan_Jetties_of_Penang",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-006",
+   "name": {
+    "en": "Tan Jetty",
+    "ms": "Jeti Tan",
+    "zh": "姓陈桥"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "A quieter clan jetty on Weld Quay with stilt houses, a small temple and sea views toward the Butterworth skyline. A good alternative to the busier Chew Jetty.",
+    "ms": "Jeti klan yang lebih tenang di Weld Quay dengan rumah atas air, kuil kecil dan pemandangan laut ke arah Butterworth. Pilihan baik selain Jeti Chew yang lebih sesak.",
+    "zh": "位于 Weld Quay 的较安静姓氏桥，有水上木屋、小庙并可远眺北海，是比姓周桥人少的好选择。"
+   },
+   "history_note": "Tan Jetty is one of the clan jetties that grew along the waterfront from the 1880s. Residents originally worked as stevedores and fishermen. These communities preserve Hokkien customs and ancestral altars over the water.",
+   "lat": 5.4133,
+   "lng": 100.3433,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 8am-6pm",
+   "best_time": "Late afternoon",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Residential: keep voices low and ask before photographing people.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "tags": [
+    "quiet",
+    "local_life",
+    "photography",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [
+    "cendol"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-007",
+   "name": {
+    "en": "Fort Cornwallis",
+    "ms": "Kota Cornwallis",
+    "zh": "康华利斯堡"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "A star-shaped British fort at the tip of the city with cannons, a chapel, a lighthouse-style structure and exhibits on the founding of Penang. Open grounds near the Esplanade.",
+    "ms": "Kubu bintang British di hujung bandar dengan meriam, kapel dan pameran tentang pengasasan Pulau Pinang. Berhampiran Esplanade.",
+    "zh": "位于市区尖端的星形英殖民地堡垒，有大炮、小教堂和槟城建城展览，毗邻海滨广场。"
+   },
+   "history_note": "Francis Light landed in 1786 and built a wooden stockade; the present brick-and-stone fort was built by convict labour from 1804 to 1810. It was never involved in battle. The Seri Rambai cannon, said to bring fertility, is a local legend.",
+   "lat": 5.4204,
+   "lng": 100.3438,
+   "entry_fee_myr": {
+    "min": 20,
+    "max": 20
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-6pm",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "tags": [
+    "educational",
+    "kids",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "cendol",
+    "rojak-buah"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Fort_Cornwallis",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-008",
+   "name": {
+    "en": "Penang State Museum and Art Gallery",
+    "ms": "Muzium dan Galeri Seni Negeri Pulau Pinang",
+    "zh": "槟州博物馆与美术馆"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "State museum with galleries on Penang's history, ethnic communities, costumes and colonial era, plus an art gallery. Good for background before exploring the old town.",
+    "ms": "Muzium negeri dengan galeri sejarah Pulau Pinang, masyarakat etnik, pakaian dan era penjajahan serta galeri seni. Sesuai sebagai latar sebelum menjelajah bandar lama.",
+    "zh": "州立博物馆设有槟城历史、各族群、服饰和殖民时期展厅，并附画廊，适合游览老城前先了解背景。"
+   },
+   "history_note": "The museum occupies a Victorian building that began in 1821 as the Penang Free School. The school moved in 1928, and the building later became a museum. Exhibits include the Great Penang Heritage and early colonial maps.",
+   "lat": 5.4208,
+   "lng": 100.3369,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm; check for Friday closure",
+   "best_time": "Morning",
+   "duration_min": 75,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Verify current opening days; usually closed for Friday midday on some years.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Penang_State_Museum",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-009",
+   "name": {
+    "en": "Penang Hill (Bukit Bendera)",
+    "ms": "Bukit Bendera",
+    "zh": "升旗山"
+   },
+   "region": "PNG",
+   "city": "Air Itam",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A 833 m hill station reached by a funicular railway, with cooler air, panoramic views of George Town and the Habitat nature trail with a canopy walk. Good for day trips and sunset views.",
+    "ms": "Stesen bukit setinggi 833 m yang boleh dituju dengan keretapi funikular, dengan udara lebih sejuk, pemandangan panorama George Town dan denai alam Habitat dengan titian kanopi.",
+    "zh": "海拔833米的避暑山，可乘缆索铁路上山，天气凉爽，可俯瞰乔治市全景，并有 Habitat 自然步道和树冠走道。"
+   },
+   "history_note": "Francis Light built the first bungalow on the hill in 1788. It became a retreat from the lowland heat for colonial officials, and the funicular line opened in 1923. A new Swiss-built funicular system started service in 2011.",
+   "lat": 5.4235,
+   "lng": 100.2698,
+   "entry_fee_myr": {
+    "min": 30,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Funicular daily 6:30am-11pm",
+   "best_time": "Late afternoon to evening",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Queues on weekends; carry a rain jacket. Funicular tickets sold separately.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 204 to Air Itam / Penang Hill Lower Station",
+    "type": "Bus",
+    "distance_m": 250
+   },
+   "tags": [
+    "relaxing",
+    "photography",
+    "sunset",
+    "couples",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "laksa-penang-asam"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Penang_Hill",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-010",
+   "name": {
+    "en": "Kek Lok Si Temple",
+    "ms": "Kuil Kek Lok Si",
+    "zh": "极乐寺"
+   },
+   "region": "PNG",
+   "city": "Air Itam",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "Southeast Asia's largest Buddhist temple complex, with a seven-storey pagoda blending Chinese, Thai and Burmese styles and a huge Kuan Yin statue. Lit up spectacularly during Chinese New Year.",
+    "ms": "Kompleks kuil Buddha terbesar di Asia Tenggara dengan pagoda tujuh tingkat gabungan gaya Cina, Thai dan Burma serta patung Kuan Yin gergasi. Cahayanya sangat menarik semasa Tahun Baru Cina.",
+    "zh": "东南亚最大的佛教寺庙群之一，七层宝塔融合中、泰、缅三种风格，还有巨大观音像，农历新年灯饰尤其壮观。"
+   },
+   "history_note": "Construction began in 1890 with Abbot Beow Lean of Fujian, supported by Chinese Penangites and the Qing court. The Pagoda of 10,000 Buddhas was completed in 1930. The giant Kuan Yin statue was finished in 2009 and an inclined lift now carries visitors up.",
+   "lat": 5.3989,
+   "lng": 100.2733,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8:30am-5:30pm (extended in CNY)",
+   "best_time": "Morning or evening for lights",
+   "duration_min": 90,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly with shoulders and knees covered; pagoda and Kuan Yin statue may have small fees.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 201/203/204 to Air Itam",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "tags": [
+    "spiritual",
+    "photography",
+    "educational"
+   ],
+   "nearby_dishes": [
+    "laksa-penang-asam"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kek_Lok_Si",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-011",
+   "name": {
+    "en": "Batu Ferringhi Beach",
+    "ms": "Pantai Batu Ferringhi",
+    "zh": "峇都丁宜海滩"
+   },
+   "region": "PNG",
+   "city": "Batu Ferringhi",
+   "categories": [
+    "beach"
+   ],
+   "description": {
+    "en": "Penang's main resort beach with a long stretch of sand lined with hotels, restaurants and water sports such as parasailing and jet-skiing. Lively evenings with a night market nearby.",
+    "ms": "Pantai peranginan utama Pulau Pinang dengan hamparan pasir panjang yang dikelilingi hotel, restoran dan sukan air seperti parasailing dan jet ski. Malam yang meriah dengan pasar malam berdekatan.",
+    "zh": "槟城主要度假海滩，沙滩绵长，沿岸有酒店、餐厅和拖曳伞、水上摩托等水上活动，晚上附近夜市热闹。"
+   },
+   "history_note": "The name Ferringhi comes from the Persian/Arabic word for foreigner (Feringgi), used for early Portuguese traders. In the 1970s the area was developed into Penang's main beach resort strip. Its sea is not especially clear, so visitors mostly come for resort atmosphere.",
+   "lat": 5.4735,
+   "lng": 100.248,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Late afternoon to sunset",
+   "duration_min": 150,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Beware of jellyfish season and rough surf; use lifeguarded zones.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 101 Batu Ferringhi",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "tags": [
+    "relaxing",
+    "sunset",
+    "couples",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "satay",
+    "laksa-penang-asam"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Batu_Ferringhi",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-012",
+   "name": {
+    "en": "Penang National Park",
+    "ms": "Taman Negara Pulau Pinang",
+    "zh": "槟城国家公园"
+   },
+   "region": "PNG",
+   "city": "Teluk Bahang",
+   "categories": [
+    "nature",
+    "wildlife",
+    "adventure"
+   ],
+   "description": {
+    "en": "The world's smallest national park, with jungle trails to Monkey Beach, Muka Head lighthouse and Kerachut turtle beach. Great for short hikes, boat rides and spotting monkeys, monitor lizards and birds.",
+    "ms": "Taman negara terkecil di dunia dengan denai hutan ke Pantai Monyet, rumah api Muka Head dan pantai penyu Kerachut. Bagus untuk berjalan kaki pendek, menaiki bot dan melihat monyet, biawak serta burung.",
+    "zh": "世界上最小的国家公园，有通往猴子海滩、穆卡头灯塔和克拉楚海龟滩的丛林步道，适合短程徒步、乘船以及观赏猴子、巨蜥和鸟类。"
+   },
+   "history_note": "Declared a national park in 2003 after being a forest reserve since 1960. It protects coastal rainforest, mangroves, meromictic lake and turtle nesting beaches. The Muka Head lighthouse dates to 1883.",
+   "lat": 5.4504,
+   "lng": 100.1913,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-5pm",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Register at the entrance; bring water, insect repellent and good shoes; do not feed monkeys.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 101 to Teluk Bahang",
+    "type": "Bus",
+    "distance_m": 700
+   },
+   "tags": [
+    "adventurous",
+    "relaxing",
+    "photography",
+    "sporty"
+   ],
+   "nearby_dishes": [
+    "rojak-buah"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Penang_National_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-013",
+   "name": {
+    "en": "Snake Temple (Temple of the Azure Cloud)",
+    "ms": "Kuil Ular (Kuil Awan Biru)",
+    "zh": "蛇庙（青云岩）"
+   },
+   "region": "PNG",
+   "city": "Bayan Lepas",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A Chinese temple dedicated to Chor Soo Kong where pit vipers rest on altars and branches inside the hall. Unusual stop near the airport for culture and folklore.",
+    "ms": "Kuil Cina untuk Chor Soo Kong, di mana ular kapak berehat di altar dan dahan di dalam dewan. Persinggahan unik berhampiran lapangan terbang untuk budaya dan cerita rakyat.",
+    "zh": "供奉清水祖师的华人庙宇，殿内祭坛和树枝上栖息着青竹蛇，位于机场附近，适合体验文化与民间传说。"
+   },
+   "history_note": "Built in 1850 to honour the monk Chor Soo Kong, who was said to have cured the sick in the jungle. Legend says snakes took refuge in the temple. The snakes are now believed to be defanged or sedated by the incense smoke.",
+   "lat": 5.3315,
+   "lng": 100.3037,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 7am-6pm",
+   "best_time": "Morning",
+   "duration_min": 40,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Do not touch the snakes; modest dress.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 401/401E, Bayan Lepas",
+    "type": "Bus",
+    "distance_m": 400
+   },
+   "tags": [
+    "spiritual",
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Snake_Temple,_Penang",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-014",
+   "name": {
+    "en": "Wat Chaiyamangkalaram (Reclining Buddha Temple)",
+    "ms": "Wat Chaiyamangkalaram (Kuil Buddha Berbaring)",
+    "zh": "卧佛寺"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A Thai Buddhist temple housing a 33-metre-long reclining Buddha, one of the longest in the world. Its grounds feature guardian statues and colourful decorations.",
+    "ms": "Kuil Buddha Thai yang menempatkan patung Buddha berbaring sepanjang 33 meter, antara yang terpanjang di dunia. Terdapat patung penjaga dan hiasan berwarna-warni.",
+    "zh": "泰式佛寺，内有33米长卧佛，为世界上最长的卧佛之一，寺内有守护神像与色彩缤纷的装饰。"
+   },
+   "history_note": "Founded in 1845 on land granted by Queen Victoria to the Thai community. The temple has been run by Thai monks for over 170 years. Across the road the Dhammikarama Burmese Temple is also worth a visit.",
+   "lat": 5.4235,
+   "lng": 100.3175,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 6am-6pm",
+   "best_time": "Morning",
+   "duration_min": 40,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Cover shoulders and knees; remove shoes before temple halls.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 to Burma Road",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "tags": [
+    "spiritual",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Wat_Chaiyamangkalaram",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-015",
+   "name": {
+    "en": "Kapitan Keling Mosque",
+    "ms": "Masjid Kapitan Keling",
+    "zh": "吉宁甲必丹清真寺"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A grand Indo-Saracenic mosque with a golden dome, built by Indian Muslim traders in the early 19th century. Visitors can see its prayer hall exteriors with appropriate dress.",
+    "ms": "Masjid Indo-Saracenic yang megah dengan kubah emas, dibina pedagang Muslim India pada awal abad ke-19. Pengunjung boleh melihat luarannya dengan pakaian sesuai.",
+    "zh": "宏伟的印度-撒拉逊式清真寺，金色穹顶，由印度穆斯林商人在19世纪初兴建，游客需着装得体。"
+   },
+   "history_note": "The mosque was founded by Cauder Mohudeen, the leader (Kapitan) of the Indian Muslim community, on land granted by Francis Light in 1801. The present building dates to 1916 with a 21 m minaret added later. Today it remains in active use as a place of worship.",
+   "lat": 5.4163,
+   "lng": 100.3375,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm outside prayer times; closed to visitors Fri midday",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; women provided with robes; non-Muslims should avoid prayer times.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "nasi-kandar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kapitan_Keling_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-016",
+   "name": {
+    "en": "St George's Church",
+    "ms": "Gereja St George",
+    "zh": "圣佐治教堂"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "The oldest Anglican church in Southeast Asia, with neoclassical columns and a pavilion honouring Francis Light. A calm stop on Farquhar Street.",
+    "ms": "Gereja Anglikan tertua di Asia Tenggara dengan tiang neoklasik dan astaka memperingati Francis Light. Persinggahan tenang di Jalan Farquhar.",
+    "zh": "东南亚最古老的圣公会教堂，有新古典主义圆柱和纪念弗朗西斯·莱特的亭子，位于法夸尔街。"
+   },
+   "history_note": "Completed in 1818 by convict labour and designed by Captain Robert Smith. It was bombed during World War II and restored after the war. The memorial pavilion honours Francis Light, founder of Penang.",
+   "lat": 5.4208,
+   "lng": 100.3407,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm (check for services)",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Quiet respect during services.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "tags": [
+    "quiet",
+    "educational",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/St._George%27s_Church,_Penang",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-017",
+   "name": {
+    "en": "Penang Botanic Gardens",
+    "ms": "Taman Botani Pulau Pinang",
+    "zh": "槟城植物园"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "A 29-hectare colonial-era garden at the foot of Penang Hill with lush jungle trails, a waterfall and plenty of macaques. Popular for early-morning exercise and picnics.",
+    "ms": "Taman era kolonial seluas 29 hektar di kaki Bukit Bendera dengan denai hutan, air terjun dan banyak kera. Popular untuk senaman pagi dan berkelah.",
+    "zh": "占地29公顷的殖民时代花园，位于升旗山脚，有茂密步道、瀑布和大量猕猴，是晨运和野餐的热门去处。"
+   },
+   "history_note": "Established in 1884 by Charles Curtis as the Waterfall Gardens, using a quarry site. It later hosted the introduction of rubber seeds that helped transform Malaya's economy. The gardens are run by the state government.",
+   "lat": 5.4373,
+   "lng": 100.2896,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 5am-8pm",
+   "best_time": "Early morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Keep food away from macaques.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 to Botanic Gardens",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "tags": [
+    "relaxing",
+    "sporty",
+    "kids",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Penang_Botanic_Gardens",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-018",
+   "name": {
+    "en": "Entopia by Penang Butterfly Farm",
+    "ms": "Entopia oleh Penang Butterfly Farm",
+    "zh": "槟城蝴蝶园 Entopia"
+   },
+   "region": "PNG",
+   "city": "Teluk Bahang",
+   "categories": [
+    "wildlife",
+    "nature"
+   ],
+   "description": {
+    "en": "Interactive insect and butterfly farm with walk-through gardens, ant and beetle exhibits and a Hall of Wonders. Good for kids and rainy-day activity.",
+    "ms": "Ladang rama-rama dan serangga interaktif dengan taman laluan, pameran semut dan kumbang. Sesuai untuk kanak-kanak dan hari hujan.",
+    "zh": "互动式蝴蝶与昆虫园，有步行花园、蚂蚁和甲虫展览，适合孩子，雨天也能游玩。"
+   },
+   "history_note": "Founded in 2012 as an expansion of the original Penang Butterfly Farm, Penang's first butterfly farm which opened in 1986. It aims to teach insect biology and conservation. The site is in Teluk Bahang, near the national park.",
+   "lat": 5.4511,
+   "lng": 100.2253,
+   "entry_fee_myr": {
+    "min": 59,
+    "max": 59
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 120,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Rapid Penang bus 101 to Teluk Bahang",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "tags": [
+    "educational",
+    "kids",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Penang_Butterfly_Farm",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-019",
+   "name": {
+    "en": "Tropical Spice Garden",
+    "ms": "Taman Rempah Tropika",
+    "zh": "热带香料园"
+   },
+   "region": "PNG",
+   "city": "Teluk Bahang",
+   "categories": [
+    "nature",
+    "heritage"
+   ],
+   "description": {
+    "en": "A shady garden on a hillside by the sea displaying hundreds of spice and tropical plants, with a spice-themed cafe and cooking classes.",
+    "ms": "Taman redup di lereng bukit tepi laut yang memaparkan ratusan tumbuhan rempah dan tropika, dengan kafe bertema rempah dan kelas memasak.",
+    "zh": "海边山坡上的林荫花园，展示数百种香料和热带植物，设有香料主题咖啡馆和烹饪班。"
+   },
+   "history_note": "Created in 1990 by a British-born Penang resident on a former rubber estate. The garden grows plants that shaped the Spice Trade including nutmeg and cinnamon. It also hosts a spice museum with historical exhibits.",
+   "lat": 5.4633,
+   "lng": 100.2302,
+   "entry_fee_myr": {
+    "min": 35,
+    "max": 35
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-6pm",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Uneven garden paths with steps.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 101 to Teluk Bahang",
+    "type": "Bus",
+    "distance_m": 600
+   },
+   "tags": [
+    "relaxing",
+    "educational",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tropical_Spice_Garden",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-020",
+   "name": {
+    "en": "ESCAPE Penang",
+    "ms": "ESCAPE Penang",
+    "zh": "ESCAPE 槟城冒险乐园"
+   },
+   "region": "PNG",
+   "city": "Teluk Bahang",
+   "categories": [
+    "adventure",
+    "theme_park"
+   ],
+   "description": {
+    "en": "An outdoor adventure park with a canopy of ropes, giant slides and a water park, aimed at kids and teens.",
+    "ms": "Taman pengembaraan luar dengan jaringan tali, gelongsor gergasi dan taman air untuk kanak-kanak dan remaja.",
+    "zh": "户外冒险乐园，有绳索网、巨型滑梯和水上乐园，适合儿童和青少年。"
+   },
+   "history_note": "Escape opened in 2016 in Teluk Bahang as a purpose-built outdoor adventure park. It claims to be one of the world's longest rope courses in its size category. Located near Penang National Park.",
+   "lat": 5.4549,
+   "lng": 100.2121,
+   "entry_fee_myr": {
+    "min": 79,
+    "max": 99
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily 10am-5pm (check)",
+   "best_time": "Morning to afternoon",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Closed-toe shoes recommended; weight/height limits apply.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 101 to Teluk Bahang",
+    "type": "Bus",
+    "distance_m": 1000
+   },
+   "tags": [
+    "adventurous",
+    "kids",
+    "sporty"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://www.escapethemepark.com",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-021",
+   "name": {
+    "en": "Penang War Museum",
+    "ms": "Muzium Perang Pulau Pinang",
+    "zh": "槟城战争博物馆"
+   },
+   "region": "PNG",
+   "city": "Batu Maung",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A former British military fort with tunnels, bunkers and gun emplacements, now an outdoor museum with exhibits on World War II.",
+    "ms": "Bekas kubu tentera British dengan terowong, bunker dan kubu meriam, kini muzium terbuka berkaitan Perang Dunia Kedua.",
+    "zh": "前英军要塞，有隧道、碉堡和炮位，现为户外博物馆，展示二战历史。"
+   },
+   "history_note": "Built by the British in 1930s and captured by the Japanese in 1941 during the invasion of Malaya. The site is rumoured to be haunted by wartime spirits. It was abandoned and later restored as a museum.",
+   "lat": 5.295,
+   "lng": 100.2988,
+   "entry_fee_myr": {
+    "min": 30,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-6pm",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Uneven steps and tunnels; wear sturdy shoes.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 401 to Batu Maung",
+    "type": "Bus",
+    "distance_m": 400
+   },
+   "tags": [
+    "educational",
+    "adventurous"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Penang_War_Museum",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-022",
+   "name": {
+    "en": "Gurney Drive Seafront",
+    "ms": "Persiaran Gurney",
+    "zh": "葛尼海滨"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "market",
+    "modern_city"
+   ],
+   "description": {
+    "en": "A seaside promenade known for its evening hawker centre, with views of the strait and Penang Bridge. Popular for street food and sunset walks.",
+    "ms": "Pesisiran pantai terkenal dengan pusat penjaja malam dan pemandangan selat serta Jambatan Pulau Pinang. Popular untuk makanan jalanan dan berjalan kaki petang.",
+    "zh": "著名的海滨长廊，晚间有小贩中心，可观赏海峡和槟城大桥景色，适合品尝街头小吃和傍晚散步。"
+   },
+   "history_note": "Named after Sir Henry Gurney, the British High Commissioner assassinated in 1951 by communist insurgents. It was developed as a coastal reclamation area. Today its hawker centre is a key place to sample Penang street food.",
+   "lat": 5.4376,
+   "lng": 100.3105,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Evening to late night",
+   "best_time": "Evening",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Gurney Drive",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "tags": [
+    "lively",
+    "sunset",
+    "local_life",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "char-kway-teow",
+    "rojak-buah",
+    "pasembor"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Gurney_Drive",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-023",
+   "name": {
+    "en": "Chowrasta Market",
+    "ms": "Pasar Chowrasta",
+    "zh": "乔拉斯达市场"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "market",
+    "heritage"
+   ],
+   "description": {
+    "en": "A century-old wet and dry market selling spices, snacks, tropical fruit and preserves. Famous for traditional Penang nutmeg sweets and second-hand books on the upper floor.",
+    "ms": "Pasar basah dan kering berusia seratus tahun yang menjual rempah, snek, buah tropika dan awetan. Terkenal dengan manisan buah pala dan buku terpakai di tingkat atas.",
+    "zh": "百年历史的干湿市场，出售香料、零食、热带水果和蜜饯，以槟城肉豆蔻糖果和楼上二手书闻名。"
+   },
+   "history_note": "The market was established in 1890 and moved to its present Victorian building around 1920. The name Chowrasta comes from Hindi, meaning four roads or crossroads. It remains a hub for locals shopping for fresh produce.",
+   "lat": 5.4209,
+   "lng": 100.3302,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 7am-6pm",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Penang Road",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "tags": [
+    "local_life",
+    "budget",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "rojak-buah"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Chowrasta_Market",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-024",
+   "name": {
+    "en": "Little India Penang",
+    "ms": "Little India Pulau Pinang",
+    "zh": "槟城小印度"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "heritage",
+    "market",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A vibrant Indian quarter around Lebuh Pasar and Market Street with sari shops, spice sellers, garland stalls and Indian restaurants. Good place for banana-leaf rice and sweets.",
+    "ms": "Kawasan India yang meriah di sekitar Lebuh Pasar dengan kedai sari, penjual rempah, gerai kalungan bunga dan restoran India. Tempat bagus untuk nasi daun pisang dan manisan.",
+    "zh": "热闹的印度区，位于 Lebuh Pasar 一带，有纱丽店、香料摊、花环摊和印度餐厅，适合品尝蕉叶饭和甜点。"
+   },
+   "history_note": "Indian traders and labourers settled here from the late 18th century, many arriving as clerks, moneylenders and merchants. The area contains Hindu shrines such as the Sri Mahamariamman Temple (1833). It becomes especially colourful during Deepavali.",
+   "lat": 5.4143,
+   "lng": 100.3395,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-9pm",
+   "best_time": "Evening",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Modest dress when entering temples; remove shoes.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 250
+   },
+   "tags": [
+    "lively",
+    "local_life",
+    "photography",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "banana-leaf-rice",
+    "nasi-kandar",
+    "teh-tarik"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Little_India,_George_Town",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-025",
+   "name": {
+    "en": "Wonderfood Museum",
+    "ms": "Muzium Wonderfood",
+    "zh": "奇趣美食博物馆"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "museum_art"
+   ],
+   "description": {
+    "en": "A quirky museum with oversized replicas of Malaysian dishes and drinks, popular for playful photos and learning about local food.",
+    "ms": "Muzium unik dengan replika makanan dan minuman Malaysia bersaiz besar, popular untuk gambar kreatif dan mengenali makanan tempatan.",
+    "zh": "趣味博物馆，展出超大型马来西亚美食与饮料仿真模型，适合拍照并认识本地食物。"
+   },
+   "history_note": "Opened in 2016 on Beach Street, the museum features hand-crafted replicas of food from Malaysia and around the region. Some of the pieces include nasi lemak and laksa. It is a modern private attraction rather than a historic museum.",
+   "lat": 5.4153,
+   "lng": 100.3412,
+   "entry_fee_myr": {
+    "min": 35,
+    "max": 35
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 10am-6pm",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "tags": [
+    "kids",
+    "instagrammable",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-026",
+   "name": {
+    "en": "Penang Sun Yat Sen Museum",
+    "ms": "Muzium Sun Yat Sen Pulau Pinang",
+    "zh": "槟城孙中山纪念馆"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A small museum in a restored shophouse where Dr Sun Yat Sen stayed and planned revolutionary activities in 1910. Exhibits cover the Tongmenghui movement and overseas Chinese support.",
+    "ms": "Muzium kecil di rumah kedai yang dipulihkan tempat Dr Sun Yat Sen menginap pada 1910. Pameran memaparkan gerakan Tongmenghui dan sokongan Cina perantauan.",
+    "zh": "位于修复店屋内的小型纪念馆，孙中山博士于1910年曾在此居住并策划革命活动，展览介绍同盟会与海外华人的支持。"
+   },
+   "history_note": "Sun Yat Sen held the Penang Conference in 1910 here, planning the Huanghuagang uprising. The shophouse at 120 Armenian Street served as the Southeast Asia headquarters of the Tongmenghui. It opened as a museum in 2002.",
+   "lat": 5.4159,
+   "lng": 100.3375,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9:30am-5pm",
+   "best_time": "Morning",
+   "duration_min": 40,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Penang_Sun_Yat_Sen_Museum",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-027",
+   "name": {
+    "en": "Monkey Beach (Teluk Duyung)",
+    "ms": "Pantai Monyet (Teluk Duyung)",
+    "zh": "猴子海滩"
+   },
+   "region": "PNG",
+   "city": "Teluk Bahang",
+   "categories": [
+    "beach",
+    "nature"
+   ],
+   "description": {
+    "en": "A secluded beach inside Penang National Park reachable by boat or a jungle trail, with clear water and chances to see monkeys and monitor lizards.",
+    "ms": "Pantai terpencil dalam Taman Negara Pulau Pinang yang boleh dituju dengan bot atau denai hutan, dengan air jernih dan peluang melihat monyet dan biawak.",
+    "zh": "槟城国家公园内的偏僻海滩，可乘船或经丛林步道抵达，海水清澈，有机会看到猴子和巨蜥。"
+   },
+   "history_note": "Teluk Duyung got its nickname from the troops of macaques that used to roam the shore. The route passes through coastal rainforest protected by the national park. It is a popular day trip for hikers and boat tours.",
+   "lat": 5.456,
+   "lng": 100.183,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-5pm",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Do not feed monkeys; take rubbish out.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 101 to Teluk Bahang",
+    "type": "Bus",
+    "distance_m": 800
+   },
+   "tags": [
+    "adventurous",
+    "relaxing",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-028",
+   "name": {
+    "en": "Goddess of Mercy Temple (Kuan Yin Teng)",
+    "ms": "Kuil Dewi Belas Kasihan (Kuan Yin Teng)",
+    "zh": "观音亭"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "One of Penang's oldest Chinese temples dedicated to the goddess Kuan Yin, filled with incense smoke, lanterns and devotees. A short walk from Armenian Street.",
+    "ms": "Antara kuil Cina tertua di Pulau Pinang, didedikasikan kepada dewi Kuan Yin, penuh dengan asap kemenyan, tanglung dan penganut. Dekat dengan Lebuh Armenian.",
+    "zh": "槟城最古老的华人庙宇之一，供奉观音，香火鼎盛，灯笼高挂，离亚美尼亚街不远。"
+   },
+   "history_note": "Built in 1728 by Hokkien and Cantonese settlers, predating the British. It was later expanded and named a protected heritage site. Many local Chinese pray here on the 1st and 15th of the lunar month.",
+   "lat": 5.418,
+   "lng": 100.3365,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 6am-6pm",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; do not point at statues; avoid stepping on thresholds.",
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "tags": [
+    "spiritual",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kuan_Yin_Temple,_Penang",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-029",
+   "name": {
+    "en": "Batu Ferringhi Night Market",
+    "ms": "Pasar Malam Batu Ferringhi",
+    "zh": "峇都丁宜夜市"
+   },
+   "region": "PNG",
+   "city": "Batu Ferringhi",
+   "categories": [
+    "market",
+    "shopping"
+   ],
+   "description": {
+    "en": "A nightly roadside market selling souvenirs, clothing, handicrafts, watches and snacks along the main strip. Prices are negotiable.",
+    "ms": "Pasar malam tepi jalan setiap malam yang menjual cenderamata, pakaian, kraf tangan, jam dan snek. Harga boleh dirunding.",
+    "zh": "每晚在主街边开设的夜市，售卖纪念品、衣物、手工艺品、手表和小吃，可讲价。"
+   },
+   "history_note": "The night market grew alongside the resort hotels from the 1970s. Stalls sell mostly souvenirs and imitation goods. It is one of Penang's best-known tourist night markets.",
+   "lat": 5.473,
+   "lng": 100.248,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Nightly approx 6pm-midnight",
+   "best_time": "Evening",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Bargaining expected.",
+   "nearest_transit": {
+    "name": "Rapid Penang bus 101 Batu Ferringhi",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "tags": [
+    "lively",
+    "local_life",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "satay",
+    "apam-balik"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-png-030",
+   "name": {
+    "en": "Penang Ferry (Butterworth-George Town)",
+    "ms": "Feri Pulau Pinang (Butterworth-George Town)",
+    "zh": "槟城渡轮（北海-乔治市）"
+   },
+   "region": "PNG",
+   "city": "George Town",
+   "categories": [
+    "heritage",
+    "modern_city"
+   ],
+   "description": {
+    "en": "Penang's historic ferry crossing between Raja Tun Uda terminal in George Town and Butterworth on the mainland, offering views of the skyline and harbour. Cheap and iconic for a short sea crossing.",
+    "ms": "Penyeberangan feri bersejarah antara terminal Raja Tun Uda di George Town dan Butterworth di tanah besar dengan pemandangan latar langit dan pelabuhan. Murah dan ikonik.",
+    "zh": "槟城历史悠久的渡轮航线，往返乔治市拉惹敦乌达码头与大陆的北海，可欣赏天际线和港口景色，便宜又具代表性。"
+   },
+   "history_note": "The ferry service began in 1894 and is one of Malaysia's oldest. Even after the Penang Bridge opened in 1985, the ferry remains popular for foot passengers. Ticket collection at Butterworth is typically for the return trip.",
+   "lat": 5.4168,
+   "lng": 100.3446,
+   "entry_fee_myr": {
+    "min": 1,
+    "max": 1
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 6:30am-9:30pm",
+   "best_time": "Sunset",
+   "duration_min": 40,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Pay in cash or card at terminal; bring umbrella.",
+   "nearest_transit": {
+    "name": "Raja Tun Uda Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 100
+   },
+   "tags": [
+    "budget",
+    "sunset",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "char-kway-teow",
+    "pasembor"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Penang_Ferry",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-001",
+   "name": {
+    "en": "Langkawi SkyCab and Sky Bridge",
+    "ms": "SkyCab dan Titian Langit Langkawi",
+    "zh": "兰卡威空中缆车与天空之桥"
+   },
+   "region": "KDH",
+   "city": "Langkawi",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A cable car climbs Mat Cincang mountain to a curved pedestrian bridge suspended about 700 m above sea level with sweeping views of the island and Andaman Sea.",
+    "ms": "Kereta kabel menaiki Gunung Mat Cincang ke jambatan pejalan kaki melengkung setinggi kira-kira 700 m dengan pemandangan pulau dan Laut Andaman.",
+    "zh": "缆车登上马特金昌山，通往海拔约700米的弧形悬空步行桥，可远眺全岛与安达曼海。"
+   },
+   "history_note": "Gunung Mat Cincang is among the oldest rock formations in Southeast Asia, around 500 million years old. The Panorama Langkawi cable car opened in 2002 and the 125 m Sky Bridge followed in 2004. The mountain is part of the Langkawi UNESCO Global Geopark, designated in 2007.",
+   "lat": 6.3869,
+   "lng": 99.6702,
+   "entry_fee_myr": {
+    "min": 55,
+    "max": 85
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily approx 9:30am-6pm; may close in strong wind",
+   "best_time": "Morning for clear weather",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Bridge may close in wind or storms; book tickets early on weekends.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "couples",
+    "sunset"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Langkawi_Sky_Bridge",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-002",
+   "name": {
+    "en": "Pantai Cenang (Cenang Beach)",
+    "ms": "Pantai Cenang",
+    "zh": "珍南海滩"
+   },
+   "region": "KDH",
+   "city": "Langkawi",
+   "categories": [
+    "beach",
+    "island"
+   ],
+   "description": {
+    "en": "Langkawi's busiest beach with white sand, beach bars, duty-free shops and water sports. Good for sunset swims and meals.",
+    "ms": "Pantai paling sibuk di Langkawi dengan pasir putih, bar pantai, kedai bebas cukai dan sukan air. Sesuai untuk berenang dan makan waktu matahari terbenam.",
+    "zh": "兰卡威最热闹的海滩，白沙、海滩酒吧、免税店和水上活动，适合日落戏水和用餐。"
+   },
+   "history_note": "Pantai Cenang grew from a fishing village into Langkawi's main tourist beach after the island was declared a duty-free zone in 1987. Its sunsets are popular. Water quality varies by season.",
+   "lat": 6.2909,
+   "lng": 99.7273,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Late afternoon for sunset",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Observe jellyfish warnings; dress modestly away from the beach.",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sunset",
+    "lively",
+    "couples"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Pantai_Cenang",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-003",
+   "name": {
+    "en": "Kilim Karst Geoforest Park",
+    "ms": "Taman Geohutan Kilim",
+    "zh": "基林喀斯特地质森林公园"
+   },
+   "region": "KDH",
+   "city": "Langkawi",
+   "categories": [
+    "nature",
+    "wildlife",
+    "adventure"
+   ],
+   "description": {
+    "en": "Boat tours through mangrove channels, limestone cliffs and caves with eagles, monkeys and fish farms. Part of the Langkawi UNESCO Global Geopark.",
+    "ms": "Lawatan bot melalui saluran bakau, tebing batu kapur dan gua dengan helang, monyet dan ladang ikan. Sebahagian daripada Geopark Global UNESCO Langkawi.",
+    "zh": "乘船穿越红树林水道、石灰岩峭壁和洞穴，可见老鹰、猴子和渔场，属兰卡威联合国教科文组织世界地质公园。"
+   },
+   "history_note": "The rocks here date from the Ordovician and Silurian periods and form some of the oldest limestone structures in Malaysia. Langkawi became Southeast Asia's first UNESCO Global Geopark in 2007. The park includes Kilim River, Tanjung Rhu and Gua Kelawar (Bat Cave).",
+   "lat": 6.4122,
+   "lng": 99.8618,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm (tours)",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Do not feed eagles or monkeys; hire licensed boat operators.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "relaxing"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kilim_Karst_Geoforest_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-004",
+   "name": {
+    "en": "Telaga Tujuh Waterfalls",
+    "ms": "Air Terjun Telaga Tujuh",
+    "zh": "七井瀑布"
+   },
+   "region": "KDH",
+   "city": "Langkawi",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "A seven-tiered waterfall with natural rock pools near the base of the cable car, accessible by a staircase of around 500 steps. Popular for swimming and photos.",
+    "ms": "Air terjun tujuh peringkat dengan kolam batu semula jadi berdekatan pangkalan kereta kabel, boleh dituju dengan kira-kira 500 anak tangga.",
+    "zh": "七层瀑布与天然岩池，靠近缆车基地，需爬约500级台阶，可游泳拍照。"
+   },
+   "history_note": "Telaga Tujuh means seven wells in Malay. Local folklore tells of seven fairies who bathed in the pools. The falls sit on Gunung Mat Cincang within the Langkawi Geopark.",
+   "lat": 6.3844,
+   "lng": 99.6683,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 7am-6pm (approx)",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Rocks are slippery; do not swim after heavy rain.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "photography",
+    "relaxing"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Telaga_Tujuh",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-005",
+   "name": {
+    "en": "Dataran Lang (Eagle Square)",
+    "ms": "Dataran Lang",
+    "zh": "鹰广场"
+   },
+   "region": "KDH",
+   "city": "Langkawi",
+   "categories": [
+    "modern_city",
+    "island"
+   ],
+   "description": {
+    "en": "A seafront plaza at Kuah jetty featuring a giant reddish-brown eagle statue, a symbol of Langkawi. Free for sunset walks and views.",
+    "ms": "Dataran tepi laut di jeti Kuah dengan patung helang perang gergasi, lambang Langkawi. Percuma untuk berjalan petang dan melihat pemandangan.",
+    "zh": "库阿码头海滨广场，矗立着巨大的红棕鹰雕像，是兰卡威的象征，可免费散步看日落。"
+   },
+   "history_note": "Langkawi's name derives from helang (eagle) and kawi (reddish brown), referring to the brahminy kite. The 12 m sculpture was unveiled in the late 1980s. The square sits near the Kuah ferry terminal.",
+   "lat": 6.3042,
+   "lng": 99.8472,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Late afternoon",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Kuah Jetty / Kuah Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 1200
+   },
+   "tags": [
+    "photography",
+    "sunset",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Eagle_Square,_Langkawi",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-006",
+   "name": {
+    "en": "Makam Mahsuri (Mahsuri's Tomb)",
+    "ms": "Makam Mahsuri",
+    "zh": "玛苏丽陵墓"
+   },
+   "region": "KDH",
+   "city": "Langkawi",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "White marble mausoleum of a legendary woman said to have cursed Langkawi for seven generations, with a cultural village and museum.",
+    "ms": "Makam marmar putih seorang wanita legenda yang dikatakan menyumpah Langkawi selama tujuh keturunan, dengan perkampungan budaya dan muzium.",
+    "zh": "白色大理石陵墓，纪念传说中的玛苏丽，相传她诅咒兰卡威七代，附近有文化村与博物馆。"
+   },
+   "history_note": "Mahsuri was accused of adultery in the 18th century and executed; legend says white blood flowed from her wound and she cursed the island. Locals link later setbacks to the curse until it was said to end around 1987. The mausoleum is at Mawat village in Ulu Melaka.",
+   "lat": 6.3256,
+   "lng": 99.8014,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; keep respect for the tomb.",
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Mahsuri_Tomb",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-007",
+   "name": {
+    "en": "Zahir Mosque",
+    "ms": "Masjid Zahir",
+    "zh": "查希尔清真寺"
+   },
+   "region": "KDH",
+   "city": "Alor Setar",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "One of Malaysia's oldest and grandest state mosques with five black domes and a Moorish design. A highlight of Alor Setar.",
+    "ms": "Antara masjid negeri tertua dan paling megah di Malaysia dengan lima kubah hitam dan reka bentuk Moorish.",
+    "zh": "马来西亚最古老壮观的州立清真寺之一，拥有五座黑色圆顶和摩尔风格建筑，是亚罗士打的亮点。"
+   },
+   "history_note": "Completed in 1915 under Sultan Abdul Hamid Halim Shah. It was inspired by the Azizi Mosque in Langkat, Sumatra, and was the venue for the first national Quran recitation contest in 1961. The mosque has five domes symbolising the five pillars of Islam.",
+   "lat": 6.1229,
+   "lng": 100.3697,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm outside prayer times",
+   "best_time": "Morning",
+   "duration_min": 40,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; women are given robes; non-Muslims should not enter prayer times.",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "educational",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Zahir_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-008",
+   "name": {
+    "en": "Menara Alor Setar (Alor Setar Tower)",
+    "ms": "Menara Alor Setar",
+    "zh": "亚罗士打塔"
+   },
+   "region": "KDH",
+   "city": "Alor Setar",
+   "categories": [
+    "modern_city"
+   ],
+   "description": {
+    "en": "A 165 m telecommunications tower with an observation deck and revolving restaurant offering views across Alor Setar and the rice fields.",
+    "ms": "Menara telekomunikasi setinggi 165 m dengan dek pemerhati dan restoran berputar yang memaparkan pemandangan Alor Setar dan sawah padi.",
+    "zh": "高165米的电信塔，设有观景台和旋转餐厅，可俯瞰亚罗士打与稻田。"
+   },
+   "history_note": "Opened in 1998, the tower stands as a landmark of Kedah, whose Alor Setar region is known as Malaysia's rice bowl. Its design is inspired by a rice grain. Dining on the revolving floor is available.",
+   "lat": 6.1189,
+   "lng": 100.3594,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 15
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 9am-10pm",
+   "best_time": "Late afternoon",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Alor_Setar_Tower",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-009",
+   "name": {
+    "en": "Bujang Valley Archaeological Museum",
+    "ms": "Muzium Arkeologi Lembah Bujang",
+    "zh": "话武洞山谷考古博物馆"
+   },
+   "region": "KDH",
+   "city": "Merbok",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "Museum and open-air candi (temple) sites in Kedah displaying ancient Hindu-Buddhist ruins, pottery and trade artefacts from one of Southeast Asia's earliest civilisations.",
+    "ms": "Muzium dan tapak candi terbuka di Kedah yang memaparkan runtuhan Hindu-Buddha purba, tembikar dan artifak perdagangan salah satu tamadun terawal Asia Tenggara.",
+    "zh": "位于吉打的博物馆和露天古庙遗址，展示古老印度教与佛教遗迹、陶器和贸易文物，属东南亚最早文明之一。"
+   },
+   "history_note": "The Bujang Valley contains the oldest known archaeological remains in Malaysia, dating to around the 1st-2nd century CE according to some finds, with major trading activity from the 5th to 14th centuries. Candi Bukit Batu Pahat is one of the best preserved. The museum opened in 1980.",
+   "lat": 5.738,
+   "lng": 100.404,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Bujang_Valley",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-kdh-010",
+   "name": {
+    "en": "Gunung Jerai (Kedah Peak)",
+    "ms": "Gunung Jerai",
+    "zh": "日莱山（吉打峰）"
+   },
+   "region": "KDH",
+   "city": "Merbok",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A 1,217 m mountain rising above northern Kedah with highland forest, waterfalls and a viewpoint over the Bujang Valley and Andaman Sea on clear days.",
+    "ms": "Gunung setinggi 1,217 m di utara Kedah dengan hutan tanah tinggi, air terjun dan titik pandang ke Lembah Bujang dan Laut Andaman.",
+    "zh": "高1217米的山峰，位于吉打北部，有高地森林、瀑布和观景台，晴天可远眺话武洞山谷与安达曼海。"
+   },
+   "history_note": "Gunung Jerai, also known as Kedah Peak, served as a landmark for ancient traders sailing the Straits of Malacca. Sanskrit texts mention it as Kataha. Today it hosts forest reserve areas and a road to the summit.",
+   "lat": 5.8001,
+   "lng": 100.435,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily (summit road may close for events)",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Road is steep; avoid driving in heavy rain.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "relaxing",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Gunung_Jerai",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pls-001",
+   "name": {
+    "en": "Gua Kelam (Kelam Cave)",
+    "ms": "Gua Kelam",
+    "zh": "格兰洞"
+   },
+   "region": "PLS",
+   "city": "Kaki Bukit",
+   "categories": [
+    "nature",
+    "heritage",
+    "adventure"
+   ],
+   "description": {
+    "en": "A 370 m limestone cave with a wooden walkway through a former tin mining tunnel, with a lit-up forest garden at the exit.",
+    "ms": "Gua batu kapur sepanjang 370 m dengan titian kayu melalui terowong bekas lombong bijih timah, dengan taman hutan bercahaya di pintu keluar.",
+    "zh": "370米长的石灰岩洞，木栈道穿过昔日锡矿隧道，出口处有灯光森林花园。"
+   },
+   "history_note": "The cave was a tin-mining site in the early 20th century, and miners built a tunnel through the limestone. It is located at Kaki Bukit near the Thai border. The entrance has a suspended walkway and pond.",
+   "lat": 6.6431,
+   "lng": 100.2018,
+   "entry_fee_myr": {
+    "min": 2,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm (approx)",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Slippery surfaces in cave; bring torch if needed.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "educational",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pls-002",
+   "name": {
+    "en": "Perlis State Park (Wang Kelian)",
+    "ms": "Taman Negeri Perlis (Wang Kelian)",
+    "zh": "玻璃市州立公园（旺克立安）"
+   },
+   "region": "PLS",
+   "city": "Wang Kelian",
+   "categories": [
+    "nature",
+    "wildlife",
+    "adventure"
+   ],
+   "description": {
+    "en": "A 5,000 hectare protected rainforest and limestone range along the Thai border, with caves and trails for nature lovers.",
+    "ms": "Hutan hujan dan banjaran batu kapur seluas 5,000 hektar di sepanjang sempadan Thai, dengan gua dan denai untuk pencinta alam.",
+    "zh": "面积5000公顷的雨林与石灰岩山脉，沿泰国边境，有洞穴和步道，适合自然爱好者。"
+   },
+   "history_note": "Perlis State Park was gazetted in 1998. It forms part of the Perlis-Satun border forests and is known for caves such as Gua Kelam. Wang Kelian also has a Sunday market near the border.",
+   "lat": 6.6985,
+   "lng": 100.254,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-5pm (approx)",
+   "best_time": "Morning",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Register at park entrance; hiking shoes recommended.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Perlis_State_Park",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pls-003",
+   "name": {
+    "en": "Kota Kayang Museum",
+    "ms": "Muzium Kota Kayang",
+    "zh": "高脚庄博物馆"
+   },
+   "region": "PLS",
+   "city": "Kangar",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A small state museum in a former Perlis royal-related building displaying local history, royal artefacts and cultural items.",
+    "ms": "Muzium negeri kecil dalam bangunan berkaitan diraja Perlis lama yang memaparkan sejarah tempatan, artifak diraja dan barangan budaya.",
+    "zh": "小型州立博物馆，位于旧王室相关建筑，展示本地历史、皇室文物和文化器物。"
+   },
+   "history_note": "Located in Kota Kayang, the area was the historical seat of the Perlis royal court. The museum exhibits Perlis heritage including Malay royal items. It is a modest-sized local museum.",
+   "lat": 6.435,
+   "lng": 100.202,
+   "entry_fee_myr": {
+    "min": 2,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 9am-5pm; closed Fri midday",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Check for Friday closures.",
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pls-004",
+   "name": {
+    "en": "Masjid Alwi (Perlis State Mosque)",
+    "ms": "Masjid Alwi",
+    "zh": "阿尔维清真寺（玻璃市州立清真寺）"
+   },
+   "region": "PLS",
+   "city": "Kangar",
+   "categories": [
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "The main state mosque of Perlis in Kangar with a large dome and minarets, used for community prayers and events.",
+    "ms": "Masjid negeri utama Perlis di Kangar dengan kubah besar dan menara, digunakan untuk solat dan acara masyarakat.",
+    "zh": "玻璃市主要州立清真寺，位于加央，有大圆顶和宣礼塔，用于社区礼拜和活动。"
+   },
+   "history_note": "Named after the Perlis ruling family. It serves as a central mosque for Kangar. Visitors should dress modestly and avoid entering during prayers.",
+   "lat": 6.4414,
+   "lng": 100.1992,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily outside prayer times",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; avoid prayer times and Friday congregation.",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "spiritual"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pls-005",
+   "name": {
+    "en": "Perlis Snake and Reptile Farm",
+    "ms": "Ladang Ular dan Reptilia Perlis",
+    "zh": "玻璃市蛇与爬虫农场"
+   },
+   "region": "PLS",
+   "city": "Kangar",
+   "categories": [
+    "wildlife",
+    "theme_park"
+   ],
+   "description": {
+    "en": "A small farm with snakes, crocodiles and other reptiles, with feeding sessions and snake shows for families.",
+    "ms": "Ladang kecil dengan ular, buaya dan reptilia lain, dengan sesi pemberian makan dan persembahan ular untuk keluarga.",
+    "zh": "小型农场，饲养蛇、鳄鱼和其他爬虫，有喂食和蛇表演，适合家庭参观。"
+   },
+   "history_note": "A small local reptile attraction in Perlis; exact founding details are not well documented. It focuses on showing snake and reptile species to visitors.",
+   "lat": 6.43,
+   "lng": 100.24,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Do not touch animals without staff.",
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-pls-006",
+   "name": {
+    "en": "Kuala Perlis Jetty and Waterfront",
+    "ms": "Jeti dan Tebing Laut Kuala Perlis",
+    "zh": "瓜拉玻璃市渡口与滨水区"
+   },
+   "region": "PLS",
+   "city": "Kuala Perlis",
+   "categories": [
+    "modern_city",
+    "market"
+   ],
+   "description": {
+    "en": "A busy ferry jetty with services to Langkawi, plus seafood stalls, sunset views and fishing boats.",
+    "ms": "Jeti feri sibuk dengan perkhidmatan ke Langkawi, serta gerai makanan laut, pemandangan matahari terbenam dan bot nelayan.",
+    "zh": "繁忙的渡口，有前往兰卡威的渡轮，还有海鲜摊、日落景色和渔船。"
+   },
+   "history_note": "Kuala Perlis has been a fishing port and gateway to Langkawi for decades. Daily ferries cross to Kuah in about 1 hour. The area grew around the fish market and jetty.",
+   "lat": 6.3988,
+   "lng": 100.1307,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily early morning to night",
+   "best_time": "Sunset",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": {
+    "name": "Kuala Perlis Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 100
+   },
+   "tags": [
+    "local_life",
+    "sunset",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "pulut-udang",
+    "laksa-perlis"
+   ],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "res-png-001",
+   "name": "Line Clear Nasi Kandar",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4224,
+   "lng": 100.3356,
+   "cuisine": [
+    "mamak",
+    "malay"
+   ],
+   "venue_type": "mamak",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-owned; no pork served (not confirmed JAKIM certified)",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7pm-4am (approx)",
+   "description": {
+    "en": "Famous alley-side nasi kandar stall that opens at night, known for rich curry gravies over rice with fried chicken, squid and fish roe.",
+    "ms": "Gerai nasi kandar tepi lorong yang terkenal, dibuka malam, dengan kuah kari pekat atas nasi bersama ayam goreng, sotong dan telur ikan.",
+    "zh": "著名的巷边玛玛档，晚上营业，以浓郁咖喱汁淋饭，配炸鸡、鱿鱼和鱼卵。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-kandar",
+     "local_name": "Nasi Kandar",
+     "price_myr": 12
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Goreng",
+     "price_myr": 8
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "late_night",
+    "local_favourite",
+    "supper"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 250
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-002",
+   "name": "Hameediyah Restaurant",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4189,
+   "lng": 100.3369,
+   "cuisine": [
+    "mamak",
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-owned; no pork served (not confirmed JAKIM certified)",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-11pm",
+   "description": {
+    "en": "Claimed as Penang's oldest nasi kandar restaurant, famous for chicken, fish and mutton curries served over rice in a heritage shophouse.",
+    "ms": "Dikatakan restoran nasi kandar tertua di Pulau Pinang, terkenal dengan kari ayam, ikan dan kambing atas nasi di rumah kedai warisan.",
+    "zh": "号称槟城最古老的玛玛饭店，以鸡肉、鱼和羊肉咖喱淋饭闻名，位于老店屋。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-kandar",
+     "local_name": "Nasi Kandar Ayam",
+     "price_myr": 12
+    },
+    {
+     "dish": "murtabak",
+     "local_name": "Murtabak",
+     "price_myr": 12
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "lively"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-003",
+   "name": "Nasi Kandar Beratur",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.416,
+   "lng": 100.3417,
+   "cuisine": [
+    "mamak",
+    "malay"
+   ],
+   "venue_type": "mamak",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-owned; no pork served (not confirmed JAKIM certified)",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 22
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7:30pm-late",
+   "description": {
+    "en": "Queue-based nasi kandar stall (beratur means queue) near Jalan Penang with spicy curries and fried prawns and squid.",
+    "ms": "Gerai nasi kandar berasaskan baris (beratur bermaksud beratur) dekat Jalan Penang dengan kari pedas serta udang dan sotong goreng.",
+    "zh": "采用排队点餐的玛玛档（beratur 意为排队），靠近槟城路，咖喱辛辣，配炸虾和鱿鱼。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-kandar",
+     "local_name": "Nasi Kandar Campur",
+     "price_myr": 12
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Udang Goreng",
+     "price_myr": 10
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "late_night"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-004",
+   "name": "Deen Maju Nasi Kandar",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4146,
+   "lng": 100.3395,
+   "cuisine": [
+    "mamak",
+    "malay"
+   ],
+   "venue_type": "mamak",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-owned; no pork served (not confirmed JAKIM certified)",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 8am-9pm",
+   "description": {
+    "en": "Established nasi kandar eatery near Little India serving beef, chicken and fish curries over rice.",
+    "ms": "Kedai nasi kandar mapan dekat Little India yang menghidangkan kari daging, ayam dan ikan atas nasi.",
+    "zh": "小印度附近老字号玛玛饭店，供应牛肉、鸡肉和鱼咖喱淋饭。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-kandar",
+     "local_name": "Nasi Kandar",
+     "price_myr": 11
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 250
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-005",
+   "name": "Kapitan Restaurant",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4175,
+   "lng": 100.3372,
+   "cuisine": [
+    "mamak",
+    "malay",
+    "indian"
+   ],
+   "venue_type": "mamak",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-owned; no pork served (not confirmed JAKIM certified)",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 28
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 11am-midnight (approx)",
+   "description": {
+    "en": "Well-known tandoori chicken and naan restaurant on Lebuh Chulia with generous North Indian-style grills.",
+    "ms": "Restoran terkenal dengan ayam tandoori dan naan di Lebuh Chulia, hidangan gril gaya India Utara.",
+    "zh": "在朱烈街的知名唐杜里烤鸡和馕饼餐厅，有北印风味烧烤。"
+   },
+   "menu": [
+    {
+     "dish": "tandoori-chicken",
+     "local_name": "Tandoori Chicken",
+     "price_myr": 16
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Naan / Roti",
+     "price_myr": 4
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "late_night"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-006",
+   "name": "Sri Ananda Bahwan",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4164,
+   "lng": 100.341,
+   "cuisine": [
+    "indian",
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "pork_free",
+   "halal_note": "Indian vegetarian; no meat served",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 8,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-10pm (approx)",
+   "description": {
+    "en": "South Indian vegetarian restaurant known for banana-leaf meals, dosa and thosai near Little India.",
+    "ms": "Restoran vegetarian India Selatan yang terkenal dengan hidangan atas daun pisang, dosa dan thosai dekat Little India.",
+    "zh": "小印度附近的南印素食餐厅，以蕉叶饭、多萨饼闻名。"
+   },
+   "menu": [
+    {
+     "dish": "banana-leaf-rice",
+     "local_name": "Banana Leaf Meal",
+     "price_myr": 9
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Thosai",
+     "price_myr": 3
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 250
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-007",
+   "name": "Penang Road Famous Teochew Chendul",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4208,
+   "lng": 100.3319,
+   "cuisine": [
+    "dessert"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "pork_free",
+   "halal_note": "Dessert stall; no pork; halal not certified",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 8
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-6pm",
+   "description": {
+    "en": "Legendary cendol stall at Lebuh Keng Kwee that serves shaved ice with pandan jelly, coconut milk and gula Melaka.",
+    "ms": "Gerai cendol legenda di Lebuh Keng Kwee dengan ais carik, cendol pandan, santan dan gula Melaka.",
+    "zh": "位于 Keng Kwee 巷的传奇煎蕊摊，刨冰配香兰粉条、椰浆和椰糖。"
+   },
+   "menu": [
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 5
+    },
+    {
+     "dish": "ice-kacang",
+     "local_name": "Ais Kacang",
+     "price_myr": 5
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol with Red Bean",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Penang Road",
+    "type": "Bus",
+    "distance_m": 100
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-008",
+   "name": "Joo Hooi Cafe",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.421,
+   "lng": 100.3296,
+   "cuisine": [
+    "chinese",
+    "dessert"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-6pm",
+   "description": {
+    "en": "Corner kopitiam on Penang Road with multiple stalls selling cendol, curry mee, popiah and char kway teow.",
+    "ms": "Kopitiam di sudut Jalan Penang dengan banyak gerai menjual cendol, mee kari, popiah dan char kway teow.",
+    "zh": "槟城路转角的咖啡店，汇集煎蕊、咖喱面、薄饼和炒粿条等摊位。"
+   },
+   "menu": [
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 5
+    },
+    {
+     "dish": "curry-mee",
+     "local_name": "Curry Mee",
+     "price_myr": 7
+    },
+    {
+     "dish": "popiah",
+     "local_name": "Popiah",
+     "price_myr": 5
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "lively"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Penang Road",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-009",
+   "name": "Penang Road Famous Laksa",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.421,
+   "lng": 100.3322,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm with the stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 8
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-6pm",
+   "description": {
+    "en": "Roadside stall beside the cendol shop serving sour-spicy Penang assam laksa with mackerel, pineapple and shrimp paste.",
+    "ms": "Gerai tepi jalan bersebelahan kedai cendol yang menghidangkan laksa asam Pulau Pinang pedas masam dengan ikan kembung, nanas dan hae ko.",
+    "zh": "就在煎蕊店旁的路边摊，供应酸辣槟城亚参叻沙，配鲭鱼、凤梨和虾膏。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-penang-asam",
+     "local_name": "Assam Laksa",
+     "price_myr": 6
+    },
+    {
+     "dish": "laksa-penang-asam",
+     "local_name": "Assam Laksa Large",
+     "price_myr": 8
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 5
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Penang Road",
+    "type": "Bus",
+    "distance_m": 100
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-010",
+   "name": "Air Itam Laksa (Pasar Air Itam)",
+   "region": "PNG",
+   "city": "Air Itam",
+   "lat": 5.3996,
+   "lng": 100.2778,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm with the stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 8
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-6pm",
+   "description": {
+    "en": "Asam laksa stall near Air Itam market famed for tangy fish broth with a hint of heat and shredded mackerel.",
+    "ms": "Gerai laksa asam dekat pasar Air Itam yang terkenal dengan kuah ikan masam pedas dan isi ikan kembung.",
+    "zh": "亚依淡市场附近的亚参叻沙摊，酸辣鱼汤配鲭鱼丝，很出名。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-penang-asam",
+     "local_name": "Assam Laksa",
+     "price_myr": 6
+    },
+    {
+     "dish": "laksa-penang-asam",
+     "local_name": "Assam Laksa Large",
+     "price_myr": 8
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 201/203/204 Air Itam",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-011",
+   "name": "Siam Road Charcoal Char Koay Teow",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4208,
+   "lng": 100.3252,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 7,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-6pm (check)",
+   "description": {
+    "en": "Charcoal-fired char koay teow with duck egg, prawns and cockles in a popular open-air Siam Road stall.",
+    "ms": "Char koay teow dibakar dengan arang bersama telur itik, udang dan kerang di gerai terbuka yang popular.",
+    "zh": "暹罗路路边炒粿条摊，用炭火炒制，配鸭蛋、虾和血蚶，很受欢迎。"
+   },
+   "menu": [
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 8
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Large (with duck egg)",
+     "price_myr": 12
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Extra Prawns",
+     "price_myr": 14
+    }
+   ],
+   "allergens": [
+    "egg",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 Siam Road",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-012",
+   "name": "New Lane Hawker Centre",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4193,
+   "lng": 100.3267,
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm with the stall",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings approx 5pm-midnight",
+   "description": {
+    "en": "Night hawker lane in Lorong Baru with char kway teow, wantan mee, popiah, satay and cendol. Pick halal and non-halal stalls carefully.",
+    "ms": "Lorong penjaja malam di Lorong Baru dengan char kway teow, wantan mee, popiah, satay dan cendol.",
+    "zh": "槟城路旁的夜间小贩巷，供应炒粿条、云吞面、薄饼、沙爹和煎蕊。"
+   },
+   "menu": [
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 8
+    },
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wantan Mee",
+     "price_myr": 6
+    },
+    {
+     "dish": "popiah",
+     "local_name": "Popiah",
+     "price_myr": 4
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay (10 sticks)",
+     "price_myr": 10
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "late_night",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Penang Road",
+    "type": "Bus",
+    "distance_m": 250
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-013",
+   "name": "Gurney Drive Hawker Centre",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4377,
+   "lng": 100.3098,
+   "cuisine": [
+    "chinese",
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm with the stall",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 5pm-midnight",
+   "description": {
+    "en": "Large seafront hawker centre with oyster omelette, char kway teow, pasembor, satay and Penang laksa.",
+    "ms": "Pusat penjaja tepi laut yang besar dengan telur kerang, char kway teow, pasembor, satay dan laksa Pulau Pinang.",
+    "zh": "海滨大型小贩中心，供应蚵煎、炒粿条、印度什锦、沙爹和槟城叻沙。"
+   },
+   "menu": [
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 9
+    },
+    {
+     "dish": "pasembor",
+     "local_name": "Pasembor",
+     "price_myr": 8
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    },
+    {
+     "dish": "laksa-penang-asam",
+     "local_name": "Assam Laksa",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "famous",
+    "sunset"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Gurney Drive",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-014",
+   "name": "Padang Brown Hawker Centre",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4222,
+   "lng": 100.3223,
+   "cuisine": [
+    "chinese",
+    "malay",
+    "indian"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm with the stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 6am-3pm; some stalls evening",
+   "description": {
+    "en": "Local hawker centre next to the Padang with Penang breakfast classics such as laksa, popiah and rojak.",
+    "ms": "Pusat penjaja tempatan bersebelahan Padang Brown dengan sarapan klasik seperti laksa, popiah dan rojak.",
+    "zh": "邻近 Padang Brown 的本地小贩中心，供应叻沙、薄饼、罗杰等槟城早餐经典。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-penang-asam",
+     "local_name": "Assam Laksa",
+     "price_myr": 6
+    },
+    {
+     "dish": "popiah",
+     "local_name": "Popiah",
+     "price_myr": 4
+    },
+    {
+     "dish": "rojak-buah",
+     "local_name": "Rojak",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "breakfast"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 Jalan Burma",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-015",
+   "name": "Chulia Street Night Hawker Stalls",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.417,
+   "lng": 100.338,
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm with the stall",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Nightly approx 7pm-2am",
+   "description": {
+    "en": "Open-air night stalls on Lebuh Chulia selling Chinese noodles, satay, fried snacks and desserts popular with backpackers.",
+    "ms": "Gerai malam terbuka di Lebuh Chulia menjual mi Cina, satay, snek goreng dan pencuci mulut yang popular dengan pelancong ransel.",
+    "zh": "朱烈街的露天夜市摊，供应中式面食、沙爹、炸物和甜品，深受背包客欢迎。"
+   },
+   "menu": [
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 9
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 10
+    },
+    {
+     "dish": "hokkien-mee",
+     "local_name": "Hokkien Mee",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "late_night",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-016",
+   "name": "Kimberley Street Food Stalls",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4174,
+   "lng": 100.3419,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings approx 5pm-midnight",
+   "description": {
+    "en": "Evening street food strip on Lebuh Kimberley known for duck koay teow soup, wantan mee and Hokkien mee.",
+    "ms": "Jalur makanan jalanan malam di Lebuh Kimberley yang terkenal dengan kuey teow sup itik, wantan mee dan Hokkien mee.",
+    "zh": "文化路夜间小吃街，以鸭肉粿条汤、云吞面和福建面闻名。"
+   },
+   "menu": [
+    {
+     "dish": "duck-koay-teow-soup",
+     "local_name": "Duck Koay Teow Soup",
+     "price_myr": 7
+    },
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wantan Mee",
+     "price_myr": 6
+    },
+    {
+     "dish": "hokkien-mee",
+     "local_name": "Prawn Mee",
+     "price_myr": 7
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "late_night",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-017",
+   "name": "Toh Soon Cafe",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4172,
+   "lng": 100.3398,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mon-Sat approx 7am-2pm; check",
+   "description": {
+    "en": "Old-school kopitiam famed for charcoal-toasted bread with kaya and butter plus strong kopi.",
+    "ms": "Kopitiam klasik yang terkenal dengan roti bakar arang bersama kaya dan mentega serta kopi pekat.",
+    "zh": "老字号咖啡店，以炭烤面包涂咖椰与牛油以及浓咖啡闻名。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 3.5
+    },
+    {
+     "dish": "half-boiled-eggs",
+     "local_name": "Half Boiled Eggs",
+     "price_myr": 3
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 250
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-018",
+   "name": "Kek Seng Coffee Shop",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4217,
+   "lng": 100.33,
+   "cuisine": [
+    "chinese",
+    "dessert"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 8
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 8am-6pm (check)",
+   "description": {
+    "en": "Century-old coffee shop known for ais kacang and durian-flavoured shaved ice.",
+    "ms": "Kedai kopi berusia seratus tahun terkenal dengan ais kacang dan ais carik berperisa durian.",
+    "zh": "百年咖啡店，以红豆冰（ais kacang）和榴莲冰闻名。"
+   },
+   "menu": [
+    {
+     "dish": "ais-kacang",
+     "local_name": "Ais Kacang",
+     "price_myr": 5
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    },
+    {
+     "dish": "durian",
+     "local_name": "Durian Ais Kacang",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Penang Road",
+    "type": "Bus",
+    "distance_m": 100
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-019",
+   "name": "Tai Tong Dim Sum",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4196,
+   "lng": 100.3356,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 30
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 6am-2pm",
+   "description": {
+    "en": "Popular trolley-style dim sum restaurant on Campbell Street with siew mai, char siew bao and congee.",
+    "ms": "Restoran dim sum gaya troli yang popular di Lebuh Campbell dengan siew mai, char siew bao dan bubur.",
+    "zh": "坎贝尔街人气推车式点心餐厅，供应烧卖、叉烧包和粥。"
+   },
+   "menu": [
+    {
+     "dish": "dim-sum",
+     "local_name": "Dim Sum Basket",
+     "price_myr": 5
+    },
+    {
+     "dish": "dim-sum",
+     "local_name": "Char Siew Bao",
+     "price_myr": 4
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Chinese Tea",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "sesame",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "family",
+    "famous"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-020",
+   "name": "Tek Sen Restaurant",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4178,
+   "lng": 100.3263,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 35,
+    "max": 70
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 5pm-11pm; check",
+   "description": {
+    "en": "Casual Chinese restaurant on Carnarvon Street known for egg yolk prawn, claypot dishes and sweet-sour pork.",
+    "ms": "Restoran Cina santai di Jalan Carnarvon terkenal dengan udang kuning telur, hidangan periuk tanah dan daging masam manis.",
+    "zh": "卡纳封街的平价中餐厅，以咸蛋黄虾、砂锅菜和咕噜肉闻名。"
+   },
+   "menu": [
+    {
+     "dish": "claypot-chicken-rice",
+     "local_name": "Claypot Chicken",
+     "price_myr": 20
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Prawn Dish",
+     "price_myr": 25
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew",
+     "price_myr": 22
+    }
+   ],
+   "allergens": [
+    "sesame",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "famous"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Carnarvon St",
+    "type": "Bus",
+    "distance_m": 150
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-021",
+   "name": "Kebaya Dining Room",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4166,
+   "lng": 100.3448,
+   "cuisine": [
+    "nyonya",
+    "peranakan",
+    "fusion"
+   ],
+   "venue_type": "fine_dining",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 4,
+   "price_range_myr": {
+    "min": 120,
+    "max": 250
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily 6pm-10pm; check",
+   "description": {
+    "en": "Fine-dining Peranakan restaurant in a heritage boutique hotel serving modern Nyonya dishes.",
+    "ms": "Restoran Peranakan mewah dalam hotel butik warisan yang menghidangkan masakan Nyonya moden.",
+    "zh": "位于遗产精品酒店内的高档娘惹餐厅，供应现代娘惹菜。"
+   },
+   "menu": [
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 24
+    },
+    {
+     "dish": "ayam-pongteh",
+     "local_name": "Ayam Pongteh",
+     "price_myr": 38
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nyonya Set",
+     "price_myr": 58
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "romantic",
+    "luxury"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-022",
+   "name": "888 Hokkien Mee (Taman Free School)",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4033,
+   "lng": 100.3103,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 6,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 6:30am-noon; check",
+   "description": {
+    "en": "Prawn mee stall known for rich pork-rib and prawn broth with sliced pork and egg.",
+    "ms": "Gerai mee udang terkenal dengan kuah tulang rusuk babi dan udang pekat bersama hirisan daging dan telur.",
+    "zh": "以浓郁猪骨虾汤闻名的虾面摊，配猪肉片和蛋。"
+   },
+   "menu": [
+    {
+     "dish": "hokkien-mee",
+     "local_name": "Hokkien Mee",
+     "price_myr": 7
+    },
+    {
+     "dish": "hokkien-mee",
+     "local_name": "Hokkien Mee Large",
+     "price_myr": 9
+    },
+    {
+     "dish": "prawn-mee",
+     "local_name": "Prawn Mee Dry",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite",
+    "breakfast"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-023",
+   "name": "Kheng Pin Cafe",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4228,
+   "lng": 100.318,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mon-Sat approx 6:30am-2:30pm; check",
+   "description": {
+    "en": "Old kopitiam famed for lor mee, loh bak and its famous kopi.",
+    "ms": "Kopitiam lama terkenal dengan lor mee, lor bak dan kopi.",
+    "zh": "老咖啡店，以卤面、卤肉和咖啡闻名。"
+   },
+   "menu": [
+    {
+     "dish": "lor-bak",
+     "local_name": "Lor Bak",
+     "price_myr": 10
+    },
+    {
+     "dish": "lor-bak",
+     "local_name": "Lor Bak (large)",
+     "price_myr": 16
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-024",
+   "name": "Padang Kota Lama Hawker Stalls",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.42,
+   "lng": 100.3442,
+   "cuisine": [
+    "malay",
+    "indian",
+    "chinese"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm with the stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings approx 5pm-midnight",
+   "description": {
+    "en": "Seafront food stalls along the Esplanade with pasembor, rojak, cendol and satay.",
+    "ms": "Gerai makanan tepi pantai di sepanjang Esplanade dengan pasembor, rojak, cendol dan satay.",
+    "zh": "海滨广场沿岸小吃摊，有印度什锦（pasembor）、罗杰、煎蕊和沙爹。"
+   },
+   "menu": [
+    {
+     "dish": "pasembor",
+     "local_name": "Pasembor",
+     "price_myr": 8
+    },
+    {
+     "dish": "rojak-buah",
+     "local_name": "Rojak",
+     "price_myr": 6
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "sunset",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-025",
+   "name": "Ferringhi Garden Restaurant",
+   "region": "PNG",
+   "city": "Batu Ferringhi",
+   "lat": 5.4731,
+   "lng": 100.251,
+   "cuisine": [
+    "malay",
+    "western",
+    "thai"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "pork_free",
+   "halal_note": "No pork reported; halal certification not confirmed",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 35,
+    "max": 80
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily 11am-11pm; check",
+   "description": {
+    "en": "Garden-style restaurant in Batu Ferringhi with Malay, Thai and Western dishes.",
+    "ms": "Restoran bergaya taman di Batu Ferringhi dengan hidangan Melayu, Thai dan Barat.",
+    "zh": "峇都丁宜的花园式餐厅，供应马来、泰式和西餐。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng",
+     "price_myr": 18
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled Fish",
+     "price_myr": 30
+    },
+    {
+     "dish": "satay",
+     "local_name": "Chicken Satay",
+     "price_myr": 22
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "romantic"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 101 Batu Ferringhi",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-026",
+   "name": "China House",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4168,
+   "lng": 100.3441,
+   "cuisine": [
+    "cafe",
+    "dessert",
+    "western"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "pork_free",
+   "halal_note": "No pork reported; halal certification not confirmed",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 60
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 9am-midnight; check",
+   "description": {
+    "en": "Large heritage-shophouse cafe on Beach Street known for cakes, live music and Western plates.",
+    "ms": "Kafe rumah kedai warisan yang luas di Lebuh Pantai, terkenal dengan kek, muzik langsung dan hidangan Barat.",
+    "zh": "海边街的老店屋咖啡馆，以蛋糕、现场音乐和西餐著称。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Toast and Kaya",
+     "price_myr": 8
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Coffee",
+     "price_myr": 12
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 22
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish",
+    "gluten",
+    "peanut"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "instagrammable",
+    "couples",
+    "lively"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang CAT free shuttle (George Town)",
+    "type": "Bus",
+    "distance_m": 250
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-027",
+   "name": "New World Park Food Court",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4209,
+   "lng": 100.3195,
+   "cuisine": [
+    "chinese",
+    "malay",
+    "indian"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm with the stall",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-10pm",
+   "description": {
+    "en": "Large food court on Jalan Burma with many stalls for local favourites such as laksa, rojak, noodles and rice.",
+    "ms": "Medan selera besar di Jalan Burma dengan banyak gerai untuk makanan tempatan seperti laksa, rojak, mi dan nasi.",
+    "zh": "缅甸路上的大型美食广场，有叻沙、罗杰、面和饭等本地美食。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-penang-asam",
+     "local_name": "Assam Laksa",
+     "price_myr": 6
+    },
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wantan Mee",
+     "price_myr": 6
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Mixed Rice",
+     "price_myr": 8
+    },
+    {
+     "dish": "rojak-buah",
+     "local_name": "Rojak",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "lively",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 Jalan Burma",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-028",
+   "name": "Bangkok Lane Mee Goreng",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4107,
+   "lng": 100.3214,
+   "cuisine": [
+    "mamak",
+    "malay"
+   ],
+   "venue_type": "mamak",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-owned; no pork served (not confirmed JAKIM certified)",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 11am-11pm; check",
+   "description": {
+    "en": "Popular mamak stall known for Penang-style mee goreng with potato, tofu and prawn.",
+    "ms": "Gerai mamak popular terkenal dengan mee goreng gaya Pulau Pinang bersama kentang, tauhu dan udang.",
+    "zh": "受欢迎的玛玛档，以槟城式炒面（配马铃薯、豆腐和虾）闻名。"
+   },
+   "menu": [
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee Goreng Mamak",
+     "price_myr": 7
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-029",
+   "name": "Tho Yuen Restaurant",
+   "region": "PNG",
+   "city": "George Town",
+   "lat": 5.4258,
+   "lng": 100.3194,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Chinese-run; pork and lard commonly used",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 30,
+    "max": 70
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily lunch and dinner; check",
+   "description": {
+    "en": "Old-school Hokkien and Cantonese restaurant with traditional steamed fish and braised dishes.",
+    "ms": "Restoran Hokkien dan Kantonis klasik dengan ikan kukus tradisional dan hidangan stew.",
+    "zh": "老牌闽粤餐厅，供应清蒸鱼和卤炖菜。"
+   },
+   "menu": [
+    {
+     "dish": "fish-head-curry",
+     "local_name": "Fish Head Curry",
+     "price_myr": 35
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew",
+     "price_myr": 20
+    },
+    {
+     "dish": "claypot-chicken-rice",
+     "local_name": "Claypot Rice",
+     "price_myr": 22
+    }
+   ],
+   "allergens": [
+    "fish",
+    "sesame",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-png-030",
+   "name": "Pulau Tikus Market Hawker Stalls",
+   "region": "PNG",
+   "city": "Pulau Tikus",
+   "lat": 5.4332,
+   "lng": 100.3073,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; confirm with the stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 6am-2pm",
+   "description": {
+    "en": "Morning market hawker stalls near Pulau Tikus with nasi lemak, roti canai, char kway teow and kopi.",
+    "ms": "Gerai penjaja pasar pagi berhampiran Pulau Tikus dengan nasi lemak, roti canai, char kway teow dan kopi.",
+    "zh": "槟榔屿老鼠岛市场早间小摊，有椰浆饭、印度煎饼、炒粿条和咖啡。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 4
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 8
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Rapid Penang bus 10 / 101 Pulau Tikus",
+    "type": "Bus",
+    "distance_m": 200
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-001",
+   "name": "Yellow Cafe",
+   "region": "KDH",
+   "city": "Pantai Cenang",
+   "lat": 6.291,
+   "lng": 99.7286,
+   "cuisine": [
+    "cafe",
+    "western"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "pork_free",
+   "halal_note": "Cafe style; pork-free reported; not confirmed halal",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 25,
+    "max": 60
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 8am-11pm",
+   "description": {
+    "en": "Popular beach-side cafe at Pantai Cenang with Western breakfasts, burgers and local plates.",
+    "ms": "Kafe popular tepi pantai di Pantai Cenang dengan sarapan Barat, burger dan hidangan tempatan.",
+    "zh": "珍南海滩人气咖啡馆，供应西式早餐、汉堡和本地菜。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng",
+     "price_myr": 16
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Toast and Kaya",
+     "price_myr": 8
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Coffee",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "lively",
+    "breakfast"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-002",
+   "name": "Orkid Ria Seafood Restaurant",
+   "region": "KDH",
+   "city": "Pantai Cenang",
+   "lat": 6.2958,
+   "lng": 99.7279,
+   "cuisine": [
+    "seafood",
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 90
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily lunch and dinner",
+   "description": {
+    "en": "Seafood restaurant near Pantai Cenang with fresh crab, prawns and grilled fish sold by weight.",
+    "ms": "Restoran makanan laut berhampiran Pantai Cenang dengan ketam, udang dan ikan bakar segar dijual mengikut berat.",
+    "zh": "珍南海滩附近海鲜餐厅，螃蟹、虾和烤鱼按重量计价。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 45
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Prawns",
+     "price_myr": 35
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Fried Rice",
+     "price_myr": 14
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-003",
+   "name": "Pantai Cenang Night Market",
+   "region": "KDH",
+   "city": "Pantai Cenang",
+   "lat": 6.2922,
+   "lng": 99.7298,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Selected nights approx 5pm-10pm",
+   "description": {
+    "en": "Rotating night market with satay, grilled snacks, kuih and cold drinks near the beach strip.",
+    "ms": "Pasar malam bergilir dengan satay, snek bakar, kuih dan minuman sejuk berhampiran jalur pantai.",
+    "zh": "轮流开设的夜市，有沙爹、烧烤小吃、糕点和冷饮，靠近海滩街。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 8
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 4
+    },
+    {
+     "dish": "apam-balik",
+     "local_name": "Apam Balik",
+     "price_myr": 5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "budget",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-004",
+   "name": "Medan Selera Pantai Cenang",
+   "region": "KDH",
+   "city": "Pantai Cenang",
+   "lat": 6.2937,
+   "lng": 99.7276,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 6pm-midnight",
+   "description": {
+    "en": "Food court style stalls beside the beach with nasi campur, tomyam, seafood and drinks.",
+    "ms": "Medan selera tepi pantai dengan nasi campur, tomyam, makanan laut dan minuman.",
+    "zh": "海滩旁美食广场，供应杂菜饭、冬阴功、海鲜和饮料。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 9
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 25
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "lively"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-005",
+   "name": "Medan Selera Kuah",
+   "region": "KDH",
+   "city": "Kuah",
+   "lat": 6.3069,
+   "lng": 99.8452,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 5pm-midnight",
+   "description": {
+    "en": "Local food stalls near Kuah town offering seafood, soups and Langkawi dishes.",
+    "ms": "Gerai makanan tempatan berhampiran bandar Kuah dengan makanan laut, sup dan hidangan Langkawi.",
+    "zh": "库阿镇附近本地小贩，供应海鲜、汤品和兰卡威美食。"
+   },
+   "menu": [
+    {
+     "dish": "asam-pedas",
+     "local_name": "Asam Pedas Ikan",
+     "price_myr": 14
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 9
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "lively"
+   ],
+   "nearest_transit": {
+    "name": "Kuah Jetty",
+    "type": "Ferry",
+    "distance_m": 800
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-006",
+   "name": "Pekan Rabu Food Stalls",
+   "region": "KDH",
+   "city": "Alor Setar",
+   "lat": 6.1237,
+   "lng": 100.3688,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 9am-6pm",
+   "description": {
+    "en": "Heritage market complex in Alor Setar with stalls selling local kuih, nasi, ulam and traditional Kedah snacks.",
+    "ms": "Kompleks pasar warisan di Alor Setar dengan gerai kuih, nasi, ulam dan snek tradisional Kedah.",
+    "zh": "亚罗士打的古市场建筑群，摊位售卖糕点、饭菜、香草沙拉和吉打传统小吃。"
+   },
+   "menu": [
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 4
+    },
+    {
+     "dish": "nasi-ulam",
+     "local_name": "Nasi Ulam",
+     "price_myr": 8
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-007",
+   "name": "Nasi Ulam Cikgu",
+   "region": "KDH",
+   "city": "Alor Setar",
+   "lat": 6.121,
+   "lng": 100.372,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Malay-Muslim run; no pork (not confirmed JAKIM certified)",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 7,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily lunch",
+   "description": {
+    "en": "Local favourite for nasi ulam, served with fried fish, sambal and fresh herbs.",
+    "ms": "Kegemaran tempatan untuk nasi ulam bersama ikan goreng, sambal dan herba segar.",
+    "zh": "本地人气店，以香草饭（nasi ulam）配炸鱼和参巴闻名。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-ulam",
+     "local_name": "Nasi Ulam",
+     "price_myr": 9
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Fried Fish",
+     "price_myr": 6
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-008",
+   "name": "Kuala Kedah Seafood Stalls",
+   "region": "KDH",
+   "city": "Kuala Kedah",
+   "lat": 6.1024,
+   "lng": 100.2987,
+   "cuisine": [
+    "seafood",
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 12,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 11am-9pm",
+   "description": {
+    "en": "Waterfront seafood stalls near the fishing jetty serving grilled fish, prawns and squid.",
+    "ms": "Gerai makanan laut tepi laut berhampiran jeti nelayan dengan ikan bakar, udang dan sotong.",
+    "zh": "渔港附近的海边摊位，供应烤鱼、虾和鱿鱼。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 20
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Udang",
+     "price_myr": 18
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "sunset"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-009",
+   "name": "Alor Setar Night Market",
+   "region": "KDH",
+   "city": "Alor Setar",
+   "lat": 6.1215,
+   "lng": 100.365,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Selected evenings",
+   "description": {
+    "en": "Local pasar malam with grilled chicken, kuih, noodles and drinks.",
+    "ms": "Pasar malam tempatan dengan ayam bakar, kuih, mi dan minuman.",
+    "zh": "本地夜市，供应烧鸡、糕点、面食和饮料。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 8
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 4
+    },
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee Goreng",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget",
+    "lively"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-010",
+   "name": "Telaga Harbour Park Eateries",
+   "region": "KDH",
+   "city": "Kuah",
+   "lat": 6.3675,
+   "lng": 99.6697,
+   "cuisine": [
+    "western",
+    "cafe",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status varies by outlet",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 30,
+    "max": 80
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily lunch and dinner",
+   "description": {
+    "en": "Marina-side cluster of restaurants and cafes offering seafood and Western dishes with harbour views.",
+    "ms": "Kelompok restoran dan kafe tepi marina yang menyajikan makanan laut dan hidangan Barat dengan pemandangan pelabuhan.",
+    "zh": "码头边的餐厅与咖啡馆区，供应海鲜和西餐，景色宜人。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled Fish",
+     "price_myr": 40
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Fried Rice",
+     "price_myr": 20
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Coffee",
+     "price_myr": 10
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "romantic",
+    "couples",
+    "sunset"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-011",
+   "name": "Sungai Petani Night Market",
+   "region": "KDH",
+   "city": "Sungai Petani",
+   "lat": 5.6475,
+   "lng": 100.5,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Selected evenings",
+   "description": {
+    "en": "Weekly night market with local snacks and ready meals.",
+    "ms": "Pasar malam mingguan dengan snek tempatan dan makanan sedia.",
+    "zh": "每周夜市，有本地小吃和现成饭菜。"
+   },
+   "menu": [
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 4
+    },
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 8
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-kdh-012",
+   "name": "Kuah Town Kopitiam Stalls",
+   "region": "KDH",
+   "city": "Kuah",
+   "lat": 6.31,
+   "lng": 99.846,
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 7am-6pm",
+   "description": {
+    "en": "Traditional kopitiam in Kuah with toast, eggs, coffee and noodles.",
+    "ms": "Kopitiam tradisional di Kuah dengan roti bakar, telur, kopi dan mi.",
+    "zh": "库阿镇传统咖啡店，供应吐司、鸡蛋、咖啡和面食。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 3.5
+    },
+    {
+     "dish": "half-boiled-eggs",
+     "local_name": "Half Boiled Eggs",
+     "price_myr": 3
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Kuah Jetty",
+    "type": "Ferry",
+    "distance_m": 600
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pls-001",
+   "name": "Kuala Perlis Jetty Seafood Stalls",
+   "region": "PLS",
+   "city": "Kuala Perlis",
+   "lat": 6.398,
+   "lng": 100.13,
+   "cuisine": [
+    "seafood",
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 11am-9pm",
+   "description": {
+    "en": "Seafood stalls near the ferry jetty selling fresh fish, prawns and squid with local cooking.",
+    "ms": "Gerai makanan laut berhampiran jeti feri menjual ikan, udang dan sotong segar masakan tempatan.",
+    "zh": "渡口附近的海鲜摊，售卖新鲜鱼虾和鱿鱼。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 20
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Prawns",
+     "price_myr": 25
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "sunset",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Perlis Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pls-002",
+   "name": "Pasar Besar Kangar Food Stalls",
+   "region": "PLS",
+   "city": "Kangar",
+   "lat": 6.442,
+   "lng": 100.199,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 6am-2pm",
+   "description": {
+    "en": "Morning market stalls selling laksa, kuih and local rice dishes.",
+    "ms": "Gerai pasar pagi menjual laksa, kuih dan nasi tempatan.",
+    "zh": "早市摊位，售卖叻沙、糕点和本地饭菜。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-perlis",
+     "local_name": "Laksa Perlis",
+     "price_myr": 5
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "peanut"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_life",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pls-003",
+   "name": "Padang Besar Border Market Stalls",
+   "region": "PLS",
+   "city": "Padang Besar",
+   "lat": 6.6616,
+   "lng": 100.3267,
+   "cuisine": [
+    "malay",
+    "thai"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 9am-6pm",
+   "description": {
+    "en": "Border-town food stalls with Thai-influenced snacks and Malay rice dishes.",
+    "ms": "Gerai makanan bandar sempadan dengan snek berpengaruh Thai dan hidangan nasi Melayu.",
+    "zh": "边境小镇摊位，有泰式风味小吃和马来饭菜。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 4
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee Goreng",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "peanut",
+    "shellfish",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "budget",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Padang Besar KTM station",
+    "type": "KTM",
+    "distance_m": 500
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pls-004",
+   "name": "Wang Kelian Sunday Market Stalls",
+   "region": "PLS",
+   "city": "Wang Kelian",
+   "lat": 6.6985,
+   "lng": 100.254,
+   "cuisine": [
+    "malay",
+    "thai"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Weekends approx 8am-2pm",
+   "description": {
+    "en": "Weekend market near the Thai border with local snacks and fruit.",
+    "ms": "Pasar hujung minggu berhampiran sempadan Thai dengan snek tempatan dan buah-buahan.",
+    "zh": "泰国边境附近的周末市场，售卖本地小吃和水果。"
+   },
+   "menu": [
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "pulut-udang",
+     "local_name": "Pulut Udang",
+     "price_myr": 2
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "peanut",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pls-005",
+   "name": "Medan Selera Kangar",
+   "region": "PLS",
+   "city": "Kangar",
+   "lat": 6.441,
+   "lng": 100.198,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 4,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 5pm-midnight",
+   "description": {
+    "en": "Evening food court in Kangar offering Malay rice dishes, grills and drinks.",
+    "ms": "Medan selera malam di Kangar yang menawarkan nasi Melayu, bakar dan minuman.",
+    "zh": "加央傍晚美食广场，供应马来饭、烧烤和饮料。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 8
+    },
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 8
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "egg",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pls-006",
+   "name": "Arau Roadside Stalls",
+   "region": "PLS",
+   "city": "Arau",
+   "lat": 6.4285,
+   "lng": 100.27,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 8
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 8am-6pm",
+   "description": {
+    "en": "Roadside stalls in Arau selling Perlis pulut, kuih and snacks.",
+    "ms": "Gerai tepi jalan di Arau menjual pulut Perlis, kuih dan snek.",
+    "zh": "阿劳路边摊，售卖玻璃市糯米、糕点和小吃。"
+   },
+   "menu": [
+    {
+     "dish": "pulut-udang",
+     "local_name": "Pulut Udang",
+     "price_myr": 2
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pls-007",
+   "name": "Kangar Night Market",
+   "region": "PLS",
+   "city": "Kangar",
+   "lat": 6.4425,
+   "lng": 100.2,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified; mostly Malay-Muslim vendors in this area",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Selected evenings",
+   "description": {
+    "en": "Local night market with grilled chicken, noodles, kuih and fruit.",
+    "ms": "Pasar malam tempatan dengan ayam bakar, mi, kuih dan buah.",
+    "zh": "本地夜市，有烧鸡、面食、糕点和水果。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 8
+    },
+    {
+     "dish": "mee-rebus",
+     "local_name": "Mee Rebus",
+     "price_myr": 6
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "peanut",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-pls-008",
+   "name": "Kuala Perlis Laksa Stall",
+   "region": "PLS",
+   "city": "Kuala Perlis",
+   "lat": 6.399,
+   "lng": 100.131,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Malay-Muslim run; no pork (not confirmed JAKIM certified)",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 8
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 8am-2pm",
+   "description": {
+    "en": "Stall near the jetty serving laksa with fish gravy and fresh vegetables.",
+    "ms": "Gerai berhampiran jeti dengan laksa kuah ikan dan sayur segar.",
+    "zh": "渡口附近的叻沙摊，鱼汤配新鲜蔬菜。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-perlis",
+     "local_name": "Laksa Perlis",
+     "price_myr": 5
+    },
+    {
+     "dish": "pulut-udang",
+     "local_name": "Pulut Udang",
+     "price_myr": 2
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "egg",
+    "fish",
+    "gluten",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Perlis Ferry Terminal",
+    "type": "Ferry",
+    "distance_m": 300
+   },
+   "confidence": "low",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "extra_dishes": [
+  {
+   "slug": "duck-koay-teow-soup",
+   "name": {
+    "en": "Duck Koay Teow Soup",
+    "ms": "Kuey Teow Sup Itik",
+    "zh": "鸭肉粿条汤"
+   },
+   "type": "noodle",
+   "origin_region": "PNG",
+   "description": {
+    "en": "Clear, peppery duck broth with flat rice noodles, sliced duck and bean sprouts; light yet deeply savoury.",
+    "ms": "Kuah sup itik jernih berlada dengan kuey teow, hirisan itik dan taugeh; ringan tetapi berperisa.",
+    "zh": "清淡胡椒味鸭汤配粿条、鸭肉片和豆芽，清爽鲜香。"
+   },
+   "ingredients": [
+    "flat rice noodles",
+    "duck",
+    "duck broth",
+    "bean sprouts",
+    "white pepper",
+    "spring onion"
+   ],
+   "allergens": [
+    "soy"
+   ],
+   "contains_pork": false,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 6,
+    "max": 10
+   },
+   "tags": [
+    "famous",
+    "street_food",
+    "breakfast"
+   ]
+  },
+  {
+   "slug": "lor-bak",
+   "name": {
+    "en": "Lor Bak",
+    "ms": "Lor Bak",
+    "zh": "卤肉"
+   },
+   "type": "snack",
+   "origin_region": "PNG",
+   "description": {
+    "en": "Five-spice marinated pork rolls and fritters deep-fried and served with a sweet-savoury starchy sauce and chilli.",
+    "ms": "Gulung daging khinzir berempah lima dan gorengan dihidang bersama sos pekat manis-masin dan cili.",
+    "zh": "五香卤肉卷和炸物，配甜咸芡汁和辣椒酱。"
+   },
+   "ingredients": [
+    "pork",
+    "five-spice powder",
+    "bean curd skin",
+    "prawn fritter",
+    "egg",
+    "flour",
+    "soy sauce"
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "soy",
+    "shellfish"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 8,
+    "max": 20
+   },
+   "tags": [
+    "street_food",
+    "snack"
+   ]
+  },
+  {
+   "slug": "pulut-udang",
+   "name": {
+    "en": "Pulut Udang",
+    "ms": "Pulut Udang",
+    "zh": "虾糯米"
+   },
+   "type": "snack",
+   "origin_region": "PLS",
+   "description": {
+    "en": "Glutinous rice steamed in coconut milk topped with spiced dried-shrimp sambal, wrapped in banana leaf and grilled.",
+    "ms": "Pulut berlemak santan dengan inti sambal udang kering berempah, dibalut daun pisang dan dibakar.",
+    "zh": "椰浆糯米配香辣虾干酱，香蕉叶包裹后烧烤。"
+   },
+   "ingredients": [
+    "glutinous rice",
+    "coconut milk",
+    "dried shrimp",
+    "chilli",
+    "onion",
+    "banana leaf"
+   ],
+   "allergens": [
+    "shellfish"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 1,
+    "max": 3
+   },
+   "tags": [
+    "snack",
+    "street_food",
+    "local_favourite"
+   ]
+  },
+  {
+   "slug": "nasi-ulam",
+   "name": {
+    "en": "Nasi Ulam",
+    "ms": "Nasi Ulam",
+    "zh": "香草饭"
+   },
+   "type": "rice",
+   "origin_region": "KDH",
+   "description": {
+    "en": "Rice mixed with finely sliced herbs and leaves, toasted coconut and fish flakes, eaten with fried fish or chicken and sambal.",
+    "ms": "Nasi dicampur ulam dihiris halus, kelapa sangai dan isi ikan, dimakan bersama ikan atau ayam goreng dan sambal.",
+    "zh": "拌入切碎香草叶、炒椰丝和鱼肉碎的米饭，配炸鱼或鸡和参巴。"
+   },
+   "ingredients": [
+    "rice",
+    "assorted herbs",
+    "toasted coconut",
+    "fish flakes",
+    "lemongrass"
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 6,
+    "max": 12
+   },
+   "tags": [
+    "traditional",
+    "local_favourite"
+   ]
+  },
+  {
+   "slug": "laksa-perlis",
+   "name": {
+    "en": "Laksa Perlis",
+    "ms": "Laksa Perlis",
+    "zh": "玻璃市叻沙"
+   },
+   "type": "noodle",
+   "origin_region": "PLS",
+   "description": {
+    "en": "Rice noodles in a mild, creamy fish-based gravy thickened with grated fish and herbs, served with raw vegetables.",
+    "ms": "Laksa dalam kuah ikan berkrim yang lembut, dipekatkan dengan isi ikan dan herba, bersama sayur mentah.",
+    "zh": "米粉配温和浓稠的鱼肉汤底，附生菜。"
+   },
+   "ingredients": [
+    "rice noodles",
+    "fish",
+    "coconut milk",
+    "lemongrass",
+    "torch ginger",
+    "cucumber",
+    "bean sprouts"
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 4,
+    "max": 8
+   },
+   "tags": [
+    "local_favourite",
+    "breakfast"
+   ]
+  }
+ ]
+}

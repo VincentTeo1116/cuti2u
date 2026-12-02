@@ -1,0 +1,4643 @@
+{
+ "attractions": [
+  {
+   "id": "att-jhr-001",
+   "name": {
+    "en": "LEGOLAND Malaysia Resort",
+    "ms": "LEGOLAND Malaysia Resort",
+    "zh": "马来西亚乐高乐园度假区"
+   },
+   "region": "JHR",
+   "city": "Iskandar Puteri (Nusajaya)",
+   "categories": [
+    "theme_park"
+   ],
+   "description": {
+    "en": "Southeast Asia's first LEGO theme park, with rides, building workshops and Miniland scale models of Asian landmarks. Ideal for families with children aged 2-12.",
+    "ms": "Taman tema LEGO pertama di Asia Tenggara dengan tunggangan, bengkel membina dan model Miniland mercu tanda Asia. Sesuai untuk keluarga dengan kanak-kanak 2-12 tahun.",
+    "zh": "东南亚首个乐高主题乐园，设有游乐设施、积木工作坊和亚洲地标的迷你世界模型，适合2至12岁儿童的家庭。"
+   },
+   "history_note": "Opened on 15 September 2012 in Medini, Iskandar Malaysia, as the first LEGOLAND in Asia. Built by Iskandar Investment with Merlin Entertainments, it later added a water park and a Sea Life aquarium within the resort.",
+   "lat": 1.4272,
+   "lng": 103.6304,
+   "entry_fee_myr": {
+    "min": 150,
+    "max": 220
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily approx. 10am-6pm (varies by season)",
+   "best_time": "Weekday mornings outside school holidays",
+   "duration_min": 420,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Bring sun protection and a change of clothes for water rides.",
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "instagrammable",
+    "lively"
+   ],
+   "nearby_dishes": [
+    "nasi-lemak"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Legoland_Malaysia_Resort",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-002",
+   "name": {
+    "en": "LEGOLAND Water Park and Sea Life Malaysia",
+    "ms": "LEGOLAND Water Park dan Sea Life Malaysia",
+    "zh": "乐高乐园水上乐园与马来西亚海洋生物水族馆"
+   },
+   "region": "JHR",
+   "city": "Iskandar Puteri (Nusajaya)",
+   "categories": [
+    "theme_park",
+    "wildlife"
+   ],
+   "description": {
+    "en": "A water park with slides and a wave pool beside a Sea Life aquarium featuring a walk-through tunnel and themed zones. Combine with the theme park or visit on its own.",
+    "ms": "Taman air dengan gelongsor dan kolam ombak bersebelahan akuarium Sea Life dengan terowong berjalan kaki. Boleh digabungkan dengan taman tema atau dikunjungi berasingan.",
+    "zh": "水上乐园设有滑水道和人造浪池，旁边是海洋生物水族馆，设有步行隧道和主题区域，可与乐园合并游玩。"
+   },
+   "history_note": "The Water Park opened in 2013 and Sea Life Malaysia followed in 2015 inside the LEGOLAND resort at Medini. Sea Life is part of the global Merlin Entertainments aquarium brand.",
+   "lat": 1.4262,
+   "lng": 103.631,
+   "entry_fee_myr": {
+    "min": 70,
+    "max": 160
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily approx. 10am-6pm (varies)",
+   "best_time": "Hot afternoons for the water park",
+   "duration_min": 240,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Swimwear required in water park; no outside food in some zones.",
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "relaxing"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-003",
+   "name": {
+    "en": "Hello Kitty Town",
+    "ms": "Hello Kitty Town",
+    "zh": "凯蒂猫乐园"
+   },
+   "region": "JHR",
+   "city": "Iskandar Puteri (Puteri Harbour)",
+   "categories": [
+    "theme_park"
+   ],
+   "description": {
+    "en": "An indoor Sanrio-themed attraction with pink-decorated houses, character meet-and-greets and photo spots. Popular with young children and fans.",
+    "ms": "Tarikan dalam bangunan bertema Sanrio dengan rumah berhias merah jambu, sesi bertemu watak dan lokasi bergambar. Popular dalam kalangan kanak-kanak dan peminat.",
+    "zh": "三丽鸥主题室内景点，设有粉色布景小屋、角色见面会和拍照点，深受小朋友和粉丝欢迎。"
+   },
+   "history_note": "Hello Kitty Town opened at Puteri Harbour in 2012, the Sanrio brand's first such park in Malaysia. It sits in the Puteri Harbour waterfront family precinct of Iskandar Malaysia.",
+   "lat": 1.4635,
+   "lng": 103.6368,
+   "entry_fee_myr": {
+    "min": 60,
+    "max": 100
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily approx. 10am-6pm",
+   "best_time": "Weekday mornings",
+   "duration_min": 150,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "instagrammable"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-004",
+   "name": {
+    "en": "Puteri Harbour Family Theme Park",
+    "ms": "Taman Tema Keluarga Puteri Harbour",
+    "zh": "公主港家庭主题乐园"
+   },
+   "region": "JHR",
+   "city": "Iskandar Puteri (Puteri Harbour)",
+   "categories": [
+    "theme_park"
+   ],
+   "description": {
+    "en": "A family theme park with indoor and outdoor rides themed around children's characters. Suitable for toddlers and young children.",
+    "ms": "Taman tema keluarga dengan tunggangan dalam dan luar bangunan bertema watak kanak-kanak. Sesuai untuk bayi dan kanak-kanak kecil.",
+    "zh": "家庭主题乐园，设有以儿童卡通角色为主题的室内外游乐设施，适合幼儿和小朋友。"
+   },
+   "history_note": "Part of the Puteri Harbour waterfront development, the park opened around 2012 with Little Big Club as its main intellectual property. Puteri Harbour was planned as an international marina and leisure precinct.",
+   "lat": 1.463,
+   "lng": 103.636,
+   "entry_fee_myr": {
+    "min": 70,
+    "max": 120
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily approx. 10am-6pm",
+   "best_time": "Weekday mornings",
+   "duration_min": 180,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "lively"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-005",
+   "name": {
+    "en": "Istana Besar Johor (Royal Abu Bakar Museum)",
+    "ms": "Istana Besar Johor (Muzium Diraja Abu Bakar)",
+    "zh": "柔佛大皇宫（阿布峇卡皇家博物馆）"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "Former royal palace on the Straits of Johor, now a museum displaying royal regalia, gifts, furniture and historic photographs. Surrounded by landscaped gardens.",
+    "ms": "Bekas istana diraja di tepi Selat Tebrau yang kini menjadi muzium memamerkan alat kebesaran, hadiah, perabot dan gambar sejarah. Dikelilingi taman.",
+    "zh": "位于柔佛海峡边的前皇宫，现为博物馆，展出皇室礼器、礼品、家具和历史照片，周围为园林。"
+   },
+   "history_note": "Built from 1862 by Sultan Abu Bakar, the Istana Besar was designed by Dato' Jaafar Haji Muhammad in a mix of European and Malay styles, and completed in 1866. Opened as a museum in 1990, it still hosts official royal ceremonies.",
+   "lat": 1.4665,
+   "lng": 103.767,
+   "entry_fee_myr": {
+    "min": 15,
+    "max": 30
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 9am-5pm (closed on some royal event days)",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Modest dress; photography inside may be restricted.",
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [
+    "nasi-campur"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Istana_Besar,_Johor_Bahru",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-006",
+   "name": {
+    "en": "Sultan Abu Bakar State Mosque",
+    "ms": "Masjid Negeri Sultan Abu Bakar",
+    "zh": "苏丹阿布峇卡州立清真寺"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "One of Malaysia's most graceful mosques, with white minarets and domes overlooking the Straits of Johor. Open to respectful visitors outside prayer times.",
+    "ms": "Salah satu masjid paling indah di Malaysia dengan menara dan kubah putih menghadap Selat Tebrau. Dibuka kepada pelawat yang menghormati adab di luar waktu solat.",
+    "zh": "马来西亚最优美的清真寺之一，白色尖塔和圆顶俯瞰柔佛海峡，非礼拜时间欢迎有礼貌的访客参观。"
+   },
+   "history_note": "Built between 1892 and 1900 and officially opened in 1900 by Sultan Ibrahim, it was named for his father Sultan Abu Bakar, the founder of modern Johor. The design blends Moorish, Victorian and Malay elements and can hold about 2,000 worshippers.",
+   "lat": 1.459,
+   "lng": 103.769,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm for visitors (not during prayers)",
+   "best_time": "Morning or late afternoon",
+   "duration_min": 45,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Modest clothing required; robes may be lent; remove shoes; avoid prayer times and Friday midday.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sultan_Abu_Bakar_State_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-007",
+   "name": {
+    "en": "Johor Old Chinese Temple",
+    "ms": "Tokong Cina Lama Johor",
+    "zh": "柔佛古庙"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A historic Chinese temple in the heart of Johor Bahru where five Chinese dialect groups worship together. Famous for its annual Chingay street procession.",
+    "ms": "Tokong Cina bersejarah di tengah Johor Bahru yang menyatukan lima kumpulan dialek. Terkenal dengan perarakan Chingay tahunan.",
+    "zh": "位于新山市中心的历史古庙，五大方言群共同供奉，每年的游神（庆赞）巡游久负盛名。"
+   },
+   "history_note": "Founded in the 1870s by Chinese communities who came to Johor during the gambier and pepper plantation era, the temple reflects the cooperation of Teochew, Hokkien, Hakka, Cantonese and Hainanese groups. It is a focus of the Chingay festival.",
+   "lat": 1.459,
+   "lng": 103.7625,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx. 7am-6pm",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Remove hats; modest clothing; do not step on thresholds.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "local_life",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "hainanese-chicken-rice"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-008",
+   "name": {
+    "en": "Jalan Tan Hiok Nee Heritage Street",
+    "ms": "Jalan Tan Hiok Nee (Lorong Warisan)",
+    "zh": "陈旭年路古迹街"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "heritage",
+    "market"
+   ],
+   "description": {
+    "en": "Walkable old-town street of prewar shophouses, murals, cafes and old kopitiams. A good starting point for exploring Johor Bahru's history on foot.",
+    "ms": "Jalan bandar lama yang boleh dijelajah dengan berjalan kaki, penuh rumah kedai prapeperangan, mural, kafe dan kopitiam lama.",
+    "zh": "老城区步行街，有战前店屋、壁画、咖啡馆和老咖啡店，是步行探索新山历史的好起点。"
+   },
+   "history_note": "The street is named after Tan Hiok Nee (1827-1902), a Teochew community leader and Kapitan China of Johor who helped develop the gambier plantations. The area retains early 20th-century shophouses from the town's commercial core.",
+   "lat": 1.459,
+   "lng": 103.764,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Open streets; shops approx. 9am-9pm",
+   "best_time": "Morning or evening",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "local_life",
+    "instagrammable",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "roti-bakar-kaya",
+    "ice-kacang"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-009",
+   "name": {
+    "en": "Sultan Ibrahim Building",
+    "ms": "Bangunan Sultan Ibrahim",
+    "zh": "苏丹依布拉欣大厦"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "heritage",
+    "modern_city"
+   ],
+   "description": {
+    "en": "Landmark Moorish-style hilltop building and former state secretariat, with views over the city. Houses state government offices; exterior best viewed from the roadside.",
+    "ms": "Bangunan mercu tanda berseni bina Moor di atas bukit, bekas sekretariat negeri dengan pemandangan bandar. Sesuai dilihat dari luar.",
+    "zh": "山顶的摩尔式地标建筑，前州政府大厦，可俯瞰城市景色，适合在外观赏。"
+   },
+   "history_note": "Completed in 1940 and designed by British architects, it was originally built as the state administrative centre and later renamed after Sultan Ibrahim. Its Moorish arches and clock tower made it an iconic Johor Bahru image.",
+   "lat": 1.4655,
+   "lng": 103.76,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Exterior viewing at any time; offices on weekdays",
+   "best_time": "Late afternoon",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Government offices; limited public access inside.",
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sultan_Ibrahim_Building",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-010",
+   "name": {
+    "en": "Danga Bay",
+    "ms": "Teluk Danga",
+    "zh": "丹戛湾"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "modern_city",
+    "beach"
+   ],
+   "description": {
+    "en": "A waterfront recreation area with a promenade, cafes and a sunset view across the Straits towards Singapore. Popular for cycling, strolls and evening food stalls.",
+    "ms": "Kawasan rekreasi tepi laut dengan laluan pejalan kaki, kafe dan pemandangan matahari terbenam menghala ke Singapura. Popular untuk berbasikal dan makan malam.",
+    "zh": "滨海休闲区，设有步道、咖啡馆，并可在日落时分远眺新加坡，是骑行、散步和夜间美食的热门地点。"
+   },
+   "history_note": "Danga Bay was developed from the early 2000s as part of Iskandar Malaysia's waterfront masterplan, replacing coastal land near the old Danga port. It is managed by Iskandar Waterfront Holdings as a leisure destination.",
+   "lat": 1.473,
+   "lng": 103.721,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Open area; shops approx. 10am-11pm",
+   "best_time": "Sunset",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "sunset",
+    "relaxing",
+    "couples",
+    "sporty"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-011",
+   "name": {
+    "en": "Desaru Coast Adventure Waterpark",
+    "ms": "Desaru Coast Adventure Waterpark",
+    "zh": "迪沙鲁海岸探险水上乐园"
+   },
+   "region": "JHR",
+   "city": "Desaru",
+   "categories": [
+    "theme_park",
+    "adventure"
+   ],
+   "description": {
+    "en": "Large water park in the Desaru Coast resort with wave pools, slides and a lazy river. A major draw for families on the east coast of Johor.",
+    "ms": "Taman air besar di Desaru Coast dengan kolam ombak, gelongsor dan sungai malas. Tarikan utama untuk keluarga di pantai timur Johor.",
+    "zh": "迪沙鲁海岸度假区内的大型水上乐园，有造浪池、滑水道和漂流河，是柔佛东海岸家庭游的热门景点。"
+   },
+   "history_note": "Opened in 2018 as part of the Desaru Coast integrated resort development by Khazanah Nasional. It was marketed as one of the largest water parks in Malaysia.",
+   "lat": 1.554,
+   "lng": 104.243,
+   "entry_fee_myr": {
+    "min": 100,
+    "max": 140
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily approx. 10am-6pm (varies)",
+   "best_time": "Weekday mornings",
+   "duration_min": 300,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Swimwear required; bring sun protection.",
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "adventurous",
+    "lively"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-012",
+   "name": {
+    "en": "Desaru Beach",
+    "ms": "Pantai Desaru",
+    "zh": "迪沙鲁海滩"
+   },
+   "region": "JHR",
+   "city": "Desaru",
+   "categories": [
+    "beach",
+    "nature"
+   ],
+   "description": {
+    "en": "A long sandy beach on Johor's east coast with casuarina trees, calm swimming spots and seafood restaurants nearby. A good relaxing weekend escape from Johor Bahru.",
+    "ms": "Pantai berpasir panjang di pantai timur Johor dengan pokok ru, kawasan berenang tenang dan restoran makanan laut berdekatan.",
+    "zh": "柔佛东海岸的长沙滩，有木麻黄树和平静的游泳区，附近有海鲜餐馆，适合从新山出发的周末休闲。"
+   },
+   "history_note": "Desaru has been a beach resort destination since the 1970s, promoted by the Johor state government as a seaside getaway. Its name derives from the casuarina (ru) trees lining the beach.",
+   "lat": 1.548,
+   "lng": 104.265,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Morning or sunset",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Swim only in marked areas; modest swimwear in public areas.",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sunset",
+    "couples"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-013",
+   "name": {
+    "en": "Pulau Rawa",
+    "ms": "Pulau Rawa",
+    "zh": "拉瓦岛"
+   },
+   "region": "JHR",
+   "city": "Mersing",
+   "categories": [
+    "island",
+    "beach"
+   ],
+   "description": {
+    "en": "A small island off Mersing with white sand, clear water and snorkelling around reefs. Reached by boat from Mersing jetty, popular for day trips and short stays.",
+    "ms": "Pulau kecil berhampiran Mersing dengan pasir putih, air jernih dan snorkeling di terumbu karang. Boleh dicapai dengan bot dari jeti Mersing.",
+    "zh": "丰盛港外的小岛，白沙、清澈海水，可在珊瑚礁浮潜。从丰盛港码头乘船前往，适合一日游或短住。"
+   },
+   "history_note": "Part of the Mersing archipelago within the Johor Marine Park. The islands are protected, with fishing and collection of marine life restricted around the reefs.",
+   "lat": 2.454,
+   "lng": 103.91,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 30
+   },
+   "price_tier": 1,
+   "opening_hours": "Boat trips daily; island 24 hours",
+   "best_time": "Morning",
+   "duration_min": 360,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Marine park rules: no collecting coral or shells; sunscreen advised.",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "adventurous",
+    "couples"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-014",
+   "name": {
+    "en": "Pulau Besar",
+    "ms": "Pulau Besar",
+    "zh": "大岛（柔佛）"
+   },
+   "region": "JHR",
+   "city": "Mersing",
+   "categories": [
+    "island",
+    "beach"
+   ],
+   "description": {
+    "en": "One of the larger Mersing islands with white beaches, snorkelling and a small resort area. Day trips run from Mersing jetty.",
+    "ms": "Salah satu pulau yang lebih besar di Mersing dengan pantai putih, snorkeling dan kawasan peranginan kecil.",
+    "zh": "丰盛港较大的岛屿之一，有白色沙滩和浮潜点，设有小型度假区，可从丰盛港码头乘船一日游。"
+   },
+   "history_note": "Located within the Johor Marine Park, the island is known locally through legends of a princess. The marine park was gazetted to protect reef ecosystems.",
+   "lat": 2.46,
+   "lng": 103.987,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 30
+   },
+   "price_tier": 1,
+   "opening_hours": "Boat trips daily",
+   "best_time": "Morning",
+   "duration_min": 360,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Marine park rules apply.",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "adventurous"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-015",
+   "name": {
+    "en": "Endau-Rompin National Park",
+    "ms": "Taman Negara Endau-Rompin",
+    "zh": "恩道-朗宾国家公园"
+   },
+   "region": "JHR",
+   "city": "Mersing/Segamat",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A pristine lowland rainforest park shared between Johor and Pahang, with waterfalls, trekking trails and rare wildlife. Suited to experienced hikers; guides recommended.",
+    "ms": "Taman hutan hujan pamah yang dikongsi antara Johor dan Pahang, dengan air terjun, denai trek dan hidupan liar. Sesuai untuk pendaki berpengalaman.",
+    "zh": "柔佛与彭亨共有的低地雨林公园，有瀑布、徒步路线和珍稀野生动物，适合有经验的徒步者，建议请向导。"
+   },
+   "history_note": "Gazetted as a Johor state park in 1993 and extended as a national park, it is among the oldest rainforests in Southeast Asia. It protects wildlife such as tigers and was historically a refuge of the Sumatran rhinoceros.",
+   "lat": 2.5,
+   "lng": 103.27,
+   "entry_fee_myr": {
+    "min": 10,
+    "max": 30
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm",
+   "best_time": "Dry season (Mar-Oct)",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": false,
+   "accessible": false,
+   "etiquette": "Permits required; bring insect repellent; trails slippery after rain.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Endau-Rompin_National_Park",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-016",
+   "name": {
+    "en": "Gunung Ledang National Park",
+    "ms": "Taman Negara Gunung Ledang",
+    "zh": "日叻山国家公园"
+   },
+   "region": "JHR",
+   "city": "Tangkak",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "Johor's famous mountain with waterfalls and a demanding summit trail through montane forest. Also known for the Princess Gunung Ledang legend.",
+    "ms": "Gunung terkenal Johor dengan air terjun dan denai puncak yang mencabar. Dikenali juga dengan legenda Puteri Gunung Ledang.",
+    "zh": "柔佛著名山岳，山中有瀑布和具挑战的登顶路线，也因日叻山公主传说而闻名。"
+   },
+   "history_note": "At 1,276 m, Gunung Ledang (Mount Ophir) was recorded by European explorers and is the subject of the Malay legend of Puteri Gunung Ledang, who set impossible conditions for Sultan Mahmud of Malacca. It was gazetted as a national park in 2005.",
+   "lat": 2.363,
+   "lng": 102.612,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 7am-5pm",
+   "best_time": "Early morning",
+   "duration_min": 300,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": false,
+   "accessible": false,
+   "etiquette": "Summit climb requires registration and a fit guide-accompanied group.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "sporty",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Mount_Ophir",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-017",
+   "name": {
+    "en": "Tanjung Piai National Park",
+    "ms": "Taman Negara Tanjung Piai",
+    "zh": "丹戎比艾国家公园"
+   },
+   "region": "JHR",
+   "city": "Pontian",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "The southernmost tip of mainland Asia, with mangrove boardwalks, mudflat birds and a Globe monument. Good for birdwatching at low tide.",
+    "ms": "Hujung paling selatan tanah besar Asia dengan titian bakau, burung pantai berlumpur dan tugu glob. Baik untuk memerhati burung ketika air surut.",
+    "zh": "亚洲大陆最南端，有红树林栈道、泥滩鸟类和地球仪标志，退潮时适合观鸟。"
+   },
+   "history_note": "Declared a Ramsar site in 2003, the park protects mangrove and mudflat habitats of migratory birds. It became a national park in 2015.",
+   "lat": 1.274,
+   "lng": 103.51,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-6pm",
+   "best_time": "Low tide, morning",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Wear covered shoes; beware mosquitoes.",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "photography",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tanjung_Piai_National_Park",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-018",
+   "name": {
+    "en": "Kukup Floating Village",
+    "ms": "Kampung Terapung Kukup",
+    "zh": "古龙水上渔村"
+   },
+   "region": "JHR",
+   "city": "Pontian",
+   "categories": [
+    "heritage",
+    "market"
+   ],
+   "description": {
+    "en": "Fishing village built on stilts above the sea, with seafood restaurants and fish farms accessible by boat. Visit for a local seafood meal and views of the Straits.",
+    "ms": "Kampung nelayan atas tiang di laut dengan restoran makanan laut dan ternakan ikan yang boleh dilawati dengan bot.",
+    "zh": "建在海上的高脚屋渔村，有海鲜餐馆和渔排，可乘船参观，品尝当地海鲜并欣赏海峡景色。"
+   },
+   "history_note": "Kukup is a long-established Chinese fishing community on Johor's southwest coast. Its stilt houses are a rare surviving example of coastal settlement.",
+   "lat": 1.322,
+   "lng": 103.437,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx. 9am-9pm",
+   "best_time": "Late afternoon",
+   "duration_min": 120,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "local_life",
+    "photography",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "chilli-crab",
+    "sambal-udang"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-019",
+   "name": {
+    "en": "Sultan Abu Bakar Building, Muar",
+    "ms": "Bangunan Sultan Abu Bakar, Muar",
+    "zh": "麻坡苏丹阿布峇卡大厦"
+   },
+   "region": "JHR",
+   "city": "Muar",
+   "categories": [
+    "heritage"
+   ],
+   "description": {
+    "en": "Colonial-era building overlooking the Muar River, forming part of Muar's historic district. Viewed from outside or from the riverside.",
+    "ms": "Bangunan zaman kolonial menghadap Sungai Muar, sebahagian kawasan bersejarah Muar.",
+    "zh": "麻坡河畔殖民地时期建筑，属麻坡历史区，可从外部或河滨欣赏。"
+   },
+   "history_note": "Built in the early 20th century in colonial style and named after the founder of modern Johor, the building has served as an administrative centre. It is among Muar's best-known heritage landmarks.",
+   "lat": 2.046,
+   "lng": 102.569,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Exterior view at any time",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "mee-bandung-muar"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-020",
+   "name": {
+    "en": "Tanjung Emas Muar Esplanade",
+    "ms": "Esplanad Tanjung Emas, Muar",
+    "zh": "麻坡丹绒埃玛斯河滨"
+   },
+   "region": "JHR",
+   "city": "Muar",
+   "categories": [
+    "modern_city",
+    "nature"
+   ],
+   "description": {
+    "en": "Riverside promenade along the Muar River with cafes, hawker food and boat rides. Good at sunset.",
+    "ms": "Laluan tepi sungai di Sungai Muar dengan kafe, gerai makan dan perjalanan bot. Cantik pada waktu matahari terbenam.",
+    "zh": "麻坡河畔步道，有咖啡馆、小贩美食和游船，日落时景色最佳。"
+   },
+   "history_note": "Muar was historically a river port town on the Muar River, sometimes called Bandar Maharani. The riverfront redevelopment keeps the town's trade heritage visible.",
+   "lat": 2.042,
+   "lng": 102.569,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Open area; stalls from late afternoon",
+   "best_time": "Sunset",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sunset",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "mee-bandung-muar",
+    "satay",
+    "otak-otak"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-021",
+   "name": {
+    "en": "Sultan Ibrahim Jamek Mosque, Muar",
+    "ms": "Masjid Jamek Sultan Ibrahim, Muar",
+    "zh": "麻坡苏丹依布拉欣大清真寺"
+   },
+   "region": "JHR",
+   "city": "Muar",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "An elegant Moorish-style mosque in Muar with distinctive domes, a notable example of early 20th-century Johor mosque architecture. Visitors welcome outside prayer times.",
+    "ms": "Masjid bergaya Moor yang indah dengan kubah tersendiri, contoh seni bina masjid Johor awal abad ke-20.",
+    "zh": "麻坡优雅的摩尔式清真寺，圆顶独特，是20世纪初柔佛清真寺建筑的代表，礼拜时间之外欢迎参观。"
+   },
+   "history_note": "Completed in 1927 and funded by the Johor royal family, it was designed in Moorish style with minarets and domes. It remains a main congregational mosque in Muar.",
+   "lat": 2.043,
+   "lng": 102.566,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; visitors outside prayer times",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Modest clothing; remove shoes; avoid prayer times.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-022",
+   "name": {
+    "en": "Kota Tinggi Waterfalls (Lombong)",
+    "ms": "Air Terjun Kota Tinggi (Lombong)",
+    "zh": "哥打丁宜瀑布"
+   },
+   "region": "JHR",
+   "city": "Kota Tinggi",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "Series of cascades in a forest park with natural pools for swimming and picnic areas. A popular day trip from Johor Bahru.",
+    "ms": "Beberapa lata di taman hutan dengan kolam semula jadi untuk berenang dan kawasan berkelah. Popular untuk perjalanan sehari dari Johor Bahru.",
+    "zh": "森林公园内多级瀑布，有天然泳池和野餐区，是新山出发的热门一日游。"
+   },
+   "history_note": "The falls are fed by streams from Gunung Muntahak and have long been a recreational site for Johoreans. Heavy rain can cause rapid flash floods, so conditions should be checked.",
+   "lat": 1.836,
+   "lng": 103.818,
+   "entry_fee_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-6pm",
+   "best_time": "Weekday mornings",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Check weather; flash floods possible; wear grip footwear.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "kids",
+    "relaxing"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-023",
+   "name": {
+    "en": "Kota Johor Lama Historical Complex",
+    "ms": "Kompleks Sejarah Kota Johor Lama",
+    "zh": "旧柔佛故城历史区"
+   },
+   "region": "JHR",
+   "city": "Kota Tinggi",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "Ruins of the old Johor Sultanate capital on the Johor River, with a small museum and riverside fort remains. Good for history lovers.",
+    "ms": "Runtuhan ibu negeri Kesultanan Johor lama di tepi Sungai Johor dengan muzium kecil dan sisa kubu.",
+    "zh": "柔佛旧都遗址，位于柔佛河畔，有小型博物馆和堡垒遗迹，适合历史爱好者。"
+   },
+   "history_note": "Founded in the 16th century after Malacca's fall, Johor Lama was the capital of the Johor-Riau sultanate and was attacked by the Portuguese in 1587 and by the Acehnese. The Sultanate later moved sites several times; the complex preserves earthworks and graves.",
+   "lat": 1.7,
+   "lng": 103.955,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx. 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 75,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Modest dress at graves.",
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "quiet",
+    "local_life"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-024",
+   "name": {
+    "en": "Pulau Kukup National Park",
+    "ms": "Taman Negara Pulau Kukup",
+    "zh": "古龙岛国家公园"
+   },
+   "region": "JHR",
+   "city": "Pontian",
+   "categories": [
+    "nature",
+    "island"
+   ],
+   "description": {
+    "en": "One of the world's largest uninhabited mangrove islands with a boardwalk and observation tower. Reached by short boat ride from Kukup.",
+    "ms": "Salah satu pulau bakau tidak berpenghuni terbesar dunia dengan titian dan menara pemerhatian. Boleh dicapai dengan bot pendek dari Kukup.",
+    "zh": "全球最大的无人红树林岛屿之一，设有栈道和观景塔，从古龙乘船即可到达。"
+   },
+   "history_note": "Declared a Ramsar site in 2003 and gazetted as a national park in 2012, it protects mangrove forest that shelters mudskippers and many bird species.",
+   "lat": 1.315,
+   "lng": 103.445,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 8am-5pm",
+   "best_time": "Low tide, morning",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Boat required; follow boardwalk only.",
+   "nearest_transit": null,
+   "tags": [
+    "quiet",
+    "photography",
+    "relaxing"
+   ],
+   "nearby_dishes": [
+    "chilli-crab"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-025",
+   "name": {
+    "en": "Johor Premium Outlets",
+    "ms": "Johor Premium Outlets",
+    "zh": "新山名牌折扣商场"
+   },
+   "region": "JHR",
+   "city": "Kulai",
+   "categories": [
+    "shopping"
+   ],
+   "description": {
+    "en": "An outdoor outlet mall selling international fashion brands at discounted prices. Close to Senai airport and the north-south highway.",
+    "ms": "Pusat membeli-belah outlet terbuka dengan jenama fesyen antarabangsa pada harga diskaun, berdekatan Lapangan Terbang Senai.",
+    "zh": "露天折扣购物中心，售卖国际品牌折扣商品，靠近士乃机场和南北大道。"
+   },
+   "history_note": "Opened in 2011 as Malaysia's first premium outlet destination, it follows the Premium Outlets format of Simon Property Group. It is a popular shopping stop for visitors from Singapore.",
+   "lat": 1.604,
+   "lng": 103.611,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 10am-10pm",
+   "best_time": "Weekday mornings",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "lively"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-026",
+   "name": {
+    "en": "Johor Zoo",
+    "ms": "Zoo Johor",
+    "zh": "柔佛动物园"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "wildlife"
+   ],
+   "description": {
+    "en": "One of Malaysia's oldest zoos, set in a landscaped park with local and exotic animals and picnic areas. Family-friendly and affordable.",
+    "ms": "Salah satu zoo tertua Malaysia di taman landskap dengan haiwan tempatan dan eksotik. Mesra keluarga dan berpatutan.",
+    "zh": "马来西亚历史最悠久的动物园之一，设于园林中，有本地及外来动物，适合家庭、价格亲民。"
+   },
+   "history_note": "Johor Zoo was established in 1928 by Sultan Ibrahim as a private royal animal collection and later opened to the public. It sits beside Istana Besar.",
+   "lat": 1.467,
+   "lng": 103.763,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx. 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "budget",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-027",
+   "name": {
+    "en": "Pasar Karat Johor Bahru",
+    "ms": "Pasar Karat Johor Bahru",
+    "zh": "新山旧货市场（Pasar Karat）"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "market"
+   ],
+   "description": {
+    "en": "A street market with second-hand goods, souvenirs, clothing and street snacks. Best explored in the late afternoon and early evening.",
+    "ms": "Pasar jalanan menjual barangan terpakai, cenderamata, pakaian dan makanan ringan. Sesuai dilawati petang hingga awal malam.",
+    "zh": "街边市场，售卖二手物品、纪念品、服饰和街头小吃，适合傍晚逛。"
+   },
+   "history_note": "Pasar Karat is one of the oldest street markets in downtown Johor Bahru, with 'karat' (rusty) referring to its old or second-hand goods. The market is a long-running part of the city's night life.",
+   "lat": 1.4575,
+   "lng": 103.763,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Evenings, approx. 4pm-11pm",
+   "best_time": "Evening",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "local_life",
+    "budget",
+    "lively"
+   ],
+   "nearby_dishes": [
+    "rojak-buah"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-028",
+   "name": {
+    "en": "Mid Valley Southkey",
+    "ms": "Mid Valley Southkey",
+    "zh": "南部关键谷商场"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "shopping",
+    "modern_city"
+   ],
+   "description": {
+    "en": "One of Johor Bahru's biggest malls, with a wide mix of retail, dining and entertainment. Convenient for rainy days.",
+    "ms": "Salah satu pusat beli-belah terbesar di Johor Bahru dengan pelbagai kedai, makan dan hiburan. Sesuai pada hari hujan.",
+    "zh": "新山最大的商场之一，零售、餐饮和娱乐选择齐全，雨天好去处。"
+   },
+   "history_note": "Opened in 2018 as part of the Southkey mixed-use development, it is the Johor flagship of the Mid Valley mall group. Johor Bahru has several large malls driven by regional shoppers.",
+   "lat": 1.487,
+   "lng": 103.796,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 10am-10pm",
+   "best_time": "Any time",
+   "duration_min": 180,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "lively"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-029",
+   "name": {
+    "en": "Hutan Bandar MBJB (Johor Bahru City Forest)",
+    "ms": "Hutan Bandar MBJB",
+    "zh": "新山市政厅城市森林公园"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "An urban forest with walking trails, a lake and greenery in the city. A calm stop for walkers and joggers.",
+    "ms": "Hutan bandar dengan denai berjalan kaki, tasik dan kehijauan di tengah bandar. Sesuai untuk berjalan dan berjoging.",
+    "zh": "城市森林公园，有步道、湖泊和绿地，适合散步和慢跑。"
+   },
+   "history_note": "Developed by the Johor Bahru City Council as an urban green lung, it preserves forest within the expanding city. It is used for recreation and environmental education.",
+   "lat": 1.508,
+   "lng": 103.733,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 7am-7pm",
+   "best_time": "Morning",
+   "duration_min": 75,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sporty",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-jhr-030",
+   "name": {
+    "en": "Stulang Laut Seafront",
+    "ms": "Pesisir Stulang Laut",
+    "zh": "士都朗海滨"
+   },
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "categories": [
+    "modern_city",
+    "nature"
+   ],
+   "description": {
+    "en": "A waterfront park with a promenade and views over the Straits of Johor and the Singapore skyline. Locals come for evening walks and fishing.",
+    "ms": "Taman tepi laut dengan laluan pejalan kaki dan pemandangan Selat Tebrau serta Singapura. Penduduk tempatan datang untuk berjalan malam dan memancing.",
+    "zh": "海滨公园，设有步道，可远眺柔佛海峡和新加坡天际线，当地人常来散步和钓鱼。"
+   },
+   "history_note": "The Stulang Laut area was reclaimed and landscaped as a recreation spot, with a park and promenade developed in the late 20th century. It overlooks the narrow Tebrau Strait between Johor and Singapore.",
+   "lat": 1.462,
+   "lng": 103.781,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Evening",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sunset",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-001",
+   "name": {
+    "en": "Batu Caves",
+    "ms": "Gua Batu",
+    "zh": "黑风洞"
+   },
+   "region": "SGR",
+   "city": "Gombak",
+   "categories": [
+    "religious_cultural",
+    "nature"
+   ],
+   "description": {
+    "en": "Limestone cave temple complex climbed by 272 rainbow-coloured steps, guarded by a giant golden statue of Lord Murugan. Main site of the Thaipusam festival.",
+    "ms": "Kompleks kuil gua batu kapur yang didaki melalui 272 anak tangga berwarna-warni, dikawal patung emas Dewa Murugan. Lokasi utama perayaan Thaipusam.",
+    "zh": "石灰岩洞穴庙宇群，需攀登272级彩色阶梯，入口处有巨大的金色穆鲁干神像，是大宝森节的主要举行地。"
+   },
+   "history_note": "The cave temple was founded in 1891 by K. Thamboosamy Pillai who dedicated it to Lord Murugan; the first Thaipusam was held in 1892. The 42.7 m golden statue was unveiled in 2006.",
+   "lat": 3.2379,
+   "lng": 101.684,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx. 6am-9pm",
+   "best_time": "Early morning",
+   "duration_min": 120,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Modest clothing (shoulders and knees covered); monkeys may snatch food.",
+   "nearest_transit": {
+    "name": "Batu Caves",
+    "type": "KTM",
+    "distance_m": 300
+   },
+   "tags": [
+    "spiritual",
+    "photography",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "banana-leaf-rice",
+    "roti-canai"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Batu_Caves",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-002",
+   "name": {
+    "en": "Sunway Lagoon",
+    "ms": "Sunway Lagoon",
+    "zh": "双威水上乐园"
+   },
+   "region": "SGR",
+   "city": "Petaling Jaya (Bandar Sunway)",
+   "categories": [
+    "theme_park",
+    "adventure"
+   ],
+   "description": {
+    "en": "Large theme park with a water park, wildlife park, extreme park and amusement rides. A full-day family destination.",
+    "ms": "Taman tema besar dengan taman air, taman hidupan liar, taman ekstrem dan tunggangan. Destinasi keluarga sehari suntuk.",
+    "zh": "大型主题乐园，包括水上乐园、野生动物园、极限乐园和游乐设施，适合全天家庭游。"
+   },
+   "history_note": "Sunway Lagoon opened in 1993 on a former tin-mining site, as part of the Sunway City township. It has since expanded with several themed zones.",
+   "lat": 3.072,
+   "lng": 101.6075,
+   "entry_fee_myr": {
+    "min": 120,
+    "max": 180
+   },
+   "price_tier": 3,
+   "opening_hours": "Daily approx. 10am-6pm",
+   "best_time": "Weekday mornings",
+   "duration_min": 360,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Swimwear for water zones.",
+   "nearest_transit": {
+    "name": "Sunway Lagoon BRT",
+    "type": "BRT",
+    "distance_m": 300
+   },
+   "tags": [
+    "kids",
+    "lively",
+    "adventurous"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sunway_Lagoon",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-003",
+   "name": {
+    "en": "Sultan Salahuddin Abdul Aziz Shah Mosque (Blue Mosque)",
+    "ms": "Masjid Sultan Salahuddin Abdul Aziz Shah (Masjid Biru)",
+    "zh": "苏丹沙拉胡丁阿卜杜勒·阿齐兹沙阿清真寺（蓝色清真寺）"
+   },
+   "region": "SGR",
+   "city": "Shah Alam",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "One of Southeast Asia's largest mosques, with a huge blue-and-silver dome and four minarets. Tours are offered outside prayer times.",
+    "ms": "Salah satu masjid terbesar di Asia Tenggara dengan kubah biru-perak yang besar dan empat menara. Lawatan ditawarkan di luar waktu solat.",
+    "zh": "东南亚最大的清真寺之一，蓝银色巨大圆顶和四座尖塔，非礼拜时段提供导览参观。"
+   },
+   "history_note": "Completed in 1988 and named after Selangor's 11th sultan, it was designed by Malaysian architect Baharuddin Abu Kassim with Malay-influenced modern lines. The central dome is about 51 m wide and the minarets stand 142 m high.",
+   "lat": 3.0785,
+   "lng": 101.5203,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily; visitor hours exclude prayer times",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Robes provided for visitors; modest clothing; shoes off; avoid prayer times.",
+   "nearest_transit": null,
+   "tags": [
+    "spiritual",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Sultan_Salahuddin_Abdul_Aziz_Shah_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-004",
+   "name": {
+    "en": "i-City Shah Alam",
+    "ms": "i-City Shah Alam",
+    "zh": "沙登i-City"
+   },
+   "region": "SGR",
+   "city": "Shah Alam",
+   "categories": [
+    "modern_city",
+    "theme_park"
+   ],
+   "description": {
+    "en": "A digital-themed city with millions of LED lights at night, a snow theme park, a wax museum and a Trick Art museum. Lively evening photo spot.",
+    "ms": "Bandar bertema digital dengan berjuta lampu LED pada waktu malam, taman salji, muzium lilin dan muzium Trick Art.",
+    "zh": "数码主题城，夜晚有数百万LED灯饰，有雪乐园、蜡像馆和3D视觉艺术馆，是热闹的夜间拍照景点。"
+   },
+   "history_note": "i-City was developed by I-Berhad and opened in phases from 2013 as a mixed-use development with the 'City of Digital Lights'. Its attractions include Snowalk and Petrosains Playdome.",
+   "lat": 3.067,
+   "lng": 101.485,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 70
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily; light display from about 6pm",
+   "best_time": "Evening",
+   "duration_min": 150,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "instagrammable",
+    "lively",
+    "kids"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-005",
+   "name": {
+    "en": "Sekinchan Paddy Fields",
+    "ms": "Sawah Padi Sekinchan",
+    "zh": "适耕庄稻田"
+   },
+   "region": "SGR",
+   "city": "Sekinchan",
+   "categories": [
+    "nature",
+    "market"
+   ],
+   "description": {
+    "en": "Vast flat paddy fields that turn golden before harvest, with a coastal fishing village and seafood market. A popular day trip from Kuala Lumpur.",
+    "ms": "Sawah padi luas yang bertukar keemasan sebelum musim menuai, bersama kampung nelayan dan pasar makanan laut.",
+    "zh": "辽阔平坦的稻田，收割前一片金黄，还有沿海渔村和海鲜市场，是吉隆坡出发的热门一日游。"
+   },
+   "history_note": "Sekinchan is Malaysia's rice-bowl district in Selangor, a Chinese-majority farming and fishing town known for high paddy yields. The paddy cycle produces two harvests a year.",
+   "lat": 3.51,
+   "lng": 101.11,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Open areas",
+   "best_time": "Morning; harvest season (Mar-Apr, Aug-Sep)",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": null,
+   "nearest_transit": null,
+   "tags": [
+    "photography",
+    "instagrammable",
+    "relaxing"
+   ],
+   "nearby_dishes": [
+    "chilli-crab"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-006",
+   "name": {
+    "en": "Kampung Kuantan Fireflies",
+    "ms": "Kelip-Kelip Kampung Kuantan",
+    "zh": "瓜拉雪兰莪萤火虫（甘榜关丹）"
+   },
+   "region": "SGR",
+   "city": "Kuala Selangor",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "Evening boat tours on the Selangor River to see synchronously flashing fireflies in berembang trees. A distinctive night nature experience.",
+    "ms": "Lawatan bot waktu malam di Sungai Selangor untuk melihat kelip-kelip berkelip serentak di pokok berembang.",
+    "zh": "夜间乘船游览雪兰莪河，观赏栖息在红树上的萤火虫同步闪烁，独特的夜间自然体验。"
+   },
+   "history_note": "The fireflies (Pteroptyx tener) are known for synchronous flashing and depend on mangrove trees along the river. Their numbers are fragile and local boat operators use limited lighting to protect them.",
+   "lat": 3.36,
+   "lng": 101.3,
+   "entry_fee_myr": {
+    "min": 15,
+    "max": 40
+   },
+   "price_tier": 2,
+   "opening_hours": "Evenings, approx. 7:30pm-10pm",
+   "best_time": "After dusk",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "No flash photography or torches; keep quiet.",
+   "nearest_transit": null,
+   "tags": [
+    "romantic",
+    "photography",
+    "adventurous"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-007",
+   "name": {
+    "en": "Bukit Melawati",
+    "ms": "Bukit Melawati",
+    "zh": "马拉瓦蒂山（瓜拉雪兰莪）"
+   },
+   "region": "SGR",
+   "city": "Kuala Selangor",
+   "categories": [
+    "heritage",
+    "wildlife"
+   ],
+   "description": {
+    "en": "A hill with the ruins of Fort Altingsburg, a lighthouse, and many silvery lutung monkeys. Panoramic views of the coast.",
+    "ms": "Bukit dengan runtuhan Kota Altingsburg, rumah api dan banyak monyet lutung perak. Pemandangan pantai panoramik.",
+    "zh": "山丘上有阿尔廷斯堡遗址、灯塔和许多银叶猴，可远眺海岸。"
+   },
+   "history_note": "Bukit Melawati was the seat of the Selangor sultanate in the 18th century; the Dutch captured it in 1784 and named the fort Altingsburg. It later saw conflict with Johor-Riau and the British.",
+   "lat": 3.348,
+   "lng": 101.24,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 7am-7pm",
+   "best_time": "Morning or late afternoon",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Do not feed monkeys; secure food and phones.",
+   "nearest_transit": null,
+   "tags": [
+    "educational",
+    "photography",
+    "kids"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-008",
+   "name": {
+    "en": "Pulau Ketam",
+    "ms": "Pulau Ketam",
+    "zh": "螃蟹岛"
+   },
+   "region": "SGR",
+   "city": "Klang",
+   "categories": [
+    "island",
+    "heritage"
+   ],
+   "description": {
+    "en": "A stilted fishing island off Klang reached by ferry from Port Klang. Known for seafood, bicycle rides and old village houses.",
+    "ms": "Pulau nelayan atas tiang berhampiran Klang yang dicapai dengan feri dari Pelabuhan Klang. Terkenal dengan makanan laut dan basikal.",
+    "zh": "巴生外海的水上渔村岛屿，从巴生港乘渡轮抵达，以海鲜、骑单车和老渔村屋舍著称。"
+   },
+   "history_note": "Pulau Ketam was settled by Chinese fishermen in the late 19th century and is built largely on stilts over mudflats. It is one of Selangor's best-known stilt villages.",
+   "lat": 3.026,
+   "lng": 101.26,
+   "entry_fee_myr": {
+    "min": 15,
+    "max": 30
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily; ferry approx. 8am-5pm",
+   "best_time": "Morning",
+   "duration_min": 240,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Check ferry return times.",
+   "nearest_transit": {
+    "name": "Pelabuhan Klang",
+    "type": "KTM",
+    "distance_m": 500
+   },
+   "tags": [
+    "local_life",
+    "photography",
+    "relaxing"
+   ],
+   "nearby_dishes": [
+    "chilli-crab"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-009",
+   "name": {
+    "en": "Templer Park",
+    "ms": "Taman Rimba Templer",
+    "zh": "天猫公园（Templer Park）"
+   },
+   "region": "SGR",
+   "city": "Rawang",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A forest park with waterfalls, rock-climbing walls and trails near Rawang. A cool, easy nature escape from Kuala Lumpur.",
+    "ms": "Taman hutan dengan air terjun, dinding panjat dan denai berhampiran Rawang.",
+    "zh": "靠近万挠的森林公园，有瀑布、攀岩壁和步道，是离吉隆坡不远的清凉自然去处。"
+   },
+   "history_note": "Named after Sir Gerald Templer, British High Commissioner during the Emergency, the park was established in 1954 and later managed by Selangor. It protects lowland dipterocarp forest.",
+   "lat": 3.283,
+   "lng": 101.633,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily 7am-6pm",
+   "best_time": "Morning",
+   "duration_min": 150,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Wear grip shoes; check river conditions after rain.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "relaxing",
+    "sporty"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-sgr-010",
+   "name": {
+    "en": "Galeri Diraja Sultan Abdul Aziz, Klang",
+    "ms": "Galeri Diraja Sultan Abdul Aziz, Klang",
+    "zh": "巴生苏丹阿卜杜勒阿齐兹皇家展览馆"
+   },
+   "region": "SGR",
+   "city": "Klang",
+   "categories": [
+    "heritage",
+    "museum_art"
+   ],
+   "description": {
+    "en": "A royal gallery in Klang displaying regalia and artefacts of the Selangor sultans. A short stop in the royal town of Klang.",
+    "ms": "Galeri diraja di Klang memamerkan alat kebesaran dan artifak sultan-sultan Selangor.",
+    "zh": "巴生的皇家展览馆，展出雪兰莪苏丹的礼器和文物，是巴生皇城的短暂停留点。"
+   },
+   "history_note": "Klang was the royal seat of Selangor until the capital shifted to Kuala Lumpur, and its royal buildings reflect that role. The gallery presents history of the Selangor royal line and the Klang area.",
+   "lat": 3.044,
+   "lng": 101.45,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Tue-Sun approx. 9am-5pm",
+   "best_time": "Morning",
+   "duration_min": 45,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Closed on some weekdays and royal days; check before visiting.",
+   "nearest_transit": {
+    "name": "Klang",
+    "type": "KTM",
+    "distance_m": 800
+   },
+   "tags": [
+    "educational",
+    "quiet"
+   ],
+   "nearby_dishes": [
+    "bak-kut-teh"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "res-jhr-001",
+   "name": "Hiap Joo Bakery & Biscuit Factory",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.4605,
+   "lng": 103.759,
+   "cuisine": [
+    "chinese",
+    "cafe"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Halal not confirmed; no pork stated",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 6am-5pm",
+   "description": {
+    "en": "Old-school Johor Bahru bakery famed for its charcoal kaya toast and tea; a local institution since the 1940s.",
+    "ms": "Kedai roti tradisional Johor Bahru yang terkenal dengan roti bakar kaya arang dan teh.",
+    "zh": "新山老字号饼店，以炭烤咖椰吐司和茶著称，是当地老店。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 3.5
+    },
+    {
+     "dish": "half-boiled-eggs",
+     "local_name": "Telur Separuh Masak",
+     "price_myr": 3.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-002",
+   "name": "Kluang Rail Coffee",
+   "region": "JHR",
+   "city": "Kluang",
+   "lat": 2.03,
+   "lng": 103.318,
+   "cuisine": [
+    "chinese",
+    "cafe"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Halal not confirmed",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 6am-6pm",
+   "description": {
+    "en": "Kopitiam beside Kluang railway station, known for its kaya toast and strong Kluang coffee.",
+    "ms": "Kopitiam bersebelahan stesen keretapi Kluang yang terkenal dengan roti kaya dan kopi Kluang.",
+    "zh": "位于居銮火车站旁的咖啡店，以咖椰吐司和浓郁居銮咖啡闻名。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 3.5
+    },
+    {
+     "dish": "half-boiled-eggs",
+     "local_name": "Telur Separuh Masak",
+     "price_myr": 3.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Kluang",
+    "type": "KTM",
+    "distance_m": 100
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-003",
+   "name": "Dragon-i Restaurant",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.495,
+   "lng": 103.796,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves pork dishes",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 40
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily approx. 11am-10pm",
+   "description": {
+    "en": "Handmade noodles and dumpling restaurant, popular with families and Singaporean visitors.",
+    "ms": "Restoran mi tarik dan ladu buatan tangan, popular dalam kalangan keluarga dan pelancong dari Singapura.",
+    "zh": "手工拉面和饺子餐厅，深受家庭和新加坡游客欢迎。"
+   },
+   "menu": [
+    {
+     "dish": "xiao-long-bao",
+     "local_name": "Xiao Long Bao",
+     "price_myr": 14.0
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew Rice",
+     "price_myr": 12.0
+    },
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wantan Noodles",
+     "price_myr": 11.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "soy",
+    "egg",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-004",
+   "name": "Din Tai Fung (Paradigm Mall JB)",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.501,
+   "lng": 103.613,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Serves pork items",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 30,
+    "max": 60
+   },
+   "rating": null,
+   "reservation": "recommended",
+   "opening_hours": "Daily approx. 11am-10pm",
+   "description": {
+    "en": "Taiwanese dumpling chain known for xiao long bao, with a visible kitchen.",
+    "ms": "Rantai ladu Taiwan yang terkenal dengan xiao long bao dan dapur yang boleh dilihat.",
+    "zh": "台湾饺子连锁，以小笼包闻名，设有开放式厨房。"
+   },
+   "menu": [
+    {
+     "dish": "xiao-long-bao",
+     "local_name": "Xiao Long Bao",
+     "price_myr": 19.0
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Fried Rice",
+     "price_myr": 14.0
+    },
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wonton Noodles",
+     "price_myr": 12.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "soy",
+    "egg",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-005",
+   "name": "Pontian Wanton Mee Stalls",
+   "region": "JHR",
+   "city": "Pontian",
+   "lat": 1.486,
+   "lng": 103.389,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "non_halal",
+   "halal_note": "Pork-based wanton noodles",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 7am-3pm",
+   "description": {
+    "en": "Pontian is known for wanton noodles, eaten with char siew and greens at old coffee shops.",
+    "ms": "Pontian terkenal dengan mi wantan yang dimakan dengan char siu dan sayur di kedai kopi lama.",
+    "zh": "笨珍以云吞面闻名，常在老咖啡店配叉烧和青菜享用。"
+   },
+   "menu": [
+    {
+     "dish": "wantan-mee",
+     "local_name": "Pontian Wantan Mee",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew Rice",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-006",
+   "name": "Medan Selera Tanjung Emas",
+   "region": "JHR",
+   "city": "Muar",
+   "lat": 2.042,
+   "lng": 102.569,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls; check each stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily evenings",
+   "description": {
+    "en": "Riverside hawker area in Muar offering satay, mee bandung and local snacks.",
+    "ms": "Kawasan penjaja tepi sungai di Muar dengan sate, mee bandung dan makanan ringan tempatan.",
+    "zh": "麻坡河畔小贩中心，有沙爹、万达面和各式小吃。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Sate Muar",
+     "price_myr": 9.0
+    },
+    {
+     "dish": "mee-bandung-muar",
+     "local_name": "Mee Bandung Muar",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 1.5
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "shellfish",
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "local_favourite",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-007",
+   "name": "Mee Bandung Muar Stalls",
+   "region": "JHR",
+   "city": "Muar",
+   "lat": 2.046,
+   "lng": 102.57,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Muslim stall; halal certificate not confirmed",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 8am-5pm",
+   "description": {
+    "en": "Mee bandung is Muar's signature noodle in a sweet-savoury shrimp and chilli gravy.",
+    "ms": "Mee bandung ialah mi istimewa Muar dalam kuah udang dan cili yang manis dan masin.",
+    "zh": "万达面是麻坡招牌面食，浓稠虾味辣汤带点甜。"
+   },
+   "menu": [
+    {
+     "dish": "mee-bandung-muar",
+     "local_name": "Mee Bandung Muar",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Udang",
+     "price_myr": 10.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "gluten",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-008",
+   "name": "Kukup Seafood Restaurants",
+   "region": "JHR",
+   "city": "Pontian",
+   "lat": 1.322,
+   "lng": 103.437,
+   "cuisine": [
+    "chinese",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Mixed Chinese seafood",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 100
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily approx. 11am-9pm",
+   "description": {
+    "en": "Seafood served on stilts above the sea at Kukup fishing village, with crab, prawns and fish.",
+    "ms": "Makanan laut dihidang di atas tiang di Kampung Kukup dengan ketam, udang dan ikan.",
+    "zh": "古龙渔村水上餐馆，供应螃蟹、虾和鱼等新鲜海鲜。"
+   },
+   "menu": [
+    {
+     "dish": "chilli-crab",
+     "local_name": "Chilli Crab",
+     "price_myr": 95.0
+    },
+    {
+     "dish": "steamed-fish",
+     "local_name": "Steamed Fish",
+     "price_myr": 60.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Prawns",
+     "price_myr": 35.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "egg",
+    "soy",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-009",
+   "name": "Mersing Jetty Seafood Stalls",
+   "region": "JHR",
+   "city": "Mersing",
+   "lat": 2.431,
+   "lng": 103.84,
+   "cuisine": [
+    "seafood",
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Mixed; not certified",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 10am-9pm",
+   "description": {
+    "en": "Casual stalls near Mersing jetty serving grilled fish and fried seafood before island trips.",
+    "ms": "Gerai berhampiran jeti Mersing menyajikan ikan bakar dan makanan laut goreng sebelum ke pulau.",
+    "zh": "丰盛港码头附近的小摊，在出海前供应烤鱼和炸海鲜。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 18.0
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Udang",
+     "price_myr": 20.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-010",
+   "name": "Desaru Ikan Bakar Stalls",
+   "region": "JHR",
+   "city": "Desaru",
+   "lat": 1.55,
+   "lng": 104.26,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Mixed; not certified",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 11am-9pm",
+   "description": {
+    "en": "Beachside stalls grilling fresh fish with sambal near Desaru Beach.",
+    "ms": "Gerai tepi pantai membakar ikan segar dengan sambal berhampiran Pantai Desaru.",
+    "zh": "海滩边小摊现烤鲜鱼配参巴酱。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 20.0
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "egg",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "sunset",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-011",
+   "name": "Jalan Trus Night Market",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.461,
+   "lng": 103.764,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings",
+   "description": {
+    "en": "Night street market selling snacks, drinks and local favourites in downtown Johor Bahru.",
+    "ms": "Pasar malam jalanan menjual makanan ringan, minuman dan kegemaran tempatan di pusat bandar Johor Bahru.",
+    "zh": "新山市中心夜市，售卖小吃、饮料和本地美食。"
+   },
+   "menu": [
+    {
+     "dish": "rojak-buah",
+     "local_name": "Rojak",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "ais-kacang",
+     "local_name": "Ais Kacang",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "popiah",
+     "local_name": "Popiah",
+     "price_myr": 4.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "shellfish",
+    "gluten",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "lively",
+    "local_favourite",
+    "late_night"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-012",
+   "name": "Larkin Hawker Centre",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.495,
+   "lng": 103.749,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Mixed halal and non-halal stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 7am-10pm",
+   "description": {
+    "en": "Large hawker centre near Larkin bus terminal with Malay, Chinese and Indian stalls.",
+    "ms": "Pusat penjaja besar berhampiran terminal bas Larkin dengan gerai Melayu, Cina dan India.",
+    "zh": "拉金巴士总站附近的大型小贩中心，有马来、华人和印度摊位。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "egg",
+    "gluten",
+    "shellfish",
+    "fish",
+    "dairy",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_favourite",
+    "breakfast"
+   ],
+   "nearest_transit": {
+    "name": "Larkin Terminal",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-013",
+   "name": "Laksa Johor Stalls",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.465,
+   "lng": 103.752,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-operated stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 6,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 10am-6pm",
+   "description": {
+    "en": "Johor's spaghetti laksa served in thick fish gravy; sold at local stalls and weekend markets.",
+    "ms": "Laksa spageti Johor dalam kuah ikan pekat; dijual di gerai tempatan dan pasar hujung minggu.",
+    "zh": "柔佛叻沙，意面浸在浓鱼汤中，在本地小摊和周末市集有售。"
+   },
+   "menu": [
+    {
+     "dish": "laksa-johor",
+     "local_name": "Laksa Johor",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Kuih",
+     "price_myr": 1.5
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "gluten",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-014",
+   "name": "Sup Tulang Stalls Johor Bahru",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.48,
+   "lng": 103.74,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-run supper stalls",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings to late night",
+   "description": {
+    "en": "Supper-time stalls serving spicy sup tulang with bread, a Johor-style favourite.",
+    "ms": "Gerai makan malam yang menyajikan sup tulang pedas bersama roti.",
+    "zh": "夜宵摊提供香辣骨头汤配面包，是柔佛特色。"
+   },
+   "menu": [
+    {
+     "dish": "sup-tulang",
+     "local_name": "Sup Tulang",
+     "price_myr": 15.0
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2.5
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "supper",
+    "late_night",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-015",
+   "name": "Kota Tinggi Waterfall Eateries",
+   "region": "JHR",
+   "city": "Kota Tinggi",
+   "lat": 1.835,
+   "lng": 103.819,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Mixed; not certified",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 9am-5pm",
+   "description": {
+    "en": "Small stalls near the waterfall selling rice, fried noodles and drinks to day visitors.",
+    "ms": "Gerai kecil berhampiran air terjun menjual nasi, mi goreng dan minuman untuk pelawat.",
+    "zh": "瀑布附近小摊为游客提供饭、炒面和饮料。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee Goreng",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy",
+    "dairy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-016",
+   "name": "Batu Pahat Fish Ball Noodle Stalls",
+   "region": "JHR",
+   "city": "Batu Pahat",
+   "lat": 1.855,
+   "lng": 102.932,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "pork_free",
+   "halal_note": "Fish ball noodles; verify cooking oil",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 7am-3pm",
+   "description": {
+    "en": "Batu Pahat is famous for fish balls; stalls serve noodles with springy fish balls and fish cake.",
+    "ms": "Batu Pahat terkenal dengan bebola ikan; gerai menyajikan mi dengan bebola ikan kenyal.",
+    "zh": "峇株巴辖以鱼丸出名，摊位卖鱼丸面，鱼丸弹牙。"
+   },
+   "menu": [
+    {
+     "dish": "fish-ball-noodle",
+     "local_name": "Fish Ball Noodle",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "mee-siam",
+     "local_name": "Mee Siam",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "egg",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "breakfast"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-017",
+   "name": "Batu Pahat Mee Siam Stall",
+   "region": "JHR",
+   "city": "Batu Pahat",
+   "lat": 1.85,
+   "lng": 102.93,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-run stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 9
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily mornings",
+   "description": {
+    "en": "Stall serving Johor-style mee siam in sweet tangy gravy with egg and chives.",
+    "ms": "Gerai menjual mee siam gaya Johor dengan kuah masam manis, telur dan kucai.",
+    "zh": "小摊供应柔佛式暹罗米粉，酸甜汤底加蛋和韭菜。"
+   },
+   "menu": [
+    {
+     "dish": "mee-siam",
+     "local_name": "Mee Siam",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "mee-rebus",
+     "local_name": "Mee Rebus",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "egg",
+    "shellfish",
+    "gluten",
+    "peanut",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-018",
+   "name": "Segamat Hainanese Kopitiam",
+   "region": "JHR",
+   "city": "Segamat",
+   "lat": 2.514,
+   "lng": 102.815,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Not confirmed",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily mornings",
+   "description": {
+    "en": "Old-style kopitiam in Segamat serving kaya toast, coffee and chicken rice.",
+    "ms": "Kopitiam gaya lama di Segamat menyajikan roti kaya, kopi dan nasi ayam.",
+    "zh": "芙蓉风格的老咖啡店，供应咖椰吐司、咖啡和鸡饭。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 3.5
+    },
+    {
+     "dish": "hainanese-chicken-rice",
+     "local_name": "Chicken Rice",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "dairy",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-019",
+   "name": "Kulai Fish Head Curry",
+   "region": "JHR",
+   "city": "Kulai",
+   "lat": 1.66,
+   "lng": 103.6,
+   "cuisine": [
+    "indian",
+    "mamak"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Indian Muslim eatery",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily lunch and dinner",
+   "description": {
+    "en": "Eatery serving fish head curry with rice and vegetables, a communal sharing dish.",
+    "ms": "Restoran yang menyajikan kari kepala ikan dengan nasi dan sayur, hidangan untuk dikongsi.",
+    "zh": "提供鱼头咖喱、米饭和蔬菜的餐馆，适合共享。"
+   },
+   "menu": [
+    {
+     "dish": "fish-head-curry",
+     "local_name": "Fish Head Curry",
+     "price_myr": 35.0
+    },
+    {
+     "dish": "banana-leaf-rice",
+     "local_name": "Banana Leaf Rice",
+     "price_myr": 9.0
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "dairy",
+    "gluten",
+    "egg"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-020",
+   "name": "Sedili Seafood Eatery",
+   "region": "JHR",
+   "city": "Kota Tinggi",
+   "lat": 1.94,
+   "lng": 104.1,
+   "cuisine": [
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Not confirmed",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 20,
+    "max": 50
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 11am-9pm",
+   "description": {
+    "en": "Coastal restaurant serving grilled and steamed seafood caught off Sedili.",
+    "ms": "Restoran pantai menyajikan makanan laut bakar dan kukus dari perairan Sedili.",
+    "zh": "沿海餐馆供应在锡里附近捕获的烧烤和蒸海鲜。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 25.0
+    },
+    {
+     "dish": "steamed-fish",
+     "local_name": "Steamed Fish",
+     "price_myr": 45.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Udang",
+     "price_myr": 30.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "soy",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-021",
+   "name": "Danga Bay Seafood Restaurants",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.473,
+   "lng": 103.721,
+   "cuisine": [
+    "seafood",
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Mixed Chinese restaurants",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 40,
+    "max": 100
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily evenings",
+   "description": {
+    "en": "Waterfront seafood restaurants near Danga Bay serving crab and prawns.",
+    "ms": "Restoran makanan laut tepi laut berhampiran Teluk Danga yang menyajikan ketam dan udang.",
+    "zh": "丹戛湾附近的滨海海鲜餐馆，供应螃蟹和虾。"
+   },
+   "menu": [
+    {
+     "dish": "chilli-crab",
+     "local_name": "Chilli Crab",
+     "price_myr": 110.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Prawns",
+     "price_myr": 40.0
+    },
+    {
+     "dish": "steamed-fish",
+     "local_name": "Steamed Fish",
+     "price_myr": 55.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "egg",
+    "soy",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "sunset"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-022",
+   "name": "Bak Kut Teh Johor Bahru",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.5,
+   "lng": 103.76,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Pork-based soup",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily mornings to lunch",
+   "description": {
+    "en": "Pork rib herbal soup served with rice and tea at a typical Johor Bahru bak kut teh shop.",
+    "ms": "Sup herba tulang rusuk babi dihidang bersama nasi dan teh di kedai bak kut teh Johor Bahru.",
+    "zh": "新山肉骨茶店，供应药材排骨汤配饭和茶。"
+   },
+   "menu": [
+    {
+     "dish": "bak-kut-teh",
+     "local_name": "Bak Kut Teh",
+     "price_myr": 15.0
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew Rice",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Chinese Tea",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "soy",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-023",
+   "name": "Dim Sum Kopitiam Johor Bahru",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.463,
+   "lng": 103.766,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Pork items on menu",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 6am-2pm",
+   "description": {
+    "en": "Morning dim sum in steaming baskets with Chinese tea.",
+    "ms": "Dim sum pagi dalam bakul kukus bersama teh Cina.",
+    "zh": "清晨竹笼点心配中国茶。"
+   },
+   "menu": [
+    {
+     "dish": "dim-sum",
+     "local_name": "Dim Sum",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew Rice",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Chinese Tea",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "shellfish",
+    "soy",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-024",
+   "name": "Muar Otak-Otak Stall",
+   "region": "JHR",
+   "city": "Muar",
+   "lat": 2.045,
+   "lng": 102.572,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-run stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 9am-6pm",
+   "description": {
+    "en": "Muar's famed otak-otak, spiced fish paste grilled in banana leaf.",
+    "ms": "Otak-otak Muar yang terkenal, pes ikan berempah dibakar dalam daun pisang.",
+    "zh": "麻坡著名的乌达，香料鱼浆包在蕉叶中烤熟。"
+   },
+   "menu": [
+    {
+     "dish": "otak-otak",
+     "local_name": "Otak-otak",
+     "price_myr": 0.9
+    },
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "egg",
+    "peanut",
+    "dairy",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-025",
+   "name": "Muar Satay Stalls",
+   "region": "JHR",
+   "city": "Muar",
+   "lat": 2.043,
+   "lng": 102.568,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-run satay stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings",
+   "description": {
+    "en": "Charcoal-grilled satay with rich peanut sauce, a Muar tradition.",
+    "ms": "Sate bakar arang dengan sos kacang pekat, tradisi Muar.",
+    "zh": "炭烤沙爹配浓郁花生酱，是麻坡传统。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay Ayam",
+     "price_myr": 10.0
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "soy",
+    "gluten",
+    "egg",
+    "dairy",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "late_night"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-026",
+   "name": "Pasar Malam Taman Pelangi",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.49,
+   "lng": 103.78,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Weekly evenings",
+   "description": {
+    "en": "Neighbourhood night market with grills, desserts, snacks and drinks.",
+    "ms": "Pasar malam kejiranan dengan makanan bakar, pencuci mulut, snek dan minuman.",
+    "zh": "社区夜市，有烧烤、甜品、小吃和饮料。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 3.5
+    },
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 7.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "soy",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "lively",
+    "budget",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-027",
+   "name": "Roti John Stall Johor Bahru",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.47,
+   "lng": 103.75,
+   "cuisine": [
+    "malay",
+    "western"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-run stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Evenings",
+   "description": {
+    "en": "Roti john is a baguette with egg, minced meat and chilli sauce grilled on a griddle.",
+    "ms": "Roti john ialah baget dengan telur, daging cincang dan sos cili dipanggang di atas pemanas.",
+    "zh": "罗蒂约翰是法棍夹蛋、碎肉和辣酱，在铁板上煎熟。"
+   },
+   "menu": [
+    {
+     "dish": "roti-john",
+     "local_name": "Roti John",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    },
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee Goreng",
+     "price_myr": 6.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "dairy",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "supper",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-028",
+   "name": "Cendol & Dessert Stall Jalan Wong Ah Fook",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.459,
+   "lng": 103.765,
+   "cuisine": [
+    "dessert"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "unknown",
+   "halal_note": "Not confirmed",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 8
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily afternoons",
+   "description": {
+    "en": "Cooling desserts of cendol and ais kacang for hot city afternoons.",
+    "ms": "Pencuci mulut sejuk cendol dan ais kacang untuk tengah hari panas.",
+    "zh": "清凉甜品煎蕊和红豆冰，适合炎热午后。"
+   },
+   "menu": [
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 4.0
+    },
+    {
+     "dish": "ais-kacang",
+     "local_name": "Ais Kacang",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "bubur-cha-cha",
+     "local_name": "Bubur Cha Cha",
+     "price_myr": 4.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "soy",
+    "peanut"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "budget",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-029",
+   "name": "Nasi Lemak Stall Johor Bahru",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.478,
+   "lng": 103.755,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-run stall",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily mornings",
+   "description": {
+    "en": "Fragrant coconut rice with sambal, anchovies and egg, a morning staple.",
+    "ms": "Nasi santan wangi dengan sambal, ikan bilis dan telur, sarapan ruji.",
+    "zh": "香浓椰浆饭配参巴、江鱼仔和蛋，是常见的早餐。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 4.0
+    },
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "egg",
+    "fish",
+    "shellfish",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-jhr-030",
+   "name": "Mamak Restaurant Johor Bahru",
+   "region": "JHR",
+   "city": "Johor Bahru",
+   "lat": 1.483,
+   "lng": 103.748,
+   "cuisine": [
+    "mamak",
+    "indian"
+   ],
+   "venue_type": "mamak",
+   "halal_status": "muslim_owned",
+   "halal_note": "Indian Muslim eatery",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "24 hours or late night",
+   "description": {
+    "en": "Late-night mamak serving roti canai, mee goreng and teh tarik.",
+    "ms": "Restoran mamak waktu malam menyajikan roti canai, mee goreng dan teh tarik.",
+    "zh": "深夜嘛嘛档，供应印度煎饼、炒面和拉茶。"
+   },
+   "menu": [
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2.0
+    },
+    {
+     "dish": "mee-goreng-mamak",
+     "local_name": "Mee Goreng Mamak",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "dairy",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "late_night",
+    "supper",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-001",
+   "name": "Klang Bak Kut Teh Teluk Pulai",
+   "region": "SGR",
+   "city": "Klang",
+   "lat": 3.045,
+   "lng": 101.44,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Pork-based soup",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily mornings",
+   "description": {
+    "en": "Klang is the home of bak kut teh; herbal pork rib soup with rice and tea.",
+    "ms": "Klang tempat asal bak kut teh; sup herba tulang rusuk babi dengan nasi dan teh.",
+    "zh": "巴生是肉骨茶的发源地，药材排骨汤配饭和茶。"
+   },
+   "menu": [
+    {
+     "dish": "bak-kut-teh",
+     "local_name": "Bak Kut Teh",
+     "price_myr": 16.0
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew Rice",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Chinese Tea",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "soy",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous",
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-002",
+   "name": "Sekinchan Seafood Restaurants",
+   "region": "SGR",
+   "city": "Sekinchan",
+   "lat": 3.506,
+   "lng": 101.117,
+   "cuisine": [
+    "chinese",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Mixed Chinese seafood",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 25,
+    "max": 60
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 11am-9pm",
+   "description": {
+    "en": "Fresh seafood from Sekinchan's fishing village, with crab and prawns.",
+    "ms": "Makanan laut segar dari kampung nelayan Sekinchan dengan ketam dan udang.",
+    "zh": "适耕庄渔村的新鲜海鲜餐馆，有螃蟹和虾。"
+   },
+   "menu": [
+    {
+     "dish": "chilli-crab",
+     "local_name": "Chilli Crab",
+     "price_myr": 95.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Udang",
+     "price_myr": 35.0
+    },
+    {
+     "dish": "steamed-fish",
+     "local_name": "Steamed Fish",
+     "price_myr": 55.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "egg",
+    "soy",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-003",
+   "name": "Kuala Selangor Seafood (Pasir Penambang)",
+   "region": "SGR",
+   "city": "Kuala Selangor",
+   "lat": 3.341,
+   "lng": 101.22,
+   "cuisine": [
+    "chinese",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Mixed Chinese restaurant",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 30,
+    "max": 80
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily approx. 11am-9pm",
+   "description": {
+    "en": "Waterfront seafood restaurants in Pasir Penambang village, near the Selangor River.",
+    "ms": "Restoran makanan laut tepi sungai di Kampung Pasir Penambang berhampiran Sungai Selangor.",
+    "zh": "沙里本南渔村滨水海鲜餐馆，临近雪兰莪河。"
+   },
+   "menu": [
+    {
+     "dish": "chilli-crab",
+     "local_name": "Chilli Crab",
+     "price_myr": 100.0
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Grilled Fish",
+     "price_myr": 35.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Udang",
+     "price_myr": 35.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-004",
+   "name": "Batu Caves Banana Leaf Restaurants",
+   "region": "SGR",
+   "city": "Gombak",
+   "lat": 3.239,
+   "lng": 101.684,
+   "cuisine": [
+    "indian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Indian Muslim; verify certification",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 8,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily lunch and dinner",
+   "description": {
+    "en": "South Indian banana leaf rice meals near the Batu Caves temple area.",
+    "ms": "Hidangan nasi daun pisang India Selatan berhampiran kawasan kuil Batu Caves.",
+    "zh": "黑风洞庙宇附近的南印度蕉叶饭。"
+   },
+   "menu": [
+    {
+     "dish": "banana-leaf-rice",
+     "local_name": "Banana Leaf Rice",
+     "price_myr": 9.0
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "dairy",
+    "gluten",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Batu Caves",
+    "type": "KTM",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-005",
+   "name": "SS2 Petaling Jaya Night Market",
+   "region": "SGR",
+   "city": "Petaling Jaya",
+   "lat": 3.118,
+   "lng": 101.619,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Weekly evenings",
+   "description": {
+    "en": "Neighbourhood night market with street snacks, grilled items and local desserts.",
+    "ms": "Pasar malam kejiranan dengan snek jalanan, makanan bakar dan pencuci mulut tempatan.",
+    "zh": "社区夜市，有街头小吃、烧烤和本地甜品。"
+   },
+   "menu": [
+    {
+     "dish": "satay",
+     "local_name": "Satay",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "rojak-buah",
+     "local_name": "Rojak",
+     "price_myr": 6.0
+    },
+    {
+     "dish": "cendol",
+     "local_name": "Cendol",
+     "price_myr": 3.5
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "shellfish",
+    "soy",
+    "gluten"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "lively",
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-006",
+   "name": "Sunway Pyramid Food Court",
+   "region": "SGR",
+   "city": "Petaling Jaya",
+   "lat": 3.073,
+   "lng": 101.607,
+   "cuisine": [
+    "malay",
+    "chinese",
+    "indian"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed halal and non-halal stalls",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily 10am-10pm",
+   "description": {
+    "en": "Large mall food court offering Malaysian dishes in one place.",
+    "ms": "Medan selera pusat beli-belah besar dengan masakan Malaysia di satu tempat.",
+    "zh": "大型商场美食广场，集合多种马来西亚美食。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 9.0
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 11.0
+    },
+    {
+     "dish": "laksa-curry",
+     "local_name": "Curry Laksa",
+     "price_myr": 11.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "egg",
+    "gluten",
+    "shellfish",
+    "fish",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Sunway Pyramid BRT",
+    "type": "BRT",
+    "distance_m": 200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-007",
+   "name": "Mamak Restaurant Shah Alam",
+   "region": "SGR",
+   "city": "Shah Alam",
+   "lat": 3.073,
+   "lng": 101.518,
+   "cuisine": [
+    "mamak",
+    "indian"
+   ],
+   "venue_type": "mamak",
+   "halal_status": "muslim_owned",
+   "halal_note": "Indian Muslim eatery",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "24 hours or late night",
+   "description": {
+    "en": "Mamak-style 24-hour eatery serving roti canai, curries and teh tarik.",
+    "ms": "Restoran mamak 24 jam menghidangkan roti canai, kari dan teh tarik.",
+    "zh": "24小时嘛嘛档，供应印度煎饼、咖喱和拉茶。"
+   },
+   "menu": [
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti Canai",
+     "price_myr": 2.0
+    },
+    {
+     "dish": "nasi-kandar",
+     "local_name": "Nasi Kandar",
+     "price_myr": 12.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.5
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "dairy",
+    "egg",
+    "soy",
+    "fish"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "late_night",
+    "supper",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-008",
+   "name": "Mee Bandung & Malay Stalls Shah Alam",
+   "region": "SGR",
+   "city": "Shah Alam",
+   "lat": 3.078,
+   "lng": 101.519,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "muslim_owned",
+   "halal_note": "Muslim-run stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily lunch",
+   "description": {
+    "en": "Malay hawker stalls near Shah Alam's mosque area, serving rice and noodle dishes.",
+    "ms": "Gerai penjaja Melayu berhampiran masjid Shah Alam menyajikan nasi dan mi.",
+    "zh": "沙阿南清真寺附近的马来小贩摊，有米饭和面食。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "mee-bandung-muar",
+     "local_name": "Mee Bandung",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "laksam",
+     "local_name": "Laksam",
+     "price_myr": 7.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "egg",
+    "gluten",
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-009",
+   "name": "Klang Ah Pek Wanton Mee Stalls",
+   "region": "SGR",
+   "city": "Klang",
+   "lat": 3.04,
+   "lng": 101.445,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "non_halal",
+   "halal_note": "Pork-based wanton noodles",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily mornings",
+   "description": {
+    "en": "Klang-style wanton noodles with char siew and greens.",
+    "ms": "Mi wantan gaya Klang dengan char siu dan sayur.",
+    "zh": "巴生云吞面，配叉烧和青菜。"
+   },
+   "menu": [
+    {
+     "dish": "wantan-mee",
+     "local_name": "Wantan Mee",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "char-siew-rice",
+     "local_name": "Char Siew Rice",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "egg",
+    "soy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-010",
+   "name": "Seksyen 7 Shah Alam Medan Selera",
+   "region": "SGR",
+   "city": "Shah Alam",
+   "lat": 3.083,
+   "lng": 101.523,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Mixed stalls",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily lunch and dinner",
+   "description": {
+    "en": "A neighbourhood hawker court with Malay and Chinese stalls.",
+    "ms": "Medan selera kejiranan dengan gerai Melayu dan Cina.",
+    "zh": "社区小贩中心，有马来和华人摊位。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": 5.0
+    },
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Char Kway Teow",
+     "price_myr": 7.0
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh Tarik",
+     "price_myr": 2.0
+    }
+   ],
+   "allergens": [
+    "peanut",
+    "egg",
+    "gluten",
+    "shellfish",
+    "dairy",
+    "fish",
+    "soy"
+   ],
+   "vegetarian_options": true,
+   "tags": [
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-011",
+   "name": "Kuala Selangor Ikan Bakar Stalls",
+   "region": "SGR",
+   "city": "Kuala Selangor",
+   "lat": 3.34,
+   "lng": 101.25,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "hawker",
+   "halal_status": "unknown",
+   "halal_note": "Mixed; not certified",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 15,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx. 11am-8pm",
+   "description": {
+    "en": "Grilled fish stalls near Kuala Selangor's riverfront.",
+    "ms": "Gerai ikan bakar berhampiran tepi sungai Kuala Selangor.",
+    "zh": "瓜拉雪兰莪河边的烤鱼摊。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 20.0
+    },
+    {
+     "dish": "nasi-campur",
+     "local_name": "Nasi Campur",
+     "price_myr": 8.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Udang",
+     "price_myr": 25.0
+    }
+   ],
+   "allergens": [
+    "fish",
+    "shellfish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-sgr-012",
+   "name": "Pulau Ketam Seafood Restaurants",
+   "region": "SGR",
+   "city": "Klang",
+   "lat": 3.026,
+   "lng": 101.262,
+   "cuisine": [
+    "chinese",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Mixed Chinese seafood",
+   "price_tier": 3,
+   "price_range_myr": {
+    "min": 30,
+    "max": 80
+   },
+   "rating": null,
+   "reservation": "accepted",
+   "opening_hours": "Daily lunch and dinner",
+   "description": {
+    "en": "Seafood restaurants on Pulau Ketam serving crab, prawns and fish.",
+    "ms": "Restoran makanan laut di Pulau Ketam menyajikan ketam, udang dan ikan.",
+    "zh": "螃蟹岛海鲜餐馆，供应螃蟹、虾和鱼。"
+   },
+   "menu": [
+    {
+     "dish": "chilli-crab",
+     "local_name": "Chilli Crab",
+     "price_myr": 95.0
+    },
+    {
+     "dish": "steamed-fish",
+     "local_name": "Steamed Fish",
+     "price_myr": 55.0
+    },
+    {
+     "dish": "sambal-udang",
+     "local_name": "Sambal Udang",
+     "price_myr": 35.0
+    }
+   ],
+   "allergens": [
+    "shellfish",
+    "fish",
+    "egg",
+    "soy",
+    "sesame"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "famous"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "extra_dishes": [
+  {
+   "slug": "laksa-johor",
+   "name": {
+    "en": "Laksa Johor",
+    "ms": "Laksa Johor",
+    "zh": "柔佛叻沙"
+   },
+   "type": "noodle",
+   "origin_region": "JHR",
+   "description": {
+    "en": "Spaghetti served in a thick fish and coconut gravy with dried shrimp, herbs and sambal; a Johor signature.",
+    "ms": "Spageti dalam kuah ikan dan santan pekat dengan udang kering, herba dan sambal; hidangan ikonik Johor.",
+    "zh": "以意大利面搭配浓郁鱼肉椰浆汤底，配虾米、香草和参巴，是柔佛招牌美食。"
+   },
+   "ingredients": [
+    "spaghetti",
+    "fish",
+    "coconut milk",
+    "dried shrimp",
+    "herbs",
+    "chilli"
+   ],
+   "allergens": [
+    "fish",
+    "shellfish",
+    "gluten"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 2,
+   "typical_price_myr": {
+    "min": 6,
+    "max": 12
+   },
+   "tags": [
+    "famous",
+    "local_favourite"
+   ]
+  },
+  {
+   "slug": "sup-tulang",
+   "name": {
+    "en": "Sup Tulang",
+    "ms": "Sup Tulang",
+    "zh": "骨头汤"
+   },
+   "type": "soup",
+   "origin_region": "JHR",
+   "description": {
+    "en": "Spicy beef or mutton bone soup in a rich red broth, eaten with bread; a Johor-style Malay favourite.",
+    "ms": "Sup tulang lembu atau kambing pedas dalam kuah merah pekat, dimakan bersama roti.",
+    "zh": "香辣牛骨或羊骨汤，汤色红浓，配面包食用，是柔佛马来风味。"
+   },
+   "ingredients": [
+    "beef or mutton bones",
+    "chilli",
+    "spices",
+    "tomato",
+    "bread"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 3,
+   "typical_price_myr": {
+    "min": 8,
+    "max": 15
+   },
+   "tags": [
+    "supper",
+    "famous"
+   ]
+  },
+  {
+   "slug": "mee-siam",
+   "name": {
+    "en": "Mee Siam",
+    "ms": "Mee Siam",
+    "zh": "暹罗米粉"
+   },
+   "type": "noodle",
+   "origin_region": "JHR",
+   "description": {
+    "en": "Thin rice vermicelli in a sweet, sour and spicy tamarind gravy, topped with egg and chives.",
+    "ms": "Bihun halus dalam kuah asam jawa yang manis, masam dan pedas, bersama telur dan kucai.",
+    "zh": "细米粉配酸甜微辣罗望子汤底，加蛋和韭菜，酸甜开胃。"
+   },
+   "ingredients": [
+    "rice vermicelli",
+    "tamarind",
+    "dried shrimp",
+    "egg",
+    "chives",
+    "chilli"
+   ],
+   "allergens": [
+    "egg",
+    "shellfish"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 2,
+   "typical_price_myr": {
+    "min": 4,
+    "max": 9
+   },
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ]
+  },
+  {
+   "slug": "chilli-crab",
+   "name": {
+    "en": "Chilli Crab",
+    "ms": "Ketam Cili",
+    "zh": "辣椒螃蟹"
+   },
+   "type": "seafood",
+   "origin_region": "national",
+   "description": {
+    "en": "Mud crab cooked in a sweet-spicy tomato and chilli sauce; best mopped up with fried buns.",
+    "ms": "Ketam bakau dimasak dalam sos tomato dan cili yang manis pedas; sedap dimakan dengan roti goreng.",
+    "zh": "泥蟹以酸甜微辣的番茄辣椒酱烹煮，配炸馒头蘸酱更美味。"
+   },
+   "ingredients": [
+    "mud crab",
+    "chilli",
+    "tomato",
+    "egg",
+    "garlic",
+    "ginger"
+   ],
+   "allergens": [
+    "shellfish",
+    "egg"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 2,
+   "typical_price_myr": {
+    "min": 60,
+    "max": 150
+   },
+   "tags": [
+    "famous",
+    "seafood"
+   ]
+  },
+  {
+   "slug": "xiao-long-bao",
+   "name": {
+    "en": "Xiao Long Bao",
+    "ms": "Xiao Long Bao",
+    "zh": "小笼包"
+   },
+   "type": "snack",
+   "origin_region": "national",
+   "description": {
+    "en": "Steamed soup dumplings with thin skins and juicy pork filling.",
+    "ms": "Ladu sup kukus dengan kulit nipis dan inti daging khinzir berair.",
+    "zh": "薄皮多汁的猪肉汤包，蒸制而成。"
+   },
+   "ingredients": [
+    "flour",
+    "pork",
+    "gelatin",
+    "ginger",
+    "soy sauce"
+   ],
+   "allergens": [
+    "gluten",
+    "soy"
+   ],
+   "contains_pork": true,
+   "halal_default": false,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 12,
+    "max": 25
+   },
+   "tags": [
+    "famous"
+   ]
+  },
+  {
+   "slug": "steamed-fish",
+   "name": {
+    "en": "Steamed Fish",
+    "ms": "Ikan Kukus",
+    "zh": "清蒸鱼"
+   },
+   "type": "seafood",
+   "origin_region": "national",
+   "description": {
+    "en": "Fresh fish steamed with ginger, spring onion and light soy sauce.",
+    "ms": "Ikan segar dikukus dengan halia, daun bawang dan sos soya ringan.",
+    "zh": "新鲜鱼配姜、葱和淡酱油清蒸。"
+   },
+   "ingredients": [
+    "fish",
+    "ginger",
+    "spring onion",
+    "soy sauce",
+    "sesame oil"
+   ],
+   "allergens": [
+    "fish",
+    "soy",
+    "sesame"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 30,
+    "max": 80
+   },
+   "tags": [
+    "seafood"
+   ]
+  },
+  {
+   "slug": "fish-ball-noodle",
+   "name": {
+    "en": "Fish Ball Noodle",
+    "ms": "Mi Bebola Ikan",
+    "zh": "鱼丸面"
+   },
+   "type": "noodle",
+   "origin_region": "national",
+   "description": {
+    "en": "Noodles in clear broth with springy fish balls, fish cake and greens.",
+    "ms": "Mi dalam sup jernih dengan bebola ikan kenyal, kek ikan dan sayur.",
+    "zh": "清汤面条配弹牙鱼丸、鱼饼和青菜。"
+   },
+   "ingredients": [
+    "noodles",
+    "fish balls",
+    "fish cake",
+    "greens",
+    "fried shallots"
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "egg"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 6,
+    "max": 10
+   },
+   "tags": [
+    "famous"
+   ]
+  },
+  {
+   "slug": "roti-john",
+   "name": {
+    "en": "Roti John",
+    "ms": "Roti John",
+    "zh": "罗蒂约翰"
+   },
+   "type": "bread",
+   "origin_region": "national",
+   "description": {
+    "en": "Baguette topped with egg, minced meat and onion, griddled and drizzled with chilli and mayonnaise.",
+    "ms": "Baget dengan telur, daging cincang dan bawang, dipanggang dan disiram sos cili dan mayonis.",
+    "zh": "法棍铺上蛋、碎肉和洋葱煎烤，淋上辣酱和蛋黄酱。"
+   },
+   "ingredients": [
+    "baguette",
+    "egg",
+    "minced meat",
+    "onion",
+    "chilli sauce",
+    "mayonnaise"
+   ],
+   "allergens": [
+    "gluten",
+    "egg"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 1,
+   "typical_price_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "tags": [
+    "supper",
+    "street_food"
+   ]
+  }
+ ]
+}

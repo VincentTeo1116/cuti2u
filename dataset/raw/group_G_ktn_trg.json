@@ -1,0 +1,2637 @@
+{
+ "attractions": [
+  {
+   "id": "att-ktn-001",
+   "name": {
+    "en": "Pasar Besar Siti Khadijah",
+    "ms": "Pasar Besar Siti Khadijah",
+    "zh": "西蒂卡迪嘉中央市场"
+   },
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "categories": [
+    "market",
+    "heritage"
+   ],
+   "description": {
+    "en": "The iconic round, green-and-yellow market in central Kota Bharu, famed for its women traders. Browse fresh produce, spices, dried fish, kerepek and local kuih, with food stalls on the upper floor.",
+    "ms": "Pasar bulat berwarna hijau-kuning yang ikonik di tengah Kota Bharu, terkenal dengan peniaga wanitanya. Terdapat sayur segar, rempah, ikan kering, kerepek dan kuih tempatan serta gerai makanan di tingkat atas.",
+    "zh": "位于哥打巴鲁市中心的标志性圆形绿黄色市场，以女性小贩闻名。可选购新鲜蔬果、香料、咸鱼、薯片和本地糕点，楼上设有小吃摊。"
+   },
+   "history_note": "Named after the wife of the Prophet Muhammad, the market is known for being run largely by women traders. The current distinctive circular building replaced earlier market structures and is a Kota Bharu landmark.",
+   "lat": 6.131,
+   "lng": 102.24,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 6am-6pm",
+   "best_time": "Early morning",
+   "duration_min": 90,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Modest dress; crowded in the morning.",
+   "nearest_transit": {
+    "name": "Kota Bharu central bus stops",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "tags": [
+    "local_life",
+    "lively",
+    "photography",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "nasi-kerabu",
+    "nasi-dagang",
+    "keropok-lekor"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Siti_Khadijah_Market",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-ktn-002",
+   "name": {
+    "en": "Wat Phothivihan",
+    "ms": "Wat Phothivihan",
+    "zh": "菩提寺（卧佛寺）"
+   },
+   "region": "KTN",
+   "city": "Tumpat",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "A Thai Buddhist temple in Tumpat housing one of the largest reclining Buddha statues in Southeast Asia. The grounds also feature a standing Buddha, murals and a peaceful village atmosphere.",
+    "ms": "Kuil Buddha Thai di Tumpat yang menempatkan antara patung Buddha baring terbesar di Asia Tenggara. Kawasan kuil turut mempunyai patung Buddha berdiri dan lukisan dinding.",
+    "zh": "位于道北的泰式佛寺，设有东南亚最大的卧佛之一。寺内还有立佛和壁画，氛围宁静。"
+   },
+   "history_note": "The temple serves the Thai Buddhist community of Kelantan and is commonly cited as housing a reclining Buddha around 40 metres long, completed in the 1970s. Kelantan has historic ties to Siamese culture and several Thai temples in Tumpat.",
+   "lat": 6.1883,
+   "lng": 102.188,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 8am-5pm",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly (cover shoulders and knees); remove shoes before entering halls; keep voices low.",
+   "nearest_transit": {
+    "name": "Tumpat bus stop",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "tags": [
+    "spiritual",
+    "photography",
+    "quiet",
+    "educational"
+   ],
+   "nearby_dishes": [
+    "nasi-dagang"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Wat_Phothivihan",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-ktn-003",
+   "name": {
+    "en": "Istana Jahar (Kelantan Royal Customs Museum)",
+    "ms": "Istana Jahar (Muzium Adat Istiadat Diraja)",
+    "zh": "贾哈尔王宫（王室习俗博物馆）"
+   },
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A beautiful timber palace in the Padang Merdeka area, now a museum of Kelantan royal customs, weddings and traditional crafts. Displays include royal regalia, costumes and traditional games.",
+    "ms": "Istana kayu yang indah di kawasan Padang Merdeka, kini muzium adat istiadat diraja Kelantan. Pameran termasuk alat kebesaran, pakaian dan permainan tradisional.",
+    "zh": "位于独立广场一带的优美木造王宫，现为吉兰丹王室习俗博物馆，展出王室礼器、服饰和传统游戏。"
+   },
+   "history_note": "Built in 1887 during the reign of Sultan Muhammad II, the palace is a fine example of Kelantanese timber architecture with intricate carvings. It later became a museum focused on royal customs and local heritage.",
+   "lat": 6.128,
+   "lng": 102.238,
+   "entry_fee_myr": {
+    "min": 2,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Sat-Thu approx 8:30am-4:45pm; closed Fri",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Remove shoes where requested; dress modestly.",
+   "nearest_transit": {
+    "name": "Kota Bharu central bus stops",
+    "type": "Bus",
+    "distance_m": 600
+   },
+   "tags": [
+    "educational",
+    "photography",
+    "quiet"
+   ],
+   "nearby_dishes": [
+    "nasi-kerabu"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-ktn-004",
+   "name": {
+    "en": "Masjid Muhammadi",
+    "ms": "Masjid Muhammadi",
+    "zh": "穆罕默迪清真寺"
+   },
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "categories": [
+    "religious_cultural",
+    "heritage"
+   ],
+   "description": {
+    "en": "The state mosque of Kelantan in Kota Bharu, with an impressive grand dome and twin minarets. It anchors the city's Islamic cultural centre next to Padang Merdeka.",
+    "ms": "Masjid negeri Kelantan di Kota Bharu dengan kubah besar dan dua menara. Ia menjadi pusat budaya Islam bandar bersebelahan Padang Merdeka.",
+    "zh": "吉兰丹的州清真寺，位于哥打巴鲁，拥有宏伟穹顶和双宣礼塔，毗邻独立广场。"
+   },
+   "history_note": "The mosque is one of Kelantan's central religious landmarks, in the city nicknamed the 'Serambi Mekah' (Verandah of Mecca). It reflects Kelantan's strong Islamic scholarship tradition.",
+   "lat": 6.1295,
+   "lng": 102.2415,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Open for prayers; visitor hours vary",
+   "best_time": "Morning or late afternoon",
+   "duration_min": 30,
+   "setting": "mixed",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Non-Muslim visitors should check access; cover arms and legs, women cover hair; avoid prayer times and Friday midday.",
+   "nearest_transit": {
+    "name": "Kota Bharu central bus stops",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "tags": [
+    "spiritual",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-ktn-005",
+   "name": {
+    "en": "Masjid Kampung Laut",
+    "ms": "Masjid Kampung Laut",
+    "zh": "甘榜拉乌清真寺"
+   },
+   "region": "KTN",
+   "city": "Kota Bharu (Nilam Puri)",
+   "categories": [
+    "heritage",
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "One of the oldest surviving wooden mosques in Malaysia, now relocated to the Nilam Puri grounds. Its multi-tiered roof and carved timber show early Malay-Islamic architecture.",
+    "ms": "Antara masjid kayu tertua di Malaysia yang masih ada, kini dipindahkan ke Nilam Puri. Bumbung berperingkat dan ukiran kayu mencerminkan seni bina Melayu-Islam awal.",
+    "zh": "马来西亚现存最古老的木造清真寺之一，现迁至尼兰布里。多层屋顶与木雕展现早期马来伊斯兰建筑风格。"
+   },
+   "history_note": "Originally built in the 18th century (often dated to around 1730) at Kampung Laut on the Kelantan River, it was moved in 1968 after flood erosion threatened it. It is built without nails using traditional joinery.",
+   "lat": 5.997,
+   "lng": 102.28,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily daytime",
+   "best_time": "Morning",
+   "duration_min": 30,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; remove shoes; respect prayer times.",
+   "nearest_transit": {
+    "name": "Nilam Puri bus stop",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kampung_Laut_Mosque",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-ktn-006",
+   "name": {
+    "en": "Pantai Cahaya Bulan (PCB)",
+    "ms": "Pantai Cahaya Bulan",
+    "zh": "月光海滩（PCB）"
+   },
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "categories": [
+    "beach"
+   ],
+   "description": {
+    "en": "A popular beach about 10 km from Kota Bharu, lined with casuarina trees and food stalls. Locals come in the evening for sea breeze, grilled snacks and sunsets.",
+    "ms": "Pantai popular kira-kira 10 km dari Kota Bharu, dihiasi pokok ru dan gerai makanan. Penduduk datang pada waktu petang untuk bayu laut dan matahari terbenam.",
+    "zh": "距哥打巴鲁约10公里的热门海滩，沿岸有木麻黄树和小吃摊。当地人傍晚来此吹海风、看日落。"
+   },
+   "history_note": "Formerly known as Pantai Cinta Berahi, the beach was renamed Cahaya Bulan, meaning 'moonlight'. It faces the South China Sea and is a traditional weekend leisure spot for Kelantanese families.",
+   "lat": 6.212,
+   "lng": 102.287,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "24 hours",
+   "best_time": "Late afternoon to sunset",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; swimming can be unsafe in monsoon season (Nov-Feb).",
+   "nearest_transit": {
+    "name": "Kota Bharu bus stops",
+    "type": "Bus",
+    "distance_m": 10000
+   },
+   "tags": [
+    "relaxing",
+    "sunset",
+    "local_life",
+    "couples"
+   ],
+   "nearby_dishes": [
+    "keropok-lekor",
+    "ayam-percik"
+   ],
+   "wiki_url": null,
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-ktn-007",
+   "name": {
+    "en": "Gunung Stong State Park and Jelawang Waterfall",
+    "ms": "Taman Negeri Gunung Stong dan Air Terjun Jelawang",
+    "zh": "斯东山州立公园与热拉旺瀑布"
+   },
+   "region": "KTN",
+   "city": "Dabong",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A forested state park near Dabong with Jelawang Waterfall, one of the tallest in Southeast Asia, plus hiking trails and homestays. Good for hikers and nature lovers.",
+    "ms": "Taman negeri berhutan berhampiran Dabong dengan Air Terjun Jelawang, antara yang tertinggi di Asia Tenggara, serta laluan mendaki dan inap desa.",
+    "zh": "靠近达邦的森林州立公园，拥有东南亚最高瀑布之一的热拉旺瀑布，设有登山步道与民宿。"
+   },
+   "history_note": "The park protects limestone and granite highland forest in Kuala Krai district. Jelawang Falls is often cited as around 300 metres in total drop across several tiers. The nearby Dabong railway station on the East Coast line is the usual access point.",
+   "lat": 5.383,
+   "lng": 102.02,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily daytime; trek conditions vary",
+   "best_time": "Dry season, morning",
+   "duration_min": 360,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": false,
+   "accessible": false,
+   "etiquette": "Wear proper hiking footwear; check trail and weather conditions; avoid in monsoon floods.",
+   "nearest_transit": {
+    "name": "Dabong railway station",
+    "type": "KTM",
+    "distance_m": 15000
+   },
+   "tags": [
+    "adventurous",
+    "sporty",
+    "photography",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Gunung_Stong_State_Park",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-ktn-008",
+   "name": {
+    "en": "Gua Musang Limestone Hills and Caves",
+    "ms": "Bukit Batu Kapur dan Gua Musang",
+    "zh": "话望生石灰岩山与洞穴"
+   },
+   "region": "KTN",
+   "city": "Gua Musang",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "Gua Musang town is dominated by a dramatic limestone outcrop with caves. It is a base for exploring southern Kelantan's forests and caves.",
+    "ms": "Pekan Gua Musang didominasi oleh bukit batu kapur dengan gua-gua. Ia menjadi pangkalan menjelajah hutan dan gua di selatan Kelantan.",
+    "zh": "话望生镇以显眼的石灰岩山体和洞穴著称，是探索吉兰丹南部森林与洞穴的据点。"
+   },
+   "history_note": "The name 'Gua Musang' means 'Civet Cave', after the cave in the limestone hill. The area lies along the East Coast railway line and was historically a gateway to the interior.",
+   "lat": 4.883,
+   "lng": 101.968,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily daytime",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Caves can be slippery; use a guide; avoid after heavy rain.",
+   "nearest_transit": {
+    "name": "Gua Musang railway station",
+    "type": "KTM",
+    "distance_m": 1500
+   },
+   "tags": [
+    "adventurous",
+    "hidden_gem",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Gua_Musang",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-ktn-009",
+   "name": {
+    "en": "Kraftangan Kelantan (Craft Centre: Batik, Songket and Wau)",
+    "ms": "Kraftangan Kelantan (Batik, Songket dan Wau)",
+    "zh": "吉兰丹手工艺中心（蜡染、金线织锦、风筝）"
+   },
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "categories": [
+    "museum_art",
+    "shopping"
+   ],
+   "description": {
+    "en": "A craft complex showcasing Kelantan's famed batik, songket, silverwork and the colourful wau bulan (moon kite). Watch artisans at work and buy souvenirs.",
+    "ms": "Kompleks kraf yang mempamerkan batik, songket, kraf perak dan wau bulan Kelantan yang terkenal. Tengok pengrajin bekerja dan beli cenderamata.",
+    "zh": "手工艺中心展示吉兰丹著名的蜡染、金线织锦、银饰和月亮风筝（Wau Bulan），可观看工匠制作并购买纪念品。"
+   },
+   "history_note": "Kelantan is Malaysia's heartland of traditional crafts, with wau bulan, songket tenun and batik canting widely practised. The wau bulan is the iconic Kelantanese kite with a crescent-shaped tail.",
+   "lat": 6.127,
+   "lng": 102.242,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Sat-Thu approx 9am-5pm; closed Fri",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Closed Fridays; bargain politely in shops.",
+   "nearest_transit": {
+    "name": "Kota Bharu central bus stops",
+    "type": "Bus",
+    "distance_m": 800
+   },
+   "tags": [
+    "educational",
+    "photography",
+    "local_life"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-ktn-010",
+   "name": {
+    "en": "Istana Batu (Royal Museum)",
+    "ms": "Istana Batu (Muzium Diraja)",
+    "zh": "石宫（王室博物馆）"
+   },
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "A grand 1930s palace in Kota Bharu, now the Royal Museum displaying royal family memorabilia, furniture and photographs from Kelantan's history.",
+    "ms": "Istana besar dari 1930-an di Kota Bharu, kini Muzium Diraja yang mempamerkan peninggalan keluarga diraja, perabot dan gambar sejarah Kelantan.",
+    "zh": "哥打巴鲁一座1930年代的宏伟宫殿，现为王室博物馆，展出皇室纪念物、家具和历史照片。"
+   },
+   "history_note": "Built in the 1930s as a residence for the Sultan's family, Istana Batu blends European and local design. It is among the best-known historic buildings in Kota Bharu and now operates as the Royal Museum.",
+   "lat": 6.125,
+   "lng": 102.24,
+   "entry_fee_myr": {
+    "min": 2,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Sat-Thu approx 8:30am-4:45pm; closed Fri",
+   "best_time": "Morning",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "No photography in some galleries; dress modestly.",
+   "nearest_transit": {
+    "name": "Kota Bharu central bus stops",
+    "type": "Bus",
+    "distance_m": 700
+   },
+   "tags": [
+    "educational",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-001",
+   "name": {
+    "en": "Taman Tamadun Islam (Islamic Civilisation Park) and Masjid Kristal",
+    "ms": "Taman Tamadun Islam dan Masjid Kristal",
+    "zh": "伊斯兰文明公园与水晶清真寺"
+   },
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "categories": [
+    "religious_cultural",
+    "heritage",
+    "modern_city"
+   ],
+   "description": {
+    "en": "An Islamic-themed park on Wan Man Island with scaled replicas of famous mosques and monuments, centred on the sparkling Crystal Mosque. Stunning at night when lit.",
+    "ms": "Taman bertema Islam di Pulau Wan Man dengan replika masjid dan monumen terkenal serta Masjid Kristal yang berkilau. Sangat indah pada waktu malam.",
+    "zh": "位于万曼岛的伊斯兰主题公园，设有世界名清真寺缩小复制品，核心是闪耀的水晶清真寺，夜间灯光尤其美丽。"
+   },
+   "history_note": "The Crystal Mosque (Masjid Kristal) was completed around 2008 with steel, glass and crystal-like cladding, in the Islamic Heritage Park. The park showcases replicas of mosques and Islamic monuments from around the world.",
+   "lat": 5.324,
+   "lng": 103.171,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 10
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 9am-10pm",
+   "best_time": "Late afternoon to evening",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; remove shoes at mosque; women may need robes.",
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 5000
+   },
+   "tags": [
+    "photography",
+    "instagrammable",
+    "educational",
+    "spiritual"
+   ],
+   "nearby_dishes": [
+    "keropok-lekor"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Crystal_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-002",
+   "name": {
+    "en": "Masjid Terapung (Floating Mosque)",
+    "ms": "Masjid Terapung Tengku Tengah Zaharah",
+    "zh": "水上清真寺（登古·登阿·扎哈拉清真寺）"
+   },
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "categories": [
+    "religious_cultural"
+   ],
+   "description": {
+    "en": "A white mosque at Kuala Ibai that appears to float on the water at high tide, blending Moorish and modern design. Peaceful at sunset.",
+    "ms": "Masjid putih di Kuala Ibai yang kelihatan terapung semasa air pasang, menggabungkan reka bentuk Moorish dan moden. Tenang pada waktu senja.",
+    "zh": "位于瓜拉伊拜的白色清真寺，涨潮时犹如漂浮在水面，融合摩尔式与现代设计，日落时分宁静优美。"
+   },
+   "history_note": "Officially Masjid Tengku Tengah Zaharah, it was completed in 1995 and named after the late Sultan's consort. It sits on a man-made platform on the lagoon, giving the 'floating' look.",
+   "lat": 5.359,
+   "lng": 103.116,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily daytime; avoid prayer times",
+   "best_time": "Late afternoon",
+   "duration_min": 45,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly; women cover hair; shoes off.",
+   "nearest_transit": {
+    "name": "Kuala Ibai bus stop",
+    "type": "Bus",
+    "distance_m": 800
+   },
+   "tags": [
+    "photography",
+    "spiritual",
+    "sunset",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tengku_Tengah_Zaharah_Mosque",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-003",
+   "name": {
+    "en": "Pasar Payang (Payang Market)",
+    "ms": "Pasar Payang",
+    "zh": "帕央市场"
+   },
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "categories": [
+    "market",
+    "shopping"
+   ],
+   "description": {
+    "en": "The centre of Kuala Terengganu's trade, famed for batik, songket, brassware, keropok and dried seafood. A great place to see local life.",
+    "ms": "Pusat perniagaan Kuala Terengganu, terkenal dengan batik, songket, tembaga, keropok dan makanan laut kering. Tempat baik melihat kehidupan tempatan.",
+    "zh": "瓜拉登嘉楼的商贸中心，以蜡染、金线织锦、铜器、鱼饼和海产干货闻名，是体验当地生活的好去处。"
+   },
+   "history_note": "A long-standing central market on the Terengganu River waterfront, known for textile and food stalls. Terengganu's songket and batik trade gives the market its reputation among visitors.",
+   "lat": 5.333,
+   "lng": 103.14,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 7am-6pm",
+   "best_time": "Morning",
+   "duration_min": 90,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Bargaining is normal; modest dress.",
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 600
+   },
+   "tags": [
+    "lively",
+    "local_life",
+    "photography",
+    "budget"
+   ],
+   "nearby_dishes": [
+    "keropok-lekor",
+    "laksam",
+    "nasi-dagang"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Pasar_Payang",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-004",
+   "name": {
+    "en": "Terengganu State Museum",
+    "ms": "Muzium Negeri Terengganu",
+    "zh": "登嘉楼州立博物馆"
+   },
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "categories": [
+    "museum_art",
+    "heritage"
+   ],
+   "description": {
+    "en": "One of the largest museum complexes in Southeast Asia, with galleries on maritime heritage, Islamic history, textiles and local culture, plus traditional timber houses.",
+    "ms": "Antara kompleks muzium terbesar di Asia Tenggara, dengan galeri warisan maritim, sejarah Islam, tekstil dan budaya tempatan serta rumah kayu tradisional.",
+    "zh": "东南亚最大的博物馆建筑群之一，设有海事、伊斯兰历史、纺织与地方文化展厅，并展示传统木屋。"
+   },
+   "history_note": "Opened in 1981 and expanded in later years, the museum complex on Bukit Losong covers several buildings including a maritime museum with replica vessels. It documents Terengganu's role as a trading and Islamic scholarship centre.",
+   "lat": 5.307,
+   "lng": 103.136,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "price_tier": 1,
+   "opening_hours": "Daily approx 9am-5pm; closed Fri morning",
+   "best_time": "Morning",
+   "duration_min": 120,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Dress modestly.",
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 4000
+   },
+   "tags": [
+    "educational",
+    "kids",
+    "quiet"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Terengganu_State_Museum",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-005",
+   "name": {
+    "en": "Chinatown Kuala Terengganu (Kampung Cina)",
+    "ms": "Pecinan Kuala Terengganu (Kampung Cina)",
+    "zh": "瓜拉登嘉楼唐人街（甘榜中国）"
+   },
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "categories": [
+    "heritage",
+    "modern_city"
+   ],
+   "description": {
+    "en": "A restored heritage street of Peranakan-style shophouses, temples and cafes along the river. Good for photos, local coffee and hawker snacks.",
+    "ms": "Jalan warisan yang dipulihkan dengan rumah kedai bergaya Peranakan, kuil dan kafe di tepi sungai. Sesuai untuk gambar, kopi dan makanan ringan.",
+    "zh": "经修复的遗产街，两旁是峇峇娘惹风格店屋、庙宇和咖啡馆，适合拍照和品尝小吃。"
+   },
+   "history_note": "Terengganu's Chinese community settled along Jalan Bandar and the river for centuries. The area, also called Kampung Cina, shows Peranakan Chinese and Malay influence and is a heritage trail.",
+   "lat": 5.333,
+   "lng": 103.138,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily approx 8am-6pm",
+   "best_time": "Late afternoon",
+   "duration_min": 90,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": true,
+   "etiquette": "Be respectful in temples.",
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "tags": [
+    "instagrammable",
+    "photography",
+    "local_life"
+   ],
+   "nearby_dishes": [
+    "keropok-lekor"
+   ],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-006",
+   "name": {
+    "en": "Pulau Redang",
+    "ms": "Pulau Redang",
+    "zh": "热浪岛"
+   },
+   "region": "TRG",
+   "city": "Redang",
+   "categories": [
+    "island",
+    "beach",
+    "nature"
+   ],
+   "description": {
+    "en": "The largest island in a marine park group, famed for powder-white beaches, coral reefs and clear water. Popular for snorkelling and diving.",
+    "ms": "Pulau terbesar dalam kumpulan taman laut, terkenal dengan pantai pasir putih, terumbu karang dan air jernih. Popular untuk snorkeling dan menyelam.",
+    "zh": "海洋公园群岛中最大的岛屿，以白沙滩、珊瑚礁和清澈海水闻名，是浮潜和潜水热点。"
+   },
+   "history_note": "Redang was gazetted as part of the Redang Marine Park in the early 1990s. The area protects coral reefs and sea turtles, and visitors pay a marine park fee. Access is by boat from Merang jetty or by air.",
+   "lat": 5.78,
+   "lng": 103.01,
+   "entry_fee_myr": {
+    "min": 30,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Resorts year-round; island largely closed Nov-Feb (monsoon)",
+   "best_time": "March to October",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Respect marine park rules; no touching coral; alcohol restricted.",
+   "nearest_transit": {
+    "name": "Merang jetty",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "tags": [
+    "relaxing",
+    "adventurous",
+    "couples",
+    "luxury"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Redang_Island",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-007",
+   "name": {
+    "en": "Pulau Perhentian",
+    "ms": "Pulau Perhentian",
+    "zh": "停泊岛"
+   },
+   "region": "TRG",
+   "city": "Besut",
+   "categories": [
+    "island",
+    "beach",
+    "nature"
+   ],
+   "description": {
+    "en": "Two main islands, Besar and Kecil, with turquoise bays, snorkelling spots and backpacker-friendly stays. Boats leave from Kuala Besut.",
+    "ms": "Dua pulau utama, Besar dan Kecil, dengan teluk biru kehijauan, tempat snorkeling dan penginapan mesra beg galas. Bot bertolak dari Kuala Besut.",
+    "zh": "由大停泊岛和小停泊岛组成，海湾碧蓝，适合浮潜，也有背包客住宿。船从瓜拉勿述出发。"
+   },
+   "history_note": "The Perhentians lie off Besut; the name 'perhentian' means stopping point, reflecting their use as a stopover for sailors. The surrounding waters are a marine park.",
+   "lat": 5.9,
+   "lng": 102.75,
+   "entry_fee_myr": {
+    "min": 30,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Mostly open March-October; largely closed Nov-Feb",
+   "best_time": "March to October",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Respect marine park rules; modest dress off the beach.",
+   "nearest_transit": {
+    "name": "Kuala Besut jetty",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "tags": [
+    "relaxing",
+    "adventurous",
+    "budget",
+    "couples"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Perhentian_Islands",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-008",
+   "name": {
+    "en": "Pulau Kapas",
+    "ms": "Pulau Kapas",
+    "zh": "卡帕斯岛"
+   },
+   "region": "TRG",
+   "city": "Marang",
+   "categories": [
+    "island",
+    "beach"
+   ],
+   "description": {
+    "en": "A small, quiet island off Marang with white sand, calm water and coral for snorkelling. Reached by short boat ride from Marang jetty.",
+    "ms": "Pulau kecil yang tenang di luar Marang dengan pasir putih, air tenang dan terumbu karang. Dicapai dengan bot pendek dari jeti Marang.",
+    "zh": "马兰外海的小岛，沙滩洁白、水面平静，可浮潜，从马兰码头乘船即达。"
+   },
+   "history_note": "The name Kapas ('cotton') is said to come from its fine white sand. It is part of a marine park area and is a lower-key alternative to Redang.",
+   "lat": 5.219,
+   "lng": 103.268,
+   "entry_fee_myr": {
+    "min": 30,
+    "max": 30
+   },
+   "price_tier": 2,
+   "opening_hours": "Mostly open March-October",
+   "best_time": "March to October",
+   "duration_min": 360,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Marine park rules apply.",
+   "nearest_transit": {
+    "name": "Marang jetty",
+    "type": "Ferry",
+    "distance_m": 0
+   },
+   "tags": [
+    "relaxing",
+    "quiet",
+    "couples",
+    "hidden_gem"
+   ],
+   "nearby_dishes": [
+    "keropok-lekor"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Pulau_Kapas",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-009",
+   "name": {
+    "en": "Tasik Kenyir (Kenyir Lake)",
+    "ms": "Tasik Kenyir",
+    "zh": "肯逸湖"
+   },
+   "region": "TRG",
+   "city": "Hulu Terengganu",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "The largest man-made lake in Southeast Asia, dotted with islands, waterfalls and caves. Enjoy houseboats, fishing, jungle trekking and eco-resorts.",
+    "ms": "Tasik buatan manusia terbesar di Asia Tenggara dengan pulau, air terjun dan gua. Nikmati bot rumah, memancing dan trekking hutan.",
+    "zh": "东南亚最大的人工湖，湖中有岛屿、瀑布和洞穴，可体验船屋、钓鱼和丛林步行。"
+   },
+   "history_note": "Created in the 1980s with the Sultan Mahmud hydroelectric dam, the lake flooded forest valleys and left hilltops as islands. The area is a major eco-tourism and fishing destination.",
+   "lat": 5.0,
+   "lng": 102.73,
+   "entry_fee_myr": {
+    "min": 15,
+    "max": 50
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily daytime",
+   "best_time": "March to October",
+   "duration_min": 480,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Boat safety rules; bring insect repellent.",
+   "nearest_transit": {
+    "name": "Kuala Berang bus stop",
+    "type": "Bus",
+    "distance_m": 15000
+   },
+   "tags": [
+    "adventurous",
+    "relaxing",
+    "quiet",
+    "photography"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kenyir_Lake",
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "att-trg-010",
+   "name": {
+    "en": "Setiu Wetlands",
+    "ms": "Tanah Lembap Setiu",
+    "zh": "实兆蒂湿地"
+   },
+   "region": "TRG",
+   "city": "Setiu",
+   "categories": [
+    "nature",
+    "wildlife"
+   ],
+   "description": {
+    "en": "A lagoon and mangrove ecosystem with birdlife, river cruises and turtle conservation nearby. Ideal for quiet nature trips and village stays.",
+    "ms": "Ekosistem lagun dan paya bakau dengan burung, pelayaran sungai dan pemuliharaan penyu berdekatan. Sesuai untuk lawatan alam semula jadi yang tenang.",
+    "zh": "潟湖与红树林生态系统，可观鸟、乘船游河，附近还有海龟保育点，适合宁静的自然之旅。"
+   },
+   "history_note": "The Setiu Wetlands cover lagoons, mangroves and swamp forest in north Terengganu and are home to many bird species. The nearby coast is a nesting area for sea turtles.",
+   "lat": 5.65,
+   "lng": 102.85,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily daytime",
+   "best_time": "Early morning or late afternoon",
+   "duration_min": 150,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Boat trips may be needed; bring repellent.",
+   "nearest_transit": {
+    "name": "Setiu town bus stop",
+    "type": "Bus",
+    "distance_m": 5000
+   },
+   "tags": [
+    "quiet",
+    "hidden_gem",
+    "photography",
+    "relaxing"
+   ],
+   "nearby_dishes": [
+    "ikan-bakar"
+   ],
+   "wiki_url": "https://en.wikipedia.org/wiki/Setiu_Wetlands",
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "res-ktn-001",
+   "name": "Medan Selera Pasar Siti Khadijah",
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "lat": 6.1311,
+   "lng": 102.2402,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-5pm",
+   "description": {
+    "en": "Food stalls on the upper floor of the famous market serving Kelantanese breakfast and lunch staples.",
+    "ms": "Gerai makanan di tingkat atas pasar terkenal, menghidangkan sarapan dan makan tengah hari Kelantan.",
+    "zh": "著名市场楼上的小吃摊，提供吉兰丹早餐与午餐美食。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-kerabu",
+     "local_name": "Nasi Kerabu",
+     "price_myr": 6
+    },
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 6
+    },
+    {
+     "dish": "laksam",
+     "local_name": "Laksam",
+     "price_myr": 5
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite",
+    "lively"
+   ],
+   "nearest_transit": {
+    "name": "Kota Bharu central bus stops",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-002",
+   "name": "Pasar Malam Wakaf Che Yeh",
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "lat": 6.15,
+   "lng": 102.24,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "night_market",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 5pm-11pm",
+   "description": {
+    "en": "A lively night market with ayam percik, grilled fish, kuih and snacks. A top spot for Kelantanese street food.",
+    "ms": "Pasar malam meriah dengan ayam percik, ikan bakar, kuih dan snek. Tempat utama makanan jalanan Kelantan.",
+    "zh": "热闹的夜市，有烤鸡（Ayam Percik）、烤鱼、糕点与小吃，是吉兰丹街头美食热点。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 8
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 10
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    },
+    {
+     "dish": "akok",
+     "local_name": "Akok",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "lively",
+    "late_night",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Wakaf Che Yeh bus stop",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-003",
+   "name": "Medan Selera Tanjong",
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "lat": 6.126,
+   "lng": 102.236,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 5pm-12am",
+   "description": {
+    "en": "A food court/hawker area in Kota Bharu with evening grilled chicken, rice dishes and drinks.",
+    "ms": "Kawasan medan selera di Kota Bharu dengan ayam bakar, hidangan nasi dan minuman pada waktu petang.",
+    "zh": "哥打巴鲁的小贩中心，傍晚供应烤鸡、饭类和饮料。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 9
+    },
+    {
+     "dish": "nasi-kerabu",
+     "local_name": "Nasi Kerabu",
+     "price_myr": 7
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 11
+    }
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "supper",
+    "late_night"
+   ],
+   "nearest_transit": {
+    "name": "Kota Bharu central bus stops",
+    "type": "Bus",
+    "distance_m": 1000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-004",
+   "name": "Nasi Kerabu Mek Yah",
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "lat": 6.125,
+   "lng": 102.245,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-3pm",
+   "description": {
+    "en": "A breakfast spot for blue-tinted nasi kerabu with fresh herbs, salted egg and fried fish.",
+    "ms": "Tempat sarapan nasi kerabu biru dengan herba segar, telur masin dan ikan goreng.",
+    "zh": "早餐店，供应蓝色饭（Nasi Kerabu），配新鲜香草、咸蛋和炸鱼。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-kerabu",
+     "local_name": "Nasi Kerabu",
+     "price_myr": 7
+    },
+    {
+     "dish": "laksam",
+     "local_name": "Laksam",
+     "price_myr": 6
+    },
+    {
+     "dish": "nasi-tumpang",
+     "local_name": "Nasi Tumpang",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Kota Bharu central bus stops",
+    "type": "Bus",
+    "distance_m": 1200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-005",
+   "name": "Gerai Makanan Pantai Cahaya Bulan",
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "lat": 6.211,
+   "lng": 102.286,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 4pm-11pm",
+   "description": {
+    "en": "Beachfront stalls selling grilled seafood, keropok lekor and drinks, ideal for sunset snacks.",
+    "ms": "Gerai tepi pantai menjual makanan laut bakar, keropok lekor dan minuman, sesuai untuk snek senja.",
+    "zh": "海滩边小摊，卖烤海鲜、鱼饼和饮料，适合日落时品尝。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 12
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    },
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "sunset",
+    "family",
+    "relaxing"
+   ],
+   "nearest_transit": {
+    "name": "Kota Bharu bus stops",
+    "type": "Bus",
+    "distance_m": 10000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-006",
+   "name": "Gerai Makanan Pantai Irama Bachok",
+   "region": "KTN",
+   "city": "Bachok",
+   "lat": 6.087,
+   "lng": 102.417,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-9pm",
+   "description": {
+    "en": "Seaside stalls at Bachok beach offering fried snacks, grilled fish and nasi dishes.",
+    "ms": "Gerai tepi pantai di Bachok menyediakan snek goreng, ikan bakar dan nasi.",
+    "zh": "巴秋海滩边的小摊，供应炸小吃、烤鱼和饭类。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 11
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    },
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "relaxing",
+    "family",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Bachok bus stop",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-007",
+   "name": "Gerai Makanan Bazaar Buluh Kubu",
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "lat": 6.1275,
+   "lng": 102.238,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 8am-6pm",
+   "description": {
+    "en": "Stalls around the Buluh Kubu bazaar with kuih, snacks and local rice meals.",
+    "ms": "Gerai sekitar bazar Buluh Kubu dengan kuih, snek dan makanan nasi tempatan.",
+    "zh": "布鲁古布市集周围的小摊，卖糕点、小吃和本地饭食。"
+   },
+   "menu": [
+    {
+     "dish": "akok",
+     "local_name": "Akok",
+     "price_myr": 3
+    },
+    {
+     "dish": "nasi-tumpang",
+     "local_name": "Nasi Tumpang",
+     "price_myr": 3
+    },
+    {
+     "dish": "nasi-kerabu",
+     "local_name": "Nasi Kerabu",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget",
+    "breakfast"
+   ],
+   "nearest_transit": {
+    "name": "Kota Bharu central bus stops",
+    "type": "Bus",
+    "distance_m": 600
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-008",
+   "name": "Gerai Makanan Pekan Tumpat",
+   "region": "KTN",
+   "city": "Tumpat",
+   "lat": 6.198,
+   "lng": 102.17,
+   "cuisine": [
+    "malay",
+    "thai"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-6pm",
+   "description": {
+    "en": "Small stalls in Tumpat town serving local rice dishes and Thai-influenced snacks.",
+    "ms": "Gerai kecil di pekan Tumpat menyediakan nasi tempatan dan snek pengaruh Thai.",
+    "zh": "道北镇上的小摊，供应本地饭食和泰式风味小吃。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 6
+    },
+    {
+     "dish": "nasi-kerabu",
+     "local_name": "Nasi Kerabu",
+     "price_myr": 6
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Tumpat bus stop",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-009",
+   "name": "Medan Selera Gua Musang",
+   "region": "KTN",
+   "city": "Gua Musang",
+   "lat": 4.882,
+   "lng": 101.966,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 11am-11pm",
+   "description": {
+    "en": "Food stalls in Gua Musang town serving rice, grilled fish, noodles and drinks for travellers.",
+    "ms": "Gerai makanan di pekan Gua Musang yang menyediakan nasi, ikan bakar, mi dan minuman.",
+    "zh": "话望生镇的小吃摊，供应饭类、烤鱼、面和饮料。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 11
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng Kampung",
+     "price_myr": 7
+    },
+    {
+     "dish": "nasi-kerabu",
+     "local_name": "Nasi Kerabu",
+     "price_myr": 7
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Gua Musang railway station",
+    "type": "KTM",
+    "distance_m": 1000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-010",
+   "name": "Gerai Nasi Dagang Wakaf Bharu",
+   "region": "KTN",
+   "city": "Wakaf Bharu",
+   "lat": 6.183,
+   "lng": 102.215,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 6am-2pm",
+   "description": {
+    "en": "Morning stalls selling nasi dagang and nasi kerabu in the Wakaf Bharu area.",
+    "ms": "Gerai pagi menjual nasi dagang dan nasi kerabu di kawasan Wakaf Bharu.",
+    "zh": "瓦卡峇鲁一带的早餐小摊，卖尼亚加饭与蓝花饭。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 6
+    },
+    {
+     "dish": "nasi-kerabu",
+     "local_name": "Nasi Kerabu",
+     "price_myr": 6
+    },
+    {
+     "dish": "akok",
+     "local_name": "Akok",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Wakaf Bharu bus stop",
+    "type": "Bus",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-011",
+   "name": "Gerai Makanan Kampung Kijang",
+   "region": "KTN",
+   "city": "Kota Bharu",
+   "lat": 6.19,
+   "lng": 102.22,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-7pm",
+   "description": {
+    "en": "Roadside stalls known for ayam percik and keropok lekor around the Kijang area.",
+    "ms": "Gerai tepi jalan terkenal dengan ayam percik dan keropok lekor di kawasan Kijang.",
+    "zh": "吉当一带路边小摊，以烤鸡（Ayam Percik）和鱼饼闻名。"
+   },
+   "menu": [
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 9
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    },
+    {
+     "dish": "nasi-kerabu",
+     "local_name": "Nasi Kerabu",
+     "price_myr": 7
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Kijang bus stop",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-ktn-012",
+   "name": "Gerai Sarapan Kubang Kerian",
+   "region": "KTN",
+   "city": "Kubang Kerian",
+   "lat": 6.117,
+   "lng": 102.283,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 6am-2pm",
+   "description": {
+    "en": "Local market stalls around Kubang Kerian selling kuih, laksam and rice meals for breakfast.",
+    "ms": "Gerai pasar tempatan di Kubang Kerian menjual kuih, laksam dan nasi untuk sarapan.",
+    "zh": "吉兰丹城郊市场摊位，早餐卖糕点、叻沙姆和饭类。"
+   },
+   "menu": [
+    {
+     "dish": "laksam",
+     "local_name": "Laksam",
+     "price_myr": 5
+    },
+    {
+     "dish": "nasi-tumpang",
+     "local_name": "Nasi Tumpang",
+     "price_myr": 3
+    },
+    {
+     "dish": "akok",
+     "local_name": "Akok",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "budget",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Kubang Kerian bus stop",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-001",
+   "name": "Nasi Dagang Pak Malau",
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "lat": 5.334,
+   "lng": 103.137,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-3pm",
+   "description": {
+    "en": "A well-known Kuala Terengganu stop for nasi dagang with tuna curry, served with pickles and side dishes.",
+    "ms": "Tempat terkenal di Kuala Terengganu untuk nasi dagang dengan gulai tongkol, acar dan lauk sampingan.",
+    "zh": "瓜拉登嘉楼知名的尼亚加饭店，配金枪鱼咖喱和腌菜。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 8
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    },
+    {
+     "dish": "satar",
+     "local_name": "Satar",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 1000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-002",
+   "name": "Nasi Dagang Atas Tol",
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "lat": 5.303,
+   "lng": 103.137,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 15
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-2pm",
+   "description": {
+    "en": "A local favourite for nasi dagang and breakfast sides on the Kuala Terengganu outskirts.",
+    "ms": "Kegemaran tempatan untuk nasi dagang dan hidangan sarapan di pinggir Kuala Terengganu.",
+    "zh": "瓜拉登嘉楼近郊本地人喜爱的尼亚加饭与早餐店。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 8
+    },
+    {
+     "dish": "ayam-percik",
+     "local_name": "Ayam Percik",
+     "price_myr": 9
+    },
+    {
+     "dish": "laksam",
+     "local_name": "Laksam",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "famous",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-003",
+   "name": "Medan Selera Pasar Payang",
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "lat": 5.333,
+   "lng": 103.14,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 12
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-6pm",
+   "description": {
+    "en": "Food stalls beside the market serving Terengganu breakfast and snacks like laksam and keropok.",
+    "ms": "Gerai makanan bersebelahan pasar dengan sarapan dan snek Terengganu seperti laksam dan keropok.",
+    "zh": "市场旁的小吃摊，供应登嘉楼早餐和叻沙姆、鱼饼等小吃。"
+   },
+   "menu": [
+    {
+     "dish": "laksam",
+     "local_name": "Laksam",
+     "price_myr": 6
+    },
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 7
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    },
+    {
+     "dish": "satar",
+     "local_name": "Satar",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "lively",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 600
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-004",
+   "name": "Gerai Keropok Lekor Losong",
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "lat": 5.315,
+   "lng": 103.15,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 3,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 9am-6pm",
+   "description": {
+    "en": "Stalls in the Losong area, the traditional home of fried and boiled keropok lekor, sold fresh with chilli sauce.",
+    "ms": "Gerai di kawasan Losong, tempat tradisional keropok lekor goreng dan rebus, dijual segar dengan sos cili.",
+    "zh": "罗松（Losong）是传统鱼饼的发源地，摊位卖现炸或水煮鱼饼配辣酱。"
+   },
+   "menu": [
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    },
+    {
+     "dish": "satar",
+     "local_name": "Satar",
+     "price_myr": 3
+    },
+    {
+     "dish": "laksam",
+     "local_name": "Laksam",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "famous",
+    "local_favourite",
+    "budget"
+   ],
+   "nearest_transit": {
+    "name": "Losong bus stop",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "confidence": "high",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-005",
+   "name": "Medan Selera Batu Buruk",
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "lat": 5.338,
+   "lng": 103.16,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 4pm-11pm",
+   "description": {
+    "en": "Beachfront stalls at Batu Buruk offering grilled fish, seafood and local snacks, with sea views.",
+    "ms": "Gerai tepi pantai Batu Buruk menawarkan ikan bakar, makanan laut dan snek tempatan, dengan pemandangan laut.",
+    "zh": "巴都布鲁海滩边小摊，供应烤鱼、海鲜和本地小吃，景色宜人。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 14
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng Kampung",
+     "price_myr": 8
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "sunset",
+    "family",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 3000
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-006",
+   "name": "Kopitiam Jalan Bendahara (Chinatown KT)",
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "lat": 5.3335,
+   "lng": 103.1385,
+   "cuisine": [
+    "chinese",
+    "cafe"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Mixed ownership; halal status varies by outlet. Confirm on site.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 8,
+    "max": 25
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 8am-6pm",
+   "description": {
+    "en": "Old-style coffee shops and cafes in Chinatown serving kopi, toast and local snacks.",
+    "ms": "Kedai kopi lama dan kafe di Chinatown dengan kopi, roti bakar dan snek tempatan.",
+    "zh": "唐人街的老式咖啡店与咖啡馆，供应咖啡、烤面包和本地小吃。"
+   },
+   "menu": [
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Roti Bakar Kaya",
+     "price_myr": 5
+    },
+    {
+     "dish": "kopi-o",
+     "local_name": "Kopi O",
+     "price_myr": 3
+    },
+    {
+     "dish": "half-boiled-eggs",
+     "local_name": "Half-boiled Eggs",
+     "price_myr": 4
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "dairy"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "instagrammable",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-007",
+   "name": "Gerai Satar Marang",
+   "region": "TRG",
+   "city": "Marang",
+   "lat": 5.205,
+   "lng": 103.206,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 2,
+    "max": 8
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-6pm",
+   "description": {
+    "en": "Roadside and jetty-side stalls in Marang selling satar (grilled spiced fish paste), keropok and fresh seafood.",
+    "ms": "Gerai tepi jalan dan jeti di Marang menjual satar, keropok dan makanan laut segar.",
+    "zh": "马兰路边和码头边的小摊，卖烤鱼糕（Satar）、鱼饼和新鲜海鲜。"
+   },
+   "menu": [
+    {
+     "dish": "satar",
+     "local_name": "Satar",
+     "price_myr": 3
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 12
+    }
+   ],
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_favourite",
+    "budget",
+    "famous"
+   ],
+   "nearest_transit": {
+    "name": "Marang jetty",
+    "type": "Ferry",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-008",
+   "name": "Restoran Seafood Merang Jetty",
+   "region": "TRG",
+   "city": "Setiu",
+   "lat": 5.52,
+   "lng": 102.95,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 2,
+   "price_range_myr": {
+    "min": 10,
+    "max": 35
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 10am-8pm",
+   "description": {
+    "en": "Simple seafood restaurants near Merang jetty, popular with travellers heading to Redang.",
+    "ms": "Restoran makanan laut ringkas berhampiran jeti Merang, popular dengan pelancong ke Redang.",
+    "zh": "美拉央码头附近的简单海鲜餐厅，前往热浪岛的游客常来用餐。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 18
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng Kampung",
+     "price_myr": 8
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "family",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Merang jetty",
+    "type": "Ferry",
+    "distance_m": 300
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-009",
+   "name": "Gerai Makanan Kuala Besut Jetty",
+   "region": "TRG",
+   "city": "Besut",
+   "lat": 5.833,
+   "lng": 102.556,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-9pm",
+   "description": {
+    "en": "Stalls at Kuala Besut selling breakfast rice, grilled fish and snacks for Perhentian-bound visitors.",
+    "ms": "Gerai di Kuala Besut menjual nasi sarapan, ikan bakar dan snek untuk pelawat ke Perhentian.",
+    "zh": "瓜拉勿述码头摊位，为前往停泊岛的游客提供早餐饭、烤鱼和小吃。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 6
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 12
+    },
+    {
+     "dish": "keropok-lekor",
+     "local_name": "Keropok Lekor",
+     "price_myr": 5
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_life"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Besut jetty",
+    "type": "Ferry",
+    "distance_m": 200
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-010",
+   "name": "Gerai Makanan Kuala Berang (Kenyir)",
+   "region": "TRG",
+   "city": "Kuala Berang",
+   "lat": 5.083,
+   "lng": 103.017,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 18
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-9pm",
+   "description": {
+    "en": "Local stalls in Kuala Berang serving freshwater fish dishes and rice before heading to Kenyir Lake.",
+    "ms": "Gerai tempatan di Kuala Berang menyajikan ikan air tawar dan nasi sebelum ke Tasik Kenyir.",
+    "zh": "瓜拉勿浪本地小摊，供应淡水鱼和饭，是前往肯逸湖前的补给站。"
+   },
+   "menu": [
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 12
+    },
+    {
+     "dish": "nasi-goreng-kampung",
+     "local_name": "Nasi Goreng Kampung",
+     "price_myr": 7
+    },
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 6
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Berang bus stop",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-011",
+   "name": "Gerai Makanan Setiu",
+   "region": "TRG",
+   "city": "Setiu",
+   "lat": 5.667,
+   "lng": 102.717,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 5,
+    "max": 20
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 8am-6pm",
+   "description": {
+    "en": "Village stalls in Setiu serving laksam, nasi dagang and fresh seafood.",
+    "ms": "Gerai kampung di Setiu menyajikan laksam, nasi dagang dan makanan laut segar.",
+    "zh": "实兆蒂乡村小摊，供应叻沙姆、尼亚加饭和新鲜海鲜。"
+   },
+   "menu": [
+    {
+     "dish": "laksam",
+     "local_name": "Laksam",
+     "price_myr": 6
+    },
+    {
+     "dish": "nasi-dagang",
+     "local_name": "Nasi Dagang",
+     "price_myr": 6
+    },
+    {
+     "dish": "ikan-bakar",
+     "local_name": "Ikan Bakar",
+     "price_myr": 12
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "local_life",
+    "family"
+   ],
+   "nearest_transit": {
+    "name": "Setiu town bus stop",
+    "type": "Bus",
+    "distance_m": 500
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  },
+  {
+   "id": "res-trg-012",
+   "name": "Gerai Laksam Kuala Terengganu",
+   "region": "TRG",
+   "city": "Kuala Terengganu",
+   "lat": 5.332,
+   "lng": 103.142,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "street_stall",
+   "halal_status": "muslim_owned",
+   "halal_note": "Typically operated by Muslim vendors; confirm halal status on site. Not assumed JAKIM-certified.",
+   "price_tier": 1,
+   "price_range_myr": {
+    "min": 4,
+    "max": 10
+   },
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Daily approx 7am-1pm",
+   "description": {
+    "en": "Morning stalls selling laksam with thick fish-and-coconut gravy and fresh herbs.",
+    "ms": "Gerai pagi menjual laksam dengan kuah ikan dan santan pekat serta ulam segar.",
+    "zh": "早晨摊位，卖叻沙姆（Laksam），配浓郁鱼椰汁和新鲜香草。"
+   },
+   "menu": [
+    {
+     "dish": "laksam",
+     "local_name": "Laksam",
+     "price_myr": 6
+    },
+    {
+     "dish": "satar",
+     "local_name": "Satar",
+     "price_myr": 3
+    },
+    {
+     "dish": "akok",
+     "local_name": "Akok",
+     "price_myr": 3
+    }
+   ],
+   "allergens": [
+    "fish",
+    "egg",
+    "gluten"
+   ],
+   "vegetarian_options": false,
+   "tags": [
+    "breakfast",
+    "local_favourite"
+   ],
+   "nearest_transit": {
+    "name": "Kuala Terengganu bus terminal",
+    "type": "Bus",
+    "distance_m": 800
+   },
+   "confidence": "medium",
+   "data_source": "llm_knowledge_v1"
+  }
+ ],
+ "extra_dishes": [
+  {
+   "slug": "akok",
+   "name": {
+    "en": "Akok",
+    "ms": "Akok",
+    "zh": "阿谷蛋糕"
+   },
+   "type": "dessert",
+   "origin_region": "KTN",
+   "description": {
+    "en": "A sweet egg-and-coconut cake from Kelantan, soft inside with a lightly caramelised edge.",
+    "ms": "Kuih telur dan kelapa manis dari Kelantan, lembut di dalam dengan tepi karamel.",
+    "zh": "吉兰丹的蛋与椰奶甜糕，内软外微焦糖化。"
+   },
+   "ingredients": [
+    "eggs",
+    "coconut milk",
+    "palm sugar",
+    "flour"
+   ],
+   "allergens": [
+    "egg",
+    "gluten"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": true,
+   "spice_level": 0,
+   "typical_price_myr": {
+    "min": 2,
+    "max": 8
+   },
+   "tags": [
+    "dessert",
+    "kuih",
+    "street_food"
+   ]
+  },
+  {
+   "slug": "satar",
+   "name": {
+    "en": "Satar",
+    "ms": "Satar",
+    "zh": "沙达鱼糕"
+   },
+   "type": "snack",
+   "origin_region": "TRG",
+   "description": {
+    "en": "Spiced fish paste with coconut grilled in banana leaf, smoky and mildly spicy.",
+    "ms": "Pes ikan berempah dengan kelapa dibakar dalam daun pisang, berasap dan sedikit pedas.",
+    "zh": "香蕉叶包裹的香料鱼肉椰丝烧烤，带烟熏香味，微辣。"
+   },
+   "ingredients": [
+    "fish",
+    "coconut",
+    "chili",
+    "spices",
+    "banana leaf"
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 2,
+   "typical_price_myr": {
+    "min": 1,
+    "max": 5
+   },
+   "tags": [
+    "street_food",
+    "grill"
+   ]
+  },
+  {
+   "slug": "nasi-tumpang",
+   "name": {
+    "en": "Nasi Tumpang",
+    "ms": "Nasi Tumpang",
+    "zh": "南多旁饭"
+   },
+   "type": "rice",
+   "origin_region": "KTN",
+   "description": {
+    "en": "Rice layered with fish curry, omelette and sweet coconut sambal in a cone of banana leaf.",
+    "ms": "Nasi berlauk kari ikan, telur dadar dan sambal kelapa manis dalam balutan daun pisang.",
+    "zh": "以香蕉叶包成锥形的饭，内含鱼咖喱、煎蛋和甜椰丝参巴。"
+   },
+   "ingredients": [
+    "rice",
+    "fish curry",
+    "egg",
+    "coconut sambal",
+    "banana leaf"
+   ],
+   "allergens": [
+    "fish",
+    "egg"
+   ],
+   "contains_pork": false,
+   "halal_default": true,
+   "vegetarian": false,
+   "spice_level": 2,
+   "typical_price_myr": {
+    "min": 2,
+    "max": 5
+   },
+   "tags": [
+    "breakfast",
+    "street_food"
+   ]
+  }
+ ]
+}

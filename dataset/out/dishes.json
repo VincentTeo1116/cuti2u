@@ -1,0 +1,5176 @@
+[
+ {
+  "slug": "nasi-lemak",
+  "name": {
+   "en": "Nasi Lemak",
+   "ms": "Nasi Lemak",
+   "zh": "椰浆饭 (Nasi Lemak)"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Fragrant coconut rice served with spicy sambal, crispy anchovies, peanuts, cucumber and egg. Creamy, spicy and savoury, it is Malaysia's unofficial national dish.",
+   "ms": "Nasi beraroma santan dihidang dengan sambal pedas, ikan bilis goreng, kacang, timun dan telur. Lemak, pedas dan sedap, hidangan kebangsaan tidak rasmi Malaysia.",
+   "zh": "香浓椰浆饭配辣椒酱、炸小银鱼、花生、黄瓜和鸡蛋。椰香浓郁、微辣咸香，被视为马来西亚的国民美食。"
+  },
+  "ingredients": [
+   "rice",
+   "coconut milk",
+   "pandan",
+   "sambal",
+   "anchovies",
+   "peanuts",
+   "cucumber",
+   "egg"
+  ],
+  "allergens": [
+   "peanut",
+   "fish",
+   "egg",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 15
+  },
+  "tags": [
+   "breakfast",
+   "famous",
+   "national_dish",
+   "street_food"
+  ]
+ },
+ {
+  "slug": "satay",
+  "name": {
+   "en": "Satay",
+   "ms": "Sate",
+   "zh": "沙爹 (Satay)"
+  },
+  "type": "grill",
+  "origin_region": "national",
+  "description": {
+   "en": "Skewers of marinated chicken, beef or mutton grilled over charcoal and served with sweet-spicy peanut sauce, rice cakes and cucumber. Smoky, sweet and nutty.",
+   "ms": "Cucuk daging ayam, lembu atau kambing yang diperap dan dibakar atas arang, dihidang dengan kuah kacang manis pedas, ketupat dan timun. Berasap, manis dan berkacang.",
+   "zh": "腌制的鸡肉、牛肉或羊肉串在炭火上烤制，配甜辣花生酱、竹叶饭和黄瓜。烟熏香、甜而带坚果味。"
+  },
+  "ingredients": [
+   "chicken or beef",
+   "lemongrass",
+   "turmeric",
+   "peanut sauce",
+   "ketupat",
+   "cucumber",
+   "onion"
+  ],
+  "allergens": [
+   "peanut",
+   "soy",
+   "shellfish",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 1,
+   "max": 2.5
+  },
+  "tags": [
+   "famous",
+   "street_food",
+   "dinner",
+   "grill"
+  ]
+ },
+ {
+  "slug": "roti-canai",
+  "name": {
+   "en": "Roti Canai",
+   "ms": "Roti Canai",
+   "zh": "印度煎饼 (Roti Canai)"
+  },
+  "type": "bread",
+  "origin_region": "national",
+  "description": {
+   "en": "Flaky, crisp-outside and soft-inside flatbread stretched and griddled with ghee, eaten with dhal or curry. Buttery and comforting.",
+   "ms": "Roti pipih berlapis, rangup di luar dan lembut di dalam, digoreng dengan minyak sapi dan dimakan bersama dal atau kari. Berlemak dan menyelerakan.",
+   "zh": "酥脆多层的印度薄饼，用酥油煎制，配豆咖喱或咖喱酱食用。奶香浓郁，令人满足。"
+  },
+  "ingredients": [
+   "wheat flour",
+   "ghee",
+   "egg",
+   "condensed milk",
+   "dhal curry"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 1.5,
+   "max": 4
+  },
+  "tags": [
+   "breakfast",
+   "famous",
+   "mamak",
+   "street_food"
+  ]
+ },
+ {
+  "slug": "hainanese-chicken-rice",
+  "name": {
+   "en": "Hainanese Chicken Rice",
+   "ms": "Nasi Ayam Hainan",
+   "zh": "海南鸡饭"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Poached chicken served with rice cooked in chicken stock, with chilli-ginger sauce and soy. Silky, clean and savoury.",
+   "ms": "Ayam rebus dihidang dengan nasi yang dimasak dalam sup ayam, bersama sos cili halia dan kicap. Lembut, bersih dan sedap.",
+   "zh": "白切鸡配鸡汤煮的米饭，佐以辣椒姜蓉酱和酱油。肉质嫩滑，味道鲜香清爽。"
+  },
+  "ingredients": [
+   "chicken",
+   "rice",
+   "ginger",
+   "garlic",
+   "chilli",
+   "soy sauce",
+   "sesame oil",
+   "cucumber"
+  ],
+  "allergens": [
+   "soy",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 7,
+   "max": 16
+  },
+  "tags": [
+   "famous",
+   "lunch",
+   "chinese",
+   "kopitiam"
+  ]
+ },
+ {
+  "slug": "char-siew-rice",
+  "name": {
+   "en": "Char Siew Rice",
+   "ms": "Nasi Char Siew",
+   "zh": "叉烧饭"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Rice topped with sweet, sticky roasted BBQ pork glazed in honey-soy marinade, with greens and sauce. Sweet, smoky and tender.",
+   "ms": "Nasi dengan daging babi panggang BBQ manis dan melekit disalut madu dan kicap, bersama sayur dan sos. Manis, berasap dan lembut.",
+   "zh": "米饭配蜜汁烧烤叉烧，甜香软嫩，附青菜和酱汁。甜、带烟熏香。"
+  },
+  "ingredients": [
+   "roast pork",
+   "rice",
+   "honey",
+   "soy sauce",
+   "hoisin",
+   "five-spice",
+   "greens"
+  ],
+  "allergens": [
+   "soy",
+   "gluten",
+   "sesame"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 7,
+   "max": 15
+  },
+  "tags": [
+   "famous",
+   "lunch",
+   "chinese",
+   "non_halal"
+  ]
+ },
+ {
+  "slug": "nasi-kandar",
+  "name": {
+   "en": "Nasi Kandar",
+   "ms": "Nasi Kandar",
+   "zh": "咖喱杂饭 (Nasi Kandar)"
+  },
+  "type": "rice",
+  "origin_region": "PNG",
+  "description": {
+   "en": "Steamed rice with a choice of curries, fried chicken, squid, fish and vegetables, drenched in mixed curry gravy. Rich, spicy and layered.",
+   "ms": "Nasi putih dengan pilihan kari, ayam goreng, sotong, ikan dan sayur, disiram kuah kari campur. Pekat, pedas dan berlapis rasa.",
+   "zh": "白饭配多种咖喱、炸鸡、鱿鱼、鱼和蔬菜，淋上混合咖喱汁。味道浓郁香辣，层次丰富。"
+  },
+  "ingredients": [
+   "rice",
+   "curry gravy",
+   "fried chicken",
+   "squid",
+   "fish",
+   "okra",
+   "spices"
+  ],
+  "allergens": [
+   "shellfish",
+   "fish",
+   "egg",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 25
+  },
+  "tags": [
+   "famous",
+   "mamak",
+   "lunch",
+   "penang"
+  ]
+ },
+ {
+  "slug": "char-kway-teow",
+  "name": {
+   "en": "Char Kway Teow",
+   "ms": "Char Kuey Teow",
+   "zh": "炒粿条"
+  },
+  "type": "noodle",
+  "origin_region": "PNG",
+  "description": {
+   "en": "Flat rice noodles stir-fried over high heat with prawns, egg, cockles, bean sprouts and chives. Smoky wok hei with a savoury-sweet kick.",
+   "ms": "Kuey teow digoreng api besar dengan udang, telur, kerang, taugeh dan kucai. Berbau wok hei, masin manis.",
+   "zh": "河粉以大火爆炒，加入虾、鸡蛋、血蚶、豆芽和韭菜。锅气十足，咸甜惹味。"
+  },
+  "ingredients": [
+   "flat rice noodles",
+   "prawns",
+   "egg",
+   "cockles",
+   "bean sprouts",
+   "chives",
+   "dark soy sauce",
+   "chilli",
+   "lard"
+  ],
+  "allergens": [
+   "shellfish",
+   "egg",
+   "soy",
+   "gluten",
+   "fish"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 7,
+   "max": 15
+  },
+  "tags": [
+   "famous",
+   "street_food",
+   "penang",
+   "hawker"
+  ]
+ },
+ {
+  "slug": "hokkien-mee",
+  "name": {
+   "en": "Hokkien Mee",
+   "ms": "Mee Hokkien",
+   "zh": "福建面"
+  },
+  "type": "noodle",
+  "origin_region": "KUL",
+  "description": {
+   "en": "Thick yellow noodles braised in dark soy sauce with pork, prawns and cabbage. Rich, sticky, caramelised and savoury.",
+   "ms": "Mi kuning tebal dimasak dalam kicap hitam dengan daging babi, udang dan kobis. Pekat, melekit, berkaramel dan sedap.",
+   "zh": "粗黄面以黑酱油焖炒，配猪肉、虾和包菜。浓郁黏稠，焦香咸甜。"
+  },
+  "ingredients": [
+   "thick yellow noodles",
+   "dark soy sauce",
+   "pork",
+   "prawns",
+   "cabbage",
+   "pork lard",
+   "garlic"
+  ],
+  "allergens": [
+   "gluten",
+   "soy",
+   "shellfish",
+   "egg"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 16
+  },
+  "tags": [
+   "famous",
+   "dinner",
+   "chinese",
+   "kl"
+  ]
+ },
+ {
+  "slug": "bak-kut-teh",
+  "name": {
+   "en": "Bak Kut Teh",
+   "ms": "Bak Kut Teh",
+   "zh": "肉骨茶"
+  },
+  "type": "soup",
+  "origin_region": "SGR",
+  "description": {
+   "en": "Pork ribs simmered for hours in a peppery herbal broth with garlic and Chinese herbs, eaten with rice and tea. Warming, aromatic and deeply savoury.",
+   "ms": "Tulang rusuk babi direneh berjam-jam dalam sup herba berlada dengan bawang putih dan herba Cina, dimakan bersama nasi dan teh. Hangat, wangi dan pekat.",
+   "zh": "猪排骨与药材、大蒜、胡椒长时间熬煮的汤，配白饭和浓茶。温热香浓、味道醇厚。"
+  },
+  "ingredients": [
+   "pork ribs",
+   "garlic",
+   "white pepper",
+   "star anise",
+   "cinnamon",
+   "Chinese herbs",
+   "soy sauce",
+   "tofu puffs"
+  ],
+  "allergens": [
+   "soy",
+   "gluten"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 12,
+   "max": 35
+  },
+  "tags": [
+   "famous",
+   "breakfast",
+   "chinese",
+   "klang",
+   "non_halal"
+  ]
+ },
+ {
+  "slug": "laksa-penang-asam",
+  "name": {
+   "en": "Penang Asam Laksa",
+   "ms": "Laksa Asam Pulau Pinang",
+   "zh": "槟城亚参叻沙"
+  },
+  "type": "noodle",
+  "origin_region": "PNG",
+  "description": {
+   "en": "Thick rice noodles in a sour, spicy fish broth with tamarind, mint, pineapple and shrimp paste. Tangy, fishy and refreshing.",
+   "ms": "Mi beras tebal dalam kuah ikan masam pedas dengan asam jawa, pudina, nanas dan petis udang. Masam, berperisa ikan dan menyegarkan.",
+   "zh": "粗米粉浸在酸辣鱼汤中，加罗望子、薄荷、菠萝和虾膏。酸辣开胃，鱼香浓郁。"
+  },
+  "ingredients": [
+   "rice noodles",
+   "mackerel",
+   "tamarind",
+   "lemongrass",
+   "mint",
+   "pineapple",
+   "onion",
+   "chilli",
+   "petis udang"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 12
+  },
+  "tags": [
+   "famous",
+   "penang",
+   "street_food",
+   "lunch"
+  ]
+ },
+ {
+  "slug": "laksa-curry",
+  "name": {
+   "en": "Curry Laksa",
+   "ms": "Laksa Kari",
+   "zh": "咖喱叻沙"
+  },
+  "type": "noodle",
+  "origin_region": "national",
+  "description": {
+   "en": "Noodles in a rich, spicy coconut curry broth with tofu puffs, prawns, cockles and egg. Creamy, fiery and aromatic.",
+   "ms": "Mi dalam kuah kari santan pekat dan pedas dengan tauhu pok, udang, kerang dan telur. Berkrim, pedas dan wangi.",
+   "zh": "面条浸在浓郁香辣的椰浆咖喱汤中，配豆卜、虾、血蚶和鸡蛋。奶香浓、辛辣芳香。"
+  },
+  "ingredients": [
+   "yellow noodles",
+   "rice vermicelli",
+   "coconut milk",
+   "curry paste",
+   "tofu puffs",
+   "prawns",
+   "cockles",
+   "belacan",
+   "egg",
+   "bean sprouts"
+  ],
+  "allergens": [
+   "shellfish",
+   "soy",
+   "egg",
+   "gluten",
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 7,
+   "max": 14
+  },
+  "tags": [
+   "famous",
+   "lunch",
+   "street_food",
+   "curry"
+  ]
+ },
+ {
+  "slug": "mee-goreng-mamak",
+  "name": {
+   "en": "Mee Goreng Mamak",
+   "ms": "Mee Goreng Mamak",
+   "zh": "嘛嘛炒面"
+  },
+  "type": "noodle",
+  "origin_region": "national",
+  "description": {
+   "en": "Yellow noodles wok-fried with chilli paste, tomato, egg, tofu and prawns. Sweet, spicy and tangy with a smoky edge.",
+   "ms": "Mi kuning digoreng dengan pes cili, tomato, telur, tauhu dan udang. Manis, pedas dan masam dengan aroma wok.",
+   "zh": "黄面与辣椒酱、番茄、鸡蛋、豆腐和虾一起爆炒。甜辣带酸，锅气十足。"
+  },
+  "ingredients": [
+   "yellow noodles",
+   "chilli paste",
+   "tomato",
+   "egg",
+   "tofu",
+   "prawns",
+   "bean sprouts",
+   "potato",
+   "soy sauce"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "soy",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 12
+  },
+  "tags": [
+   "famous",
+   "mamak",
+   "dinner",
+   "street_food"
+  ]
+ },
+ {
+  "slug": "teh-tarik",
+  "name": {
+   "en": "Teh Tarik",
+   "ms": "Teh Tarik",
+   "zh": "拉茶 (Teh Tarik)"
+  },
+  "type": "drink",
+  "origin_region": "national",
+  "description": {
+   "en": "Strong black tea sweetened with condensed milk and poured back and forth until frothy. Sweet, creamy and bold.",
+   "ms": "Teh pekat dimaniskan dengan susu pekat manis dan ditarik berulang kali sehingga berbuih. Manis, berkrim dan kuat.",
+   "zh": "浓红茶加炼乳，来回拉扯至起泡。香甜顺滑，茶味浓郁。"
+  },
+  "ingredients": [
+   "black tea",
+   "condensed milk",
+   "evaporated milk",
+   "sugar"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 2,
+   "max": 5
+  },
+  "tags": [
+   "famous",
+   "mamak",
+   "drink",
+   "breakfast"
+  ]
+ },
+ {
+  "slug": "cendol",
+  "name": {
+   "en": "Cendol",
+   "ms": "Cendol",
+   "zh": "煎蕊 (Cendol)"
+  },
+  "type": "dessert",
+  "origin_region": "national",
+  "description": {
+   "en": "Shaved ice with green pandan jelly, coconut milk and palm sugar syrup, often with red beans. Cool, creamy and caramel-sweet.",
+   "ms": "Ais kikis dengan cendol hijau pandan, santan dan sirap gula melaka, selalunya dengan kacang merah. Sejuk, lemak manis.",
+   "zh": "刨冰配绿色香兰粉条、椰浆和椰糖浆，常加红豆。冰凉、椰香、焦糖般甜。"
+  },
+  "ingredients": [
+   "shaved ice",
+   "pandan jelly",
+   "coconut milk",
+   "palm sugar",
+   "red beans"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 9
+  },
+  "tags": [
+   "famous",
+   "dessert",
+   "street_food",
+   "cooling"
+  ]
+ },
+ {
+  "slug": "rojak-buah",
+  "name": {
+   "en": "Rojak Buah",
+   "ms": "Rojak Buah",
+   "zh": "水果罗惹 (Rojak)"
+  },
+  "type": "snack",
+  "origin_region": "national",
+  "description": {
+   "en": "Cut fruits and vegetables tossed in a sweet, tangy and spicy shrimp-paste sauce topped with crushed peanuts. Crunchy, sticky and pungent.",
+   "ms": "Buah-buahan dan sayur dipotong digaul dengan sos petis udang manis, masam dan pedas bersama kacang tumbuk. Rangup, melekit dan tajam.",
+   "zh": "切块水果和蔬菜拌甜酸辣虾膏酱，撒上花生碎。爽脆黏稠，味道浓烈。"
+  },
+  "ingredients": [
+   "pineapple",
+   "cucumber",
+   "jicama",
+   "green mango",
+   "fried dough fritters",
+   "shrimp paste",
+   "tamarind",
+   "palm sugar",
+   "crushed peanuts",
+   "chilli"
+  ],
+  "allergens": [
+   "peanut",
+   "shellfish",
+   "gluten",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 12
+  },
+  "tags": [
+   "famous",
+   "street_food",
+   "snack",
+   "penang"
+  ]
+ },
+ {
+  "slug": "wantan-mee",
+  "name": {
+   "en": "Wantan Mee",
+   "ms": "Mee Wantan",
+   "zh": "云吞面"
+  },
+  "type": "noodle",
+  "origin_region": "national",
+  "description": {
+   "en": "Springy egg noodles tossed in dark soy and lard, served with char siew, wantan dumplings and greens. Savoury, silky and slightly sweet.",
+   "ms": "Mi telur kenyal digaul kicap hitam dan minyak babi, dihidang dengan char siew, ladu wantan dan sayur. Sedap, licin dan sedikit manis.",
+   "zh": "弹牙的鸡蛋面拌黑酱油和猪油，配叉烧、云吞和青菜。咸香滑顺，微甜。"
+  },
+  "ingredients": [
+   "egg noodles",
+   "char siew",
+   "wantan",
+   "pork",
+   "prawns",
+   "soy sauce",
+   "lard",
+   "choy sum"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "soy",
+   "shellfish",
+   "sesame"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 13
+  },
+  "tags": [
+   "famous",
+   "breakfast",
+   "chinese",
+   "kopitiam"
+  ]
+ },
+ {
+  "slug": "curry-mee",
+  "name": {
+   "en": "Curry Mee",
+   "ms": "Mi Kari",
+   "zh": "咖喱面"
+  },
+  "type": "noodle",
+  "origin_region": "national",
+  "description": {
+   "en": "Noodles in a spicy coconut curry soup with tofu puffs, chicken, cockles and chilli paste. Rich, creamy and fiery.",
+   "ms": "Mi dalam sup kari santan pedas dengan tauhu pok, ayam, kerang dan sambal cili. Pekat, lemak dan pedas.",
+   "zh": "面条浸在香辣椰浆咖喱汤中，配豆卜、鸡肉、血蚶和辣椒酱。浓郁香滑，辛辣。"
+  },
+  "ingredients": [
+   "yellow noodles",
+   "vermicelli",
+   "coconut milk",
+   "curry paste",
+   "tofu puffs",
+   "chicken",
+   "cockles",
+   "chilli paste",
+   "mint"
+  ],
+  "allergens": [
+   "gluten",
+   "soy",
+   "shellfish",
+   "fish",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 12
+  },
+  "tags": [
+   "breakfast",
+   "street_food",
+   "curry",
+   "famous"
+  ]
+ },
+ {
+  "slug": "nasi-campur",
+  "name": {
+   "en": "Nasi Campur",
+   "ms": "Nasi Campur",
+   "zh": "杂菜饭 (Nasi Campur)"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Plain rice with a self-selected spread of Malay side dishes such as curries, fried fish, vegetables and sambal. Varied, homely and bold.",
+   "ms": "Nasi putih dengan pelbagai lauk Melayu pilihan sendiri seperti kari, ikan goreng, sayur dan sambal. Pelbagai, kampung dan berperisa.",
+   "zh": "白饭配自选马来家常菜，如咖喱、炸鱼、蔬菜和参巴辣椒。选择多样，家常味浓。"
+  },
+  "ingredients": [
+   "rice",
+   "curries",
+   "fried fish",
+   "fried chicken",
+   "vegetables",
+   "sambal",
+   "egg",
+   "tempeh"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish",
+   "egg",
+   "soy",
+   "peanut"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 18
+  },
+  "tags": [
+   "lunch",
+   "buffet_style",
+   "local_favourite"
+  ]
+ },
+ {
+  "slug": "ikan-bakar",
+  "name": {
+   "en": "Ikan Bakar",
+   "ms": "Ikan Bakar",
+   "zh": "烤鱼 (Ikan Bakar)"
+  },
+  "type": "seafood",
+  "origin_region": "national",
+  "description": {
+   "en": "Fish grilled over charcoal, usually slathered in spicy sambal and wrapped in banana leaf. Smoky, spicy and juicy.",
+   "ms": "Ikan dibakar atas arang, biasanya disapu sambal pedas dan dibungkus daun pisang. Berasap, pedas dan juicy.",
+   "zh": "用炭火烤的鱼，通常涂上辣椒参巴并以香蕉叶包裹。烟熏香、辛辣多汁。"
+  },
+  "ingredients": [
+   "fish",
+   "sambal",
+   "chilli",
+   "shallots",
+   "lime",
+   "belacan",
+   "banana leaf"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 10,
+   "max": 35
+  },
+  "tags": [
+   "grill",
+   "seafood",
+   "dinner",
+   "famous"
+  ]
+ },
+ {
+  "slug": "nasi-goreng-kampung",
+  "name": {
+   "en": "Nasi Goreng Kampung",
+   "ms": "Nasi Goreng Kampung",
+   "zh": "甘榜炒饭"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Village-style fried rice with anchovies, chilli, kangkung and egg, usually topped with fried chicken. Spicy, savoury and aromatic.",
+   "ms": "Nasi goreng gaya kampung dengan ikan bilis, cili, kangkung dan telur, selalunya bersama ayam goreng. Pedas, sedap dan wangi.",
+   "zh": "乡村风味炒饭，加小银鱼、辣椒、空心菜和鸡蛋，常配炸鸡。辛辣咸香。"
+  },
+  "ingredients": [
+   "rice",
+   "anchovies",
+   "chilli",
+   "kangkung",
+   "egg",
+   "shallots",
+   "garlic",
+   "belacan",
+   "soy sauce"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish",
+   "egg",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 12
+  },
+  "tags": [
+   "famous",
+   "supper",
+   "late_night",
+   "local_favourite"
+  ]
+ },
+ {
+  "slug": "popiah",
+  "name": {
+   "en": "Popiah",
+   "ms": "Popiah",
+   "zh": "薄饼 (Popiah)"
+  },
+  "type": "snack",
+  "origin_region": "national",
+  "description": {
+   "en": "Soft thin crepe rolled with stewed turnip, egg, bean sprouts, peanuts and sweet sauce. Fresh, sweet and lightly crunchy.",
+   "ms": "Kulit nipis lembut digulung dengan sengkuang rebus, telur, taugeh, kacang dan sos manis. Segar, manis dan rangup sedikit.",
+   "zh": "软薄饼皮卷入炖沙葛、鸡蛋、豆芽、花生碎和甜酱。清爽香甜，略带脆感。"
+  },
+  "ingredients": [
+   "wheat crepe",
+   "turnip",
+   "egg",
+   "bean sprouts",
+   "peanuts",
+   "sweet sauce",
+   "lettuce",
+   "dried shrimp",
+   "pork"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "peanut",
+   "shellfish",
+   "soy"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 2.5,
+   "max": 8
+  },
+  "tags": [
+   "snack",
+   "street_food",
+   "chinese",
+   "famous"
+  ]
+ },
+ {
+  "slug": "ais-kacang",
+  "name": {
+   "en": "Ais Kacang",
+   "ms": "Ais Kacang",
+   "zh": "红豆冰 (Ais Kacang)"
+  },
+  "type": "dessert",
+  "origin_region": "national",
+  "description": {
+   "en": "Mountain of shaved ice with red beans, sweet corn, grass jelly and colourful syrups, drizzled with evaporated milk. Sweet, icy and playful.",
+   "ms": "Gunung ais kikis dengan kacang merah, jagung manis, cincau dan sirap berwarna, disiram susu sejat. Manis, sejuk dan ceria.",
+   "zh": "刨冰堆上红豆、甜玉米、仙草和彩色糖浆，淋上淡奶。香甜冰凉。"
+  },
+  "ingredients": [
+   "shaved ice",
+   "red beans",
+   "sweet corn",
+   "grass jelly",
+   "palm seed",
+   "syrup",
+   "evaporated milk"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 9
+  },
+  "tags": [
+   "dessert",
+   "cooling",
+   "street_food",
+   "famous"
+  ]
+ },
+ {
+  "slug": "banana-leaf-rice",
+  "name": {
+   "en": "Banana Leaf Rice",
+   "ms": "Nasi Daun Pisang",
+   "zh": "蕉叶饭"
+  },
+  "type": "set_meal",
+  "origin_region": "national",
+  "description": {
+   "en": "Rice served on a banana leaf with South Indian curries, vegetable sides, papadum and pickles, refilled generously. Spicy, tangy and eaten by hand.",
+   "ms": "Nasi dihidang atas daun pisang dengan kari India Selatan, sayur, papadom dan jeruk, ditambah murah hati. Pedas, masam dan dimakan dengan tangan.",
+   "zh": "白饭盛在香蕉叶上，配南印度咖喱、蔬菜小菜、印度脆饼和腌菜，可续添。香辣带酸，用手享用。"
+  },
+  "ingredients": [
+   "rice",
+   "vegetable curries",
+   "dhal",
+   "papadum",
+   "pickles",
+   "rasam",
+   "fish curry",
+   "chicken curry",
+   "yoghurt"
+  ],
+  "allergens": [
+   "fish",
+   "dairy",
+   "gluten",
+   "shellfish",
+   "tree_nut"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 9,
+   "max": 25
+  },
+  "tags": [
+   "famous",
+   "lunch",
+   "indian",
+   "brickfields"
+  ]
+ },
+ {
+  "slug": "tandoori-chicken",
+  "name": {
+   "en": "Tandoori Chicken",
+   "ms": "Ayam Tandoori",
+   "zh": "唐杜里烤鸡"
+  },
+  "type": "grill",
+  "origin_region": "national",
+  "description": {
+   "en": "Chicken marinated in yoghurt and spices and roasted in a clay tandoor oven. Smoky, tangy and richly spiced.",
+   "ms": "Ayam diperap dengan yogurt dan rempah dan dibakar dalam ketuhar tanah liat tandoor. Berasap, masam sedikit dan kaya rempah.",
+   "zh": "鸡肉用酸奶和香料腌制，在泥炉中烤制。烟熏香、微酸，香料浓郁。"
+  },
+  "ingredients": [
+   "chicken",
+   "yoghurt",
+   "tandoori masala",
+   "ginger",
+   "garlic",
+   "lemon",
+   "chilli powder"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 12,
+   "max": 30
+  },
+  "tags": [
+   "grill",
+   "indian",
+   "dinner",
+   "famous"
+  ]
+ },
+ {
+  "slug": "murtabak",
+  "name": {
+   "en": "Murtabak",
+   "ms": "Murtabak",
+   "zh": "马达巴克 (Murtabak)"
+  },
+  "type": "bread",
+  "origin_region": "national",
+  "description": {
+   "en": "Pan-fried stuffed flatbread filled with spiced minced meat, egg and onions, served with curry or pickled onions. Savoury, rich and filling.",
+   "ms": "Roti pipih bersumbat digoreng, diisi daging cincang berempah, telur dan bawang, dihidang dengan kari atau jeruk bawang. Sedap, pekat dan mengenyangkan.",
+   "zh": "煎制的馅饼，内馅为香料肉碎、鸡蛋和洋葱，配咖喱或腌洋葱。咸香浓郁，十分饱腹。"
+  },
+  "ingredients": [
+   "wheat dough",
+   "minced mutton or chicken",
+   "egg",
+   "onion",
+   "spices",
+   "curry gravy",
+   "ghee"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 18
+  },
+  "tags": [
+   "mamak",
+   "dinner",
+   "street_food",
+   "famous"
+  ]
+ },
+ {
+  "slug": "apam-balik",
+  "name": {
+   "en": "Apam Balik",
+   "ms": "Apam Balik",
+   "zh": "曼煎糕 (Apam Balik)"
+  },
+  "type": "snack",
+  "origin_region": "national",
+  "description": {
+   "en": "Thick or thin folded pancake filled with crushed peanuts, sugar and sweet corn. Crispy edges, soft centre and sweet nutty filling.",
+   "ms": "Lempeng tebal atau nipis dilipat berinti kacang tumbuk, gula dan jagung manis. Pinggir rangup, tengah lembut dan manis berkacang.",
+   "zh": "厚或薄的对折煎饼，内馅为花生碎、糖和甜玉米。边缘酥脆，中间松软，香甜花生味。"
+  },
+  "ingredients": [
+   "flour",
+   "egg",
+   "baking soda",
+   "crushed peanuts",
+   "sugar",
+   "sweet corn",
+   "butter"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "peanut",
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 2,
+   "max": 7
+  },
+  "tags": [
+   "snack",
+   "street_food",
+   "night_market",
+   "dessert"
+  ]
+ },
+ {
+  "slug": "roti-jala",
+  "name": {
+   "en": "Roti Jala",
+   "ms": "Roti Jala",
+   "zh": "网状薄饼 (Roti Jala)"
+  },
+  "type": "bread",
+  "origin_region": "national",
+  "description": {
+   "en": "Lacy net-like crepes folded and eaten with chicken or lamb curry. Soft, mildly sweet and perfect for mopping up gravy.",
+   "ms": "Lempeng berjaring seperti jala dilipat dan dimakan dengan kari ayam atau kambing. Lembut, sedikit manis dan sesuai dicecah kuah.",
+   "zh": "网状薄饼折叠后配鸡肉或羊肉咖喱。口感柔软，微甜，适合蘸咖喱汁。"
+  },
+  "ingredients": [
+   "flour",
+   "egg",
+   "coconut milk",
+   "turmeric",
+   "chicken curry"
+  ],
+  "allergens": [
+   "gluten",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 4,
+   "max": 12
+  },
+  "tags": [
+   "malay",
+   "ramadan",
+   "breakfast",
+   "curry"
+  ]
+ },
+ {
+  "slug": "rendang",
+  "name": {
+   "en": "Rendang",
+   "ms": "Rendang",
+   "zh": "仁当 (Rendang)"
+  },
+  "type": "curry",
+  "origin_region": "NSN",
+  "description": {
+   "en": "Beef or chicken slow-cooked in coconut milk and spices until dry, dark and tender. Intensely aromatic, rich and spicy.",
+   "ms": "Daging lembu atau ayam dimasak perlahan dalam santan dan rempah sehingga kering, gelap dan lembut. Sangat wangi, pekat dan pedas.",
+   "zh": "牛肉或鸡肉与椰浆香料慢煮至收汁干香、软嫩。香气浓烈，味道浓厚辛辣。"
+  },
+  "ingredients": [
+   "beef",
+   "coconut milk",
+   "kerisik",
+   "lemongrass",
+   "galangal",
+   "turmeric leaf",
+   "chilli",
+   "spices"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 20
+  },
+  "tags": [
+   "famous",
+   "festive",
+   "malay",
+   "negeri_sembilan"
+  ]
+ },
+ {
+  "slug": "nasi-kerabu",
+  "name": {
+   "en": "Nasi Kerabu",
+   "ms": "Nasi Kerabu",
+   "zh": "蓝花饭 (Nasi Kerabu)"
+  },
+  "type": "rice",
+  "origin_region": "KTN",
+  "description": {
+   "en": "Blue rice coloured with butterfly pea flowers, served with herbs, fish, coconut and sambal. Fresh, herbal and savoury.",
+   "ms": "Nasi biru dari bunga telang, dihidang dengan ulam, ikan, kelapa dan sambal. Segar, herba dan sedap.",
+   "zh": "以蝶豆花染成蓝色的米饭，配香草、鱼、椰丝和参巴。清新、草本香、咸香。"
+  },
+  "ingredients": [
+   "blue rice",
+   "butterfly pea flower",
+   "herbs",
+   "salted egg",
+   "fish",
+   "toasted coconut",
+   "budu",
+   "sambal"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 15
+  },
+  "tags": [
+   "breakfast",
+   "famous",
+   "kelantan",
+   "east_coast"
+  ]
+ },
+ {
+  "slug": "laksam",
+  "name": {
+   "en": "Laksam",
+   "ms": "Laksam",
+   "zh": "叻參 (Laksam)"
+  },
+  "type": "noodle",
+  "origin_region": "KTN",
+  "description": {
+   "en": "Wide rolled rice noodles in a thick, creamy fish and coconut gravy with fresh herbs. Rich, savoury and slightly tangy.",
+   "ms": "Kuey teow gulung lebar dalam kuah ikan dan santan pekat dengan ulam segar. Pekat, sedap dan sedikit masam.",
+   "zh": "宽卷米粉浸在浓稠的鱼肉椰浆汤中，配新鲜香草。浓郁咸香，略带酸味。"
+  },
+  "ingredients": [
+   "rolled rice noodles",
+   "fish",
+   "coconut milk",
+   "herbs",
+   "bean sprouts",
+   "cucumber",
+   "chilli",
+   "belacan"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 10
+  },
+  "tags": [
+   "breakfast",
+   "east_coast",
+   "kelantan",
+   "local_favourite"
+  ]
+ },
+ {
+  "slug": "ayam-percik",
+  "name": {
+   "en": "Ayam Percik",
+   "ms": "Ayam Percik",
+   "zh": "烤香料鸡 (Ayam Percik)"
+  },
+  "type": "grill",
+  "origin_region": "KTN",
+  "description": {
+   "en": "Marinated chicken grilled and basted with a spiced coconut sauce. Smoky, sweet-spicy and creamy.",
+   "ms": "Ayam diperap dibakar dan disapu kuah santan berempah. Berasap, manis pedas dan lemak.",
+   "zh": "腌制过的鸡肉烤制，并淋上香料椰浆酱。烟熏香，甜辣浓郁。"
+  },
+  "ingredients": [
+   "chicken",
+   "coconut milk",
+   "chilli",
+   "lemongrass",
+   "garlic",
+   "tamarind",
+   "turmeric",
+   "palm sugar"
+  ],
+  "allergens": [
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 18
+  },
+  "tags": [
+   "grill",
+   "east_coast",
+   "kelantan",
+   "famous"
+  ]
+ },
+ {
+  "slug": "nasi-dagang",
+  "name": {
+   "en": "Nasi Dagang",
+   "ms": "Nasi Dagang",
+   "zh": "商人饭 (Nasi Dagang)"
+  },
+  "type": "rice",
+  "origin_region": "TRG",
+  "description": {
+   "en": "Rice steamed with coconut milk and fenugreek, served with tuna curry and pickles. Creamy, mildly sweet and spicy.",
+   "ms": "Nasi dikukus dengan santan dan halba, dihidang dengan gulai tongkol dan jeruk. Berlemak, sedikit manis dan pedas.",
+   "zh": "以椰浆和葫芦巴蒸煮的米饭，配金枪鱼咖喱和腌菜。奶香浓，微甜微辣。"
+  },
+  "ingredients": [
+   "rice",
+   "glutinous rice",
+   "coconut milk",
+   "fenugreek",
+   "tuna curry",
+   "pickled vegetables",
+   "egg"
+  ],
+  "allergens": [
+   "fish",
+   "egg",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 12
+  },
+  "tags": [
+   "breakfast",
+   "east_coast",
+   "terengganu",
+   "famous"
+  ]
+ },
+ {
+  "slug": "keropok-lekor",
+  "name": {
+   "en": "Keropok Lekor",
+   "ms": "Keropok Lekor",
+   "zh": "鱼肠 (Keropok Lekor)"
+  },
+  "type": "snack",
+  "origin_region": "TRG",
+  "description": {
+   "en": "Chewy fish and sago sausages boiled then fried, dipped in chilli sauce. Savoury, bouncy and crispy outside.",
+   "ms": "Sosej ikan dan sagu yang direbus kemudian digoreng, dicecah sos cili. Sedap, kenyal dan rangup di luar.",
+   "zh": "鱼肉与西米粉制成的鱼肠，煮后再炸，蘸辣椒酱。咸香弹牙，外酥内韧。"
+  },
+  "ingredients": [
+   "fish paste",
+   "sago flour",
+   "salt",
+   "sugar",
+   "chilli sauce"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 10
+  },
+  "tags": [
+   "snack",
+   "east_coast",
+   "terengganu",
+   "street_food"
+  ]
+ },
+ {
+  "slug": "asam-pedas",
+  "name": {
+   "en": "Asam Pedas",
+   "ms": "Asam Pedas",
+   "zh": "酸辣鱼 (Asam Pedas)"
+  },
+  "type": "curry",
+  "origin_region": "MLK",
+  "description": {
+   "en": "Fish stewed in a sour and spicy tamarind chilli gravy with okra and tomato. Tangy, hot and appetising.",
+   "ms": "Ikan dimasak dalam kuah asam jawa dan cili yang masam pedas dengan bendi dan tomato. Masam, pedas dan membuka selera.",
+   "zh": "鱼用罗望子和辣椒熬成酸辣汤，加入秋葵和番茄。酸辣开胃。"
+  },
+  "ingredients": [
+   "fish",
+   "tamarind",
+   "chilli paste",
+   "lemongrass",
+   "okra",
+   "tomato",
+   "daun kesum",
+   "belacan"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 3,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 25
+  },
+  "tags": [
+   "melaka",
+   "malay",
+   "lunch",
+   "famous"
+  ]
+ },
+ {
+  "slug": "cincalok",
+  "name": {
+   "en": "Cincalok",
+   "ms": "Cincalok",
+   "zh": "小虾酱 (Cincalok)"
+  },
+  "type": "snack",
+  "origin_region": "MLK",
+  "description": {
+   "en": "Fermented tiny shrimp condiment mixed with shallots, chilli and lime, eaten with rice or omelette. Salty, sour and pungent.",
+   "ms": "Pencicah berasaskan udang geragau yang ditapai, dicampur bawang merah, cili dan limau, dimakan dengan nasi atau telur dadar. Masin, masam dan kuat.",
+   "zh": "发酵的小虾酱，拌红葱头、辣椒和青柠，佐饭或煎蛋。咸酸味重。"
+  },
+  "ingredients": [
+   "fermented krill",
+   "shallots",
+   "chilli",
+   "lime",
+   "sugar"
+  ],
+  "allergens": [
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 10
+  },
+  "tags": [
+   "melaka",
+   "condiment",
+   "peranakan",
+   "fermented"
+  ]
+ },
+ {
+  "slug": "ayam-pongteh",
+  "name": {
+   "en": "Ayam Pongteh",
+   "ms": "Ayam Pongteh",
+   "zh": "豆酱炖鸡 (Ayam Pongteh)"
+  },
+  "type": "curry",
+  "origin_region": "MLK",
+  "description": {
+   "en": "Nyonya braised chicken and potatoes in a fermented soybean paste gravy. Savoury, mildly sweet and deeply umami.",
+   "ms": "Ayam dan kentang masak nyonya dalam kuah tauhu cheong yang ditapai. Sedap, sedikit manis dan umami.",
+   "zh": "娘惹风味，鸡肉和土豆以发酵豆酱焖煮。咸香微甜，鲜味浓郁。"
+  },
+  "ingredients": [
+   "chicken",
+   "potatoes",
+   "fermented soybean paste",
+   "shallots",
+   "garlic",
+   "shiitake mushrooms",
+   "palm sugar"
+  ],
+  "allergens": [
+   "soy",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 10,
+   "max": 22
+  },
+  "tags": [
+   "nyonya",
+   "peranakan",
+   "melaka",
+   "famous"
+  ]
+ },
+ {
+  "slug": "cendol-melaka",
+  "name": {
+   "en": "Cendol Melaka",
+   "ms": "Cendol Melaka",
+   "zh": "马六甲煎蕊"
+  },
+  "type": "dessert",
+  "origin_region": "MLK",
+  "description": {
+   "en": "Melaka-style cendol with green pandan jelly, coconut milk and thick gula melaka syrup. Smoky caramel sweetness and creamy.",
+   "ms": "Cendol gaya Melaka dengan cendol pandan, santan dan sirap gula Melaka pekat. Manis berkaramel dan lemak.",
+   "zh": "马六甲风味煎蕊，配香兰粉条、椰浆和浓稠的椰糖浆。焦糖香甜，奶香浓。"
+  },
+  "ingredients": [
+   "shaved ice",
+   "pandan jelly",
+   "coconut milk",
+   "gula melaka",
+   "red beans"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 4,
+   "max": 10
+  },
+  "tags": [
+   "dessert",
+   "melaka",
+   "famous",
+   "cooling"
+  ]
+ },
+ {
+  "slug": "satay-celup",
+  "name": {
+   "en": "Satay Celup",
+   "ms": "Satay Celup",
+   "zh": "沙爹火锅 (Satay Celup)"
+  },
+  "type": "set_meal",
+  "origin_region": "MLK",
+  "description": {
+   "en": "Skewered meats, seafood and vegetables dipped and cooked in a communal pot of bubbling satay peanut sauce. Rich, nutty and fun to share.",
+   "ms": "Cucuk daging, makanan laut dan sayur dicelup dan dimasak dalam periuk kuah kacang satay yang menggelegak. Pekat, berkacang dan seronok dikongsi.",
+   "zh": "将肉、海鲜和蔬菜串放入沸腾的沙爹花生酱锅中涮煮。浓郁花生香，适合分享。"
+  },
+  "ingredients": [
+   "skewered meats",
+   "seafood",
+   "vegetables",
+   "satay peanut sauce",
+   "fish balls",
+   "quail eggs",
+   "tofu"
+  ],
+  "allergens": [
+   "peanut",
+   "shellfish",
+   "fish",
+   "egg",
+   "soy",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 15,
+   "max": 40
+  },
+  "tags": [
+   "melaka",
+   "dinner",
+   "interactive",
+   "famous"
+  ]
+ },
+ {
+  "slug": "chicken-rice-ball",
+  "name": {
+   "en": "Chicken Rice Ball",
+   "ms": "Bebola Nasi Ayam",
+   "zh": "鸡饭粒"
+  },
+  "type": "rice",
+  "origin_region": "MLK",
+  "description": {
+   "en": "Hainanese chicken rice shaped into golf-ball-sized balls and served with poached chicken and chilli sauce. Fragrant and savoury.",
+   "ms": "Nasi ayam Hainan dibentuk menjadi bebola kecil dan dihidang dengan ayam rebus dan sos cili. Wangi dan sedap.",
+   "zh": "海南鸡饭捏成高尔夫球大小的饭团，配白切鸡和辣椒酱。香喷喷，咸鲜。"
+  },
+  "ingredients": [
+   "rice",
+   "chicken stock",
+   "chicken",
+   "ginger",
+   "garlic",
+   "chilli sauce",
+   "soy sauce"
+  ],
+  "allergens": [
+   "soy",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 18
+  },
+  "tags": [
+   "melaka",
+   "famous",
+   "chinese",
+   "lunch"
+  ]
+ },
+ {
+  "slug": "laksa-sarawak",
+  "name": {
+   "en": "Sarawak Laksa",
+   "ms": "Laksa Sarawak",
+   "zh": "砂拉越叻沙"
+  },
+  "type": "noodle",
+  "origin_region": "SWK",
+  "description": {
+   "en": "Vermicelli in a fragrant spicy broth of sambal belacan, tamarind and coconut milk with prawns, shredded chicken and omelette. Aromatic and balanced.",
+   "ms": "Bihun dalam kuah pedas wangi dari sambal belacan, asam jawa dan santan dengan udang, ayam carik dan telur dadar. Wangi dan seimbang.",
+   "zh": "米粉浸在以参巴峇拉煎、罗望子和椰浆熬成的香辣汤中，配虾、鸡丝和蛋丝。香气浓郁，味道平衡。"
+  },
+  "ingredients": [
+   "rice vermicelli",
+   "sambal belacan",
+   "tamarind",
+   "coconut milk",
+   "prawns",
+   "chicken",
+   "egg omelette",
+   "bean sprouts",
+   "lime",
+   "coriander",
+   "sesame",
+   "peanuts"
+  ],
+  "allergens": [
+   "shellfish",
+   "egg",
+   "peanut",
+   "sesame",
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 7,
+   "max": 14
+  },
+  "tags": [
+   "breakfast",
+   "famous",
+   "sarawak",
+   "kuching"
+  ]
+ },
+ {
+  "slug": "kolo-mee",
+  "name": {
+   "en": "Kolo Mee",
+   "ms": "Kolo Mee",
+   "zh": "干捞面 (Kolo Mee)"
+  },
+  "type": "noodle",
+  "origin_region": "SWK",
+  "description": {
+   "en": "Springy dry-tossed egg noodles with char siew, minced pork and shallot oil. Light, savoury and slightly sweet.",
+   "ms": "Mi telur kenyal digaul kering dengan char siew, daging babi cincang dan minyak bawang. Ringan, sedap dan sedikit manis.",
+   "zh": "弹牙的干捞鸡蛋面配叉烧、猪肉碎和葱油。清淡咸香，微甜。"
+  },
+  "ingredients": [
+   "egg noodles",
+   "char siew",
+   "minced pork",
+   "shallot oil",
+   "soy sauce",
+   "vinegar",
+   "lard"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "soy"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 10
+  },
+  "tags": [
+   "breakfast",
+   "sarawak",
+   "kuching",
+   "famous"
+  ]
+ },
+ {
+  "slug": "sarawak-layered-cake",
+  "name": {
+   "en": "Sarawak Layered Cake",
+   "ms": "Kek Lapis Sarawak",
+   "zh": "砂拉越千层蛋糕"
+  },
+  "type": "dessert",
+  "origin_region": "SWK",
+  "description": {
+   "en": "Colourful, intricately patterned butter cake baked layer by layer in flavours such as chocolate, pandan and prune. Rich, buttery and sweet.",
+   "ms": "Kek mentega berwarna-warni dengan corak rumit dibakar lapis demi lapis dalam perisa seperti coklat, pandan dan prun. Berlemak dan manis.",
+   "zh": "色彩缤纷、图案精致的奶油蛋糕，逐层烘烤，口味有巧克力、香兰和西梅等。奶香浓、甜。"
+  },
+  "ingredients": [
+   "butter",
+   "eggs",
+   "sugar",
+   "flour",
+   "condensed milk",
+   "food colouring",
+   "vanilla"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "dairy",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 15,
+   "max": 80
+  },
+  "tags": [
+   "dessert",
+   "sarawak",
+   "souvenir",
+   "festive"
+  ]
+ },
+ {
+  "slug": "umai",
+  "name": {
+   "en": "Umai",
+   "ms": "Umai",
+   "zh": "生鱼沙拉 (Umai)"
+  },
+  "type": "seafood",
+  "origin_region": "SWK",
+  "description": {
+   "en": "Melanau raw fish salad cured in lime juice with onion, chilli and ginger. Zesty, fresh and sharp.",
+   "ms": "Salad ikan mentah Melanau yang diperam dengan jus limau bersama bawang, cili dan halia. Segar, masam dan tajam.",
+   "zh": "马兰脑族生鱼沙拉，用青柠汁腌渍，加洋葱、辣椒和姜。清新酸爽。"
+  },
+  "ingredients": [
+   "raw fish",
+   "lime juice",
+   "onion",
+   "chilli",
+   "ginger",
+   "salt"
+  ],
+  "allergens": [
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 20
+  },
+  "tags": [
+   "sarawak",
+   "melanau",
+   "raw",
+   "appetiser"
+  ]
+ },
+ {
+  "slug": "midin-belacan",
+  "name": {
+   "en": "Midin Belacan",
+   "ms": "Midin Goreng Belacan",
+   "zh": "参巴峇拉煎炒蕨菜 (Midin)"
+  },
+  "type": "snack",
+  "origin_region": "SWK",
+  "description": {
+   "en": "Wild jungle fern stir-fried with garlic and belacan. Crunchy, fresh and savoury with a shrimp-paste kick.",
+   "ms": "Pucuk paku hutan digoreng dengan bawang putih dan belacan. Rangup, segar dan sedap dengan aroma belacan.",
+   "zh": "野生蕨菜以蒜蓉和虾膏爆炒。脆嫩清新，带虾膏香。"
+  },
+  "ingredients": [
+   "midin fern",
+   "belacan",
+   "garlic",
+   "chilli",
+   "oil"
+  ],
+  "allergens": [
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 18
+  },
+  "tags": [
+   "sarawak",
+   "vegetable",
+   "side_dish",
+   "local_favourite"
+  ]
+ },
+ {
+  "slug": "hinava",
+  "name": {
+   "en": "Hinava",
+   "ms": "Hinava",
+   "zh": "生鱼沙拉 (Hinava)"
+  },
+  "type": "seafood",
+  "origin_region": "SBH",
+  "description": {
+   "en": "Kadazan-Dusun raw mackerel cured in lime juice with bitter gourd seed, ginger, shallot and chilli. Sour, spicy and refreshing.",
+   "ms": "Ikan tenggiri mentah Kadazan-Dusun yang diperam dengan jus limau, biji peria, halia, bawang dan cili. Masam, pedas dan menyegarkan.",
+   "zh": "卡达山杜顺族的生鱼沙拉，用青柠汁腌渍鲭鱼，加苦瓜籽、姜、红葱头和辣椒。酸辣清爽。"
+  },
+  "ingredients": [
+   "raw mackerel",
+   "lime juice",
+   "bitter gourd seeds",
+   "ginger",
+   "shallot",
+   "chilli"
+  ],
+  "allergens": [
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 20
+  },
+  "tags": [
+   "sabah",
+   "kadazan",
+   "raw",
+   "appetiser"
+  ]
+ },
+ {
+  "slug": "ambuyat",
+  "name": {
+   "en": "Ambuyat",
+   "ms": "Ambuyat",
+   "zh": "西谷粥 (Ambuyat)"
+  },
+  "type": "set_meal",
+  "origin_region": "SBH",
+  "description": {
+   "en": "Sticky starch from the sago palm twirled on bamboo chopsticks (candas) and dipped in sour-spicy sauces with side dishes. Neutral, glue-like and tangy with the dip.",
+   "ms": "Kanji sagu melekit yang digulung dengan candas buluh dan dicecah dalam sos masam pedas bersama lauk. Hambar, melekit dan masam dengan cecah.",
+   "zh": "取自西谷椰树的黏稠淀粉，用竹筷卷起蘸酸辣酱和配菜食用。本身味淡黏稠，蘸酱后酸辣。"
+  },
+  "ingredients": [
+   "sago starch",
+   "sour fruit sauce",
+   "sambal",
+   "fried fish",
+   "vegetables",
+   "belacan"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 10,
+   "max": 25
+  },
+  "tags": [
+   "sabah",
+   "brunei_malay",
+   "traditional",
+   "sharing"
+  ]
+ },
+ {
+  "slug": "tuaran-mee",
+  "name": {
+   "en": "Tuaran Mee",
+   "ms": "Mee Tuaran",
+   "zh": "斗亚兰面"
+  },
+  "type": "noodle",
+  "origin_region": "SBH",
+  "description": {
+   "en": "Handmade springy egg noodles fried with egg, char siew and vegetables. Chewy, savoury and aromatic.",
+   "ms": "Mi telur buatan tangan yang kenyal digoreng dengan telur, char siew dan sayur. Kenyal, sedap dan wangi.",
+   "zh": "手工弹牙蛋面，与鸡蛋、叉烧和蔬菜一同炒制。有嚼劲，咸香。"
+  },
+  "ingredients": [
+   "handmade egg noodles",
+   "egg",
+   "char siew",
+   "vegetables",
+   "soy sauce",
+   "lard"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "soy"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 15
+  },
+  "tags": [
+   "sabah",
+   "tuaran",
+   "famous",
+   "noodle"
+  ]
+ },
+ {
+  "slug": "sang-nyuk-mee",
+  "name": {
+   "en": "Sang Nyuk Mee",
+   "ms": "Sang Nyuk Mee",
+   "zh": "生肉面"
+  },
+  "type": "noodle",
+  "origin_region": "SBH",
+  "description": {
+   "en": "Noodles in a pork broth with sliced pork, liver, meatballs and greens. Clean, sweet and deeply porky.",
+   "ms": "Mi dalam sup babi dengan hirisan daging babi, hati, bebola daging dan sayur. Bersih, manis dan kaya rasa babi.",
+   "zh": "面条浸在猪骨汤中，配猪肉片、猪肝、肉丸和青菜。清甜浓郁的猪肉鲜味。"
+  },
+  "ingredients": [
+   "noodles",
+   "pork broth",
+   "sliced pork",
+   "pork liver",
+   "meatballs",
+   "greens",
+   "fried garlic"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "soy"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 9,
+   "max": 15
+  },
+  "tags": [
+   "sabah",
+   "kota_kinabalu",
+   "breakfast",
+   "non_halal"
+  ]
+ },
+ {
+  "slug": "nasi-ayam-hailam",
+  "name": {
+   "en": "Nasi Ayam Hailam",
+   "ms": "Nasi Ayam Hailam",
+   "zh": "海南鸡饭 (Nasi Ayam Hailam)"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Malay-spelled Hainanese chicken rice with fragrant chicken-stock rice, tender chicken and chilli-ginger sauce. Light, savoury and comforting.",
+   "ms": "Nasi ayam Hainan dengan nasi berperisa sup ayam, ayam lembut dan sos cili halia. Ringan, sedap dan menyelerakan.",
+   "zh": "马来文称法的海南鸡饭，鸡汤饭香，鸡肉嫩滑，配辣椒姜蓉酱。清淡咸香。"
+  },
+  "ingredients": [
+   "rice",
+   "chicken",
+   "ginger",
+   "garlic",
+   "pandan",
+   "chilli sauce",
+   "soy sauce",
+   "cucumber"
+  ],
+  "allergens": [
+   "soy",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 14
+  },
+  "tags": [
+   "lunch",
+   "halal_version",
+   "famous",
+   "kopitiam"
+  ]
+ },
+ {
+  "slug": "mee-rebus",
+  "name": {
+   "en": "Mee Rebus",
+   "ms": "Mi Rebus",
+   "zh": "薯汁面 (Mee Rebus)"
+  },
+  "type": "noodle",
+  "origin_region": "JHR",
+  "description": {
+   "en": "Yellow noodles in a thick, sweet and spicy sweet-potato gravy topped with egg, tofu, lime and green chilli. Rich, savoury and tangy.",
+   "ms": "Mi kuning dalam kuah kentang keledek pekat manis pedas dengan telur, tauhu, limau dan cili hijau. Pekat, sedap dan masam.",
+   "zh": "黄面浇上浓稠甜辣的番薯汁，配鸡蛋、豆腐、青柠和青辣椒。浓郁咸香带酸。"
+  },
+  "ingredients": [
+   "yellow noodles",
+   "sweet potato gravy",
+   "egg",
+   "tofu",
+   "bean sprouts",
+   "lime",
+   "green chilli",
+   "fried shallots",
+   "dried shrimp"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "soy",
+   "shellfish",
+   "peanut"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 12
+  },
+  "tags": [
+   "breakfast",
+   "malay",
+   "johor",
+   "famous"
+  ]
+ },
+ {
+  "slug": "lok-lok",
+  "name": {
+   "en": "Lok Lok",
+   "ms": "Lok Lok",
+   "zh": "鹿鹿 (Lok Lok)"
+  },
+  "type": "snack",
+  "origin_region": "PNG",
+  "description": {
+   "en": "Skewered meats, seafood and vegetables dipped in boiling stock, then dunked in sweet sauce or chilli. Fun, savoury and addictive.",
+   "ms": "Cucuk daging, makanan laut dan sayur dicelup dalam sup mendidih, kemudian dicecah sos manis atau cili. Seronok, sedap dan ketagih.",
+   "zh": "将肉、海鲜和蔬菜串放入沸汤涮煮，再蘸甜酱或辣酱。有趣咸香，让人上瘾。"
+  },
+  "ingredients": [
+   "skewered meats",
+   "fish balls",
+   "prawns",
+   "vegetables",
+   "tofu",
+   "quail eggs",
+   "sweet sauce",
+   "chilli sauce",
+   "peanut sauce"
+  ],
+  "allergens": [
+   "shellfish",
+   "fish",
+   "egg",
+   "soy",
+   "peanut",
+   "gluten",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 0.8,
+   "max": 3
+  },
+  "tags": [
+   "street_food",
+   "night_market",
+   "supper",
+   "sharing"
+  ]
+ },
+ {
+  "slug": "yong-tau-foo",
+  "name": {
+   "en": "Yong Tau Foo",
+   "ms": "Yong Tau Foo",
+   "zh": "酿豆腐"
+  },
+  "type": "soup",
+  "origin_region": "national",
+  "description": {
+   "en": "Tofu, vegetables and fish paste-stuffed items served in soup or dry with sweet sauce. Light, savoury and customisable.",
+   "ms": "Tauhu, sayur dan item berisi pes ikan, dihidang dalam sup atau kering dengan sos manis. Ringan, sedap dan boleh dipilih sendiri.",
+   "zh": "豆腐、蔬菜和酿鱼浆的食材，可配汤或干拌甜酱。清淡鲜香，可自选搭配。"
+  },
+  "ingredients": [
+   "tofu",
+   "fish paste",
+   "okra",
+   "eggplant",
+   "bitter gourd",
+   "noodles",
+   "soup",
+   "sweet sauce",
+   "chilli sauce"
+  ],
+  "allergens": [
+   "fish",
+   "soy",
+   "gluten",
+   "shellfish",
+   "sesame",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 7,
+   "max": 16
+  },
+  "tags": [
+   "lunch",
+   "chinese",
+   "hakka",
+   "healthy"
+  ]
+ },
+ {
+  "slug": "dim-sum",
+  "name": {
+   "en": "Dim Sum",
+   "ms": "Dim Sum",
+   "zh": "点心"
+  },
+  "type": "snack",
+  "origin_region": "national",
+  "description": {
+   "en": "Bite-sized steamed and fried dumplings, buns and rolls served in bamboo baskets with tea. Delicate, savoury and varied.",
+   "ms": "Ladu, pau dan gulung kecil yang dikukus dan digoreng, dihidang dalam bakul buluh bersama teh. Halus, sedap dan pelbagai.",
+   "zh": "一口大小的蒸炸饺子、包子和卷，用竹笼盛放，配茶享用。精致咸香，花样多。"
+  },
+  "ingredients": [
+   "pork",
+   "prawns",
+   "wheat dough",
+   "rice flour",
+   "soy sauce",
+   "mushrooms",
+   "ginger",
+   "sesame oil"
+  ],
+  "allergens": [
+   "gluten",
+   "shellfish",
+   "soy",
+   "egg",
+   "sesame",
+   "fish"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 4,
+   "max": 10
+  },
+  "tags": [
+   "breakfast",
+   "chinese",
+   "brunch",
+   "famous"
+  ]
+ },
+ {
+  "slug": "prawn-mee",
+  "name": {
+   "en": "Prawn Mee",
+   "ms": "Mi Udang",
+   "zh": "虾面"
+  },
+  "type": "noodle",
+  "origin_region": "PNG",
+  "description": {
+   "en": "Noodles in a rich, sweet-spicy broth made from prawn heads and shells, with prawns, pork, kangkung and egg. Deeply seafood-savoury.",
+   "ms": "Mi dalam sup pekat manis pedas dari kepala dan kulit udang, dengan udang, daging babi, kangkung dan telur. Kaya rasa makanan laut.",
+   "zh": "面条浸在用虾头虾壳熬成的香浓甜辣汤中，配虾、猪肉、空心菜和鸡蛋。鲜味十足。"
+  },
+  "ingredients": [
+   "yellow noodles",
+   "vermicelli",
+   "prawns",
+   "pork",
+   "prawn stock",
+   "kangkung",
+   "egg",
+   "fried shallots",
+   "chilli paste"
+  ],
+  "allergens": [
+   "shellfish",
+   "gluten",
+   "egg",
+   "fish",
+   "soy"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 14
+  },
+  "tags": [
+   "breakfast",
+   "penang",
+   "street_food",
+   "famous"
+  ]
+ },
+ {
+  "slug": "claypot-chicken-rice",
+  "name": {
+   "en": "Claypot Chicken Rice",
+   "ms": "Nasi Ayam Periuk Tanah",
+   "zh": "瓦煲鸡饭"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Rice and marinated chicken cooked in a clay pot over charcoal, with Chinese sausage and salted fish, crisp rice crust at the bottom. Smoky, savoury and fragrant.",
+   "ms": "Nasi dan ayam perap dimasak dalam periuk tanah atas arang dengan sosej Cina dan ikan masin, dengan kerak nasi rangup. Berasap, sedap dan wangi.",
+   "zh": "米饭与腌鸡肉在炭火上的瓦煲中焖煮，加入腊肠和咸鱼，底部有脆饭焦。烟熏香，咸鲜芬芳。"
+  },
+  "ingredients": [
+   "rice",
+   "chicken",
+   "Chinese sausage",
+   "salted fish",
+   "shiitake mushrooms",
+   "soy sauce",
+   "sesame oil",
+   "ginger",
+   "Shaoxing wine"
+  ],
+  "allergens": [
+   "soy",
+   "fish",
+   "gluten",
+   "sesame"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 12,
+   "max": 25
+  },
+  "tags": [
+   "dinner",
+   "chinese",
+   "famous",
+   "claypot"
+  ]
+ },
+ {
+  "slug": "fish-head-curry",
+  "name": {
+   "en": "Fish Head Curry",
+   "ms": "Kari Kepala Ikan",
+   "zh": "咖喱鱼头"
+  },
+  "type": "curry",
+  "origin_region": "national",
+  "description": {
+   "en": "Large fish head stewed with okra and brinjal in a tangy, spicy curry gravy. Rich, sour and fiery, best with rice.",
+   "ms": "Kepala ikan besar dimasak dengan bendi dan terung dalam kuah kari masam pedas. Pekat, masam dan pedas, sedap dimakan dengan nasi.",
+   "zh": "大鱼头与秋葵、茄子一起炖在酸辣咖喱汁里。浓郁酸辣，配饭最佳。"
+  },
+  "ingredients": [
+   "fish head",
+   "curry spices",
+   "tamarind",
+   "coconut milk",
+   "okra",
+   "eggplant",
+   "tomato",
+   "chilli"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 3,
+  "typical_price_myr": {
+   "min": 30,
+   "max": 80
+  },
+  "tags": [
+   "famous",
+   "indian",
+   "dinner",
+   "sharing"
+  ]
+ },
+ {
+  "slug": "otak-otak",
+  "name": {
+   "en": "Otak-otak",
+   "ms": "Otak-otak",
+   "zh": "乌达 (Otak-otak)"
+  },
+  "type": "seafood",
+  "origin_region": "national",
+  "description": {
+   "en": "Spiced fish paste wrapped in banana leaf and grilled over charcoal. Soft, creamy, smoky and spicy.",
+   "ms": "Pes ikan berempah dibalut dalam daun pisang dan dibakar atas arang. Lembut, berkrim, berasap dan pedas.",
+   "zh": "香料鱼浆包在香蕉叶中，以炭火烤制。嫩滑浓郁，烟熏香，微辣。"
+  },
+  "ingredients": [
+   "fish paste",
+   "coconut milk",
+   "chilli paste",
+   "lemongrass",
+   "galangal",
+   "kaffir lime leaf",
+   "egg",
+   "banana leaf"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 1.5,
+   "max": 6
+  },
+  "tags": [
+   "snack",
+   "street_food",
+   "grill",
+   "famous"
+  ]
+ },
+ {
+  "slug": "durian",
+  "name": {
+   "en": "Durian",
+   "ms": "Durian",
+   "zh": "榴莲"
+  },
+  "type": "dessert",
+  "origin_region": "national",
+  "description": {
+   "en": "The king of fruits with creamy, custard-like flesh that is sweet, bitter and intensely aromatic. Beloved and divisive for its strong smell.",
+   "ms": "Raja buah dengan isi lembut seperti kastard yang manis, pahit dan sangat wangi. Digemari dan memecahbelahkan kerana baunya yang kuat.",
+   "zh": "水果之王，果肉如奶油卡仕达般绵密，甜中带苦，香气浓烈。气味强烈，爱恨分明。"
+  },
+  "ingredients": [
+   "durian flesh"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 15,
+   "max": 120
+  },
+  "tags": [
+   "fruit",
+   "seasonal",
+   "famous",
+   "street_food"
+  ]
+ },
+ {
+  "slug": "ice-kacang",
+  "name": {
+   "en": "Ice Kacang",
+   "ms": "Ais Kacang",
+   "zh": "红豆刨冰 (ABC)"
+  },
+  "type": "dessert",
+  "origin_region": "PNG",
+  "description": {
+   "en": "Penang-style shaved ice dessert piled with red beans, sweet corn, jelly, attap seeds and colourful syrup with evaporated milk. Icy, sweet and refreshing.",
+   "ms": "Pencuci mulut ais kikis gaya Pulau Pinang dengan kacang merah, jagung manis, jeli, biji attap dan sirap berwarna dengan susu sejat. Sejuk dan manis.",
+   "zh": "槟城风味刨冰，铺上红豆、甜玉米、啫喱、亚达子和彩色糖浆，淋淡奶。冰凉香甜。"
+  },
+  "ingredients": [
+   "shaved ice",
+   "red beans",
+   "sweet corn",
+   "attap seeds",
+   "jelly",
+   "rose syrup",
+   "evaporated milk",
+   "palm sugar"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 10
+  },
+  "tags": [
+   "dessert",
+   "cooling",
+   "penang",
+   "street_food"
+  ]
+ },
+ {
+  "slug": "soto",
+  "name": {
+   "en": "Soto",
+   "ms": "Soto",
+   "zh": "索多汤 (Soto)"
+  },
+  "type": "soup",
+  "origin_region": "national",
+  "description": {
+   "en": "Fragrant turmeric chicken or beef broth with shredded meat, rice cake or vermicelli, bean sprouts and fried shallots. Warm, herbal and light.",
+   "ms": "Sup ayam atau daging kunyit yang wangi dengan daging carik, nasi impit atau bihun, taugeh dan bawang goreng. Hangat, herba dan ringan.",
+   "zh": "芬芳的姜黄鸡汤或牛肉汤，配撕碎的肉、饭团或米粉、豆芽和炸红葱头。温热草本香，清淡。"
+  },
+  "ingredients": [
+   "chicken or beef",
+   "turmeric",
+   "lemongrass",
+   "galangal",
+   "rice cake",
+   "vermicelli",
+   "bean sprouts",
+   "fried shallots",
+   "celery",
+   "lime"
+  ],
+  "allergens": [
+   "egg",
+   "soy",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 12
+  },
+  "tags": [
+   "breakfast",
+   "malay",
+   "soup",
+   "comfort_food"
+  ]
+ },
+ {
+  "slug": "bubur-lambuk",
+  "name": {
+   "en": "Bubur Lambuk",
+   "ms": "Bubur Lambuk",
+   "zh": "拉布克粥 (Bubur Lambuk)"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Savoury rice porridge cooked with spices, coconut milk and meat, traditionally distributed during Ramadan. Creamy, aromatic and comforting.",
+   "ms": "Bubur nasi berperisa dimasak dengan rempah, santan dan daging, tradisi diedarkan sewaktu Ramadan. Berkrim, wangi dan menyelerakan.",
+   "zh": "以香料、椰浆和肉熬煮的咸粥，传统上在斋戒月派发。绵滑芳香，温暖舒心。"
+  },
+  "ingredients": [
+   "rice",
+   "coconut milk",
+   "beef or chicken",
+   "ginger",
+   "garlic",
+   "cloves",
+   "cinnamon",
+   "fried shallots",
+   "coriander"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 0,
+   "max": 6
+  },
+  "tags": [
+   "ramadan",
+   "porridge",
+   "festive",
+   "malay"
+  ]
+ },
+ {
+  "slug": "nasi-minyak",
+  "name": {
+   "en": "Nasi Minyak",
+   "ms": "Nasi Minyak",
+   "zh": "酥油饭 (Nasi Minyak)"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Fragrant ghee rice with spices, usually served at weddings with dalca and ayam masak merah. Rich, buttery and mildly spiced.",
+   "ms": "Nasi wangi dimasak dengan minyak sapi dan rempah, biasa dihidang di majlis kenduri bersama dalca dan ayam masak merah. Berlemak dan sedikit berempah.",
+   "zh": "以酥油和香料焖煮的香饭，常在婚宴上配甜酸豆咖喱和红烧鸡。奶香浓，香料温和。"
+  },
+  "ingredients": [
+   "rice",
+   "ghee",
+   "cardamom",
+   "cloves",
+   "cinnamon",
+   "star anise",
+   "onion",
+   "milk",
+   "raisins",
+   "almonds"
+  ],
+  "allergens": [
+   "dairy",
+   "tree_nut"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 15
+  },
+  "tags": [
+   "festive",
+   "wedding",
+   "malay",
+   "rice"
+  ]
+ },
+ {
+  "slug": "mee-bandung-muar",
+  "name": {
+   "en": "Mee Bandung Muar",
+   "ms": "Mee Bandung Muar",
+   "zh": "麻坡万隆面"
+  },
+  "type": "noodle",
+  "origin_region": "JHR",
+  "description": {
+   "en": "Noodles in a thick, sweet-savoury prawn-and-chilli gravy with egg, tofu and fried shallots, from Muar. Rich, spicy and slightly sweet.",
+   "ms": "Mi dalam kuah udang dan cili pekat manis masin dengan telur, tauhu dan bawang goreng, asal Muar. Pekat, pedas dan sedikit manis.",
+   "zh": "源自麻坡的面条，浇上浓稠咸甜的虾辣椒酱汁，配鸡蛋、豆腐和炸红葱头。浓郁微辣，带点甜味。"
+  },
+  "ingredients": [
+   "yellow noodles",
+   "dried prawns",
+   "chilli paste",
+   "tomato",
+   "egg",
+   "tofu",
+   "fried shallots",
+   "beef"
+  ],
+  "allergens": [
+   "gluten",
+   "shellfish",
+   "egg",
+   "soy",
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 12
+  },
+  "tags": [
+   "johor",
+   "muar",
+   "famous",
+   "noodle"
+  ]
+ },
+ {
+  "slug": "lemang",
+  "name": {
+   "en": "Lemang",
+   "ms": "Lemang",
+   "zh": "竹筒糯米饭 (Lemang)"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Glutinous rice and coconut milk cooked in bamboo tubes lined with banana leaf over open fire. Chewy, creamy and smoky, often eaten with rendang.",
+   "ms": "Pulut dan santan dimasak dalam buluh berlapik daun pisang atas api terbuka. Kenyal, berkrim dan berasap, selalu dimakan dengan rendang.",
+   "zh": "糯米和椰浆装入垫有香蕉叶的竹筒中，在明火上烤熟。软糯香滑，带烟熏味，常配仁当。"
+  },
+  "ingredients": [
+   "glutinous rice",
+   "coconut milk",
+   "salt",
+   "banana leaf",
+   "bamboo"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 20
+  },
+  "tags": [
+   "festive",
+   "hari_raya",
+   "malay",
+   "traditional"
+  ]
+ },
+ {
+  "slug": "sambal-udang",
+  "name": {
+   "en": "Sambal Udang",
+   "ms": "Sambal Udang",
+   "zh": "参巴虾"
+  },
+  "type": "seafood",
+  "origin_region": "national",
+  "description": {
+   "en": "Prawns stir-fried in a spicy, sweet and tangy chilli paste with onion and tamarind. Fiery, sticky and deeply savoury.",
+   "ms": "Udang ditumis dalam sambal cili pedas, manis dan masam dengan bawang dan asam jawa. Pedas, melekit dan sedap.",
+   "zh": "大虾以辣椒酱、洋葱和罗望子爆炒。香辣酸甜，浓稠入味。"
+  },
+  "ingredients": [
+   "prawns",
+   "chilli paste",
+   "onion",
+   "tamarind",
+   "belacan",
+   "garlic",
+   "sugar",
+   "petai"
+  ],
+  "allergens": [
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 3,
+  "typical_price_myr": {
+   "min": 15,
+   "max": 40
+  },
+  "tags": [
+   "seafood",
+   "malay",
+   "dinner",
+   "spicy"
+  ]
+ },
+ {
+  "slug": "kuih-muih",
+  "name": {
+   "en": "Kuih-muih",
+   "ms": "Kuih-muih",
+   "zh": "娘惹糕点 (Kuih)"
+  },
+  "type": "snack",
+  "origin_region": "national",
+  "description": {
+   "en": "Assorted bite-sized sweet and savoury Malaysian cakes made with rice flour, coconut, pandan and palm sugar. Soft, chewy and sweet.",
+   "ms": "Pelbagai kuih manis dan masin bersaiz kecil dari tepung beras, kelapa, pandan dan gula melaka. Lembut, kenyal dan manis.",
+   "zh": "各式一口大小的甜咸糕点，用米粉、椰丝、香兰和椰糖制成。软糯香甜。"
+  },
+  "ingredients": [
+   "rice flour",
+   "glutinous rice",
+   "coconut",
+   "pandan",
+   "palm sugar",
+   "tapioca",
+   "sago",
+   "egg"
+  ],
+  "allergens": [
+   "egg",
+   "gluten",
+   "soy",
+   "peanut"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 0.8,
+   "max": 3
+  },
+  "tags": [
+   "snack",
+   "tea_time",
+   "traditional",
+   "peranakan"
+  ]
+ },
+ {
+  "slug": "roti-bakar-kaya",
+  "name": {
+   "en": "Roti Bakar Kaya",
+   "ms": "Roti Bakar Kaya",
+   "zh": "咖椰吐司"
+  },
+  "type": "bread",
+  "origin_region": "national",
+  "description": {
+   "en": "Toasted bread spread with coconut-egg jam (kaya) and butter, often served with soft-boiled eggs. Crisp, sweet and creamy.",
+   "ms": "Roti bakar disapu kaya (jem santan dan telur) dan mentega, selalu dihidang dengan telur separuh masak. Rangup, manis dan lemak.",
+   "zh": "烤面包涂上咖椰酱和牛油，常配半熟蛋。酥脆香甜，奶香浓。"
+  },
+  "ingredients": [
+   "white bread",
+   "kaya",
+   "butter",
+   "coconut milk",
+   "egg",
+   "sugar",
+   "pandan"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "dairy",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 2,
+   "max": 6
+  },
+  "tags": [
+   "breakfast",
+   "kopitiam",
+   "famous",
+   "snack"
+  ]
+ },
+ {
+  "slug": "half-boiled-eggs",
+  "name": {
+   "en": "Half-boiled Eggs",
+   "ms": "Telur Separuh Masak",
+   "zh": "半熟蛋"
+  },
+  "type": "snack",
+  "origin_region": "national",
+  "description": {
+   "en": "Soft-set eggs with runny yolk, seasoned with dark soy sauce and white pepper. Silky, savoury and a kopitiam breakfast staple.",
+   "ms": "Telur separuh masak dengan kuning cair, dibumbui kicap hitam dan lada putih. Licin, sedap dan sarapan kopitiam biasa.",
+   "zh": "蛋黄流质的半熟蛋，淋上酱油并撒白胡椒粉。滑嫩咸香，是咖啡店早餐常客。"
+  },
+  "ingredients": [
+   "eggs",
+   "dark soy sauce",
+   "white pepper"
+  ],
+  "allergens": [
+   "egg",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 1.5,
+   "max": 4
+  },
+  "tags": [
+   "breakfast",
+   "kopitiam",
+   "famous",
+   "egg"
+  ]
+ },
+ {
+  "slug": "kopi-o",
+  "name": {
+   "en": "Kopi O",
+   "ms": "Kopi O",
+   "zh": "咖啡乌 (Kopi O)"
+  },
+  "type": "drink",
+  "origin_region": "national",
+  "description": {
+   "en": "Strong black coffee brewed in a sock filter with sugar. Bold, roasted and slightly bitter-sweet.",
+   "ms": "Kopi hitam pekat ditapis dengan kain dan dimaniskan dengan gula. Kuat, panggang dan pahit manis.",
+   "zh": "以布袋滤冲泡的浓黑咖啡，加糖。浓烈焦香，微苦回甘。"
+  },
+  "ingredients": [
+   "robusta coffee",
+   "sugar",
+   "water"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 1.8,
+   "max": 4.5
+  },
+  "tags": [
+   "breakfast",
+   "kopitiam",
+   "drink",
+   "famous"
+  ]
+ },
+ {
+  "slug": "milo-dinosaur",
+  "name": {
+   "en": "Milo Dinosaur",
+   "ms": "Milo Dinosaur",
+   "zh": "美禄恐龙 (Milo Dinosaur)"
+  },
+  "type": "drink",
+  "origin_region": "national",
+  "description": {
+   "en": "Iced Milo with condensed milk, topped with a heap of undissolved Milo powder. Chocolatey, malty and very sweet.",
+   "ms": "Milo ais dengan susu pekat, ditabur timbunan serbuk Milo. Berperisa coklat, malt dan sangat manis.",
+   "zh": "冰美禄加炼乳，顶部堆满美禄粉。巧克力麦芽香，非常甜。"
+  },
+  "ingredients": [
+   "Milo powder",
+   "milk",
+   "condensed milk",
+   "ice"
+  ],
+  "allergens": [
+   "dairy",
+   "gluten",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 4,
+   "max": 9
+  },
+  "tags": [
+   "drink",
+   "mamak",
+   "cold",
+   "famous"
+  ]
+ },
+ {
+  "slug": "bubur-cha-cha",
+  "name": {
+   "en": "Bubur Cha Cha",
+   "ms": "Bubur Cha Cha",
+   "zh": "摩摩喳喳 (Bubur Cha Cha)"
+  },
+  "type": "dessert",
+  "origin_region": "national",
+  "description": {
+   "en": "Warm coconut milk dessert with sweet potato, yam, tapioca pearls and banana. Creamy, mildly sweet and comforting.",
+   "ms": "Pencuci mulut santan panas dengan keledek, keladi, mutiara ubi kayu dan pisang. Berkrim, manis dan menyelerakan.",
+   "zh": "温热椰浆甜品，配红薯、芋头、西米和香蕉。香滑微甜，温暖舒心。"
+  },
+  "ingredients": [
+   "coconut milk",
+   "sweet potato",
+   "yam",
+   "tapioca pearls",
+   "banana",
+   "pandan",
+   "palm sugar"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 8
+  },
+  "tags": [
+   "dessert",
+   "nyonya",
+   "peranakan",
+   "warm"
+  ]
+ },
+ {
+  "slug": "pasembor",
+  "name": {
+   "en": "Pasembor",
+   "ms": "Pasembor",
+   "zh": "印度罗惹 (Pasembor)"
+  },
+  "type": "snack",
+  "origin_region": "PNG",
+  "description": {
+   "en": "Indian-Muslim salad of fried fritters, prawn crackers, shredded vegetables and tofu, topped with sweet, spicy peanut sauce. Crunchy and nutty.",
+   "ms": "Salad Mamak dengan cucur, keropok udang, sayur carik dan tauhu, disiram kuah kacang manis pedas. Rangup dan berkacang.",
+   "zh": "印度穆斯林风味沙拉，炸物、虾饼、丝状蔬菜和豆腐，淋上甜辣花生酱。脆口且有花生香。"
+  },
+  "ingredients": [
+   "fried fritters",
+   "prawn crackers",
+   "jicama",
+   "cucumber",
+   "tofu",
+   "bean sprouts",
+   "peanut sauce",
+   "egg"
+  ],
+  "allergens": [
+   "peanut",
+   "shellfish",
+   "egg",
+   "soy",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 12
+  },
+  "tags": [
+   "penang",
+   "street_food",
+   "snack",
+   "mamak"
+  ]
+ },
+ {
+  "slug": "nasi-tomato",
+  "name": {
+   "en": "Nasi Tomato",
+   "ms": "Nasi Tomato",
+   "zh": "番茄饭 (Nasi Tomato)"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Fragrant, slightly tangy rice cooked with tomato paste, ghee and spices, served at weddings with chicken curry and acar. Rich and aromatic.",
+   "ms": "Nasi wangi dan sedikit masam dimasak dengan pes tomato, minyak sapi dan rempah, dihidang di kenduri dengan kari ayam dan acar. Pekat dan wangi.",
+   "zh": "以番茄酱、酥油和香料焖煮的香饭，微酸，婚宴中常配鸡肉咖喱和腌菜。浓郁芬芳。"
+  },
+  "ingredients": [
+   "rice",
+   "tomato paste",
+   "ghee",
+   "evaporated milk",
+   "spices",
+   "onion",
+   "cinnamon",
+   "cloves"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 14
+  },
+  "tags": [
+   "wedding",
+   "festive",
+   "malay",
+   "rice"
+  ]
+ },
+ {
+  "slug": "ikan-patin-tempoyak",
+  "name": {
+   "en": "Ikan Patin Tempoyak",
+   "ms": "Ikan Patin Masak Tempoyak",
+   "zh": "榴莲酱炖巴丁鱼"
+  },
+  "type": "curry",
+  "origin_region": "PHG",
+  "description": {
+   "en": "Silver catfish stewed in a coconut gravy with fermented durian (tempoyak). Creamy, pungent, spicy and tangy.",
+   "ms": "Ikan patin dimasak dalam kuah santan dengan tempoyak (durian ditapai). Lemak, kuat baunya, pedas dan masam.",
+   "zh": "巴丁鱼以椰浆和发酵榴莲酱炖煮。奶香浓郁，气味强烈，辛辣微酸。"
+  },
+  "ingredients": [
+   "patin fish",
+   "tempoyak",
+   "coconut milk",
+   "chilli",
+   "turmeric",
+   "lemongrass",
+   "daun kesum"
+  ],
+  "allergens": [
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 3,
+  "typical_price_myr": {
+   "min": 15,
+   "max": 40
+  },
+  "tags": [
+   "pahang",
+   "temerloh",
+   "malay",
+   "famous"
+  ]
+ },
+ {
+  "slug": "grilled-chicken-wings",
+  "name": {
+   "en": "Grilled Chicken Wings",
+   "ms": "Kepak Ayam Bakar",
+   "zh": "炭烧鸡翅"
+  },
+  "type": "grill",
+  "origin_region": "KUL",
+  "description": {
+   "en": "Chicken wings marinated in soy and spices and grilled over charcoal until smoky and slightly sweet.",
+   "ms": "Kepak ayam diperap kicap dan rempah, dibakar atas arang sehingga berasap dan sedikit manis.",
+   "zh": "以酱油和香料腌制,炭火烤至带烟香微甜的鸡翅。"
+  },
+  "ingredients": [
+   "chicken wings",
+   "soy sauce",
+   "honey",
+   "spices"
+  ],
+  "allergens": [
+   "soy",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 6
+  },
+  "tags": [
+   "street_food",
+   "famous",
+   "late_night"
+  ]
+ },
+ {
+  "slug": "xiao-long-bao",
+  "name": {
+   "en": "Xiao Long Bao",
+   "ms": "Xiao Long Bao",
+   "zh": "小笼包"
+  },
+  "type": "snack",
+  "origin_region": "national",
+  "description": {
+   "en": "Steamed dumplings with thin skins filled with pork and hot savoury soup.",
+   "ms": "Ladu kukus berkulit nipis berisi daging babi dan sup panas.",
+   "zh": "薄皮蒸饺,内含猪肉馅和滚烫鲜汤。"
+  },
+  "ingredients": [
+   "wheat flour",
+   "pork",
+   "pork broth",
+   "ginger"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 14,
+   "max": 25
+  },
+  "tags": [
+   "dim_sum",
+   "famous"
+  ]
+ },
+ {
+  "slug": "ramen",
+  "name": {
+   "en": "Ramen",
+   "ms": "Ramen",
+   "zh": "拉面"
+  },
+  "type": "noodle",
+  "origin_region": "national",
+  "description": {
+   "en": "Japanese wheat noodles in rich broth, typically pork bone, with sliced pork and egg.",
+   "ms": "Mi gandum Jepun dalam kuah pekat, biasanya tulang babi, dengan daging babi dan telur.",
+   "zh": "日式小麦面条配浓郁汤底,常见为豚骨汤,配叉烧与蛋。"
+  },
+  "ingredients": [
+   "wheat noodles",
+   "pork bone broth",
+   "chashu pork",
+   "egg",
+   "spring onion"
+  ],
+  "allergens": [
+   "gluten",
+   "soy",
+   "egg",
+   "sesame"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 22,
+   "max": 40
+  },
+  "tags": [
+   "japanese",
+   "lunch"
+  ]
+ },
+ {
+  "slug": "sushi",
+  "name": {
+   "en": "Sushi",
+   "ms": "Sushi",
+   "zh": "寿司"
+  },
+  "type": "set_meal",
+  "origin_region": "national",
+  "description": {
+   "en": "Vinegared rice topped or rolled with raw or cooked fish and vegetables, served with soy sauce and wasabi.",
+   "ms": "Nasi cuka dengan ikan mentah atau masak dan sayur, dihidang dengan kicap dan wasabi.",
+   "zh": "醋饭配生鱼或熟鱼及蔬菜,蘸酱油与芥末食用。"
+  },
+  "ingredients": [
+   "rice",
+   "rice vinegar",
+   "raw fish",
+   "nori",
+   "wasabi"
+  ],
+  "allergens": [
+   "fish",
+   "soy",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 150
+  },
+  "tags": [
+   "japanese"
+  ]
+ },
+ {
+  "slug": "korean-bbq",
+  "name": {
+   "en": "Korean BBQ",
+   "ms": "BBQ Korea",
+   "zh": "韩式烤肉"
+  },
+  "type": "grill",
+  "origin_region": "national",
+  "description": {
+   "en": "Marinated beef, pork or chicken grilled at the table and wrapped in lettuce with banchan.",
+   "ms": "Daging lembu, babi atau ayam perap dibakar di meja dan dibungkus daun salad dengan banchan.",
+   "zh": "腌制牛肉、猪肉或鸡肉在桌上烤,用生菜包裹并配小菜。"
+  },
+  "ingredients": [
+   "beef",
+   "pork",
+   "soy marinade",
+   "garlic",
+   "lettuce",
+   "kimchi"
+  ],
+  "allergens": [
+   "soy",
+   "sesame",
+   "gluten"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 40,
+   "max": 90
+  },
+  "tags": [
+   "korean",
+   "group"
+  ]
+ },
+ {
+  "slug": "bibimbap",
+  "name": {
+   "en": "Bibimbap",
+   "ms": "Bibimbap",
+   "zh": "韩式拌饭"
+  },
+  "type": "rice",
+  "origin_region": "national",
+  "description": {
+   "en": "Rice topped with seasoned vegetables, meat, a fried egg and gochujang, mixed before eating.",
+   "ms": "Nasi dengan sayur perap, daging, telur goreng dan gochujang, dikacau sebelum dimakan.",
+   "zh": "米饭上铺调味蔬菜、肉、煎蛋与辣酱,拌匀后食用。"
+  },
+  "ingredients": [
+   "rice",
+   "vegetables",
+   "beef",
+   "egg",
+   "gochujang",
+   "sesame oil"
+  ],
+  "allergens": [
+   "egg",
+   "soy",
+   "sesame",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 18,
+   "max": 35
+  },
+  "tags": [
+   "korean"
+  ]
+ },
+ {
+  "slug": "kimchi-jjigae",
+  "name": {
+   "en": "Kimchi Jjigae",
+   "ms": "Kimchi Jjigae",
+   "zh": "泡菜汤"
+  },
+  "type": "soup",
+  "origin_region": "national",
+  "description": {
+   "en": "A spicy Korean stew of fermented kimchi, tofu and pork.",
+   "ms": "Sup pedas Korea dengan kimchi ditapai, tauhu dan daging babi.",
+   "zh": "以发酵泡菜、豆腐和猪肉熬成的韩式辣汤。"
+  },
+  "ingredients": [
+   "kimchi",
+   "tofu",
+   "pork",
+   "gochugaru",
+   "spring onion"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish",
+   "soy",
+   "sesame"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 18,
+   "max": 30
+  },
+  "tags": [
+   "korean"
+  ]
+ },
+ {
+  "slug": "black-cod-miso",
+  "name": {
+   "en": "Black Cod with Miso",
+   "ms": "Ikan Kod Hitam Miso",
+   "zh": "味噌黑鳕鱼"
+  },
+  "type": "seafood",
+  "origin_region": "national",
+  "description": {
+   "en": "Black cod marinated in sweet miso and baked until caramelised, with soft, buttery flesh.",
+   "ms": "Ikan kod hitam diperap miso manis dan dibakar sehingga karamel, isi lembut.",
+   "zh": "黑鳕鱼以甜味噌腌制后烤至焦糖色,肉质软嫩油润。"
+  },
+  "ingredients": [
+   "black cod",
+   "miso",
+   "mirin",
+   "sugar"
+  ],
+  "allergens": [
+   "fish",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 100,
+   "max": 180
+  },
+  "tags": [
+   "japanese",
+   "fine_dining"
+  ]
+ },
+ {
+  "slug": "steak",
+  "name": {
+   "en": "Steak",
+   "ms": "Stik",
+   "zh": "牛排"
+  },
+  "type": "grill",
+  "origin_region": "national",
+  "description": {
+   "en": "Grilled beef cut served with fries or vegetables and a pepper or mushroom sauce.",
+   "ms": "Daging lembu bakar dengan kentang goreng atau sayur dan sos lada hitam atau cendawan.",
+   "zh": "烤牛肉配薯条或蔬菜及黑胡椒或蘑菇酱。"
+  },
+  "ingredients": [
+   "beef",
+   "butter",
+   "pepper",
+   "potato"
+  ],
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 40,
+   "max": 250
+  },
+  "tags": [
+   "western"
+  ]
+ },
+ {
+  "slug": "pasta",
+  "name": {
+   "en": "Pasta",
+   "ms": "Pasta",
+   "zh": "意大利面"
+  },
+  "type": "noodle",
+  "origin_region": "national",
+  "description": {
+   "en": "Italian wheat pasta in tomato, cream or oil-based sauces, often with chicken or seafood.",
+   "ms": "Pasta gandum Itali dalam sos tomato, krim atau minyak, selalunya dengan ayam atau makanan laut.",
+   "zh": "意式小麦面,配番茄、奶油或橄榄油酱,常搭鸡肉或海鲜。"
+  },
+  "ingredients": [
+   "wheat pasta",
+   "cream",
+   "tomato",
+   "cheese"
+  ],
+  "allergens": [
+   "gluten",
+   "dairy",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 22,
+   "max": 70
+  },
+  "tags": [
+   "western"
+  ]
+ },
+ {
+  "slug": "fish-and-chips",
+  "name": {
+   "en": "Fish and Chips",
+   "ms": "Fish and Chips",
+   "zh": "炸鱼薯条"
+  },
+  "type": "seafood",
+  "origin_region": "national",
+  "description": {
+   "en": "Battered deep-fried fish fillet with chips and tartare sauce.",
+   "ms": "Fillet ikan bersalut tepung dan digoreng dengan kentang dan sos tartar.",
+   "zh": "裹粉油炸鱼柳配薯条与塔塔酱。"
+  },
+  "ingredients": [
+   "fish fillet",
+   "batter",
+   "potato",
+   "tartare sauce"
+  ],
+  "allergens": [
+   "fish",
+   "gluten",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 22,
+   "max": 45
+  },
+  "tags": [
+   "western"
+  ]
+ },
+ {
+  "slug": "roti-babi",
+  "name": {
+   "en": "Roti Babi",
+   "ms": "Roti Babi",
+   "zh": "猪肉面包"
+  },
+  "type": "bread",
+  "origin_region": "KUL",
+  "description": {
+   "en": "Bread stuffed with minced pork and vegetables, dipped in egg and fried, served with Worcestershire sauce.",
+   "ms": "Roti berintikan daging babi cincang dan sayur, dicelup telur dan digoreng, dihidang dengan sos Worcestershire.",
+   "zh": "夹猪肉碎和蔬菜的面包,裹蛋液油炸,蘸伍斯特酱食用。"
+  },
+  "ingredients": [
+   "bread",
+   "minced pork",
+   "egg",
+   "vegetables"
+  ],
+  "allergens": [
+   "gluten",
+   "egg"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 10,
+   "max": 16
+  },
+  "tags": [
+   "hainanese",
+   "breakfast"
+  ]
+ },
+ {
+  "slug": "hainanese-chicken-chop",
+  "name": {
+   "en": "Hainanese Chicken Chop",
+   "ms": "Chop Ayam Hainan",
+   "zh": "海南鸡扒"
+  },
+  "type": "set_meal",
+  "origin_region": "national",
+  "description": {
+   "en": "Breaded fried chicken cutlet in a sweet-tangy brown sauce with peas, potatoes and fries.",
+   "ms": "Potongan ayam bersalut tepung goreng dalam sos perang masam manis dengan kacang pis dan kentang.",
+   "zh": "炸鸡扒淋酸甜棕色酱汁,配青豆与薯条。"
+  },
+  "ingredients": [
+   "chicken",
+   "breadcrumbs",
+   "worcestershire sauce",
+   "peas",
+   "potato"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 15,
+   "max": 28
+  },
+  "tags": [
+   "hainanese",
+   "western_style"
+  ]
+ },
+ {
+  "slug": "thosai",
+  "name": {
+   "en": "Thosai",
+   "ms": "Thosai",
+   "zh": "多莎饼"
+  },
+  "type": "bread",
+  "origin_region": "national",
+  "description": {
+   "en": "A thin crispy South Indian crepe made from fermented rice and lentil batter, served with chutneys and dhal.",
+   "ms": "Lempeng nipis rangup India Selatan daripada adunan beras dan dhal ditapai, dihidang dengan cutni dan dhal.",
+   "zh": "南印度薄脆煎饼,以发酵米浆和扁豆浆制成,配酸辣酱与扁豆汤。"
+  },
+  "ingredients": [
+   "rice",
+   "urad dal",
+   "ghee",
+   "coconut chutney"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 12
+  },
+  "tags": [
+   "breakfast",
+   "indian"
+  ]
+ },
+ {
+  "slug": "vegetarian-thali",
+  "name": {
+   "en": "Vegetarian Thali",
+   "ms": "Thali Vegetarian",
+   "zh": "素食套餐"
+  },
+  "type": "set_meal",
+  "origin_region": "national",
+  "description": {
+   "en": "A South Indian meal of rice with several vegetable curries, dhal, rasam, yoghurt and papadum.",
+   "ms": "Hidangan India Selatan: nasi dengan beberapa kari sayur, dhal, rasam, yogurt dan papadum.",
+   "zh": "南印度套餐:米饭配多款蔬菜咖喱、扁豆汤、酸辣汤、酸奶和印度脆饼。"
+  },
+  "ingredients": [
+   "rice",
+   "vegetable curry",
+   "dhal",
+   "yoghurt",
+   "papadum"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 12,
+   "max": 28
+  },
+  "tags": [
+   "indian",
+   "vegetarian"
+  ]
+ },
+ {
+  "slug": "roast-chicken",
+  "name": {
+   "en": "Roast Chicken",
+   "ms": "Ayam Panggang",
+   "zh": "烤鸡"
+  },
+  "type": "grill",
+  "origin_region": "national",
+  "description": {
+   "en": "Rotisserie chicken seasoned with herbs and spices, served with sides such as mashed potatoes.",
+   "ms": "Ayam panggang berempah dihidang dengan lauk sampingan seperti kentang tumbuk.",
+   "zh": "香料烤鸡,配薯泥等配菜。"
+  },
+  "ingredients": [
+   "chicken",
+   "herbs",
+   "spices"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 18,
+   "max": 40
+  },
+  "tags": [
+   "western",
+   "family"
+  ]
+ },
+ {
+  "slug": "sweet-sour-pork",
+  "name": {
+   "en": "Sweet and Sour Pork",
+   "ms": "Daging Babi Masam Manis",
+   "zh": "咕噜肉"
+  },
+  "type": "set_meal",
+  "origin_region": "national",
+  "description": {
+   "en": "Fried battered pork pieces in a tangy sweet-and-sour tomato sauce with pineapple and peppers.",
+   "ms": "Daging babi bersalut tepung goreng dalam sos tomato masam manis dengan nanas dan lada benggala.",
+   "zh": "裹粉炸猪肉块,配酸甜番茄酱、菠萝和青椒。"
+  },
+  "ingredients": [
+   "pork",
+   "batter",
+   "tomato sauce",
+   "pineapple",
+   "pepper"
+  ],
+  "allergens": [
+   "egg",
+   "gluten",
+   "soy"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 22,
+   "max": 40
+  },
+  "tags": [
+   "chinese",
+   "cantonese"
+  ]
+ },
+ {
+  "slug": "pan-mee",
+  "name": {
+   "en": "Pan Mee",
+   "ms": "Pan Mee",
+   "zh": "板面"
+  },
+  "type": "noodle",
+  "origin_region": "KUL",
+  "description": {
+   "en": "Hand-torn or cut wheat noodles served in anchovy soup or dry with chilli flakes, minced pork and a soft egg.",
+   "ms": "Mi gandum koyak tangan atau dipotong dalam sup ikan bilis atau kering dengan cili kisar, daging cincang dan telur.",
+   "zh": "手撕或切条面,可配江鱼仔汤或干捞,加辣椒粉、肉末与半熟蛋。"
+  },
+  "ingredients": [
+   "wheat noodles",
+   "minced pork",
+   "anchovies",
+   "egg",
+   "chilli flakes"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "fish",
+   "soy"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 9,
+   "max": 18
+  },
+  "tags": [
+   "hakka",
+   "breakfast",
+   "famous"
+  ]
+ },
+ {
+  "slug": "duck-koay-teow-soup",
+  "name": {
+   "en": "Duck Koay Teow Soup",
+   "ms": "Kuey Teow Sup Itik",
+   "zh": "鸭肉粿条汤"
+  },
+  "type": "noodle",
+  "origin_region": "PNG",
+  "description": {
+   "en": "Clear, peppery duck broth with flat rice noodles, sliced duck and bean sprouts; light yet deeply savoury.",
+   "ms": "Kuah sup itik jernih berlada dengan kuey teow, hirisan itik dan taugeh; ringan tetapi berperisa.",
+   "zh": "清淡胡椒味鸭汤配粿条、鸭肉片和豆芽，清爽鲜香。"
+  },
+  "ingredients": [
+   "flat rice noodles",
+   "duck",
+   "duck broth",
+   "bean sprouts",
+   "white pepper",
+   "spring onion"
+  ],
+  "allergens": [
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 10
+  },
+  "tags": [
+   "famous",
+   "street_food",
+   "breakfast"
+  ]
+ },
+ {
+  "slug": "lor-bak",
+  "name": {
+   "en": "Lor Bak",
+   "ms": "Lor Bak",
+   "zh": "卤肉"
+  },
+  "type": "snack",
+  "origin_region": "PNG",
+  "description": {
+   "en": "Five-spice marinated pork rolls and fritters deep-fried and served with a sweet-savoury starchy sauce and chilli.",
+   "ms": "Gulung daging khinzir berempah lima dan gorengan dihidang bersama sos pekat manis-masin dan cili.",
+   "zh": "五香卤肉卷和炸物，配甜咸芡汁和辣椒酱。"
+  },
+  "ingredients": [
+   "pork",
+   "five-spice powder",
+   "bean curd skin",
+   "prawn fritter",
+   "egg",
+   "flour",
+   "soy sauce"
+  ],
+  "allergens": [
+   "egg",
+   "gluten",
+   "soy",
+   "shellfish"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 20
+  },
+  "tags": [
+   "street_food",
+   "snack"
+  ]
+ },
+ {
+  "slug": "pulut-udang",
+  "name": {
+   "en": "Pulut Udang",
+   "ms": "Pulut Udang",
+   "zh": "虾糯米"
+  },
+  "type": "snack",
+  "origin_region": "PLS",
+  "description": {
+   "en": "Glutinous rice steamed in coconut milk topped with spiced dried-shrimp sambal, wrapped in banana leaf and grilled.",
+   "ms": "Pulut berlemak santan dengan inti sambal udang kering berempah, dibalut daun pisang dan dibakar.",
+   "zh": "椰浆糯米配香辣虾干酱，香蕉叶包裹后烧烤。"
+  },
+  "ingredients": [
+   "glutinous rice",
+   "coconut milk",
+   "dried shrimp",
+   "chilli",
+   "onion",
+   "banana leaf"
+  ],
+  "allergens": [
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 1,
+   "max": 3
+  },
+  "tags": [
+   "snack",
+   "street_food",
+   "local_favourite"
+  ]
+ },
+ {
+  "slug": "nasi-ulam",
+  "name": {
+   "en": "Nasi Ulam",
+   "ms": "Nasi Ulam",
+   "zh": "香草饭"
+  },
+  "type": "rice",
+  "origin_region": "KDH",
+  "description": {
+   "en": "Rice mixed with finely sliced herbs and leaves, toasted coconut and fish flakes, eaten with fried fish or chicken and sambal.",
+   "ms": "Nasi dicampur ulam dihiris halus, kelapa sangai dan isi ikan, dimakan bersama ikan atau ayam goreng dan sambal.",
+   "zh": "拌入切碎香草叶、炒椰丝和鱼肉碎的米饭，配炸鱼或鸡和参巴。"
+  },
+  "ingredients": [
+   "rice",
+   "assorted herbs",
+   "toasted coconut",
+   "fish flakes",
+   "lemongrass"
+  ],
+  "allergens": [
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 12
+  },
+  "tags": [
+   "traditional",
+   "local_favourite"
+  ]
+ },
+ {
+  "slug": "laksa-perlis",
+  "name": {
+   "en": "Laksa Perlis",
+   "ms": "Laksa Perlis",
+   "zh": "玻璃市叻沙"
+  },
+  "type": "noodle",
+  "origin_region": "PLS",
+  "description": {
+   "en": "Rice noodles in a mild, creamy fish-based gravy thickened with grated fish and herbs, served with raw vegetables.",
+   "ms": "Laksa dalam kuah ikan berkrim yang lembut, dipekatkan dengan isi ikan dan herba, bersama sayur mentah.",
+   "zh": "米粉配温和浓稠的鱼肉汤底，附生菜。"
+  },
+  "ingredients": [
+   "rice noodles",
+   "fish",
+   "coconut milk",
+   "lemongrass",
+   "torch ginger",
+   "cucumber",
+   "bean sprouts"
+  ],
+  "allergens": [
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 4,
+   "max": 8
+  },
+  "tags": [
+   "local_favourite",
+   "breakfast"
+  ]
+ },
+ {
+  "slug": "pie-tee",
+  "name": {
+   "en": "Pie tee",
+   "ms": "Pai ti",
+   "zh": "派蒂（Kuih pie tee）"
+  },
+  "type": "snack",
+  "origin_region": "MLK",
+  "description": {
+   "en": "Crisp thin pastry cups filled with stewed turnip, prawns and egg. A Peranakan party snack.",
+   "ms": "Cawan pastri nipis rangup berisi sengkuang tumis, udang dan telur. Snek majlis Peranakan.",
+   "zh": "酥脆薄皮小杯，内填炖豆薯、虾与蛋，是娘惹宴席小吃。"
+  },
+  "ingredients": [
+   "flour",
+   "turnip",
+   "prawn",
+   "egg",
+   "soy sauce"
+  ],
+  "allergens": [
+   "gluten",
+   "shellfish",
+   "egg",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 12
+  },
+  "tags": [
+   "nyonya",
+   "snack"
+  ]
+ },
+ {
+  "slug": "siew-pao",
+  "name": {
+   "en": "Seremban siew pao",
+   "ms": "Siew pao Seremban",
+   "zh": "芙蓉烧包"
+  },
+  "type": "bread",
+  "origin_region": "NSN",
+  "description": {
+   "en": "Baked flaky buns filled with seasoned minced pork and a hint of sweetness. A Seremban speciality.",
+   "ms": "Pau panggang berlapis berinti daging babi cincang berperisa dan sedikit manis. Kepakaran Seremban.",
+   "zh": "烘烤酥皮烧包，馅料为调味猪肉碎，微甜，是芙蓉特产。"
+  },
+  "ingredients": [
+   "flour",
+   "pork",
+   "soy sauce",
+   "sugar",
+   "sesame"
+  ],
+  "allergens": [
+   "gluten",
+   "soy",
+   "sesame",
+   "egg"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 2,
+   "max": 4
+  },
+  "tags": [
+   "breakfast",
+   "famous"
+  ]
+ },
+ {
+  "slug": "masak-lemak-cili-api",
+  "name": {
+   "en": "Masak lemak cili api",
+   "ms": "Masak lemak cili api",
+   "zh": "辣椒椰浆咖喱（Masak lemak cili api）"
+  },
+  "type": "curry",
+  "origin_region": "NSN",
+  "description": {
+   "en": "A spicy turmeric coconut-milk curry with bird's-eye chilies, usually with fish, chicken or beef. Fiery and creamy.",
+   "ms": "Kari santan kunyit pedas dengan cili api, biasanya bersama ikan, ayam atau daging. Pedas dan berlemak.",
+   "zh": "以椰浆和姜黄炖煮、加小辣椒的辛辣咖喱，常配鱼、鸡或牛肉，辣而浓郁。"
+  },
+  "ingredients": [
+   "coconut milk",
+   "chili padi",
+   "turmeric",
+   "lemongrass",
+   "fish or meat"
+  ],
+  "allergens": [
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 3,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 18
+  },
+  "tags": [
+   "negeri_sembilan"
+  ]
+ },
+ {
+  "slug": "steamboat",
+  "name": {
+   "en": "Steamboat",
+   "ms": "Stimbot",
+   "zh": "火锅（Steamboat）"
+  },
+  "type": "soup",
+  "origin_region": "national",
+  "description": {
+   "en": "A communal hot pot where diners cook meat, seafood and vegetables in simmering broth. Warming in cool highland evenings.",
+   "ms": "Hot pot bersama di mana pelanggan memasak daging, makanan laut dan sayur dalam kuah mendidih. Menghangatkan malam tanah tinggi.",
+   "zh": "围炉共享的火锅，自行涮煮肉类、海鲜与蔬菜，高原凉夜尤其暖心。"
+  },
+  "ingredients": [
+   "broth",
+   "meat",
+   "seafood",
+   "vegetables",
+   "noodles",
+   "fishballs"
+  ],
+  "allergens": [
+   "shellfish",
+   "fish",
+   "soy",
+   "gluten",
+   "egg"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 25,
+   "max": 45
+  },
+  "tags": [
+   "cameron",
+   "group"
+  ]
+ },
+ {
+  "slug": "scones-with-cream",
+  "name": {
+   "en": "Scones with cream and jam",
+   "ms": "Skon dengan krim dan jem",
+   "zh": "司康配奶油果酱"
+  },
+  "type": "snack",
+  "origin_region": "PHG",
+  "description": {
+   "en": "Soft English-style scones served with whipped cream and strawberry jam, usually with tea. A Cameron Highlands staple.",
+   "ms": "Skon gaya Inggeris yang lembut dengan krim putar dan jem strawberi, biasanya bersama teh. Hidangan utama Cameron Highlands.",
+   "zh": "英式软司康，配鲜奶油与草莓酱，常与茶同享，是金马仑代表点心。"
+  },
+  "ingredients": [
+   "flour",
+   "butter",
+   "milk",
+   "cream",
+   "strawberry jam",
+   "egg"
+  ],
+  "allergens": [
+   "gluten",
+   "dairy",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 20
+  },
+  "tags": [
+   "tea",
+   "cameron"
+  ]
+ },
+ {
+  "slug": "coconut-shake",
+  "name": {
+   "en": "Coconut shake with ice cream",
+   "ms": "Shek kelapa dengan aiskrim",
+   "zh": "椰子奶昔配冰淇淋"
+  },
+  "type": "drink",
+  "origin_region": "MLK",
+  "description": {
+   "en": "A thick blended coconut drink served over a scoop of vanilla ice cream. Creamy and cooling.",
+   "ms": "Minuman kelapa kisar pekat disajikan dengan satu senduk aiskrim vanila. Berkrim dan menyegarkan.",
+   "zh": "椰肉与椰水搅打成浓稠饮品，配一球香草冰淇淋，香滑清凉。"
+  },
+  "ingredients": [
+   "coconut flesh",
+   "coconut water",
+   "sugar",
+   "ice cream"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 8
+  },
+  "tags": [
+   "klebang",
+   "famous"
+  ]
+ },
+ {
+  "slug": "laksa-johor",
+  "name": {
+   "en": "Laksa Johor",
+   "ms": "Laksa Johor",
+   "zh": "柔佛叻沙"
+  },
+  "type": "noodle",
+  "origin_region": "JHR",
+  "description": {
+   "en": "Spaghetti served in a thick fish and coconut gravy with dried shrimp, herbs and sambal; a Johor signature.",
+   "ms": "Spageti dalam kuah ikan dan santan pekat dengan udang kering, herba dan sambal; hidangan ikonik Johor.",
+   "zh": "以意大利面搭配浓郁鱼肉椰浆汤底，配虾米、香草和参巴，是柔佛招牌美食。"
+  },
+  "ingredients": [
+   "spaghetti",
+   "fish",
+   "coconut milk",
+   "dried shrimp",
+   "herbs",
+   "chilli"
+  ],
+  "allergens": [
+   "fish",
+   "shellfish",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 12
+  },
+  "tags": [
+   "famous",
+   "local_favourite"
+  ]
+ },
+ {
+  "slug": "sup-tulang",
+  "name": {
+   "en": "Sup Tulang",
+   "ms": "Sup Tulang",
+   "zh": "骨头汤"
+  },
+  "type": "soup",
+  "origin_region": "JHR",
+  "description": {
+   "en": "Spicy beef or mutton bone soup in a rich red broth, eaten with bread; a Johor-style Malay favourite.",
+   "ms": "Sup tulang lembu atau kambing pedas dalam kuah merah pekat, dimakan bersama roti.",
+   "zh": "香辣牛骨或羊骨汤，汤色红浓，配面包食用，是柔佛马来风味。"
+  },
+  "ingredients": [
+   "beef or mutton bones",
+   "chilli",
+   "spices",
+   "tomato",
+   "bread"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 3,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 15
+  },
+  "tags": [
+   "supper",
+   "famous"
+  ]
+ },
+ {
+  "slug": "mee-siam",
+  "name": {
+   "en": "Mee Siam",
+   "ms": "Mee Siam",
+   "zh": "暹罗米粉"
+  },
+  "type": "noodle",
+  "origin_region": "JHR",
+  "description": {
+   "en": "Thin rice vermicelli in a sweet, sour and spicy tamarind gravy, topped with egg and chives.",
+   "ms": "Bihun halus dalam kuah asam jawa yang manis, masam dan pedas, bersama telur dan kucai.",
+   "zh": "细米粉配酸甜微辣罗望子汤底，加蛋和韭菜，酸甜开胃。"
+  },
+  "ingredients": [
+   "rice vermicelli",
+   "tamarind",
+   "dried shrimp",
+   "egg",
+   "chives",
+   "chilli"
+  ],
+  "allergens": [
+   "egg",
+   "shellfish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 4,
+   "max": 9
+  },
+  "tags": [
+   "breakfast",
+   "local_favourite"
+  ]
+ },
+ {
+  "slug": "chilli-crab",
+  "name": {
+   "en": "Chilli Crab",
+   "ms": "Ketam Cili",
+   "zh": "辣椒螃蟹"
+  },
+  "type": "seafood",
+  "origin_region": "national",
+  "description": {
+   "en": "Mud crab cooked in a sweet-spicy tomato and chilli sauce; best mopped up with fried buns.",
+   "ms": "Ketam bakau dimasak dalam sos tomato dan cili yang manis pedas; sedap dimakan dengan roti goreng.",
+   "zh": "泥蟹以酸甜微辣的番茄辣椒酱烹煮，配炸馒头蘸酱更美味。"
+  },
+  "ingredients": [
+   "mud crab",
+   "chilli",
+   "tomato",
+   "egg",
+   "garlic",
+   "ginger"
+  ],
+  "allergens": [
+   "shellfish",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 60,
+   "max": 150
+  },
+  "tags": [
+   "famous",
+   "seafood"
+  ]
+ },
+ {
+  "slug": "steamed-fish",
+  "name": {
+   "en": "Steamed Fish",
+   "ms": "Ikan Kukus",
+   "zh": "清蒸鱼"
+  },
+  "type": "seafood",
+  "origin_region": "national",
+  "description": {
+   "en": "Fresh fish steamed with ginger, spring onion and light soy sauce.",
+   "ms": "Ikan segar dikukus dengan halia, daun bawang dan sos soya ringan.",
+   "zh": "新鲜鱼配姜、葱和淡酱油清蒸。"
+  },
+  "ingredients": [
+   "fish",
+   "ginger",
+   "spring onion",
+   "soy sauce",
+   "sesame oil"
+  ],
+  "allergens": [
+   "fish",
+   "soy",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 30,
+   "max": 80
+  },
+  "tags": [
+   "seafood"
+  ]
+ },
+ {
+  "slug": "fish-ball-noodle",
+  "name": {
+   "en": "Fish Ball Noodle",
+   "ms": "Mi Bebola Ikan",
+   "zh": "鱼丸面"
+  },
+  "type": "noodle",
+  "origin_region": "national",
+  "description": {
+   "en": "Noodles in clear broth with springy fish balls, fish cake and greens.",
+   "ms": "Mi dalam sup jernih dengan bebola ikan kenyal, kek ikan dan sayur.",
+   "zh": "清汤面条配弹牙鱼丸、鱼饼和青菜。"
+  },
+  "ingredients": [
+   "noodles",
+   "fish balls",
+   "fish cake",
+   "greens",
+   "fried shallots"
+  ],
+  "allergens": [
+   "fish",
+   "gluten",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 6,
+   "max": 10
+  },
+  "tags": [
+   "famous"
+  ]
+ },
+ {
+  "slug": "roti-john",
+  "name": {
+   "en": "Roti John",
+   "ms": "Roti John",
+   "zh": "罗蒂约翰"
+  },
+  "type": "bread",
+  "origin_region": "national",
+  "description": {
+   "en": "Baguette topped with egg, minced meat and onion, griddled and drizzled with chilli and mayonnaise.",
+   "ms": "Baget dengan telur, daging cincang dan bawang, dipanggang dan disiram sos cili dan mayonis.",
+   "zh": "法棍铺上蛋、碎肉和洋葱煎烤，淋上辣酱和蛋黄酱。"
+  },
+  "ingredients": [
+   "baguette",
+   "egg",
+   "minced meat",
+   "onion",
+   "chilli sauce",
+   "mayonnaise"
+  ],
+  "allergens": [
+   "gluten",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 10
+  },
+  "tags": [
+   "supper",
+   "street_food"
+  ]
+ },
+ {
+  "slug": "grilled-seafood-platter",
+  "name": {
+   "en": "Grilled Seafood Platter",
+   "ms": "Seafood Bakar",
+   "zh": "烧烤海鲜拼盘"
+  },
+  "type": "seafood",
+  "origin_region": "national",
+  "description": {
+   "en": "Mix of grilled fish, prawns and squid with dips.",
+   "ms": "Campuran ikan, udang dan sotong bakar.",
+   "zh": "烧烤鱼虾鱿鱼拼盘。"
+  },
+  "ingredients": [
+   "fish",
+   "prawn",
+   "squid",
+   "chilli"
+  ],
+  "allergens": [
+   "shellfish",
+   "fish",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 25,
+   "max": 100
+  },
+  "tags": [
+   "seafood"
+  ]
+ },
+ {
+  "slug": "ngiu-chap",
+  "name": {
+   "en": "Ngiu Chap",
+   "ms": "Ngiu Chap",
+   "zh": "牛杂面"
+  },
+  "type": "noodle",
+  "origin_region": "national",
+  "description": {
+   "en": "Beef noodle soup with mixed beef cuts.",
+   "ms": "Sup mi daging lembu.",
+   "zh": "牛杂汤面。"
+  },
+  "ingredients": [
+   "noodles",
+   "beef",
+   "offal",
+   "broth"
+  ],
+  "allergens": [
+   "gluten",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 8,
+   "max": 15
+  },
+  "tags": [
+   "famous"
+  ]
+ },
+ {
+  "slug": "pisang-goreng",
+  "name": {
+   "en": "Fried Banana",
+   "ms": "Pisang Goreng",
+   "zh": "炸香蕉"
+  },
+  "type": "snack",
+  "origin_region": "national",
+  "description": {
+   "en": "Battered fried banana.",
+   "ms": "Pisang goreng.",
+   "zh": "炸香蕉。"
+  },
+  "ingredients": [
+   "banana",
+   "flour"
+  ],
+  "allergens": [
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 6
+  },
+  "tags": [
+   "snack"
+  ]
+ },
+ {
+  "slug": "grilled-chicken-wing",
+  "name": {
+   "en": "Grilled Chicken Wing",
+   "ms": "Kepak Ayam Bakar",
+   "zh": "烤鸡翅"
+  },
+  "type": "grill",
+  "origin_region": "national",
+  "description": {
+   "en": "Marinated grilled wings.",
+   "ms": "Kepak ayam bakar.",
+   "zh": "烤鸡翅。"
+  },
+  "ingredients": [
+   "chicken",
+   "marinade"
+  ],
+  "allergens": [
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 1,
+  "typical_price_myr": {
+   "min": 5,
+   "max": 12
+  },
+  "tags": [
+   "street_food"
+  ]
+ },
+ {
+  "slug": "pizza",
+  "name": {
+   "en": "Pizza",
+   "ms": "Piza",
+   "zh": "披萨"
+  },
+  "type": "bread",
+  "origin_region": "national",
+  "description": {
+   "en": "Baked pizza with toppings.",
+   "ms": "Piza.",
+   "zh": "披萨。"
+  },
+  "ingredients": [
+   "dough",
+   "cheese",
+   "tomato"
+  ],
+  "allergens": [
+   "gluten",
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 20,
+   "max": 40
+  },
+  "tags": [
+   "western"
+  ]
+ },
+ {
+  "slug": "spaghetti-bolognese",
+  "name": {
+   "en": "Spaghetti Bolognese",
+   "ms": "Spageti Bolognese",
+   "zh": "肉酱意面"
+  },
+  "type": "noodle",
+  "origin_region": "national",
+  "description": {
+   "en": "Spaghetti with meat sauce.",
+   "ms": "Spageti sos daging.",
+   "zh": "肉酱意大利面。"
+  },
+  "ingredients": [
+   "pasta",
+   "beef",
+   "tomato"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 20,
+   "max": 35
+  },
+  "tags": [
+   "western"
+  ]
+ },
+ {
+  "slug": "english-scones",
+  "name": {
+   "en": "English Scones",
+   "ms": "Skon",
+   "zh": "英式司康"
+  },
+  "type": "snack",
+  "origin_region": "national",
+  "description": {
+   "en": "Baked scone with cream and jam.",
+   "ms": "Skon dengan krim.",
+   "zh": "司康。"
+  },
+  "ingredients": [
+   "flour",
+   "butter",
+   "milk",
+   "egg"
+  ],
+  "allergens": [
+   "gluten",
+   "dairy",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 10,
+   "max": 20
+  },
+  "tags": [
+   "tea"
+  ]
+ },
+ {
+  "slug": "kampua-mee",
+  "name": {
+   "en": "Kampua Mee",
+   "ms": "Kampua Mee",
+   "zh": "干盘面（甘拿面）"
+  },
+  "type": "noodle",
+  "origin_region": "SWK",
+  "description": {
+   "en": "Dry-tossed Foochow noodles from Sibu with shallot oil and light soy, served with char siu slices. Light and savoury.",
+   "ms": "Mi kering Foochow dari Sibu dengan minyak bawang, kuah ringan dan daging char siu.",
+   "zh": "诗巫福州人的干拌面，配葱油与淡酱油，常加叉烧，口味清淡咸香。"
+  },
+  "ingredients": [
+   "wheat noodles",
+   "shallot oil",
+   "soy sauce",
+   "char siu"
+  ],
+  "allergens": [
+   "gluten",
+   "egg",
+   "soy"
+  ],
+  "contains_pork": true,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 4,
+   "max": 8
+  },
+  "tags": [
+   "breakfast",
+   "famous"
+  ]
+ },
+ {
+  "slug": "kompia",
+  "name": {
+   "en": "Kompia",
+   "ms": "Kompia",
+   "zh": "光饼（福州光饼）"
+  },
+  "type": "snack",
+  "origin_region": "SWK",
+  "description": {
+   "en": "Foochow baked bun with a firm, slightly salty crust, baked on the walls of a clay oven, often filled with pork or eaten plain.",
+   "ms": "Roti bulat Foochow yang dibakar dalam tandur, boleh diisi daging atau dimakan begitu sahaja.",
+   "zh": "福州光饼，贴在炉壁烘烤，外皮脆硬微咸，可夹肉或单吃。"
+  },
+  "ingredients": [
+   "wheat flour",
+   "sesame",
+   "salt"
+  ],
+  "allergens": [
+   "gluten",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 0.7,
+   "max": 3
+  },
+  "tags": [
+   "breakfast",
+   "street_food"
+  ]
+ },
+ {
+  "slug": "manok-pansuh",
+  "name": {
+   "en": "Manok Pansuh",
+   "ms": "Manok Pansuh",
+   "zh": "竹筒鸡（依班传统）"
+  },
+  "type": "soup",
+  "origin_region": "SWK",
+  "description": {
+   "en": "Iban chicken cooked inside a bamboo tube with lemongrass, ginger and tapioca leaves, giving a light, aromatic broth.",
+   "ms": "Ayam dimasak dalam buluh dengan serai, halia dan daun ubi kayu, rasa ringan dan wangi.",
+   "zh": "依班族传统竹筒鸡，用香茅、姜和木薯叶焖煮，汤清香。"
+  },
+  "ingredients": [
+   "chicken",
+   "bamboo",
+   "lemongrass",
+   "ginger",
+   "tapioca leaves"
+  ],
+  "allergens": [],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 15,
+   "max": 30
+  },
+  "tags": [
+   "famous",
+   "indigenous"
+  ]
+ },
+ {
+  "slug": "ipoh-hor-fun",
+  "name": {
+   "en": "Ipoh Hor Fun",
+   "ms": "Kuey Teow Sup Ipoh",
+   "zh": "怡保河粉"
+  },
+  "type": "noodle",
+  "origin_region": "PRK",
+  "description": {
+   "en": "Flat rice noodles in a sweet prawn-and-chicken broth topped with shredded chicken and prawns. A signature Ipoh dish.",
+   "ms": "Kuey teow dalam sup udang dan ayam yang manis, ditaburi udang dan ayam suir.",
+   "zh": "怡保招牌河粉，米粉浸在鲜甜的虾鸡汤里，配鸡丝和虾。"
+  },
+  "ingredients": [
+   "rice noodles",
+   "chicken",
+   "prawns",
+   "spring onion"
+  ],
+  "allergens": [
+   "shellfish",
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 7,
+   "max": 12
+  },
+  "tags": [
+   "breakfast",
+   "famous"
+  ]
+ },
+ {
+  "slug": "nga-choi-kai",
+  "name": {
+   "en": "Nga Choi Kai (Ipoh Bean Sprout Chicken)",
+   "ms": "Ayam Tauge Ipoh",
+   "zh": "芽菜鸡"
+  },
+  "type": "set_meal",
+  "origin_region": "PRK",
+  "description": {
+   "en": "Poached chicken served with short, crunchy Ipoh bean sprouts and soy-sesame sauce, usually with rice. Light and savoury.",
+   "ms": "Ayam rebus lembut dengan tauge pendek rangup dan sos kicap, biasa dimakan dengan nasi.",
+   "zh": "怡保招牌芽菜鸡，白斩鸡配爽脆短芽菜和酱油麻油，常配饭。"
+  },
+  "ingredients": [
+   "chicken",
+   "bean sprouts",
+   "soy sauce",
+   "sesame oil",
+   "rice"
+  ],
+  "allergens": [
+   "soy",
+   "sesame"
+  ],
+  "contains_pork": false,
+  "halal_default": false,
+  "vegetarian": false,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 10,
+   "max": 18
+  },
+  "tags": [
+   "famous"
+  ]
+ },
+ {
+  "slug": "ipoh-white-coffee",
+  "name": {
+   "en": "Ipoh White Coffee",
+   "ms": "Kopi Putih Ipoh",
+   "zh": "怡保白咖啡"
+  },
+  "type": "drink",
+  "origin_region": "PRK",
+  "description": {
+   "en": "Coffee beans roasted with margarine and served with condensed milk. Creamy and mellow.",
+   "ms": "Kopi dipanggang dengan marjerin dan dicampur susu pekat, rasa lembut dan beraroma.",
+   "zh": "咖啡豆以人造奶油烘焙，配炼奶饮用，口感柔和香滑。"
+  },
+  "ingredients": [
+   "coffee",
+   "margarine",
+   "condensed milk"
+  ],
+  "allergens": [
+   "dairy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 3,
+   "max": 6
+  },
+  "tags": [
+   "breakfast",
+   "famous"
+  ]
+ },
+ {
+  "slug": "tau-fu-fah",
+  "name": {
+   "en": "Tau Fu Fah",
+   "ms": "Tauhu Fah",
+   "zh": "豆腐花"
+  },
+  "type": "dessert",
+  "origin_region": "PRK",
+  "description": {
+   "en": "Silky soft soy pudding served warm or cold with palm sugar or sugar syrup. Light and sweet.",
+   "ms": "Puding tauhu sutera yang lembut disajikan dengan sirap gula merah atau gula nipis.",
+   "zh": "滑嫩豆腐花，配糖水或黑糖浆，可热吃也可冷食。"
+  },
+  "ingredients": [
+   "soy beans",
+   "sugar syrup"
+  ],
+  "allergens": [
+   "soy"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 2.5,
+   "max": 5
+  },
+  "tags": [
+   "dessert",
+   "famous"
+  ]
+ },
+ {
+  "slug": "akok",
+  "name": {
+   "en": "Akok",
+   "ms": "Akok",
+   "zh": "阿谷蛋糕"
+  },
+  "type": "dessert",
+  "origin_region": "KTN",
+  "description": {
+   "en": "A sweet egg-and-coconut cake from Kelantan, soft inside with a lightly caramelised edge.",
+   "ms": "Kuih telur dan kelapa manis dari Kelantan, lembut di dalam dengan tepi karamel.",
+   "zh": "吉兰丹的蛋与椰奶甜糕，内软外微焦糖化。"
+  },
+  "ingredients": [
+   "eggs",
+   "coconut milk",
+   "palm sugar",
+   "flour"
+  ],
+  "allergens": [
+   "egg",
+   "gluten"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": true,
+  "spice_level": 0,
+  "typical_price_myr": {
+   "min": 2,
+   "max": 8
+  },
+  "tags": [
+   "dessert",
+   "kuih",
+   "street_food"
+  ]
+ },
+ {
+  "slug": "satar",
+  "name": {
+   "en": "Satar",
+   "ms": "Satar",
+   "zh": "沙达鱼糕"
+  },
+  "type": "snack",
+  "origin_region": "TRG",
+  "description": {
+   "en": "Spiced fish paste with coconut grilled in banana leaf, smoky and mildly spicy.",
+   "ms": "Pes ikan berempah dengan kelapa dibakar dalam daun pisang, berasap dan sedikit pedas.",
+   "zh": "香蕉叶包裹的香料鱼肉椰丝烧烤，带烟熏香味，微辣。"
+  },
+  "ingredients": [
+   "fish",
+   "coconut",
+   "chili",
+   "spices",
+   "banana leaf"
+  ],
+  "allergens": [
+   "fish"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 1,
+   "max": 5
+  },
+  "tags": [
+   "street_food",
+   "grill"
+  ]
+ },
+ {
+  "slug": "nasi-tumpang",
+  "name": {
+   "en": "Nasi Tumpang",
+   "ms": "Nasi Tumpang",
+   "zh": "南多旁饭"
+  },
+  "type": "rice",
+  "origin_region": "KTN",
+  "description": {
+   "en": "Rice layered with fish curry, omelette and sweet coconut sambal in a cone of banana leaf.",
+   "ms": "Nasi berlauk kari ikan, telur dadar dan sambal kelapa manis dalam balutan daun pisang.",
+   "zh": "以香蕉叶包成锥形的饭，内含鱼咖喱、煎蛋和甜椰丝参巴。"
+  },
+  "ingredients": [
+   "rice",
+   "fish curry",
+   "egg",
+   "coconut sambal",
+   "banana leaf"
+  ],
+  "allergens": [
+   "fish",
+   "egg"
+  ],
+  "contains_pork": false,
+  "halal_default": true,
+  "vegetarian": false,
+  "spice_level": 2,
+  "typical_price_myr": {
+   "min": 2,
+   "max": 5
+  },
+  "tags": [
+   "breakfast",
+   "street_food"
+  ]
+ }
+]
