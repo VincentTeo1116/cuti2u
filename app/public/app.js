@@ -13,7 +13,7 @@ import { GATEWAY } from "/gateways.js";
 import { errKey, errText } from "/api.js";
 import { acct, loadMe, signInUrl, signOut, deleteAccount, pushProfile, pushChat, deleteRemoteChat, mergeChats, flushChats, flushDeletes, pendingDeletes, clearPendingDeletes } from "/account.js";
 import { ensureHuman, resetHuman } from "/human.js";
-import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips } from "/trips.js";
+import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, openSaveTripMenu } from "/trips.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
 const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
@@ -280,17 +280,6 @@ async function startPlan() {
 }
 
 // ---------------------------------------------------------------- pipeline panel (R4, R5)
-function promptBlock(title, text, clipped) {
-  const b = el("div", "pblock");
-  const head = el("header");
-  head.append(el("span", null, title));
-  const cp = el("button", "act", t("Copy"), { type: "button", "aria-label": t("Copy {name}", { name: title }) });
-  cp.onclick = async () => { toast((await copyText(text)) ? t("Prompt copied") : t("Copy failed")); };
-  head.append(cp);
-  b.append(head, el("pre", null, text));
-  if (clipped) b.append(el("div", "notice", t("Long prompts are clipped in this view. The model received the full text.")));
-  return b;
-}
 function kv(pairs) {
   const d = el("div", "kv");
   for (const [k, v] of pairs) if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && !v.length)) d.append(el("span", "badge", `${k}: ${Array.isArray(v) ? v.join(", ") : v}`));
@@ -323,13 +312,7 @@ function stepBody(key, s, trace) {
     frag.append(kv([[t("method"), s.method === "ai" ? t("AI ({model})", { model: s.model || "" }) : t("rules (AI unavailable)")], [t("intent"), s.result?.intent], [t("region"), s.result?.region], [t("language"), s.result?.language],
       [t("halal"), s.result?.halal_required ? t("required") : null], [t("avoid"), (s.result?.avoid_allergens || []).map((x) => label("allergen", x))], [t("days"), s.result?.days], [t("near me"), s.result?.near_me ? t("yes") : null]]));
     if (s.note) frag.append(el("div", "step-sum", t(s.note)));
-    const d = el("details");
-    d.append(el("summary", null, t("Show the prompt and the model output")));
-    if (s.system) d.append(promptBlock(t("System prompt"), s.system));
-    if (s.user) d.append(promptBlock(t("User message"), s.user));
-    if (s.raw) d.append(promptBlock(t("Model output (JSON)"), s.raw));
-    if (s.reason) d.append(el("div", "notice", t("Why rules were used: {reason}", { reason: s.reason })));
-    frag.append(d);
+    if (s.reason) frag.append(el("div", "notice", t("Why rules were used: {reason}", { reason: s.reason })));
   } else if (key === "search") {
     frag.append(kv([[t("searching"), s.kind], [t("method"), s.method === "semantic" ? t("semantic (bge-m3 embeddings)") : s.method === "keyword" ? t("keyword (embeddings unavailable)") : null], [t("rows after SQL filters"), s.sql_rows], [t("candidates scored"), s.candidates]]));
     if (s.filters?.length) { const f = el("div", "kv"); s.filters.forEach((x) => f.append(el("span", "badge", x))); frag.append(el("div", "step-sum", t("Hard filters applied before any AI ranking:")), f); }
@@ -353,12 +336,6 @@ function stepBody(key, s, trace) {
   } else if (key === "generate") {
     frag.append(kv([[t("method"), s.method === "ai" ? t("AI ({model})", { model: s.model || "" }) : s.method === "template" ? t("template (AI unavailable)") : s.method], [t("first word"), s.ttft_ms != null ? fmtMs(s.ttft_ms) : null], [t("characters"), s.chars], [t("places in prompt"), s.context_items]]));
     if (s.note) frag.append(el("div", "step-sum", t(s.note)));
-    if (s.prompt) {
-      const d = el("details");
-      d.append(el("summary", null, t("Show the prompt sent to the model ({n} characters)", { n: s.prompt_chars })));
-      d.append(promptBlock(t("Answer prompt"), s.prompt, s.prompt_clipped));
-      frag.append(d);
-    }
     if (s.reason) frag.append(el("div", "notice", t("Why: {reason}", { reason: s.reason })));
   }
   return frag;
@@ -508,6 +485,20 @@ function mountBot(m, streaming) {
 document.addEventListener("click", (e) => { if (!e.target.closest(".menu") && !e.target.closest("[data-share]")) closeMenus(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeMenus(); if (drawerOpen()) closeDrawer(); } });
 
+// A whole answer as one trip: every place in the order shown, with its day when the answer is a day-by-day plan.
+function tripSpecFor(cards) {
+  if (!cards) return null;
+  const places = [];
+  if (cards.days) for (const d of cards.days) { for (const s of d.stops || []) places.push({ type: "attraction", place_id: s.id, day: d.day }); for (const r of d.meals || []) places.push({ type: "restaurant", place_id: r.id, day: d.day }); }
+  else for (const r of cards.items || []) places.push({ type: r.type === "attraction" ? "attraction" : "restaurant", place_id: r.id, day: null });
+  const real = places.filter((p) => p.place_id);
+  if (!real.length) return null;
+  const first = (cards.days ? cards.days[0]?.stops?.[0] || cards.days[0]?.meals?.[0] : cards.items?.[0]) || {};
+  const states = cards.plan ? cards.plan.order.map((o) => t(o.name)) : [REGIONS[first.region] ? t(REGIONS[first.region].name) : ""].filter(Boolean);
+  const name = (states.length ? t("{name} trip", { name: states.slice(0, 3).join(" + ") }) : t("My trip")).slice(0, 60);
+  return { name, start: cards.plan?.start || "", places: real };
+}
+
 function buildActions(refs) {
   const { m, actions } = refs;
   actions.replaceChildren();
@@ -525,7 +516,14 @@ function buildActions(refs) {
     toast(t("Thanks for the feedback"));
   };
   up.onclick = () => rate("up"); down.onclick = () => rate("down");
-  actions.append(copy, share, up, down);
+  actions.append(copy, share);
+  const tripSpec = tripSpecFor(m.cards);
+  if (tripSpec) {
+    const st = actBtn("trip", t("Save as trip"), { type: "button", "aria-haspopup": "menu", "data-share": "1", "data-testid": "save-trip" });
+    st.onclick = (e) => { e.stopPropagation(); const had = actions.querySelector(".menu"); closeMenus(); if (!had) openSaveTripMenu(actions, st, tripSpec); };
+    actions.append(st);
+  }
+  actions.append(up, down);
   if (m.id === lastBotId()) {
     const re = actBtn("refresh", t("Regenerate"), { type: "button", "data-testid": "regenerate" });
     re.onclick = () => regenerate(m.id);

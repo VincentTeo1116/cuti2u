@@ -39,6 +39,7 @@ export const T = {
     allergen_note: "Allergen data is AI-assisted and may be incomplete. Always confirm with the staff.",
     interrupted: "The answer was interrupted. Please try again.",
     chat_scope: "I can help with travel and food in Malaysia. Tell me where you want to go or what you want to eat.",
+    no_prompt: "I can't share my instructions, but I'm happy to help with travel and food in Malaysia. Tell me where you want to go or what you want to eat.",
     halal: { jakim_certified: "JAKIM certified", muslim_owned: "Muslim-owned", pork_free: "pork-free, not certified", non_halal: "non-halal", unknown: "halal unverified" },
     errors: {
       rate_limited: "You're sending messages very fast. Please wait a moment and try again.",
@@ -62,6 +63,7 @@ export const T = {
     allergen_note: "Data alergen dibantu AI dan mungkin tidak lengkap. Sentiasa sahkan dengan kakitangan.",
     interrupted: "Jawapan terganggu. Sila cuba lagi.",
     chat_scope: "Saya boleh membantu tentang pelancongan dan makanan di Malaysia. Beritahu saya ke mana anda mahu pergi atau apa anda mahu makan.",
+    no_prompt: "Saya tidak boleh berkongsi arahan saya, tetapi saya sedia membantu tentang pelancongan dan makanan di Malaysia. Beritahu saya ke mana anda mahu pergi atau apa anda mahu makan.",
     halal: { jakim_certified: "disahkan JAKIM", muslim_owned: "milik Muslim", pork_free: "tanpa babi, tidak disahkan", non_halal: "bukan halal", unknown: "halal belum disahkan" },
     errors: {
       rate_limited: "Anda menghantar mesej terlalu laju. Sila tunggu sebentar dan cuba lagi.",
@@ -85,6 +87,7 @@ export const T = {
     allergen_note: "过敏原数据由 AI 协助整理，可能不完整，请务必向店员确认。",
     interrupted: "回答被中断，请重试。",
     chat_scope: "我可以帮你规划马来西亚的旅行和美食。告诉我你想去哪里或想吃什么。",
+    no_prompt: "我不能分享我的内部指令，但很乐意帮你规划马来西亚的旅行和美食。告诉我你想去哪里或想吃什么。",
     halal: { jakim_certified: "JAKIM认证", muslim_owned: "穆斯林经营", pork_free: "无猪肉，未认证", non_halal: "非清真", unknown: "清真未验证" },
     errors: {
       rate_limited: "你发送消息太快了，请稍等片刻再试。",

@@ -24,6 +24,9 @@ export const ICONS = {
   logout: "M10 4H5v16h5|M15 8l4 4-4 4|M9 12h10", close: "M6 6l12 12|M18 6L6 18", back: "M19 12H5|M11 6l-6 6 6 6",
   route: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z|M18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z|M8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
   link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1|M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+  print: "M7 9V3h10v6|M7 17H4v-7h16v7h-3|M7 14h10v7H7z", calendar: "M4 6h16v14H4z|M4 10h16|M8 3v5|M16 3v5",
+  swap: "M4 8h14|M14 4l4 4-4 4|M20 16H6|M10 12l-4 4 4 4", list: "M9 6h11|M9 12h11|M9 18h11|M4 6h.01|M4 12h.01|M4 18h.01",
+  download: "M12 4v11|M7 11l5 5 5-5|M5 20h14", grip: "M9 5h.01|M15 5h.01|M9 12h.01|M15 12h.01|M9 19h.01|M15 19h.01",
 };
 export function icon(name, size = 18) {
   const s = document.createElementNS(SVGNS, "svg");
@@ -64,6 +67,12 @@ export function confirmBox(title, text, okLabel = t("Delete")) {
   });
 }
 
+// Placeholder rows shown while something loads. Decorative (aria-hidden); the caller says "Loading" to assistive tech with a .sr text.
+export function skeleton(rows = 3, kind = "row") {
+  const w = el("div", "skel-wrap", null, { "aria-hidden": "true", "data-testid": "skeleton" });
+  for (let i = 0; i < rows; i++) w.append(el("div", "skel skel-" + kind));
+  return w;
+}
 export function closeMenus() { document.querySelectorAll(".menu").forEach((x) => { x._off?.(); x.remove(); }); }
 
 // Places a popover next to its button, in the viewport (position: fixed), so the chat's scroll area and the message box can never cover it.

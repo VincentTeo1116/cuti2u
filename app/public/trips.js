@@ -1,5 +1,8 @@
 // Trips UI (R17-R25): "Save" on cards with a smart default, the trip chip in the composer, and the My trips dialog.
-import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus, label, placeMenu } from "/ui.js";
+import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus, label, placeMenu, skeleton } from "/ui.js";
+import { renderPlanEditor } from "/tripedit.js";
+import { validDate } from "/tripviz.js";
+import { renderTimeline, renderRouteMap, renderMix, renderChecklist, renderExport, renderPrintSheet, openSwapMenu } from "/tripviews.js";
 import { api } from "/api.js";
 import { acct, signInUrl } from "/account.js";
 import { t, N_ } from "/i18n.js";
@@ -76,7 +79,7 @@ async function openAddMenu(wrap, btn, item) {
     menu.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/") }));
     return;
   }
-  menu.append(el("div", "menu-note", t("Loading your trips…")));
+  menu.append(el("div", "menu-note sr", t("Loading your trips…")), skeleton(3));
   let s;
   try { s = await api("GET", `/api/trips/suggest?type=${encodeURIComponent(item.type)}&id=${encodeURIComponent(item.id)}`); }
   catch (e) { menu.replaceChildren(el("div", "menu-note", e.message)); return; }
@@ -131,6 +134,43 @@ const body = () => $("#tripsBody");
 const rm = (n) => "RM" + n;
 let view = null; // what the dialog shows, so a language switch can redraw it
 
+// Save a whole answer as one trip: every place in the order shown, with its day, and an optional start date.
+// spec = { name, start (YYYY-MM-DD or ""), places: [{type, place_id, day}] }. Opens the new trip afterwards so it can be managed.
+export function openSaveTripMenu(host, anchor, spec) {
+  const menu = el("div", "menu savetrip", null, { role: "group", "aria-label": t("Save as a trip"), "data-testid": "savetrip-menu" });
+  host.append(menu); placeMenu(menu, anchor);
+  if (!acct.signedIn) {
+    menu.append(el("div", "menu-note", t("Sign in to save this answer as a trip and keep it on every device.")));
+    menu.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/") }));
+    return;
+  }
+  const form = el("form", "savetrip-form");
+  const name = el("input", "pl-input", null, { id: "stName", type: "text", maxlength: "60", required: "", "data-testid": "savetrip-name" }); name.value = spec.name;
+  const date = el("input", "pl-input", null, { id: "stDate", type: "date", "data-testid": "savetrip-date" }); if (spec.start) date.value = spec.start;
+  const err = el("p", "pl-err", null, { "aria-live": "polite", "data-testid": "savetrip-err" });
+  const go = el("button", "btn primary", t("Save trip"), { type: "submit", "data-testid": "savetrip-submit" });
+  form.append(
+    el("p", "menu-note", spec.places.length === 1 ? t("1 place, in the order shown.") : t("{n} places, in the order shown, with their days.", { n: spec.places.length })),
+    el("label", null, t("Trip name"), { for: "stName" }), name,
+    el("label", null, t("Start date (optional)"), { for: "stDate" }), date,
+    err, go);
+  form.onsubmit = async (ev) => {
+    ev.preventDefault(); err.textContent = "";
+    const nm = name.value.trim();
+    if (!nm) { err.textContent = t("Please give the trip a name."); name.focus(); return; }
+    if (date.value && !validDate(date.value)) { err.textContent = t("Choose a real date."); date.focus(); return; }
+    go.disabled = true;
+    try {
+      const d = await api("POST", "/api/trips", { name: nm, start_date: date.value || undefined, places: spec.places });
+      closeMenus(); await refreshTrips();
+      toast(d.skipped ? t("Saved as a trip with {n} places ({k} skipped).", { n: d.saved, k: d.skipped }) : t("Saved as a trip with {n} places.", { n: d.saved }));
+      await openTripsDialog(d.trip.id);
+    } catch (e) { err.textContent = e.message; go.disabled = false; }
+  };
+  menu.append(form);
+  name.focus();
+}
+
 export async function openTripsDialog(openId) {
   if (!acct.signedIn) { toast(t("Sign in to see your trips.")); return; }
   if (!dlg().open) dlg().showModal();
@@ -152,7 +192,7 @@ function head(title, onBack) {
 
 async function showList() {
   view = { id: null };
-  body().replaceChildren(head(t("My trips")), el("p", "mut", t("Loading…")));
+  body().replaceChildren(head(t("My trips")), el("span", "sr", t("Loading…")), skeleton(4, "card"));
   await refreshTrips();
   const b = body(); b.replaceChildren(head(t("My trips")));
   const form = el("form", "inline-form");
@@ -186,8 +226,8 @@ function budgetText(bud) {
 }
 
 async function showTrip(id) {
-  view = { id };
-  body().replaceChildren(head(t("Trip"), showList), el("p", "mut", t("Loading…")));
+  view = { id, tab: view?.id === id ? view.tab : "places" };
+  body().replaceChildren(head(t("Trip"), showList), el("span", "sr", t("Loading…")), skeleton(5));
   let v;
   try { v = await api("GET", "/api/trips/" + id); } catch (e) { toast(e.message); await showList(); return; }
   const b = body(); b.replaceChildren(head(v.trip.name, showList));
@@ -204,9 +244,13 @@ async function showTrip(id) {
     if (!(await confirmBox(t("Delete this trip?"), t('"{name}" and its saved places will be removed.', { name: v.trip.name })))) return;
     try { await api("DELETE", "/api/trips/" + id); if (activeId === id) setActive(null); toast(t("Trip deleted")); await showList(); } catch (e) { toast(e.message); }
   };
-  bar.append(useB, ren, sh, del);
+  const cal = actBtn("calendar", t("Add to calendar"), { type: "button", "aria-expanded": "false", "data-testid": "calendar-trip" });
+  const prn = actBtn("print", t("Print"), { type: "button", "data-testid": "print-trip" });
+  prn.onclick = () => window.print();
+  bar.append(useB, ren, sh, cal, prn, del);
   b.append(bar);
   const shareHost = el("div", "share-host"); b.append(shareHost);
+  cal.onclick = () => { const open = cal.getAttribute("aria-expanded") === "true"; cal.setAttribute("aria-expanded", String(!open)); shareHost.replaceChildren(...(open ? [] : [renderExport(v.trip, v.places)])); };
   sh.onclick = async () => {
     sh.disabled = true;
     try {
@@ -222,22 +266,53 @@ async function showTrip(id) {
     sh.disabled = false;
   };
 
+  // start date (optional): dates the days in the editor, the timeline and the calendar file
+  const startRow = el("div", "trip-start");
+  const sIn = el("input", "pl-input", null, { id: "tripStart", type: "date", "data-testid": "trip-start" }); sIn.value = v.trip.start_date || "";
+  const sClear = el("button", "act", t("Clear"), { type: "button", "data-testid": "trip-start-clear" }); sClear.hidden = !v.trip.start_date;
+  const setStart = async (val) => { try { await api("PATCH", `/api/trips/${id}`, { start_date: val }); } catch (err) { toast(err.message); } await reload(); };
+  sIn.onchange = () => { if (!sIn.value) setStart(null); else if (validDate(sIn.value)) setStart(sIn.value); else toast(t("Choose a real date.")); };
+  sClear.onclick = () => setStart(null);
+  startRow.append(el("label", null, t("Start date (optional)"), { for: "tripStart" }), sIn, sClear);
+  b.append(startRow);
+
   // budget (R23): a range, with unknowns stated instead of counted as zero
   b.append(el("p", "budget", budgetText(v.budget), { "data-testid": "budget" }));
   if (v.warnings) b.append(el("div", "notice", v.warnings === 1 ? t("{n} place may not suit your halal/allergy profile. Look for the labels below.", { n: v.warnings }) : t("{n} places may not suit your halal/allergy profile. Look for the labels below.", { n: v.warnings }), { role: "status" }));
 
   if (!v.places.length) { b.append(el("p", "mut", t("This trip is empty. Press Save on places in an answer."))); return; }
 
-  // places, grouped by day
-  const groups = new Map();
-  for (const e of v.places) { const k = e.day || 0; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
-  for (const k of [...groups.keys()].sort((a, c) => (a || 99) - (c || 99))) {
-    b.append(el("h3", "daylabel", k ? t("Day {n}", { n: k }) : t("Not scheduled yet")));
-    const ul = el("ul", "plist");
-    for (const e of groups.get(k)) ul.append(placeRow(id, e, reload));
-    b.append(ul);
-  }
-  b.append(routeBox(id));
+  // views of the same trip: places (edit), checklist, timeline, route map, chart
+  const TABS = [["places", t("Places")], ["checklist", t("Checklist")], ["timeline", t("Timeline")], ["map", t("Route map")], ["mix", t("Chart")]];
+  const tabs = el("div", "tabs", null, { role: "tablist", "aria-label": t("Trip views") });
+  const panel = el("div", "tabpanel", null, { role: "tabpanel", "data-testid": "trip-panel" });
+  const draw = (name, focus) => {
+    view.tab = name;
+    for (const x of tabs.children) { const on = x.dataset.tab === name; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; if (on && focus) x.focus(); }
+    panel.setAttribute("aria-labelledby", "tab-" + name);
+    panel.replaceChildren(name === "checklist" ? renderChecklist(v.places, { onRemove: async (list) => { try { for (const e of list) await api("DELETE", `/api/trips/${id}/places/${e.id}`); toast(t("Removed")); } catch (err) { toast(err.message); } await reload(); } })
+      : name === "timeline" ? renderTimeline(v.places, v.trip.start_date) : name === "map" ? renderRouteMap(v.places) : name === "mix" ? renderMix(v.places) : placesPanel(id, v, reload));
+  };
+  TABS.forEach(([name, text], i) => {
+    const tb = el("button", "tab", text, { type: "button", role: "tab", id: "tab-" + name, "data-tab": name, "data-testid": "tab-" + name });
+    tb.onclick = () => draw(name);
+    tb.onkeydown = (ev) => { const k = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (k) { ev.preventDefault(); draw(TABS[(i + k + TABS.length) % TABS.length][0], true); } else if (ev.key === "Home") { ev.preventDefault(); draw(TABS[0][0], true); } else if (ev.key === "End") { ev.preventDefault(); draw(TABS.at(-1)[0], true); } };
+    tabs.append(tb);
+  });
+  b.append(tabs, panel);
+  draw(TABS.some(([n]) => n === view.tab) ? view.tab : "places");
+  b.append(renderPrintSheet(v.trip, v.places, budgetText(v.budget)));
+}
+
+function placesPanel(id, v, reload) {
+  const box = el("div", "places-panel");
+  box.append(renderPlanEditor(v.places, {
+    start: v.trip.start_date,
+    makeRow: (e) => placeRow(id, e, reload),
+    save: async (items) => { try { await api("PUT", `/api/trips/${id}/order`, { items }); } catch (err) { toast(err.message); } await reload(); },
+  }));
+  box.append(routeBox(id));
+  return box;
 }
 
 // route planner (R22)
@@ -283,7 +358,9 @@ function placeRow(tripId, e, reload) {
   day.onchange = () => patch({ day: day.value ? Number(day.value) : null });
   vc.onchange = () => patch({ visited: vc.checked });
   rem.onclick = async () => { try { await api("DELETE", `/api/trips/${tripId}/places/${e.id}`); toast(t("Removed")); await reload(); } catch (err) { toast(err.message); } };
-  ctl.append(tier, day, vis, rem);
+  const swp = actBtn("swap", t("Swap"), { type: "button", "aria-haspopup": "menu", "data-testid": "swap-place", "aria-label": t("Swap {name}", { name: p ? p.name : t("place") }) });
+  swp.onclick = (ev) => { ev.stopPropagation(); const had = swp.parentElement.querySelector(".menu"); closeMenus(); if (!had) openSwapMenu(tripId, e, swp, reload); };
+  if (p) ctl.append(tier, day, vis, swp, rem); else ctl.append(tier, day, vis, rem);
   li.append(ctl);
   return li;
 }

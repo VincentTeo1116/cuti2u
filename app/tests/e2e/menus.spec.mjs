@@ -101,7 +101,7 @@ for (const [name, vp] of [["phone", { width: 375, height: 812 }], ["desktop", { 
     const H = { "x-test-ip": freshIp(), "x-requested-with": "cuti2u", "content-type": "application/json" };
     expect((await page.request.post("/api/auth/test-login", { headers: H, data: { sub: "mn" + Date.now().toString(36), name: "Menu Tester" } })).status()).toBe(200);
     for (const n of ["Trip one", "Trip two", "Trip three"]) await page.request.post("/api/trips", { headers: H, data: { name: n, region: "MLK" } });
-    await page.route("**/api/trips/suggest*", async (r) => { await new Promise((s) => setTimeout(s, 400)); await r.continue(); }); // the list arrives late, as on a slow connection
+    await page.route("**/api/trips/suggest*", async (r) => { await new Promise((s) => setTimeout(s, 1500)); await r.continue(); }); // the list arrives late, as on a slow connection
     await page.goto("/");
     await send(page, "food in Melaka");
     await page.getByTestId("save-place").first().click();
@@ -124,3 +124,19 @@ for (const [name, vp] of [["phone", { width: 375, height: 812 }], ["desktop", { 
     expect(hov.bg).not.toMatch(/rgb\(2[34]\d, 2[0-4]\d, 2[0-4]\d\)/); // not the pale hover tint
   });
 }
+
+// Pop-ups must not show a scrollbar track, but must still scroll
+test("dialogs and menus hide the scrollbar and still scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 420, height: 420 });
+  await prepare(page);
+  await page.goto("/");
+  await page.getByTestId("plan-trip").click();
+  const dlg = page.getByTestId("planner");
+  await expect(dlg).toBeVisible();
+  const r = await dlg.evaluate((d) => { const c = getComputedStyle(d); const sc = [d, ...d.querySelectorAll("*")].find((e) => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY)); return { width: c.scrollbarWidth, track: d.offsetWidth - d.clientWidth - 2 * parseFloat(c.borderLeftWidth || "0"), scrollable: !!sc, before: sc ? sc.scrollTop : null, el: sc }; });
+  expect(r.width).toBe("none");
+  expect(r.track, "no scrollbar track inside the dialog").toBeLessThanOrEqual(1);
+  expect(r.scrollable, "the dialog content still scrolls on a short screen").toBe(true);
+  const moved = await dlg.evaluate((d) => { const sc = [d, ...d.querySelectorAll("*")].find((e) => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY)); sc.scrollTop = 80; return sc.scrollTop; });
+  expect(moved).toBeGreaterThan(0);
+});

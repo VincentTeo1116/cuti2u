@@ -1,7 +1,7 @@
 // Pure trip calculations (no database, no network): route order, day split, Maps link, budget, safety badges.
 // Kept separate so every rule can be unit-tested. R21 badges, R22 route, R23 budget.
 import { hav } from "./retrieve.js";
-import { placeUrl, stopText } from "../../public/maps.js"; // one link builder for the pages and the Worker
+import { routeUrl } from "../../public/maps.js"; // one link builder for the pages and the Worker
 const r1 = (x) => Math.round(x * 10) / 10;
 
 // ---- R21: safety badges. Text is always present (never colour alone); an unknown fact is never treated as safe. ----
@@ -32,15 +32,7 @@ export function budgetOf(entries) {
 }
 
 // ---- R22/R35: Google Maps link for one day's stops. Stops are searched by name + city (see public/maps.js), coordinates only as a last resort. ----
-export function mapsUrl(stops) {
-  if (!stops.length) return null;
-  if (stops.length === 1) return placeUrl(stops[0]);
-  const middle = stops.slice(1, -1);
-  const used = middle.slice(0, 9); // Google accepts at most 9 waypoints
-  const q = ["api=1", "origin=" + encodeURIComponent(stopText(stops[0])), "destination=" + encodeURIComponent(stopText(stops.at(-1)))];
-  if (used.length) q.push("waypoints=" + encodeURIComponent(used.map(stopText).join("|")));
-  return { url: "https://www.google.com/maps/dir/?" + q.join("&"), truncated: middle.length > used.length };
-}
+export const mapsUrl = routeUrl;
 
 // ---- R22: nearest-neighbour order, then an even split into days. Nothing is dropped silently: skipped places are returned with a reason. ----
 export function planRoute(entries, days = 1, startId = null) {

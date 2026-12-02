@@ -190,3 +190,19 @@ Run on `wrangler dev` (APP_ENV=test), nothing else using the server.
 | Not verified | Real Google sign-in/sign-out on the live site; Malay and Chinese text (drafts, no native speaker review); Chinese wrapping on a real phone; airport coordinates (approximate, from memory of public data, used only to order states); real AI answers for multi-state plans; Maps links on real devices | open |
 
 Known limits: synced chats keep only role and text, so a plan chat restored on another device loses its cards and form data. Budget covers food and attraction fees per person only (hotels, flights, transport are not in our data). The map is schematic (peninsula enlarged, East Malaysia placed beside it) and says so under the map. A planner trip of 14 days over few states returns fewer days when we hold fewer places than days (said in the plan summary).
+
+## Release 2 (2026-12-02): My trips views, share preview, private prompts
+
+| Item | Status | Evidence |
+|---|---|---|
+| Timeline, route map (two panels when a trip crosses the sea), donut of trip composition, keep/remove checklist | Verified | tests/unit_v12 (13), tests/e2e/tripviews.spec.mjs (screenshots by eye, light and dark, 390px and 1100px) |
+| Swap a stop (same state and type, halal/allergy profile applied by the server, day and priority kept) | Verified | tests/integration_v7 (30/30), e2e swap tests |
+| Calendar export (.ics), print sheet | Verified | unit (folding at 75 octets, month and year ends), e2e download test, print media emulation. Not tried: importing the file into Google/Apple/Outlook calendar, a real printer or "Save as PDF" |
+| Skeleton loaders (My trips list and trip, Save menu, swap menu), static under reduced motion | Verified | e2e |
+| Share preview image and Open Graph / Twitter tags | Built, not verified in WhatsApp/Telegram/Facebook/X | link previews are cached by those apps |
+| Prompts hidden from users | Verified | unit_v11 (production strips every prompt field; mutation caught), e2e chat spec; only APP_ENV=test exposes them |
+| Prompt-leak guard (probe detection + output markers) | Verified | 12/12 injection attempts clean in EN/BM/ZH; integration.mjs 6/6 after the fix (it failed 2 of 3 runs before: the model translated its own rules) |
+| Scrollbars hidden in pop-ups, still scrollable | Verified | e2e (mutation caught) |
+
+Found and fixed while building: swap button closed its own menu (click reached the document handler), places added in the same second had no stable order (now rowid), the native "required" bubble blocked our own date message, the first route map squashed a Melaka cluster into one dot beside Sabah.
+Limits: the order of places inside one day is the order they were added; there is no drag to reorder yet. Malay and Chinese text are drafts.

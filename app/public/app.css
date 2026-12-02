@@ -404,3 +404,105 @@ dialog.planner::backdrop{background:rgba(0,0,0,.45)}
 .plan-sum{border:1px solid var(--line);border-left:3px solid var(--pri);background:var(--surface);border-radius:var(--r);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s3)}
 .plan-route{font-weight:700;overflow-wrap:anywhere}
 .plan-budget .bad{color:var(--bad)}
+
+/* ---------- trip views: tabs, timeline, route map, chart, checklist, skeletons, print ---------- */
+:root{--c0:#a3411d;--c1:#2f6f6a;--c2:#9a6414;--c3:#5a4b8a;--c4:#3f6b2c;--c5:#8a4a76;--c6:#5b6370;--c-on:#fff}
+@media (prefers-color-scheme:dark){:root{--c0:#e48b60;--c1:#5fb3aa;--c2:#e0b04a;--c3:#a899e0;--c4:#8fc276;--c5:#d291bf;--c6:#a0a6ae;--c-on:#141716}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skel-wrap{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s2) 0}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--surface2) 25%,var(--line) 50%,var(--surface2) 75%);background-size:200% 100%;animation:skel 1.3s linear infinite}
+.skel-row{height:18px}.skel-row:nth-child(odd){width:92%}.skel-row:nth-child(even){width:70%}
+.skel-card{height:58px;border:1px solid var(--line)}
+@keyframes skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.menu .skel-wrap{min-width:220px}
+.tabs{display:flex;gap:var(--s1);overflow-x:auto;border-bottom:1px solid var(--line);margin:var(--s3) 0}
+.tab{min-height:44px;padding:0 var(--s3);border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:inherit;cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0}
+.tab:hover{background:var(--hov);color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pri);font-weight:600}
+.tab:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+.tl-list{list-style:none;margin:0 0 var(--s3) 8px;padding:0;border-left:2px solid var(--line)}
+.tl-item{position:relative;padding:var(--s2) 0 var(--s2) 18px}
+.tl-dot{position:absolute;left:-8px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--pri);border:3px solid var(--bg)}
+.tl-item.done .tl-dot{background:var(--c4)}
+.tl-top{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:baseline}
+.rmap-svg{display:block;width:100%;height:auto;max-height:460px}
+.rmap-svg{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.rmap-st{fill:var(--surface2);stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.rmap-st.used{fill:var(--pri-soft);stroke:var(--pri)}
+.rmap-bar{display:flex;justify-content:flex-end;margin-bottom:var(--s2)}
+.rmap-bar .act{gap:var(--s2)}
+.rmap-frame{fill:var(--mut);font-family:system-ui,sans-serif;font-weight:600;pointer-events:none}
+.rmap-leg{stroke:var(--pri);stroke-width:2.5;fill:none;vector-effect:non-scaling-stroke}
+.rmap-leg.flight{stroke-dasharray:7 6}
+.rmap-arrow{fill:var(--pri)}
+.rmap-pt circle{stroke:var(--bg);stroke-width:2;vector-effect:non-scaling-stroke}
+.rmap-pt text{fill:var(--c-on);font-family:system-ui,sans-serif;font-weight:700;pointer-events:none}
+.rmap-list{margin:var(--s3) 0;padding-left:1.4em;display:flex;flex-direction:column;gap:var(--s1)}
+.mix{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center}
+.donut{width:176px;height:176px;flex:none}
+.donut circle{fill:none;stroke-width:16}
+.donut-track{stroke:var(--surface2)}
+.donut-n{font:700 20px var(--serif);fill:var(--ink)}
+.donut-l{font:400 7.5px system-ui,sans-serif;fill:var(--mut)}
+.mix-side{flex:1;min-width:220px}
+.mix-sum{font-weight:600;margin:0 0 var(--s2)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2)}
+.legend li{display:flex;align-items:center;gap:var(--s2)}
+.sw{width:14px;height:14px;border-radius:4px;flex:none}
+.lg-n{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.donut-seg.c0,.rmap-pt.c0 circle{stroke:var(--c0)}.sw.c0{background:var(--c0)}.rmap-pt.c0 circle{fill:var(--c0)}
+.donut-seg.c1{stroke:var(--c1)}.sw.c1{background:var(--c1)}.rmap-pt.c1 circle{fill:var(--c1)}
+.donut-seg.c2{stroke:var(--c2)}.sw.c2{background:var(--c2)}.rmap-pt.c2 circle{fill:var(--c2)}
+.donut-seg.c3{stroke:var(--c3)}.sw.c3{background:var(--c3)}.rmap-pt.c3 circle{fill:var(--c3)}
+.donut-seg.c4{stroke:var(--c4)}.sw.c4{background:var(--c4)}.rmap-pt.c4 circle{fill:var(--c4)}
+.donut-seg.c5{stroke:var(--c5)}.sw.c5{background:var(--c5)}.rmap-pt.c5 circle{fill:var(--c5)}
+.rmap-pt.c6 circle{fill:var(--c6)}
+.rmap-pt circle{stroke:var(--bg)!important}
+.ckl-count{font-weight:600;margin:var(--s2) 0}
+.ckl-lab{gap:var(--s2);flex-wrap:wrap;width:100%}
+.ckl input[type=checkbox]{width:22px;height:22px;accent-color:var(--pri)}
+.ckl-row.dropped .ckl-name{text-decoration:line-through;opacity:.65}
+.ckl .btn{margin-top:var(--s3)}
+.menu .menu-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;min-height:44px;padding:var(--s2) var(--s3);background:none;border:0;color:inherit;font:inherit;cursor:pointer;border-radius:8px}
+.menu .menu-item:hover:not(:disabled){background:var(--hov)}
+.menu .menu-item small{font-size:.8rem}
+.export-form{flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s2) 0}
+.export-form .mut{flex-basis:100%;margin:0}
+.print-sheet{display:none}
+@media print{
+  body>*:not(#tripsDlg){display:none!important}
+  #tripsDlg{position:static!important;display:block!important;width:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;padding:0!important;margin:0!important}
+  #tripsDlg::backdrop{display:none}
+  #tripsBody>*:not(.print-sheet){display:none!important}
+  #tripsBody .print-sheet{display:block!important}
+  .print-sheet h1{font:700 22pt Georgia,serif;margin:0 0 6pt}
+  .print-sheet .tl-item,.print-sheet .tl-day{break-inside:avoid}
+  .print-sheet .tl-dot{border-color:#fff;background:#444}
+  .print-sheet .mut{color:#444}
+}
+
+/* Pop-ups (dialogs, menus, the date picker) scroll with wheel, touch and keyboard but show no scrollbar track */
+dialog,dialog *,.menu,.menu *{scrollbar-width:none;-ms-overflow-style:none}
+dialog::-webkit-scrollbar,dialog *::-webkit-scrollbar,.menu::-webkit-scrollbar,.menu *::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* ---------- saved trips: editor (drag and drop), start date, save-as-trip menu, share route buttons ---------- */
+.plan-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);position:relative}
+.plan-head{display:flex;align-items:baseline;gap:var(--s3);margin-top:var(--s2)}
+.plan-head .daylabel{flex:1}
+.plan-empty{font-size:.85rem}
+.plan-list .prow{position:relative;padding-left:50px;transition:box-shadow .12s}
+.grip{position:absolute;left:2px;top:4px;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--mut);cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center}
+.grip svg{stroke-width:3.2;stroke-linecap:round}
+.grip:hover{background:var(--hov);color:var(--ink)}
+.prow.dragging{z-index:5;box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:.95;cursor:grabbing;transition:none}
+.prow.dragging .grip{cursor:grabbing}
+.drop-line{list-style:none;height:0;position:relative;margin:-4px 0;pointer-events:none}
+.drop-line::before{content:"";position:absolute;left:0;right:0;top:-2px;height:4px;border-radius:2px;background:var(--pri)}
+.trip-start,.savetrip-form,.export-form{--fld:1}
+.trip-start{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:var(--s2) 0}
+.trip-start input[type=date],.savetrip-form input,.export-form input[type=date]{min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font:inherit}
+.savetrip-form{display:flex;flex-direction:column;gap:var(--s2);min-width:260px;padding:var(--s2) var(--s3) var(--s3)}
+.savetrip-form label{font-weight:600;font-size:.9rem}
+.route-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:var(--s2) 0}
+.route-btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}

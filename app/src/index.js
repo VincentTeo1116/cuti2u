@@ -5,6 +5,8 @@
 //   -> rerank (AI, else similarity order) -> generate (AI, else template).
 // SSE events: trace {step,status,t,...} | meta {cards,query,degraded} | delta {text} | notice | error | done   (R16)
 import { ApiError, errorResponse, jsonResponse, secureHeaders, newId, shortHash } from "./lib/http.js";
+import { traceFor } from "./lib/trace.js";
+import { probesPrompt, leaksPrompt } from "./lib/leak.js";
 import { clientIp, checkRate, memLimit, dailyCapReached, originOk, requireAdmin, faultsFrom } from "./lib/guard.js";
 import { validateChat, validateShare, validateFeedback, MAX_BODY } from "./lib/validate.js";
 import { smallTalk } from "./lib/smalltalk.js";
@@ -20,7 +22,7 @@ import { buildSystemPrompt, wrapUser, templateAnswer } from "./lib/answer.js";
 import { styleSummary } from "./lib/style.js";
 
 const PIPELINE_BUDGET_MS = 50000; // after this we stop calling the model and answer from the template
-const PROMPT_CLIP = 6000;          // prompts shown in the UI are clipped (the full prompt is still what the model gets)
+const PROMPT_CLIP = 6000;          // test-mode only: clip for the trace (the full prompt is still what the model gets)
 const clip = (s, n) => (s.length > n ? s.slice(0, n) : s);
 
 async function readBody(request) {
@@ -85,7 +87,7 @@ async function runPipeline(env, req, rid, faults, send) {
   }
   if (nluDown) st.degraded.add("rule_based_understanding");
   await emit("understand", "done", {
-    ms: Date.now() - tU, ...uTrace,
+    ms: Date.now() - tU, ...traceFor(env, uTrace),
     result: { intent: q.intent, region: q.region, language: q.language, halal_required: q.halal_required, avoid_allergens: q.avoid_allergens, vegetarian: q.vegetarian, days: q.days, categories: q.categories, near_me: q.near_me, style_used: !!styleSummary(q.style) },
     note: req.plan ? "The trip planner form is already structured, so no AI call was needed to understand it. Your saved profile (halal, allergies) is still merged in as a safety constraint." : nluDown ? "The AI was unavailable, so deterministic rules extracted the constraints instead." : "Your saved profile (halal, allergies) is always merged in as a safety constraint.",
   });
@@ -117,7 +119,7 @@ async function runPipeline(env, req, rid, faults, send) {
   const system = buildSystemPrompt(q, context, req.tripCtx || null, req.plan ? data.plan : null);
   const gStart = Date.now();
   const gTrace = { model: env.CHAT_MODEL, prompt: clip(system, PROMPT_CLIP), prompt_chars: system.length, prompt_clipped: system.length > PROMPT_CLIP, history_turns: req.history.length, context_items: n };
-  await emit("generate", "start", gTrace);
+  await emit("generate", "start", traceFor(env, gTrace));
   const fallback = async (why, reason) => {
     st.degraded.add(why);
     await send("delta", { text: templateAnswer(q, data) });
@@ -135,15 +137,25 @@ async function runPipeline(env, req, rid, faults, send) {
     ], st.opts);
   } catch (e) { return fallback("template_answer", String(e?.message || "unavailable").slice(0, 60)); }
 
-  let sent = 0, ttft = null;
+  // Prompt privacy: a message that asks about our instructions is answered only after the whole text has been checked (nothing is shown
+  // mid-stream); any answer that contains markers of our instructions is replaced by a polite refusal.
+  const probing = probesPrompt(req.message);
+  let sent = 0, ttft = null, held = "", leaked = false;
   try {
     for await (const piece of streamText(upstream, 20000)) {
       if (ttft === null) ttft = Date.now() - gStart;
       sent += piece.length;
-      await send("delta", { text: piece });
+      if (!leaked) {
+        held += piece;
+        if (leaksPrompt(held)) { leaked = true; held = ""; }
+        else if (!probing) { await send("delta", { text: piece }); held = held.slice(-80); }
+      }
       if (faults.has("stream_cut") && sent > 40) throw new UpstreamError("fault:stream_cut");
     }
+    if (leaked) await send("delta", { text: t.no_prompt });
+    else if (probing && held) await send("delta", { text: held });
   } catch {
+    if (probing && !leaked && held) await send("delta", { text: held }).catch(() => {});
     if (sent === 0) return fallback("template_answer", "stream failed before the first token");
     await send("notice", { code: "interrupted", detail: t.interrupted });
     st.degraded.add("interrupted");

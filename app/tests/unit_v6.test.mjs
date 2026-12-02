@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import { PUBLIC, allKeys, placeholders, concatenated, WIZARD_FILES } from "./i18n_scan.mjs";
 
 const load = async (code) => (await import(pathToFileURL(path.join(PUBLIC, "lang", code + ".js")).href)).default;
-const DICTS = { ms: { ...(await load("ms")), ...(await load("ms.setup")), ...(await load("ms.plan")) }, zh: { ...(await load("zh")), ...(await load("zh.setup")), ...(await load("zh.plan")) } }; // same merge as public/i18n.js
+const DICTS = { ms: { ...(await load("ms")), ...(await load("ms.setup")), ...(await load("ms.plan")), ...(await load("ms.trip")) }, zh: { ...(await load("zh")), ...(await load("zh.setup")), ...(await load("zh.plan")), ...(await load("zh.trip")) } }; // same merge as public/i18n.js
 const KEYS = [...new Set(allKeys().map((k) => k.key))];
 // Dictionary entries that are allowed to have no key in the scanned files (the setup wizard is written separately and not scanned yet).
 const ALLOW_UNUSED = [];

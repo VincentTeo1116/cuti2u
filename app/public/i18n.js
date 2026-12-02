@@ -9,6 +9,8 @@ import msSetup from "/lang/ms.setup.js";
 import zhSetup from "/lang/zh.setup.js";
 import msPlan from "/lang/ms.plan.js";
 import zhPlan from "/lang/zh.plan.js";
+import msTrip from "/lang/ms.trip.js";
+import zhTrip from "/lang/zh.trip.js";
 
 export const LANGS = [
   { code: "en", label: "English" },
@@ -16,7 +18,7 @@ export const LANGS = [
   { code: "zh", label: "中文" },
 ];
 // setup wizard / quiz strings live in their own files; they are merged here so one t() lookup finds everything
-const DICT = { ms: { ...ms, ...msSetup, ...msPlan }, zh: { ...zh, ...zhSetup, ...zhPlan } };
+const DICT = { ms: { ...ms, ...msSetup, ...msPlan, ...msTrip }, zh: { ...zh, ...zhSetup, ...zhPlan, ...zhTrip } };
 const CODES = LANGS.map((l) => l.code);
 let lang = "en";
 const listeners = [];

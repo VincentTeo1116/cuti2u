@@ -32,6 +32,18 @@ export function placeUrl(p) {
   return SEARCH + "?api=1&query=" + encodeURIComponent(q);
 }
 
+// A Google Maps directions link through the stops, in the given order: the first is the start, the last the destination, the ones between are
+// waypoints (Google accepts at most 9). One stop gives a place link; no stops gives null. Shared by the Worker (route planner, share) and the pages.
+export function routeUrl(stops) {
+  if (!stops || !stops.length) return null;
+  if (stops.length === 1) return placeUrl(stops[0]);
+  const middle = stops.slice(1, -1);
+  const used = middle.slice(0, 9);
+  const q = ["api=1", "origin=" + encodeURIComponent(stopText(stops[0])), "destination=" + encodeURIComponent(stopText(stops.at(-1)))];
+  if (used.length) q.push("waypoints=" + encodeURIComponent(used.map(stopText).join("|")));
+  return { url: "https://www.google.com/maps/dir/?" + q.join("&"), truncated: middle.length > used.length };
+}
+
 // Text for one stop in a directions link (origin, destination or waypoint): the name query, else the coordinates.
 export function stopText(p) {
   const q = placeQuery(p);

@@ -195,6 +195,8 @@ export async function handleAuthRoute(request, env, path, readBody) {
       csrfOk(request, env);
       const u = await requireUser(request, env);
       await env.DB.batch([
+        env.DB.prepare("DELETE FROM trip_order WHERE trip_id IN (SELECT id FROM trips WHERE user_id = ?)").bind(u.id),
+        env.DB.prepare("DELETE FROM trip_meta WHERE trip_id IN (SELECT id FROM trips WHERE user_id = ?)").bind(u.id),
         env.DB.prepare("DELETE FROM trip_places WHERE trip_id IN (SELECT id FROM trips WHERE user_id = ?)").bind(u.id),
         env.DB.prepare("DELETE FROM trips WHERE user_id = ?").bind(u.id),
         env.DB.prepare("DELETE FROM trip_shares WHERE user_id = ?").bind(u.id),

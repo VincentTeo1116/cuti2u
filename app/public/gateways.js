@@ -3,7 +3,7 @@
 // region = the state the gateway is physically in (KLIA is in Sepang, Selangor, not Kuala Lumpur). id is stable: stored in saved plans.
 export const GATEWAYS = [
   { id: "kul-t1", name: "KLIA Terminal 1 (Kuala Lumpur International)", region: "SGR", lat: 2.7456, lng: 101.7099 },
-  { id: "kul-t2", name: "klia2 (Kuala Lumpur International, Terminal 2)", region: "SGR", lat: 2.7437, lng: 101.6862 },
+  { id: "kul-t2", name: "KLIA Terminal 2 (Kuala Lumpur International)", region: "SGR", lat: 2.7437, lng: 101.6862 },
   { id: "szb", name: "Subang Airport (Sultan Abdul Aziz Shah)", region: "SGR", lat: 3.1306, lng: 101.549 },
   { id: "pen", name: "Penang International Airport", region: "PNG", lat: 5.2971, lng: 100.277 },
   { id: "lgk", name: "Langkawi International Airport", region: "KDH", lat: 6.3297, lng: 99.7287 },

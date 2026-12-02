@@ -12,7 +12,9 @@
     "test:integration:v3": "node tests/integration_v3.mjs",
     "test:integration:v4": "node tests/integration_v4.mjs",
     "test:integration:v5": "node tests/integration_v5.mjs",
-    "test:integration:v6": "node tests/integration_v6.mjs"
+    "test:integration:v6": "node tests/integration_v6.mjs",
+    "test:integration:v7": "node tests/integration_v7.mjs",
+    "test:integration:v8": "node tests/integration_v8.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

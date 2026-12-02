@@ -43,6 +43,7 @@ function dp(pts, tol) { // Douglas-Peucker on an open polyline
 
 const states = {}; const info = {};
 let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+const bbox = {};
 // peninsula: lng 99.6..104.6, lat 1.2..6.75; Borneo: lng 109.6..119.3, lat 0.85..7.4 (Natural Earth extents)
 const PEN_RIGHT = (104.7 - 99) * SCALE * PEN_ZOOM, PEN_MID_Y = (8 - 3.98) * SCALE * PEN_ZOOM, EAST_MID_LAT = 4.12;
 const proj = (code, [lng, lat]) => EAST.has(code)
@@ -60,7 +61,7 @@ for (const f of feats) {
   const d = kept.map((r) => {
     const pts = dp(r.slice(0, -1), TOL).map((p) => proj(code, p));
     if (pts.length < 3) return "";
-    for (const [x, y] of pts) { minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); }
+    for (const [x, y] of pts) { const b = (bbox[code] ||= [1e9, 1e9, -1e9, -1e9]); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); }
     return "M" + pts.map(([x, y]) => `${Math.round(x * 10) / 10} ${Math.round(y * 10) / 10}`).join("L") + "Z";
   }).filter(Boolean).join("");
   const [px, py] = proj(code, [cx, cy]);
@@ -77,6 +78,9 @@ fs.writeFileSync(path.join(OUT, "map-my.js"),
 export const VIEWBOX = ${JSON.stringify(vb)};
 export const DRAW_ORDER = ${JSON.stringify(order)};
 export const PATHS = ${JSON.stringify(states)};
+// How a latitude/longitude becomes a point on this map (same formula as the outlines above); used to plot a trip's stops. bbox = [minX, minY, maxX, maxY] per state.
+export const PROJ = ${JSON.stringify({ scale: SCALE, zoom: PEN_ZOOM, penRight: Math.round(PEN_RIGHT * 1000) / 1000, penMidY: Math.round(PEN_MID_Y * 1000) / 1000, gap: GAP, eastMidLat: EAST_MID_LAT, eastLng0: 109.6, penLng0: 99, penLat0: 8, eastSplitLng: 106 })};
+export const BBOX = ${JSON.stringify(Object.fromEntries(Object.entries(bbox).map(([c, b]) => [c, b.map((v) => Math.round(v * 10) / 10)])))};
 `);
 const NAMES = { JHR: "Johor", KDH: "Kedah (incl. Langkawi)", KTN: "Kelantan", MLK: "Melaka", NSN: "Negeri Sembilan", PHG: "Pahang", PRK: "Perak", PLS: "Perlis", PNG: "Penang", SBH: "Sabah", SWK: "Sarawak", SGR: "Selangor", TRG: "Terengganu", KUL: "Kuala Lumpur", PJY: "Putrajaya", LBN: "Labuan" };
 fs.writeFileSync(path.join(OUT, "regions.js"),

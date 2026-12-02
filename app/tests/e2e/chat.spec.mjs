@@ -41,7 +41,7 @@ test("R3: model output cannot inject HTML", async ({ page }) => {
   await expect(page.locator("#log img, #log script")).toHaveCount(0);
 });
 
-test("R4/R5: pipeline shows 4 steps with durations and copyable prompts", async ({ page }) => {
+test("R4/R5: pipeline shows 4 steps with durations and no visible prompts", async ({ page }) => {
   await mockChat(page);
   await page.goto("/");
   await send(page, "halal food in Melaka");
@@ -53,10 +53,11 @@ test("R4/R5: pipeline shows 4 steps with durations and copyable prompts", async 
   await expect(pipe).toBeVisible();
   for (const s of ["understand", "search", "rerank", "generate"]) await expect(pipe.locator(`[data-step=${s}]`)).toHaveAttribute("data-status", "done");
   await expect(pipe).toContainText("395 ms");
-  await pipe.locator("details", { hasText: "Show the prompt sent" }).locator("summary").click();
-  await expect(pipe).toContainText("ANSWER PROMPT FOR TEST");
-  await pipe.getByRole("button", { name: "Copy Answer prompt" }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("ANSWER PROMPT FOR TEST");
+  // The prompt is never shown to users, even if a response carries one (it stays on the server)
+  await expect(pipe).not.toContainText("ANSWER PROMPT FOR TEST");
+  await expect(pipe.locator("summary", { hasText: /prompt|model output/i })).toHaveCount(0);
+  await expect(pipe.getByRole("button", { name: /prompt/i })).toHaveCount(0);
+  await expect(pipe.getByText(/prompt sent to the model/i)).toHaveCount(0);
 });
 
 test("R6: copy response copies plain text", async ({ page }) => {

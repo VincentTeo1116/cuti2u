@@ -75,7 +75,7 @@ export default {
   "Terengganu": "Terengganu", "Kuala Lumpur": "Kuala Lumpur", "Putrajaya": "Putrajaya", "Labuan": "Labuan",
   // gateways (GATEWAYS in public/gateways.js)
   "KLIA Terminal 1 (Kuala Lumpur International)": "KLIA Terminal 1 (Antarabangsa Kuala Lumpur)",
-  "klia2 (Kuala Lumpur International, Terminal 2)": "klia2 (Antarabangsa Kuala Lumpur, Terminal 2)",
+  "KLIA Terminal 2 (Kuala Lumpur International)": "KLIA Terminal 2 (Antarabangsa Kuala Lumpur)",
   "Subang Airport (Sultan Abdul Aziz Shah)": "Lapangan Terbang Subang (Sultan Abdul Aziz Shah)",
   "Penang International Airport": "Lapangan Terbang Antarabangsa Pulau Pinang",
   "Langkawi International Airport": "Lapangan Terbang Antarabangsa Langkawi",
