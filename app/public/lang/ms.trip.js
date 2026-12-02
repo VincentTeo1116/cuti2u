@@ -60,4 +60,5 @@ export default {
   "Show all Malaysia": "Tunjukkan seluruh Malaysia",
   "Zoom to this trip": "Zum ke percutian ini",
   "The map is schematic: states are drawn in their real shapes but not to scale. Straight lines show the order of your stops, not driving directions. Use Plan a route for Google Maps.": "Peta ini skematik: negeri dilukis dalam bentuk sebenar tetapi bukan mengikut skala. Garisan lurus menunjukkan urutan perhentian anda, bukan arah pemanduan. Gunakan Rancang laluan untuk Google Maps.",
+  "Book / buy tickets": "Tempah / beli tiket",
 };

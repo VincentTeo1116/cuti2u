@@ -26,7 +26,7 @@ export const ICONS = {
   link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1|M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
   print: "M7 9V3h10v6|M7 17H4v-7h16v7h-3|M7 14h10v7H7z", calendar: "M4 6h16v14H4z|M4 10h16|M8 3v5|M16 3v5",
   swap: "M4 8h14|M14 4l4 4-4 4|M20 16H6|M10 12l-4 4 4 4", list: "M9 6h11|M9 12h11|M9 18h11|M4 6h.01|M4 12h.01|M4 18h.01",
-  download: "M12 4v11|M7 11l5 5 5-5|M5 20h14", grip: "M9 5h.01|M15 5h.01|M9 12h.01|M15 12h.01|M9 19h.01|M15 19h.01",
+  download: "M12 4v11|M7 11l5 5 5-5|M5 20h14", ticket: "M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3z|M13 6v12", grip: "M9 5h.01|M15 5h.01|M9 12h.01|M15 12h.01|M9 19h.01|M15 19h.01",
 };
 export function icon(name, size = 18) {
   const s = document.createElementNS(SVGNS, "svg");

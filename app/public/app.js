@@ -5,6 +5,7 @@ import { t, N_, setLang, getLang, savedLang, onLangChange, LANGS } from "/i18n.j
 import { blankProfile, normProfile, profileIsBlank, chatProfile } from "/profile.js";
 import { openSetup } from "/setup.js";
 import { placeUrl } from "/maps.js";
+import { bookingUrl } from "/booking.js";
 import { headline, hasStyle } from "/quizcore.js";
 import { openPlanner } from "/planner.js";
 import { orderStates, planSentence } from "/plan.js";
@@ -181,6 +182,12 @@ const HALAL_LABEL = {
   pork_free: [N_("Pork-free, not certified"), "warn"], non_halal: [N_("Non-halal"), "bad"], unknown: [N_("Halal unverified"), "warn"],
 };
 const pinUrl = (x) => `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`; // the user's own position: a pin is right here
+// "Book / buy tickets": only for places with a checked official page. It opens the venue's own site; cuti2u takes no booking or payment.
+function bookLink(x) {
+  const u = bookingUrl(x.id); if (!u) return null;
+  const a = el("a", "act book-link", null, { href: u, target: "_blank", rel: "noopener noreferrer", "data-testid": "book-link" });
+  a.append(icon("ticket", 16), el("span", null, t("Book / buy tickets"))); return a;
+}
 function mapLink(x) { const a = el("a", "act map-link", null, { href: placeUrl(x), target: "_blank", rel: "noopener noreferrer", "data-testid": "map-link" }); a.append(icon("pin", 16), el("span", null, t("Open in Maps"))); return a; }
 function restCard(r) {
   const c = el("article", "card");
@@ -208,7 +215,7 @@ function attCard(s) {
   c.append(el("div", "mut", [s.city, s.hours, s.fee_myr?.[1] > 0 ? `RM${s.fee_myr[0]}–${s.fee_myr[1]}` : t("Free")].filter(Boolean).join(" · ")));
   if (s.transit) c.append(el("div", "mut", t("Transit: {text}", { text: s.transit })));
   if (s.etiquette) c.append(el("div", "mut", t("Note: {text}", { text: s.etiquette })));
-  const acts = el("div", "card-acts"); acts.append(mapLink(s), saveButton(s)); c.append(acts);
+  const acts = el("div", "card-acts"); acts.append(mapLink(s), ...[bookLink(s)].filter(Boolean), saveButton(s)); c.append(acts);
   return c;
 }
 function renderCards(host, cards) {

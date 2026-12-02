@@ -138,3 +138,18 @@ test("dateLabel: the date of day n, empty without a start date, and across a mon
   assert.match(dateLabel("2027-02-27", 3), /1 Mar/, "Feb 27 + 2 days = Mar 1 (2027 is not a leap year)");
   assert.equal(dateLabel(null, 1), ""); assert.equal(dateLabel("bad", 1), ""); assert.equal(dateLabel("2027-03-05", 0), ""); assert.equal(dateLabel("2027-03-05", null), "");
 });
+
+// ---- booking links: curated, official, safe ----
+import { BOOKING, bookingUrl } from "../public/booking.js";
+import fs2 from "node:fs";
+test("booking links: every id is a real attraction, https, no resellers, no tracking, lookup is safe", () => {
+  const raw = JSON.parse(fs2.readFileSync(new URL("../../dataset/out/attractions.json", import.meta.url), "utf8")); const ids = new Set((raw.items || raw).map((x) => x.id));
+  const bad = /klook|traveloka|trip\.com|agoda|kkday|viator|tripadvisor|globaltix|ticket2u|shopee|lazada/i;
+  assert.ok(Object.keys(BOOKING).length >= 15);
+  for (const [id, u] of Object.entries(BOOKING)) {
+    assert.ok(ids.has(id), id + " is not in the dataset"); const url = new URL(u);
+    assert.equal(url.protocol, "https:", id); assert.ok(!bad.test(url.hostname), id + " is a reseller"); assert.equal(url.search, "", id + " has parameters");
+  }
+  assert.equal(bookingUrl("att-sgr-002"), "https://sunwaylagoon.com/etickets/");
+  assert.equal(bookingUrl("att-nope"), null); assert.equal(bookingUrl("constructor"), null); assert.equal(bookingUrl("__proto__"), null);
+});

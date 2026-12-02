@@ -1,6 +1,7 @@
 // Trips UI (R17-R25): "Save" on cards with a smart default, the trip chip in the composer, and the My trips dialog.
 import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus, label, placeMenu, skeleton } from "/ui.js";
 import { renderPlanEditor } from "/tripedit.js";
+import { bookingUrl } from "/booking.js";
 import { validDate } from "/tripviz.js";
 import { renderTimeline, renderRouteMap, renderMix, renderChecklist, renderExport, renderPrintSheet, openSwapMenu } from "/tripviews.js";
 import { api } from "/api.js";
@@ -360,6 +361,8 @@ function placeRow(tripId, e, reload) {
   rem.onclick = async () => { try { await api("DELETE", `/api/trips/${tripId}/places/${e.id}`); toast(t("Removed")); await reload(); } catch (err) { toast(err.message); } };
   const swp = actBtn("swap", t("Swap"), { type: "button", "aria-haspopup": "menu", "data-testid": "swap-place", "aria-label": t("Swap {name}", { name: p ? p.name : t("place") }) });
   swp.onclick = (ev) => { ev.stopPropagation(); const had = swp.parentElement.querySelector(".menu"); closeMenus(); if (!had) openSwapMenu(tripId, e, swp, reload); };
+  const bu = p ? bookingUrl(p.id) : null;
+  if (bu) { const bk = el("a", "act book-link", null, { href: bu, target: "_blank", rel: "noopener noreferrer", "data-testid": "book-link", "aria-label": t("Book / buy tickets") + ": " + p.name }); bk.append(icon("ticket", 16), el("span", null, t("Book / buy tickets"))); ctl.append(bk); }
   if (p) ctl.append(tier, day, vis, swp, rem); else ctl.append(tier, day, vis, rem);
   li.append(ctl);
   return li;

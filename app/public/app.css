@@ -253,6 +253,8 @@ dialog fieldset{border:1px solid var(--line);border-radius:var(--r);margin:var(-
 .card-acts a{display:inline-flex;align-items:center;min-height:44px}
 .map-link{gap:var(--s2);text-decoration:none;color:var(--pri);border-color:var(--pri);font-weight:600}
 .map-link:hover{color:var(--ink)}
+.book-link{gap:var(--s2);text-decoration:none;color:var(--pri);border-color:var(--pri);font-weight:600}
+.book-link:hover{color:var(--ink)}
 .card-acts{gap:var(--s2)}
 .tripwrap{position:relative;display:inline-block}
 .menu-note{padding:var(--s2) var(--s3);font-size:.86rem;color:var(--mut)}

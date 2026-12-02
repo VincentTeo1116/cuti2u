@@ -253,3 +253,20 @@ test("phone 375: the editor, its buttons and the save menu fit the screen", asyn
   for (const id of ["move-up", "move-down", "drag-handle"]) { const b = await page.getByTestId(id).first().boundingBox(); expect(b.height, id).toBeGreaterThanOrEqual(44); expect(b.width, id).toBeGreaterThanOrEqual(44); }
   const b = await page.getByTestId("move-down").first().boundingBox(); expect(b.height).toBeGreaterThanOrEqual(44);
 });
+
+test("booking link: shown on a card and a trip row only where an official page is known, opens the venue's site safely", async ({ page }) => {
+  await prepare(page); const h = await login(page);
+  await mockPlan(page, { days: [{ day: 1, region: "SGR", stops: [A("att-sgr-002", "Sunway Lagoon", "SGR", 3.07, 101.6), A("att-mlk-001", "A Famosa")], meals: [] }] });
+  await ask(page);
+  await expect(page.getByTestId("book-link")).toHaveCount(1); // only Sunway Lagoon has one
+  const a = page.getByTestId("book-link").first();
+  await expect(a).toContainText("Book / buy tickets");
+  expect(await a.getAttribute("href")).toBe("https://sunwaylagoon.com/etickets/");
+  expect(await a.getAttribute("target")).toBe("_blank"); expect(await a.getAttribute("rel")).toContain("noopener");
+  const t = (await (await page.request.post("/api/trips", { headers: h, data: { name: "Tickets", places: [{ type: "attraction", place_id: "att-sgr-002", day: 1 }, { type: "attraction", place_id: "att-mlk-001", day: 1 }] } })).json()).trip;
+  await page.goto("/"); await page.getByTestId("trips-open").click(); await page.getByTestId("trip-row").first().click();
+  await expect(page.getByTestId("place-row")).toHaveCount(2);
+  await expect(page.locator("dialog").getByTestId("book-link")).toHaveCount(1);
+  await expect(page.getByTestId("place-row").filter({ hasText: "Sunway Lagoon" }).getByTestId("book-link")).toHaveAttribute("aria-label", /Sunway Lagoon/);
+  const box = await page.locator("dialog").getByTestId("book-link").boundingBox(); expect(box.height).toBeGreaterThanOrEqual(36);
+});

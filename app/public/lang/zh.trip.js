@@ -60,4 +60,5 @@ export default {
   "Show all Malaysia": "显示整个马来西亚",
   "Zoom to this trip": "放大到此行程",
   "The map is schematic: states are drawn in their real shapes but not to scale. Straight lines show the order of your stops, not driving directions. Use Plan a route for Google Maps.": "此地图为示意图：各州按真实形状绘制，但不按比例。直线只表示各站的顺序，不是驾车路线。请使用“规划路线”在 Google 地图中查看。",
+  "Book / buy tickets": "预订 / 购票",
 };
