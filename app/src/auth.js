@@ -4,6 +4,7 @@ import { ApiError, jsonResponse, secureHeaders, newId } from "./lib/http.js";
 import { clientIp, checkRate, memLimit, originOk } from "./lib/guard.js";
 import { ALLERGENS } from "./lib/validate.js";
 import { enforcing } from "./lib/turnstile.js";
+import { cleanName, sanitizeLang, sanitizeStyle } from "./lib/style.js";
 
 const COOKIE = "cuti2u_sid";
 const SESSION_DAYS = 30;
@@ -67,6 +68,11 @@ export function sanitizeProfile(p) {
     halal: o.halal === true,
     vegetarian: o.vegetarian === true,
     allergens: Array.isArray(o.allergens) ? [...new Set(o.allergens.filter((a) => ALLERGENS.includes(a)))] : [],
+    lang: sanitizeLang(o.lang),
+    name: cleanName(o.name),
+    style: sanitizeStyle(o.style),
+    use_style: o.use_style !== false,
+    setup: o.setup === "done" || o.setup === "skipped" ? o.setup : null,
   };
 }
 

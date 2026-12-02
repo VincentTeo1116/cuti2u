@@ -54,9 +54,11 @@ test("maps link: single stop, multi-stop, waypoint cap reported", () => {
   assert.equal(decodeURIComponent(long.url).split("waypoints=")[1].split("|").length, 9);
 });
 
+// v5 added setup/travel-style fields to the profile contract (R31); old shapes get these defaults
+const NEW_DEFAULTS = { lang: null, name: "", style: null, use_style: true, setup: null };
 test("profile sanitiser drops unknown allergens and non-boolean flags", () => {
-  assert.deepEqual(sanitizeProfile({ halal: "yes", vegetarian: true, allergens: ["egg", "egg", "lava", 5] }), { halal: false, vegetarian: true, allergens: ["egg"] });
-  assert.deepEqual(sanitizeProfile(null), { halal: false, vegetarian: false, allergens: [] });
+  assert.deepEqual(sanitizeProfile({ halal: "yes", vegetarian: true, allergens: ["egg", "egg", "lava", 5] }), { halal: false, vegetarian: true, allergens: ["egg"], ...NEW_DEFAULTS });
+  assert.deepEqual(sanitizeProfile(null), { halal: false, vegetarian: false, allergens: [], ...NEW_DEFAULTS });
 });
 test("cookie reader picks the right cookie", () => {
   const r = (c) => ({ headers: { get: () => c } });

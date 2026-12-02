@@ -1,9 +1,19 @@
 // cuti2u chat UI v2. Requirements R1-R13 (see docs/REQUIREMENTS.md). No framework, no build step.
 import { renderMd, toPlain } from "/md.js";
-import { $, el, icon, actBtn, toast, copyText, closeMenus, confirmBox } from "/ui.js";
+import { $, el, icon, actBtn, toast, copyText, closeMenus, confirmBox, label, placeMenu } from "/ui.js";
+import { t, N_, setLang, getLang, savedLang, onLangChange, LANGS } from "/i18n.js";
+import { blankProfile, normProfile, profileIsBlank, chatProfile } from "/profile.js";
+import { openSetup } from "/setup.js";
+import { placeUrl } from "/maps.js";
+import { headline, hasStyle } from "/quizcore.js";
+import { openPlanner } from "/planner.js";
+import { orderStates, planSentence } from "/plan.js";
+import { REGIONS } from "/regions.js";
+import { GATEWAY } from "/gateways.js";
+import { errKey, errText } from "/api.js";
 import { acct, loadMe, signInUrl, signOut, deleteAccount, pushProfile, pushChat, deleteRemoteChat, mergeChats, flushChats, flushDeletes, pendingDeletes, clearPendingDeletes } from "/account.js";
 import { ensureHuman, resetHuman } from "/human.js";
-import { initTrips, saveButton, refreshTrips, activeTripId } from "/trips.js";
+import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips } from "/trips.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
 const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
@@ -26,28 +36,42 @@ const SAMPLES = [
   "2 days in Kuching for nature lovers",
   "Vegetarian dinner in Kuala Lumpur",
 ];
+// English texts only: each one is translated with t() where it is drawn (module-level code runs before the language is known).
 const STEPS = [
-  { key: "understand", title: "Understand your question" },
-  { key: "search", title: "Search the knowledge base" },
-  { key: "rerank", title: "Rerank the candidates" },
-  { key: "generate", title: "Generate the answer" },
+  { key: "understand", title: N_("Understand your question") },
+  { key: "search", title: N_("Search the knowledge base") },
+  { key: "rerank", title: N_("Rerank the candidates") },
+  { key: "generate", title: N_("Generate the answer") },
 ];
+// Fixed English sentences the server puts into the pipeline trace; registered here so they can be translated (unknown ones are shown as they are).
+const SERVER_NOTES = [
+  N_("Verified-halal places are moved to the top after reranking."),
+  N_("Greeting recognised, so a fixed reply is used. No AI call was needed."),
+  N_("The AI was unavailable, so deterministic rules extracted the constraints instead."),
+  N_("Your saved profile (halal, allergies) is always merged in as a safety constraint."),
+  N_("This is not a Malaysia travel or food question, so no search was run."),
+  N_("No state or city was found, so I ask instead of guessing places."),
+  N_("Nothing matched the filters, so no answer was generated."),
+  N_("The AI was unavailable, so a template answer was built directly from the retrieved places."),
+];
+const STATUS_LABEL = { done: N_("done"), failed: N_("failed"), skipped: N_("skipped"), pending: N_("pending"), running: N_("running") };
 
 let chats = [];
 let activeId = null;
-let profile = { halal: false, vegetarian: false, allergens: [] };
+let profile = blankProfile();
 let mode = "auto";
 let loc = null;
 let busy = false;
 let gated = false;
 let ctrl = null;
 let live = null; // refs of the message currently streaming
+const mounted = []; // refs of every bot message in the log, so a language switch can redraw their texts (the answer text itself is never touched)
 
 function loadState() {
   try { const c = JSON.parse(store.get(LS.chats) || "[]"); if (Array.isArray(c)) chats = c.filter((x) => x && x.id && Array.isArray(x.messages)); } catch { chats = []; }
   // an answer that was still streaming when the tab closed can never finish: mark it interrupted instead of showing a spinner forever
-  for (const c of chats) for (const m of c.messages) if (m.role === "assistant" && !m.finished) { m.finished = true; (m.notices = m.notices || []).push("This answer was interrupted when the page closed."); }
-  try { const p = JSON.parse(store.get(LS.profile) || "null"); if (p) profile = { halal: !!p.halal, vegetarian: !!p.vegetarian, allergens: (p.allergens || []).filter((a) => ALLERGENS.includes(a)) }; } catch { /* default */ }
+  for (const c of chats) for (const m of c.messages) if (m.role === "assistant" && !m.finished) { m.finished = true; (m.notices = m.notices || []).push(N_("This answer was interrupted when the page closed.")); }
+  try { const p = JSON.parse(store.get(LS.profile) || "null"); if (p) profile = normProfile(p, ALLERGENS); } catch { /* default */ }
 }
 
 // Persisted traces keep prompts only for the newest answers, so storage stays small.
@@ -62,7 +86,7 @@ function save() {
   let json = JSON.stringify(chats);
   while (json.length > 3_500_000 && chats.length > 1) { chats.pop(); json = JSON.stringify(chats); }
   store.set(LS.chats, json);
-  if (storageBlocked) showBanner("Your browser blocks saving, so chats will be lost when you close this tab.");
+  if (storageBlocked) showBanner(t("Your browser blocks saving, so chats will be lost when you close this tab."));
 }
 
 const activeChat = () => chats.find((c) => c.id === activeId);
@@ -81,54 +105,57 @@ async function syncAll() {
 // Everything is still on the server and comes back at the next sign-in.
 function wipeLocalAccountData() {
   chats = []; activeId = null;
-  profile = { halal: false, vegetarian: false, allergens: [] };
+  profile = blankProfile();
   store.del(LS.chats); store.del(LS.profile); store.del(LS.owner); clearPendingDeletes();
 }
 
 // ---------------------------------------------------------------- small helpers
 function showBanner(msg) { const b = $("#banner"); b.textContent = msg; b.hidden = !msg; }
 const fmtMs = (ms) => (ms == null ? "" : ms >= 1000 ? (ms / 1000).toFixed(1) + " s" : Math.round(ms) + " ms");
+// A new chat is stored with the English title "New chat" (sync and tests rely on it); only the display is translated.
+const titleOf = (c) => (c && c.title !== "New chat" ? c.title : t("New chat"));
 const nearBottom = (n) => n.scrollHeight - n.scrollTop - n.clientHeight < 140;
 
 // ---------------------------------------------------------------- sidebar (R8)
 function renderSidebar() {
   const ul = $("#chatList");
   ul.replaceChildren();
-  if (!chats.length) { ul.append(el("li", "empty-list", "No chats yet.")); return; }
+  if (!chats.length) { ul.append(el("li", "empty-list", t("No chats yet."))); return; }
   for (const c of chats) {
     const li = el("li", "chat-item");
     if (c.id === activeId) li.setAttribute("aria-current", "true");
     const open = el("button", "chat-open", null, { type: "button", "data-testid": "chat-item" });
-    open.append(el("span", null, c.title), el("small", null, c.messages.length ? Math.ceil(c.messages.length / 2) + " message" + (c.messages.length > 2 ? "s" : "") : "Empty"));
+    const n = Math.ceil(c.messages.length / 2);
+    open.append(el("span", null, titleOf(c)), el("small", null, c.messages.length ? (c.messages.length > 2 ? t("{n} messages", { n }) : t("{n} message", { n })) : t("Empty")));
     open.onclick = () => { selectChat(c.id); closeDrawer(); };
-    const ren = el("button", "mini", null, { type: "button", "aria-label": "Rename chat " + c.title });
+    const ren = el("button", "mini", null, { type: "button", "aria-label": t("Rename chat {name}", { name: titleOf(c) }) });
     ren.append(icon("pencil", 16)); ren.onclick = () => startRename(c, li);
-    const del = el("button", "mini", null, { type: "button", "aria-label": "Delete chat " + c.title });
+    const del = el("button", "mini", null, { type: "button", "aria-label": t("Delete chat {name}", { name: titleOf(c) }) });
     del.append(icon("trash", 16)); del.onclick = () => askDelete(c);
     li.append(open, ren, del);
     ul.append(li);
   }
 }
 function startRename(c, li) {
-  const input = el("input", "rename-input", null, { type: "text", maxlength: "60", "aria-label": "Chat name" });
+  const input = el("input", "rename-input", null, { type: "text", maxlength: "60", "aria-label": t("Chat name") });
   input.value = c.title;
   li.replaceChildren(input);
   input.focus(); input.select();
   let done = false;
-  const finish = (ok) => { if (done) return; done = true; if (ok && input.value.trim()) { c.title = input.value.trim().slice(0, 60); c.updated = Date.now(); save(); syncChat(c); } renderSidebar(); if (c.id === activeId) $("#chatTitle").textContent = c.title; };
+  const finish = (ok) => { if (done) return; done = true; if (ok && input.value.trim()) { c.title = input.value.trim().slice(0, 60); c.updated = Date.now(); save(); syncChat(c); } renderSidebar(); if (c.id === activeId) $("#chatTitle").textContent = titleOf(c); };
   input.onkeydown = (e) => { if (e.key === "Enter") finish(true); if (e.key === "Escape") finish(false); };
   input.onblur = () => finish(true);
 }
 function askDelete(c) {
   const d = $("#confirm");
-  $("#confText").textContent = `"${c.title}" will be removed from this browser.`;
+  $("#confText").textContent = t('"{name}" will be removed from this browser.', { name: titleOf(c) });
   d.returnValue = "";
   d.onclose = () => {
     if (d.returnValue !== "ok") return;
     chats = chats.filter((x) => x.id !== c.id); deleteRemoteChat(c.id);
     if (!chats.length) newChat(); else if (activeId === c.id) activeId = chats[0].id;
     save(); renderSidebar(); renderChat();
-    toast("Chat deleted");
+    toast(t("Chat deleted"));
   };
   d.showModal();
 }
@@ -150,24 +177,24 @@ function closeDrawer() { $("#sidebar").classList.remove("open"); $("#scrim").hid
 
 // ---------------------------------------------------------------- cards (R10)
 const HALAL_LABEL = {
-  jakim_certified: ["JAKIM certified", ""], muslim_owned: ["Muslim-owned", ""],
-  pork_free: ["Pork-free, not certified", "warn"], non_halal: ["Non-halal", "bad"], unknown: ["Halal unverified", "warn"],
+  jakim_certified: [N_("JAKIM certified"), ""], muslim_owned: [N_("Muslim-owned"), ""],
+  pork_free: [N_("Pork-free, not certified"), "warn"], non_halal: [N_("Non-halal"), "bad"], unknown: [N_("Halal unverified"), "warn"],
 };
-const mapsUrl = (x) => `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`;
-function mapLink(x) { const a = el("a", null, "Open in Maps", { href: mapsUrl(x), target: "_blank", rel: "noopener noreferrer" }); return a; }
+const pinUrl = (x) => `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`; // the user's own position: a pin is right here
+function mapLink(x) { const a = el("a", "act map-link", null, { href: placeUrl(x), target: "_blank", rel: "noopener noreferrer", "data-testid": "map-link" }); a.append(icon("pin", 16), el("span", null, t("Open in Maps"))); return a; }
 function restCard(r) {
   const c = el("article", "card");
   c.append(el("h3", null, r.name));
   const row = el("div");
   const h = HALAL_LABEL[r.halal_status] || HALAL_LABEL.unknown;
-  row.append(el("span", "badge " + h[1], h[0]));
-  if (r.confidence !== "high") row.append(el("span", "badge warn", "Details unverified"));
+  row.append(el("span", "badge " + h[1], t(h[0])));
+  if (r.confidence !== "high") row.append(el("span", "badge warn", t("Details unverified")));
   c.append(row);
-  c.append(el("div", "mut", [r.city, (r.cuisine || []).join(", "), r.price_myr?.[0] != null ? `RM${r.price_myr[0]}–${r.price_myr[1]}` : ""].filter(Boolean).join(" · ")));
-  if (r.dist_km != null) c.append(el("div", "mut", r.dist_km + " km away"));
+  c.append(el("div", "mut", [r.city, (r.cuisine || []).map((x) => label("cuisine", x)).join(", "), r.price_myr?.[0] != null ? `RM${r.price_myr[0]}–${r.price_myr[1]}` : ""].filter(Boolean).join(" · ")));
+  if (r.dist_km != null) c.append(el("div", "mut", t("{km} km away", { km: r.dist_km })));
   if (r.menu?.length) c.append(el("div", null, r.menu.slice(0, 3).join(", ")));
-  if (r.transit) c.append(el("div", "mut", "Transit: " + r.transit));
-  if (r.allergens_present?.length) c.append(el("div", "mut", "Contains: " + r.allergens_present.join(", ")));
+  if (r.transit) c.append(el("div", "mut", t("Transit: {text}", { text: r.transit })));
+  if (r.allergens_present?.length) c.append(el("div", "mut", t("Contains: {list}", { list: r.allergens_present.map((x) => label("allergen", x)).join(", ") })));
   const acts = el("div", "card-acts"); acts.append(mapLink(r), saveButton(r)); c.append(acts);
   return c;
 }
@@ -175,22 +202,26 @@ function attCard(s) {
   const c = el("article", "card");
   c.append(el("h3", null, s.name));
   const row = el("div");
-  (s.categories || []).slice(0, 3).forEach((t) => row.append(el("span", "badge", t.replace("_", " "))));
-  if (s.confidence === "low") row.append(el("span", "badge warn", "Details unverified"));
+  (s.categories || []).slice(0, 3).forEach((cat) => row.append(el("span", "badge", label("category", cat))));
+  if (s.confidence === "low") row.append(el("span", "badge warn", t("Details unverified")));
   c.append(row);
-  c.append(el("div", "mut", [s.city, s.hours, s.fee_myr?.[1] > 0 ? `RM${s.fee_myr[0]}–${s.fee_myr[1]}` : "Free"].filter(Boolean).join(" · ")));
-  if (s.transit) c.append(el("div", "mut", "Transit: " + s.transit));
-  if (s.etiquette) c.append(el("div", "mut", "Note: " + s.etiquette));
+  c.append(el("div", "mut", [s.city, s.hours, s.fee_myr?.[1] > 0 ? `RM${s.fee_myr[0]}–${s.fee_myr[1]}` : t("Free")].filter(Boolean).join(" · ")));
+  if (s.transit) c.append(el("div", "mut", t("Transit: {text}", { text: s.transit })));
+  if (s.etiquette) c.append(el("div", "mut", t("Note: {text}", { text: s.etiquette })));
   const acts = el("div", "card-acts"); acts.append(mapLink(s), saveButton(s)); c.append(acts);
   return c;
 }
 function renderCards(host, cards) {
   host.replaceChildren();
   if (!cards) return;
-  if (cards.note === "few_verified_halal") host.append(el("div", "notice", "Few verified-halal places matched, so unverified ones are included and clearly labelled."));
+  if (cards.note === "few_verified_halal") host.append(el("div", "notice", t("Few verified-halal places matched, so unverified ones are included and clearly labelled.")));
+  if (cards.plan) host.append(planSummary(cards.plan));
   if (cards.days) {
+    let prev = null;
     for (const d of cards.days) {
-      host.append(el("div", "daylabel", "Day " + d.day));
+      if (cards.plan && prev && REGIONS[prev] && REGIONS[d.region] && REGIONS[prev].east !== REGIONS[d.region].east) host.append(el("div", "notice", t("A flight is needed here, between Peninsular Malaysia and Borneo.")));
+      prev = d.region;
+      host.append(el("div", "daylabel", [t("Day {n}", { n: d.day }), d.date ? shortDate(d.date) : "", cards.plan && REGIONS[d.region] ? t(REGIONS[d.region].name) : ""].filter(Boolean).join(" · ")));
       const g = el("div", "cards");
       d.stops.forEach((s) => g.append(attCard(s)));
       (d.meals || []).forEach((m) => g.append(restCard(m)));
@@ -203,16 +234,61 @@ function renderCards(host, cards) {
   }
 }
 
+// ---------------------------------------------------------------- trip planner (R36)
+const shortDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString({ en: "en-MY", ms: "ms-MY", zh: "zh-CN" }[getLang()] || "en-MY", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const gwShort = (id) => t(GATEWAY[id].name).replace(/\s*[(（].*[)）]\s*$/, "");
+function planSummary(p) {
+  const box = el("div", "plan-sum", null, { "data-testid": "plan-summary" });
+  box.append(el("div", "plan-route", [gwShort(p.from.id), ...p.order.map((o) => t(o.name)), gwShort(p.to.id)].join("  →  ")));
+  const lines = [];
+  if (p.start) lines.push(shortDate(p.start) + (p.end && p.end !== p.start ? " – " + shortDate(p.end) : ""));
+  lines.push(t("{n} days", { n: p.days }) + (p.days_defaulted ? " (" + t("suggested") + ")" : ""));
+  box.append(el("div", "mut", lines.join(" · ")));
+  if (p.days_planned < p.days) box.append(el("div", "notice", t("We found places for {a} of your {b} days.", { a: p.days_planned, b: p.days })));
+  if (p.flights) box.append(el("div", "notice", t("This route includes a flight between Peninsular Malaysia and Borneo, which is not included in the plan.")));
+  const c = p.budget || p.cost;
+  if (c) {
+    const mn = p.budget ? p.budget.est_min : c.min, mx = p.budget ? p.budget.est_max : c.max;
+    const row = el("div", "plan-budget", t("Estimated food and attraction fees: RM{min}-{max} per person.", { min: mn, max: mx }), { "data-testid": "plan-budget" });
+    if (p.budget) {
+      const msg = { within: N_("That is within your RM{budget} budget."), tight: N_("That is close to your RM{budget} budget."), over: N_("That is above your RM{budget} budget.") }[p.budget.status];
+      row.append(" ", el("strong", p.budget.status === "over" ? "bad" : null, t(msg, { budget: p.budget.rm })));
+    }
+    box.append(row, el("div", "mut", t("Hotels, flights and transport are not included.") + (c.unknown_prices || c.unknown ? " " + t("{n} prices are unknown and not counted.", { n: c.unknown_prices || c.unknown }) : "")));
+  }
+  return box;
+}
+// What the user sees as their own message (in their language); the English sentence is what the server reads.
+function planText(plan) {
+  const { order } = orderStates(plan);
+  const parts = [t("Plan a trip") + ": " + order.map((c) => t(REGIONS[c].name)).join(", "), t("{n} days", { n: plan.days }), t("Arrive: {name}", { name: gwShort(plan.from) })];
+  if (plan.to !== plan.from) parts.push(t("Leave: {name}", { name: gwShort(plan.to) }));
+  if (plan.start) parts.push(shortDate(plan.start) + (plan.end && plan.end !== plan.start ? " – " + shortDate(plan.end) : ""));
+  if (plan.budget) parts.push("RM" + plan.budget);
+  return parts.join(" · ");
+}
+let lastPlan = null;
+async function startPlan() {
+  if (busy) return;
+  const plan = await openPlanner({ initial: lastPlan || {} });
+  if (!plan) return;
+  lastPlan = plan;
+  const { order } = orderStates(plan);
+  const title = t("Trip: {states}", { states: order.map((c) => t(REGIONS[c].name)).join(", ") });
+  const api = { states: plan.states, from: plan.from, to: plan.to, start: plan.start || undefined, end: plan.end || undefined, days: plan.days, budget: plan.budget ?? undefined };
+  await send(planText(plan), { wire: planSentence(plan, order), plan: api, title });
+}
+
 // ---------------------------------------------------------------- pipeline panel (R4, R5)
-function promptBlock(label, text, clipped) {
+function promptBlock(title, text, clipped) {
   const b = el("div", "pblock");
   const head = el("header");
-  head.append(el("span", null, label));
-  const cp = el("button", "act", "Copy", { type: "button", "aria-label": "Copy " + label });
-  cp.onclick = async () => { toast((await copyText(text)) ? "Prompt copied" : "Copy failed"); };
+  head.append(el("span", null, title));
+  const cp = el("button", "act", t("Copy"), { type: "button", "aria-label": t("Copy {name}", { name: title }) });
+  cp.onclick = async () => { toast((await copyText(text)) ? t("Prompt copied") : t("Copy failed")); };
   head.append(cp);
   b.append(head, el("pre", null, text));
-  if (clipped) b.append(el("div", "notice", "Long prompts are clipped in this view. The model received the full text."));
+  if (clipped) b.append(el("div", "notice", t("Long prompts are clipped in this view. The model received the full text.")));
   return b;
 }
 function kv(pairs) {
@@ -222,10 +298,10 @@ function kv(pairs) {
 }
 function scoreTable(rows, cols) {
   const wrap = el("div", "tbl-wrap");
-  const t = el("table", "tbl");
+  const tbl = el("table", "tbl");
   const head = el("tr");
   cols.forEach((c) => head.append(el("th", null, c.h)));
-  t.append(head);
+  tbl.append(head);
   const max = Math.max(0.0001, ...rows.map((r) => Number(r.score ?? r.relevance ?? 0)));
   rows.forEach((r, i) => {
     const tr = el("tr");
@@ -235,72 +311,72 @@ function scoreTable(rows, cols) {
       else td.textContent = c.v(r, i);
       tr.append(td);
     }
-    t.append(tr);
+    tbl.append(tr);
   });
-  wrap.append(t);
+  wrap.append(tbl);
   return wrap;
 }
 
 function stepBody(key, s, trace) {
   const frag = document.createDocumentFragment();
   if (key === "understand") {
-    frag.append(kv([["method", s.method === "ai" ? "AI (" + (s.model || "") + ")" : "rules (AI unavailable)"], ["intent", s.result?.intent], ["region", s.result?.region], ["language", s.result?.language],
-      ["halal", s.result?.halal_required ? "required" : null], ["avoid", s.result?.avoid_allergens], ["days", s.result?.days], ["near me", s.result?.near_me ? "yes" : null]]));
-    if (s.note) frag.append(el("div", "step-sum", s.note));
+    frag.append(kv([[t("method"), s.method === "ai" ? t("AI ({model})", { model: s.model || "" }) : t("rules (AI unavailable)")], [t("intent"), s.result?.intent], [t("region"), s.result?.region], [t("language"), s.result?.language],
+      [t("halal"), s.result?.halal_required ? t("required") : null], [t("avoid"), (s.result?.avoid_allergens || []).map((x) => label("allergen", x))], [t("days"), s.result?.days], [t("near me"), s.result?.near_me ? t("yes") : null]]));
+    if (s.note) frag.append(el("div", "step-sum", t(s.note)));
     const d = el("details");
-    d.append(el("summary", null, "Show the prompt and the model output"));
-    if (s.system) d.append(promptBlock("System prompt", s.system));
-    if (s.user) d.append(promptBlock("User message", s.user));
-    if (s.raw) d.append(promptBlock("Model output (JSON)", s.raw));
-    if (s.reason) d.append(el("div", "notice", "Why rules were used: " + s.reason));
+    d.append(el("summary", null, t("Show the prompt and the model output")));
+    if (s.system) d.append(promptBlock(t("System prompt"), s.system));
+    if (s.user) d.append(promptBlock(t("User message"), s.user));
+    if (s.raw) d.append(promptBlock(t("Model output (JSON)"), s.raw));
+    if (s.reason) d.append(el("div", "notice", t("Why rules were used: {reason}", { reason: s.reason })));
     frag.append(d);
   } else if (key === "search") {
-    frag.append(kv([["searching", s.kind], ["method", s.method === "semantic" ? "semantic (bge-m3 embeddings)" : s.method === "keyword" ? "keyword (embeddings unavailable)" : null], ["rows after SQL filters", s.sql_rows], ["candidates scored", s.candidates]]));
-    if (s.filters?.length) { const f = el("div", "kv"); s.filters.forEach((x) => f.append(el("span", "badge", x))); frag.append(el("div", "step-sum", "Hard filters applied before any AI ranking:"), f); }
-    if (s.halal_fallback) frag.append(el("div", "notice", "Few verified-halal places existed, so unverified ones were allowed and labelled."));
+    frag.append(kv([[t("searching"), s.kind], [t("method"), s.method === "semantic" ? t("semantic (bge-m3 embeddings)") : s.method === "keyword" ? t("keyword (embeddings unavailable)") : null], [t("rows after SQL filters"), s.sql_rows], [t("candidates scored"), s.candidates]]));
+    if (s.filters?.length) { const f = el("div", "kv"); s.filters.forEach((x) => f.append(el("span", "badge", x))); frag.append(el("div", "step-sum", t("Hard filters applied before any AI ranking:")), f); }
+    if (s.halal_fallback) frag.append(el("div", "notice", t("Few verified-halal places existed, so unverified ones were allowed and labelled.")));
     if (s.top?.length) {
       const d = el("details");
-      d.append(el("summary", null, `Top ${s.top.length} by similarity`));
-      d.append(scoreTable(s.top, [{ h: "#", v: (r, i) => i + 1, num: true }, { h: "Place", v: (r) => r.name }, { h: "Score", v: (r) => r.score, num: true }, { h: "", v: (r) => r.score, bar: true }]));
+      d.append(el("summary", null, t("Top {n} by similarity", { n: s.top.length })));
+      d.append(scoreTable(s.top, [{ h: "#", v: (r, i) => i + 1, num: true }, { h: t("Place"), v: (r) => r.name }, { h: t("Score"), v: (r) => r.score, num: true }, { h: "", v: (r) => r.score, bar: true }]));
       frag.append(d);
     }
   } else if (key === "rerank") {
-    frag.append(kv([["method", s.method === "ai" ? "AI reranker (" + (s.model || "") + ")" : s.method === "skipped" ? "skipped (one candidate)" : "similarity order (reranker unavailable)"], ["inputs", s.inputs]]));
-    if (s.note) frag.append(el("div", "step-sum", s.note));
+    frag.append(kv([[t("method"), s.method === "ai" ? t("AI reranker ({model})", { model: s.model || "" }) : s.method === "skipped" ? t("skipped (one candidate)") : t("similarity order (reranker unavailable)")], [t("inputs"), s.inputs]]));
+    if (s.note) frag.append(el("div", "step-sum", t(s.note)));
     if (s.results?.length) {
       const d = el("details");
-      d.append(el("summary", null, "Show the new ranking"));
-      d.append(scoreTable(s.results, [{ h: "New", v: (r, i) => i + 1, num: true }, { h: "Place", v: (r) => r.name }, { h: "Relevance", v: (r) => (r.relevance == null ? "–" : r.relevance), num: true },
-        { h: "Was", v: (r) => "#" + r.before, num: true }]));
+      d.append(el("summary", null, t("Show the new ranking")));
+      d.append(scoreTable(s.results, [{ h: t("New"), v: (r, i) => i + 1, num: true }, { h: t("Place"), v: (r) => r.name }, { h: t("Relevance"), v: (r) => (r.relevance == null ? "–" : r.relevance), num: true },
+        { h: t("Was"), v: (r) => "#" + r.before, num: true }]));
       frag.append(d);
     }
   } else if (key === "generate") {
-    frag.append(kv([["method", s.method === "ai" ? "AI (" + (s.model || "") + ")" : s.method === "template" ? "template (AI unavailable)" : s.method], ["first word", s.ttft_ms != null ? fmtMs(s.ttft_ms) : null], ["characters", s.chars], ["places in prompt", s.context_items]]));
-    if (s.note) frag.append(el("div", "step-sum", s.note));
+    frag.append(kv([[t("method"), s.method === "ai" ? t("AI ({model})", { model: s.model || "" }) : s.method === "template" ? t("template (AI unavailable)") : s.method], [t("first word"), s.ttft_ms != null ? fmtMs(s.ttft_ms) : null], [t("characters"), s.chars], [t("places in prompt"), s.context_items]]));
+    if (s.note) frag.append(el("div", "step-sum", t(s.note)));
     if (s.prompt) {
       const d = el("details");
-      d.append(el("summary", null, `Show the prompt sent to the model (${s.prompt_chars} characters)`));
-      d.append(promptBlock("Answer prompt", s.prompt, s.prompt_clipped));
+      d.append(el("summary", null, t("Show the prompt sent to the model ({n} characters)", { n: s.prompt_chars })));
+      d.append(promptBlock(t("Answer prompt"), s.prompt, s.prompt_clipped));
       frag.append(d);
     }
-    if (s.reason) frag.append(el("div", "notice", "Why: " + s.reason));
+    if (s.reason) frag.append(el("div", "notice", t("Why: {reason}", { reason: s.reason })));
   }
   return frag;
 }
 
 function stepSummary(key, s) {
   if (!s) return "";
-  if (s.status === "running") return "Working…";
-  if (key === "understand" && s.result) return `${s.result.intent || ""}${s.result.region ? " · " + s.result.region : ""}${s.result.halal_required ? " · halal" : ""}${s.result.avoid_allergens?.length ? " · no " + s.result.avoid_allergens.join("/") : ""}`;
-  if (key === "search" && s.candidates != null) return `${s.sql_rows} rows after filters → ${s.candidates} candidates`;
-  if (key === "rerank" && s.results) return `${s.results.length} kept from ${s.inputs}`;
-  if (key === "generate") return s.method === "template" ? "template answer" : s.chars ? `${s.chars} characters` : s.note || "";
-  return s.note || "";
+  if (s.status === "running") return t("Working…");
+  if (key === "understand" && s.result) return `${s.result.intent || ""}${s.result.region ? " · " + s.result.region : ""}${s.result.halal_required ? " · " + t("halal") : ""}${s.result.avoid_allergens?.length ? " · " + t("no {list}", { list: s.result.avoid_allergens.map((x) => label("allergen", x)).join("/") }) : ""}`;
+  if (key === "search" && s.candidates != null) return t("{rows} rows after filters → {n} candidates", { rows: s.sql_rows, n: s.candidates });
+  if (key === "rerank" && s.results) return t("{n} kept from {inputs}", { n: s.results.length, inputs: s.inputs });
+  if (key === "generate") return s.method === "template" ? t("template answer") : s.chars ? t("{n} characters", { n: s.chars }) : t(s.note || "");
+  return t(s.note || "");
 }
 
 function renderPipeline(m, ol, finished) {
   const steps = m.trace?.steps || {};
-  const list = steps.shortcut ? [{ key: "shortcut", title: "Instant reply" }] : STEPS;
+  const list = steps.shortcut ? [{ key: "shortcut", title: N_("Instant reply") }] : STEPS;
   ol.replaceChildren();
   for (const def of list) {
     let s = steps[def.key];
@@ -312,13 +388,13 @@ function renderPipeline(m, ol, finished) {
     if (status === "done") dot.append(icon("check", 14));
     const body = el("div");
     const h = el("div", "step-h");
-    h.append(el("b", null, def.title), el("span", "badge " + (status === "failed" ? "bad" : status === "skipped" ? "warn" : ""), status === "done" ? "done" : status));
+    h.append(el("b", null, t(def.title)), el("span", "badge " + (status === "failed" ? "bad" : status === "skipped" ? "warn" : ""), t(STATUS_LABEL[status])));
     if (s?.ms != null) h.append(el("span", "ms", fmtMs(s.ms)));
     body.append(h);
     const sum = stepSummary(def.key, s && { ...s, status });
     if (sum) body.append(el("div", "step-sum", sum));
-    if (s && s.status !== "start") body.append(def.key === "shortcut" ? el("div", "step-sum", s.note) : stepBody(def.key, s, m.trace));
-    if (status === "skipped" && steps.clarify && def.key === "search") body.append(el("div", "step-sum", steps.clarify.note));
+    if (s && s.status !== "start") body.append(def.key === "shortcut" ? el("div", "step-sum", t(s.note || "")) : stepBody(def.key, s, m.trace));
+    if (status === "skipped" && steps.clarify && def.key === "search") body.append(el("div", "step-sum", t(steps.clarify.note || "")));
     li.append(dot, body);
     ol.append(li);
   }
@@ -326,8 +402,8 @@ function renderPipeline(m, ol, finished) {
 
 // One quiet status line above the answer: a live label while generating, "Completed N steps in T" when done.
 // Clicking it opens the step details IN PLACE, directly underneath (never off-screen below a long answer).
-const STRIP_LABEL = { understand: "Understand", search: "Search", rerank: "Rerank", generate: "Answer", shortcut: "Instant reply" };
-const LIVE_LABEL = { understand: "Understanding your question…", search: "Searching the knowledge base…", rerank: "Ranking the best matches…", generate: "Writing the answer…", shortcut: "Replying…" };
+const STRIP_LABEL = { understand: N_("Understand"), search: N_("Search"), rerank: N_("Rerank"), generate: N_("Answer"), shortcut: N_("Instant reply") };
+const LIVE_LABEL = { understand: N_("Understanding your question…"), search: N_("Searching the knowledge base…"), rerank: N_("Ranking the best matches…"), generate: N_("Writing the answer…"), shortcut: N_("Replying…") };
 function stepStatus(m, key, finished) {
   const steps = m.trace?.steps || {};
   const s = steps[key];
@@ -341,13 +417,15 @@ function stripText(m, finished) {
   const sts = keys.map((k) => stepStatus(m, k, finished));
   const failed = keys.find((k, i) => sts[i] === "failed");
   const running = keys.find((k, i) => sts[i] === "running");
-  const t = m.trace?.total;
-  if (failed) return { state: "failed", text: "Stopped at: " + STRIP_LABEL[failed] };
-  if (!finished) return { state: "running", text: running ? LIVE_LABEL[running] : "Working…" };
-  if (steps.shortcut) return { state: "done", text: "Instant reply, no search needed" };
-  if (steps.clarify) return { state: "done", text: "Asked a follow-up question" };
+  const total = m.trace?.total;
+  if (failed) return { state: "failed", text: t("Stopped at: {step}", { step: t(STRIP_LABEL[failed]) }) };
+  if (!finished) return { state: "running", text: running ? t(LIVE_LABEL[running]) : t("Working…") };
+  if (steps.shortcut) return { state: "done", text: t("Instant reply, no search needed") };
+  if (steps.clarify) return { state: "done", text: t("Asked a follow-up question") };
   const done = sts.filter((x) => x === "done").length;
-  return { state: "done", text: "Completed " + done + " step" + (done === 1 ? "" : "s") + (t ? " in " + fmtMs(t) : "") };
+  const vars = { n: done, time: total ? fmtMs(total) : "" };
+  const text = total ? (done === 1 ? t("Completed {n} step in {time}", vars) : t("Completed {n} steps in {time}", vars)) : (done === 1 ? t("Completed {n} step", vars) : t("Completed {n} steps", vars));
+  return { state: "done", text };
 }
 function renderStrip(m, strip, finished, open) {
   const { state, text } = stripText(m, finished);
@@ -357,7 +435,7 @@ function renderStrip(m, strip, finished, open) {
   const chev = el("span", "chev"); chev.append(icon("chevron", 14));
   strip.append(ind, el("span", "strip-text", text), chev);
   strip.dataset.state = state;
-  strip.setAttribute("aria-label", text + ". " + (open ? "Hide" : "Show") + " details");
+  strip.setAttribute("aria-label", open ? t("{text}. Hide details", { text }) : t("{text}. Show details", { text }));
 }
 
 // ---------------------------------------------------------------- message DOM
@@ -382,7 +460,7 @@ function mountBot(m, streaming) {
   const pipe = el("div", "pipe"); pipe.setAttribute("data-testid", "pipeline");
   const detailsId = "pd-" + m.id;
   const strip = el("button", "strip", null, { type: "button", "aria-expanded": "false", "aria-controls": detailsId, "data-testid": "pipeline-toggle" });
-  const details = el("section", "pipe-details", null, { id: detailsId, "aria-label": "How this answer was made", "data-testid": "pipeline-details" });
+  const details = el("section", "pipe-details", null, { id: detailsId, "aria-label": t("How this answer was made"), "data-testid": "pipeline-details" });
   details.hidden = true;
   const ol = el("ol", "steps");
   details.append(ol);
@@ -398,22 +476,24 @@ function mountBot(m, streaming) {
   };
 
   const refs = { row, bubble, errHost, cardsHost, notes, actions, pipe, ol, details, strip, m };
+  mounted.push(refs);
   refs.setText = () => { bubble.innerHTML = renderMd(m.content); bubble.classList.toggle("typing", !m.finished && !!streaming); };
   refs.setPipe = () => { renderStrip(m, strip, !!m.finished, !details.hidden); renderPipeline(m, ol, !!m.finished); };
   refs.setCards = () => renderCards(cardsHost, m.cards);
   refs.setNotes = () => {
     notes.replaceChildren();
-    if (m.degraded?.length && !m.error) notes.append(el("div", "notice", "Simplified mode: some AI features were busy, but your halal and allergy filters were still applied."));
-    for (const n of m.notices || []) if (n) notes.append(el("div", "notice", n));
+    if (m.degraded?.length && !m.error) notes.append(el("div", "notice", t("Simplified mode: some AI features were busy, but your halal and allergy filters were still applied.")));
+    for (const n of m.notices || []) if (n) notes.append(el("div", "notice", t(n)));
   };
   refs.setError = () => {
     errHost.replaceChildren();
     if (!m.error) return;
     const box = el("div", "err-box", null, { role: "alert" });
-    box.append(el("span", null, m.error.detail + (m.error.ref ? "  (ref: " + m.error.ref + ")" : "")));
-    if (m.error.signin) box.append(el("a", "btn primary", "Sign in with Google", { href: signInUrl("/"), "data-testid": "signin-error" }));
+    const e = m.error; // e.detail is an English key (or text that is already in the user's language): it is translated here so a language switch updates it
+    box.append(el("span", null, t(e.detail, { status: e.status }) + (e.wait ? " " + t("Try again in {n}s.", { n: e.wait }) : "") + (e.ref ? "  " + t("(ref: {id})", { id: e.ref }) : "")));
+    if (e.signin) box.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "signin-error" }));
     else {
-      const retry = el("button", "btn", "Try again", { type: "button", "data-testid": "retry" });
+      const retry = el("button", "btn", t("Try again"), { type: "button", "data-testid": "retry" });
       retry.onclick = () => regenerate(m.id);
       box.append(retry);
     }
@@ -432,22 +512,22 @@ function buildActions(refs) {
   const { m, actions } = refs;
   actions.replaceChildren();
   if (!m.finished || (!m.content && !m.cards)) return;
-  const copy = actBtn("copy", "Copy", { type: "button", "data-testid": "copy" });
-  copy.onclick = async () => { const ok = await copyText(toPlain(m.content)); toast(ok ? "Answer copied" : "Couldn't copy. Select the text and copy it manually."); };
-  const share = actBtn("share", "Share", { type: "button", "aria-haspopup": "menu", "data-share": "1", "data-testid": "share" });
+  const copy = actBtn("copy", t("Copy"), { type: "button", "data-testid": "copy" });
+  copy.onclick = async () => { const ok = await copyText(toPlain(m.content)); toast(ok ? t("Answer copied") : t("Couldn't copy. Select the text and copy it manually.")); };
+  const share = actBtn("share", t("Share"), { type: "button", "aria-haspopup": "menu", "data-share": "1", "data-testid": "share" });
   share.onclick = (e) => { e.stopPropagation(); const had = actions.querySelector(".menu"); closeMenus(); if (!had) openShareMenu(refs, share); };
-  const up = actBtn("up", "", { type: "button", "aria-label": "Good answer", "aria-pressed": String(m.feedback === "up"), "data-testid": "thumb-up" });
-  const down = actBtn("down", "", { type: "button", "aria-label": "Bad answer", "aria-pressed": String(m.feedback === "down"), "data-testid": "thumb-down" });
+  const up = actBtn("up", "", { type: "button", "aria-label": t("Good answer"), "aria-pressed": String(m.feedback === "up"), "data-testid": "thumb-up" });
+  const down = actBtn("down", "", { type: "button", "aria-label": t("Bad answer"), "aria-pressed": String(m.feedback === "down"), "data-testid": "thumb-down" });
   const rate = async (r) => {
     if (m.feedback === r) return;
     m.feedback = r; up.setAttribute("aria-pressed", String(r === "up")); down.setAttribute("aria-pressed", String(r === "down")); save();
     if (m.request_id) { try { await fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ request_id: m.request_id, rating: r }) }); } catch { /* best effort */ } }
-    toast("Thanks for the feedback");
+    toast(t("Thanks for the feedback"));
   };
   up.onclick = () => rate("up"); down.onclick = () => rate("down");
   actions.append(copy, share, up, down);
   if (m.id === lastBotId()) {
-    const re = actBtn("refresh", "Regenerate", { type: "button", "data-testid": "regenerate" });
+    const re = actBtn("refresh", t("Regenerate"), { type: "button", "data-testid": "regenerate" });
     re.onclick = () => regenerate(m.id);
     actions.append(re);
   }
@@ -467,50 +547,54 @@ function shareTextFor(m) {
 function openShareMenu(refs, anchor) {
   const { m, actions } = refs;
   const menu = el("div", "menu", null, { role: "menu" });
-  const t = el("button", null, "Share text…", { type: "button", role: "menuitem", "data-testid": "share-text" });
-  t.onclick = async () => {
+  const tx = el("button", null, t("Share text…"), { type: "button", role: "menuitem", "data-testid": "share-text" });
+  tx.onclick = async () => {
     const text = shareTextFor(m);
     closeMenus();
     if (navigator.share) { try { await navigator.share({ title: "cuti2u", text }); return; } catch (e) { if (e.name === "AbortError") return; } }
-    toast((await copyText(text)) ? "Copied. Paste it into any chat." : "Couldn't copy");
+    toast((await copyText(text)) ? t("Copied. Paste it into any chat.") : t("Couldn't copy"));
   };
-  const l = el("button", null, "Create a link (valid 30 days)", { type: "button", role: "menuitem", "data-testid": "share-link" });
+  const l = el("button", null, t("Create a link (valid 30 days)"), { type: "button", role: "menuitem", "data-testid": "share-link" });
   l.onclick = async () => {
-    l.disabled = true; l.textContent = "Creating link…";
+    l.disabled = true; l.textContent = t("Creating link…");
     try {
       const res = await fetch("/api/share", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: activeChat().title, messages: conversationUpTo(m) }) });
       const d = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(d.detail || "Could not create the link.");
+      if (!res.ok) throw new Error(d.code || d.detail ? errText(d.code, d.detail) : t("Could not create the link."));
       menu.replaceChildren();
       const row = el("div", "linkrow");
-      const input = el("input", null, null, { type: "text", readonly: "", "aria-label": "Share link", "data-testid": "share-url" });
+      const input = el("input", null, null, { type: "text", readonly: "", "aria-label": t("Share link"), "data-testid": "share-url" });
       input.value = d.url;
-      const cp = el("button", "btn primary", "Copy link", { type: "button" });
-      cp.onclick = async () => { toast((await copyText(d.url)) ? "Link copied" : "Couldn't copy"); };
-      row.append(el("span", null, "Anyone with this link can read this conversation for 30 days. Don't share anything private."), input, cp);
+      const cp = el("button", "btn primary", t("Copy link"), { type: "button" });
+      cp.onclick = async () => { toast((await copyText(d.url)) ? t("Link copied") : t("Couldn't copy")); };
+      row.append(el("span", null, t("Anyone with this link can read this conversation for 30 days. Don't share anything private.")), input, cp);
       menu.append(row);
       input.select(); input.focus();
-    } catch (e) { l.disabled = false; l.textContent = "Create a link (valid 30 days)"; toast(e.message || "Could not create the link."); }
+    } catch (e) { l.disabled = false; l.textContent = t("Create a link (valid 30 days)"); toast(e.message || t("Could not create the link.")); }
   };
-  menu.append(t, l);
-  actions.append(menu);
-  t.focus();
+  menu.append(tx, l);
+  actions.append(menu); placeMenu(menu, anchor);
+  tx.focus();
 }
 
 // ---------------------------------------------------------------- chat render
 function renderChat() {
   const c = activeChat();
-  $("#chatTitle").textContent = c ? c.title : "New chat";
+  $("#chatTitle").textContent = titleOf(c);
   const log = $("#log");
   log.replaceChildren();
-  live = null;
+  live = null; mounted.length = 0;
   if (!c || !c.messages.length) {
     const hero = el("div", "hero");
-    hero.append(el("h2", null, "Where to in Malaysia?"), el("p", "mut", "Plan a trip or find food that fits your halal and allergy needs. Try one of these:"));
+    hero.append(el("h2", null, profile.name ? t("Hi {name}, where to in Malaysia?", { name: profile.name }) : t("Where to in Malaysia?")), el("p", "mut", t("Plan a trip or find food that fits your halal and allergy needs. Try one of these:")));
+    const go = el("button", "btn primary hero-plan", null, { type: "button", "data-testid": "plan-trip" });
+    go.append(icon("trip", 18), el("span", null, t("Plan a trip")));
+    go.onclick = () => startPlan();
+    hero.append(go, el("p", "mut", t("Pick states, airports, dates and budget on a map. Or just ask your question below.")));
     const chips = el("div", "chips");
     SAMPLES.forEach((s) => { const b = el("button", "chip", null, { type: "button", "data-testid": "sample" }); b.append(el("span", null, s), icon("arrow", 16)); b.onclick = () => send(s); chips.append(b); });
     hero.append(chips);
-    if (gated) { hero.replaceChildren(el("h2", null, "Sign in to start"), el("p", "mut", "cuti2u asks you to sign in with Google before chatting. Your chats and saved trips then follow you across devices."), el("a", "btn primary", "Sign in with Google", { href: signInUrl("/"), "data-testid": "gate-signin" })); }
+    if (gated) { hero.replaceChildren(el("h2", null, t("Sign in to start")), el("p", "mut", t("cuti2u asks you to sign in with Google before chatting. Your chats and saved trips then follow you across devices.")), el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "gate-signin" })); }
     log.append(hero);
     return;
   }
@@ -551,15 +635,15 @@ function historyFor(chat, beforeIdx) {
   return chat.messages.slice(0, beforeIdx).filter((m) => m.content && !m.error).slice(-8).map((m) => ({ role: m.role, content: toPlain(m.content).slice(0, 1500) }));
 }
 
-async function send(text) {
+async function send(text, extra = null) {
   text = String(text ?? "").trim();
   if (!text || busy) return;
-  if (!navigator.onLine) { toast("You're offline. Please reconnect and try again."); return; }
-  if (text.length > 1000) { toast("Please keep your message under 1000 characters."); return; }
+  if (!navigator.onLine) { toast(t("You're offline. Please reconnect and try again.")); return; }
+  if (text.length > 1000) { toast(t("Please keep your message under 1000 characters.")); return; }
   let chat = activeChat() || newChat();
-  const user = { id: uid(), role: "user", content: text, ts: Date.now() };
+  const user = { id: uid(), role: "user", content: text, ts: Date.now(), ...(extra?.plan ? { wire: extra.wire, plan: extra.plan } : {}) };
   chat.messages.push(user);
-  if (chat.title === "New chat") chat.title = text.replace(/\s+/g, " ").slice(0, 40);
+  if (chat.title === "New chat") chat.title = extra?.title || text.replace(/\s+/g, " ").slice(0, 40);
   chat.updated = Date.now();
   const q = $("#q"); q.value = ""; autosize(); updateCount();
   renderSidebar(); renderChat(); // shows the user's message; the bot message is mounted by run()
@@ -579,7 +663,7 @@ async function run(chat, user, bot) {
   let raf = 0;
   const paint = () => { raf = 0; refs.setText(); if (nearBottom(log)) log.scrollTop = log.scrollHeight; };
   try {
-    const payload = JSON.stringify({ message: user.content, history: historyFor(chat, idx - 1), profile, mode, location: loc, session, trip_id: activeTripId() || undefined });
+    const payload = JSON.stringify({ message: user.wire || user.content, history: historyFor(chat, idx - 1), profile: user.plan ? { ...chatProfile(profile), lang: profile.lang || getLang() } : chatProfile(profile), mode, location: loc, session, trip_id: activeTripId() || undefined, ...(user.plan ? { plan: user.plan } : {}) });
     const post = () => fetch("/api/chat", { method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json" }, body: payload });
     const human = () => ensureHuman().catch((e) => { throw Object.assign(e, { human: true }); }); // Turnstile for guests (R30)
     await human();
@@ -591,7 +675,7 @@ async function run(chat, user, bot) {
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       const wait = res.headers.get("retry-after");
-      bot.error = { detail: (err.detail || "Something went wrong (" + res.status + ").") + (res.status === 429 && wait ? ` Try again in ${wait}s.` : ""), ref: err.request_id, signin: res.status === 401 };
+      bot.error = { detail: errKey(err.code, err.detail, res.status), status: res.status, wait: res.status === 429 && wait ? wait : null, ref: err.request_id, signin: res.status === 401 };
     } else {
       await readSSE(res, (ev, d) => {
         if (ev === "trace") {
@@ -605,18 +689,19 @@ async function run(chat, user, bot) {
           bot.content += d.text;
           if (!raf) raf = requestAnimationFrame(paint);
         } else if (ev === "notice") {
-          if (d.detail) bot.notices.push(d.detail);
+          if (d.code === "interrupted") bot.notices.push(N_("The answer was interrupted. Please try again."));
+          else if (d.detail) bot.notices.push(d.detail);
           if (d.code === "fallback_answer") (bot.degraded = bot.degraded || []).includes("template_answer") || bot.degraded.push("template_answer");
           refs.setNotes();
         } else if (ev === "error") {
-          bot.error = { detail: d.detail || "Something went wrong.", ref: d.request_id };
+          bot.error = { detail: errKey(d.code, d.detail), ref: d.request_id };
         }
       });
     }
   } catch (e) {
-    if (e.name === "AbortError") { bot.notices.push("Stopped."); }
+    if (e.name === "AbortError") { bot.notices.push(N_("Stopped.")); }
     else if (e.human) bot.error = { detail: e.message, ref: null };
-    else bot.error = { detail: navigator.onLine ? "The connection was interrupted." : "You're offline. Please reconnect and try again.", ref: null };
+    else bot.error = { detail: navigator.onLine ? N_("The connection was interrupted.") : N_("You're offline. Please reconnect and try again."), ref: null };
   } finally {
     if (raf) cancelAnimationFrame(raf);
     bot.finished = true;
@@ -648,19 +733,22 @@ function regenerate(botId) {
 
 // ---------------------------------------------------------------- location (R12)
 // Icon state is shown by colour AND a dot AND the accessible name, never colour alone.
-const LOC_LABEL = { off: "off. Press to turn on", loading: "finding your position", on: "on", approx: "on, approximate", outside: "outside Malaysia, not used", error: "unavailable" };
-function setLocState(state, extra) {
+const LOC_LABEL = { off: N_("off. Press to turn on"), loading: N_("finding your position"), on: N_("on"), approx: N_("on, approximate"), outside: N_("outside Malaysia, not used"), error: N_("unavailable") };
+let locView = null; // redraws the location button and panel from the saved facts, so a language switch can re-translate them
+const showLoc = (fn) => { locView = fn; fn(); };
+function setLocState(state, acc) {
   const b = $("#locBtn");
   b.dataset.state = state;
-  b.setAttribute("aria-label", "Location: " + LOC_LABEL[state] + (extra ? ", " + extra : ""));
-  b.title = "Location: " + LOC_LABEL[state];
+  const status = t(LOC_LABEL[state]);
+  b.setAttribute("aria-label", t("Location: {status}", { status }) + (acc ? ", " + t("accuracy ±{value}", { value: acc }) : ""));
+  b.title = t("Location: {status}", { status });
 }
 function showLocPop(v) { $("#locPanel").hidden = !v; $("#locBtn").setAttribute("aria-expanded", String(v)); }
 function locOff() {
   loc = null;
-  setLocState("off");
+  showLoc(() => setLocState("off"));
   showLocPop(false);
-  toast("Location off");
+  toast(t("Location off"));
 }
 function locPanel(head, body, warn) {
   showLocPop(true);
@@ -669,65 +757,82 @@ function locPanel(head, body, warn) {
   const w = $("#locWarn"); w.hidden = !warn; w.textContent = warn || "";
 }
 const GEO_ERR = {
-  1: "Permission denied. Allow location for this site in your browser settings, then press Refresh.",
-  2: "Your device could not work out its position. Check that location services are on.",
-  3: "Timed out waiting for a position. Try again, ideally with a clear view of the sky or Wi-Fi on.",
+  1: N_("Permission denied. Allow location for this site in your browser settings, then press Refresh."),
+  2: N_("Your device could not work out its position. Check that location services are on."),
+  3: N_("Timed out waiting for a position. Try again, ideally with a clear view of the sky or Wi-Fi on."),
 };
+// The nearest-place sentence and the warning are rebuilt from facts (info), never stored as text, so they follow the language.
+function locPlace(info) {
+  if (info.failed) return t("Couldn't match your position to a place right now.");
+  if (info.outside || !info.nearest?.length) return "";
+  const where = info.city ? info.city + (info.region ? " (" + info.region + ")" : "") + "." : t("Not near any place in our data.");
+  return where + " " + t("Nearest in our data: {list}", { list: info.nearest.map((n) => n.name + " " + n.dist_km + " km").join(" · ") });
+}
+function locWarn(approx, info) {
+  if (info.outside) return t('This position is outside Malaysia, so it will NOT be used for "near me" answers. (If you are in Malaysia, your device or VPN is reporting the wrong place.)');
+  if (approx) return t('This is only an approximate position (likely from your network, not GPS), so "near me" results may be off.');
+  if (info.nearest?.length && !info.city) return t("You are far from any place in our dataset, so results may be sparse.");
+  return "";
+}
+async function whereami(lat, lng) {
+  try {
+    const res = await fetch("/api/whereami", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lat, lng }) });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error("lookup failed");
+    return { outside: !d.in_malaysia_box, city: d.city, region: d.region, nearest: d.nearest };
+  } catch { return { failed: true }; }
+}
+async function onPosition(p) {
+  const { latitude: lat, longitude: lng, accuracy } = p.coords;
+  const when = new Date(p.timestamp).toLocaleTimeString();
+  const coords = lat.toFixed(5) + ", " + lng.toFixed(5);
+  $("#locMap").href = pinUrl({ lat, lng });
+  const acc = Math.round(accuracy), approx = acc > 1000;
+  const accVal = acc >= 1000 ? (acc / 1000).toFixed(1) + " km" : acc + " m";
+  const info = await whereami(lat, lng);
+  loc = info.outside ? null : { lat, lng }; // outside Malaysia: server would ignore it, so don't pretend it is on
+  showLoc(() => {
+    setLocState(!loc ? "outside" : approx ? "approx" : "on", accVal);
+    locPanel(loc ? t("Location on: {coords}", { coords }) : coords, [t("Accuracy about ±{value}", { value: accVal }), t("updated {time}", { time: when }), locPlace(info)].filter(Boolean).join(" · "), locWarn(approx, info));
+  });
+}
 function locStart() {
-  if (!navigator.geolocation) { setLocState("error"); locPanel("Location not available", "", "This browser cannot share a location."); return; }
-  setLocState("loading");
-  locPanel("Locating…", "Waiting for your device. Your browser may ask for permission.");
-  navigator.geolocation.getCurrentPosition(async (p) => {
-    const { latitude: lat, longitude: lng, accuracy } = p.coords;
-    const when = new Date(p.timestamp).toLocaleTimeString();
-    const coords = lat.toFixed(5) + ", " + lng.toFixed(5);
-    $("#locMap").href = mapsUrl({ lat, lng });
-    const acc = Math.round(accuracy);
-    const accTxt = "Accuracy about ±" + (acc >= 1000 ? (acc / 1000).toFixed(1) + " km" : acc + " m");
-    let warn = acc > 1000 ? "This is only an approximate position (likely from your network, not GPS), so \"near me\" results may be off." : "";
-    let place = "";
-    try {
-      const res = await fetch("/api/whereami", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lat, lng }) });
-      const d = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(d.detail || "lookup failed");
-      if (!d.in_malaysia_box) { warn = "This position is outside Malaysia, so it will NOT be used for \"near me\" answers. (If you are in Malaysia, your device or VPN is reporting the wrong place.)"; }
-      else if (d.nearest?.length) {
-        place = (d.city ? d.city + (d.region ? " (" + d.region + ")" : "") + ". " : "Not near any place in our data. ") + "Nearest in our data: " + d.nearest.map((n) => n.name + " " + n.dist_km + " km").join(" · ");
-        if (!d.city && !warn) warn = "You are far from any place in our dataset, so results may be sparse.";
-      }
-    } catch { place = "Couldn't match your position to a place right now."; }
-    if (!warn || !warn.startsWith("This position is outside")) loc = { lat, lng }; else loc = null; // outside Malaysia: server would ignore it, so don't pretend it is on
-    setLocState(!loc ? "outside" : acc > 1000 ? "approx" : "on", accTxt.replace("Accuracy about ", "accuracy "));
-    locPanel(loc ? "Location on: " + coords : coords, [accTxt, "updated " + when, place].filter(Boolean).join(" · "), warn);
-  }, (err) => {
-    loc = null; setLocState("error");
-    locPanel("Couldn't get your location", "", GEO_ERR[err.code] || "Unknown error.");
+  if (!navigator.geolocation) { showLoc(() => { setLocState("error"); locPanel(t("Location not available"), "", t("This browser cannot share a location.")); }); return; }
+  showLoc(() => { setLocState("loading"); locPanel(t("Locating…"), t("Waiting for your device. Your browser may ask for permission.")); });
+  navigator.geolocation.getCurrentPosition(onPosition, (err) => {
+    loc = null;
+    showLoc(() => { setLocState("error"); locPanel(t("Couldn't get your location"), "", t(GEO_ERR[err.code] || N_("Unknown error."))); });
   }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
 }
 
 // ---------------------------------------------------------------- mode picker (pill + dropdown)
 const MODE_DEFS = [
-  { id: "auto", icon: "auto", label: "Auto", desc: "I decide from your question" },
-  { id: "food", icon: "food", label: "Food", desc: "Restaurants and dishes, halal-aware" },
-  { id: "trip", icon: "trip", label: "Trip", desc: "Multi-day itineraries with meals" },
+  { id: "auto", icon: "auto", label: N_("Auto"), desc: N_("I decide from your question") },
+  { id: "food", icon: "food", label: N_("Food"), desc: N_("Restaurants and dishes, halal-aware") },
+  { id: "trip", icon: "trip", label: N_("Trip"), desc: N_("Multi-day itineraries with meals") },
 ];
 function closeModeMenu() { $("#modeMenu").hidden = true; $("#modeBtn").setAttribute("aria-expanded", "false"); }
 function setMode(id) {
   const d = MODE_DEFS.find((x) => x.id === id) || MODE_DEFS[0];
   mode = d.id;
-  $("#modeIcon").replaceChildren(icon(d.icon, 18)); $("#modeLabel").textContent = d.label;
-  $("#modeBtn").setAttribute("aria-label", "Answer mode: " + d.label + ". Press to change");
+  $("#modeIcon").replaceChildren(icon(d.icon, 18)); $("#modeLabel").textContent = t(d.label);
+  $("#modeBtn").setAttribute("aria-label", t("Answer mode: {mode}. Press to change", { mode: t(d.label) }));
   $("#modeMenu").querySelectorAll(".mi").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === d.id)));
 }
-function initModeMenu() {
+function buildModeMenu() {
   const menu = $("#modeMenu");
+  menu.replaceChildren();
   for (const d of MODE_DEFS) {
     const b = el("button", "mi", null, { type: "button", role: "menuitemradio", "data-mode": d.id, "aria-checked": "false", "data-testid": "mode-" + d.id });
-    const t = el("b"); t.append(icon(d.icon, 16), document.createTextNode(d.label)); b.append(t, el("small", null, d.desc));
+    const name = el("b"); name.append(icon(d.icon, 16), document.createTextNode(t(d.label))); b.append(name, el("small", null, t(d.desc)));
     b.onclick = () => { setMode(d.id); closeModeMenu(); $("#q").focus(); };
     menu.append(b);
   }
   setMode(mode);
+}
+function initModeMenu() {
+  const menu = $("#modeMenu");
+  buildModeMenu();
   const open = () => {
     showLocPop(false);
     menu.hidden = false; $("#modeBtn").setAttribute("aria-expanded", "true");
@@ -743,37 +848,40 @@ function initModeMenu() {
 }
 
 // ---------------------------------------------------------------- account (R26-R29)
-const AUTH_ERR = { denied: "Sign-in was cancelled.", expired: "That sign-in expired. Please try again.", exchange: "Google did not accept the sign-in. Please try again.", invalid: "Sign-in could not be verified. Please try again.", unavailable: "Sign-in is temporarily unavailable.", email_unverified: "Your Google email address is not verified." };
+const AUTH_ERR = { denied: N_("Sign-in was cancelled."), expired: N_("That sign-in expired. Please try again."), exchange: N_("Google did not accept the sign-in. Please try again."), invalid: N_("Sign-in could not be verified. Please try again."), unavailable: N_("Sign-in is temporarily unavailable."), email_unverified: N_("Your Google email address is not verified.") };
 function renderAccount() {
   const a = $("#acct"); a.replaceChildren();
   $("#tripsBtn").hidden = !acct.signedIn;
   $("#delAcct").hidden = !acct.signedIn;
-  $("#syncNote").textContent = acct.signedIn ? "Chats, trips and your profile sync to your account." : "Chats are saved only in this browser.";
-  $("#profNote").textContent = acct.signedIn ? "Saved to your account and applied to every answer as a safety filter." : "Saved in this browser and applied to every answer as a safety filter.";
+  $("#syncNote").textContent = acct.signedIn ? t("Chats, trips and your profile sync to your account.") : t("Chats are saved only in this browser.");
+  $("#profNote").textContent = acct.signedIn ? t("Saved to your account and applied to every answer as a safety filter.") : t("Saved in this browser and applied to every answer as a safety filter.");
   if (!acct.ready) return;
   if (acct.signedIn) {
     const row = el("div", "acct-row");
-    const who = el("span", "acct-name", acct.user.name || acct.user.email || "Signed in", { "data-testid": "acct-name" });
+    const who = el("span", "acct-name", profile.name || acct.user.name || acct.user.email || t("Signed in"), { "data-testid": "acct-name" });
     who.prepend(icon("user", 16));
-    const out = actBtn("logout", "Sign out", { type: "button", "data-testid": "sign-out" });
+    const out = actBtn("logout", t("Sign out"), { type: "button", "data-testid": "sign-out" });
     out.onclick = async () => {
       out.disabled = true;
       // 1. save anything the server does not have yet; 2. only then end the session and clear this browser
       await flushDeletes(); const r = await flushChats(chats);
       const left = r.failed + pendingDeletes();
-      if (left && !(await confirmBox("Some chats are not saved yet", `${left} change${left === 1 ? "" : "s"} could not be saved to your account (are you offline?). If you sign out now, ${left === 1 ? "it" : "they"} will be lost from this browser.`, "Sign out anyway"))) { out.disabled = false; return; }
+      const warn = left === 1 ? t("{n} change could not be saved to your account (are you offline?). If you sign out now, it will be lost from this browser.", { n: left }) : t("{n} changes could not be saved to your account (are you offline?). If you sign out now, they will be lost from this browser.", { n: left });
+      if (left && !(await confirmBox(t("Some chats are not saved yet"), warn, t("Sign out anyway")))) { out.disabled = false; return; }
       try { await signOut(); } catch (e) { toast(e.message); out.disabled = false; return; }
       wipeLocalAccountData();
       location.reload();
     };
     row.append(who, out); a.append(row);
   } else {
-    a.append(el("a", "btn primary", "Sign in with Google", { href: signInUrl("/"), "data-testid": "sign-in" }));
+    if (profile.name) a.append(el("p", "acct-hello", t("Hi, {name}", { name: profile.name }), { "data-testid": "acct-hello" }));
+    a.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "sign-in" }));
   }
+  $("#setupBtn").hidden = profile.setup === "done";
 }
-async function startAccount() {
+async function accountSync() {
   const q = new URLSearchParams(location.search);
-  if (q.get("auth_error")) { toast(AUTH_ERR[q.get("auth_error")] || "Sign-in failed. Please try again."); history.replaceState(null, "", location.pathname); }
+  if (q.get("auth_error")) { toast(t(AUTH_ERR[q.get("auth_error")] || N_("Sign-in failed. Please try again."))); history.replaceState(null, "", location.pathname); }
   await loadMe();
   // Whose chats are in this browser? The owner is recorded at sign-in. A mismatch means the session ended (expired, or signed out elsewhere)
   // or another person signed in: those chats must not be shown to, or merged into, the wrong account. Offline = unknown, so keep everything.
@@ -785,10 +893,9 @@ async function startAccount() {
   $("#q").disabled = gated;
   if (gated) renderChat();
   if (!acct.signedIn) return;
-  const sp = acct.profile || { halal: false, vegetarian: false, allergens: [] };
-  const serverEmpty = !sp.halal && !sp.vegetarian && !sp.allergens.length;
-  if (serverEmpty && (profile.halal || profile.vegetarian || profile.allergens.length)) pushProfile(profile).catch(() => {});
-  else if (!serverEmpty) { profile = { halal: !!sp.halal, vegetarian: !!sp.vegetarian, allergens: sp.allergens.filter((x) => ALLERGENS.includes(x)) }; store.set(LS.profile, JSON.stringify(profile)); }
+  const sp = normProfile(acct.profile, ALLERGENS);
+  if (profileIsBlank(sp)) { if (!profileIsBlank(profile)) pushProfile(profile).catch(() => {}); }
+  else { profile = sp; store.set(LS.profile, JSON.stringify(profile)); if (profile.lang && profile.lang !== getLang()) setLang(profile.lang); renderAccount(); }
   const r = await mergeChats(chats, uid);
   chats = r.chats;
   if (r.changed) { if (!chats.length) newChat(); save(); if (!busy) { if (!activeChat()) activeId = chats[0]?.id; renderChat(); } }
@@ -796,21 +903,66 @@ async function startAccount() {
   await refreshTrips();
 }
 
+// ---------------------------------------------------------------- first-time setup (R31, R32)
+let setupOpen = false;
+function persistProfile() {
+  store.set(LS.profile, JSON.stringify(profile));
+  if (acct.signedIn) pushProfile(profile).catch(() => toast(t("Saved here, but it could not sync to your account.")));
+}
+// Redraw what shows the nickname / language after the profile changed.
+function profileChanged() {
+  if (profile.lang && profile.lang !== getLang()) setLang(profile.lang);
+  renderAccount();
+  const c = activeChat(); if (c && !c.messages.length && !live) renderChat();
+}
+async function runSetup(startAt = "lang") {
+  if (setupOpen) return;
+  setupOpen = true;
+  try {
+    const r = await openSetup({ profile, signedInName: acct.user?.name || "", allergens: ALLERGENS, labelAllergen: (a) => label("allergen", a), startAt });
+    const keepDone = profile.setup === "done";
+    profile = normProfile({ ...profile, ...r.profile, setup: r.status === "done" || keepDone ? "done" : "skipped" }, ALLERGENS);
+    persistProfile(); profileChanged();
+    if (r.status === "done") toast(t("Setup saved"));
+  } finally { setupOpen = false; }
+}
+// Guests and signed-in users who have never finished or skipped the setup are offered it once; skipping is remembered.
+function maybeSetup() { if (!profile.setup && !gated && !setupOpen) runSetup("lang"); }
+async function startAccount() { try { await accountSync(); } finally { maybeSetup(); } }
+
 // ---------------------------------------------------------------- composer + wiring
 function autosize() { const q = $("#q"); q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 160) + "px"; }
 function updateCount() { const n = $("#q").value.length; $("#count").textContent = n > 800 ? `${n}/1000` : ""; refreshSend(); }
 
+// Everything that is drawn from JS (not marked with data-t in the HTML) is redrawn when the language changes. Chat message text is never touched.
+const allergenTexts = [];
+function relocalize() {
+  const c = activeChat();
+  renderSidebar();
+  $("#chatTitle").textContent = titleOf(c);
+  if (c && !c.messages.length && !live) renderChat(); // the hero (title, hint, sample button row) is rebuilt; real conversations are not
+  for (const r of mounted) { r.setCards(); r.setNotes(); r.setError(); r.setPipe(); r.setActions(); r.details.setAttribute("aria-label", t("How this answer was made")); }
+  renderAccount();
+  buildModeMenu();
+  relocalizeTrips();
+  locView?.();
+  for (const [a, node] of allergenTexts) node.textContent = " " + label("allergen", a);
+  netBanner();
+}
+function netBanner() { const off = !navigator.onLine; showBanner(off ? t("You're offline. Messages can't be sent until you reconnect.") : (storageBlocked ? t("Your browser blocks saving, so chats will be lost when you close this tab.") : "")); refreshSend(); }
+
 function init() {
+  setLang(savedLang()); // before the first render, so nothing flashes in English
   loadState();
   if (!chats.length) newChat(); else { activeId = chats[0].id; renderSidebar(); renderChat(); }
-  if (storageBlocked) showBanner("Your browser blocks saving, so chats will be lost when you close this tab.");
+  if (storageBlocked) showBanner(t("Your browser blocks saving, so chats will be lost when you close this tab."));
 
-  $("#pAl").append(...ALLERGENS.map((a) => { const l = el("label"); const i = el("input", null, null, { type: "checkbox", value: a }); l.append(i, " " + a.replace("_", " ")); return l; }));
+  $("#pAl").append(...ALLERGENS.map((a) => { const l = el("label"); const i = el("input", null, null, { type: "checkbox", value: a }); const txt = document.createTextNode(" " + label("allergen", a)); allergenTexts.push([a, txt]); l.append(i, txt); return l; }));
   $("#f").addEventListener("submit", (e) => { e.preventDefault(); send($("#q").value); });
   $("#q").addEventListener("keydown", (e) => {
     if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
     e.preventDefault();
-    if (busy) { toast("Please wait for the answer to finish, or press Stop."); return; }
+    if (busy) { toast(t("Please wait for the answer to finish, or press Stop.")); return; }
     if (!$("#send").disabled) $("#f").requestSubmit();
   });
   $("#q").addEventListener("input", () => { autosize(); updateCount(); });
@@ -839,22 +991,29 @@ function init() {
   $("#locOff").onclick = () => locOff();
   $("#profBtn").onclick = () => {
     $("#pHalal").checked = profile.halal; $("#pVeg").checked = profile.vegetarian;
+    $("#pName").value = profile.name; $("#pLang").value = profile.lang || getLang();
+    $("#pUseStyle").checked = profile.use_style;
+    $("#pStyle").textContent = hasStyle(profile.style) ? headline(profile.style).map((x) => t(x)).join(" · ") : t("Not set yet");
     $("#pAl").querySelectorAll("input").forEach((i) => { i.checked = profile.allergens.includes(i.value); });
     $("#prof").returnValue = ""; $("#prof").showModal();
   };
   $("#delAcct").onclick = async () => {
     $("#prof").close();
-    if (!(await confirmBox("Delete your account?", "Your account, trips, shared trip links and synced chats are removed for good. Chats stored in this browser stay here.", "Delete everything"))) return;
-    try { await deleteAccount(); chats.forEach((c) => { delete c.synced; }); store.del(LS.owner); clearPendingDeletes(); save(); /* kept here as plain guest chats */ toast("Account deleted"); setTimeout(() => location.reload(), 600); } catch (e) { toast(e.message); }
+    if (!(await confirmBox(t("Delete your account?"), t("Your account, trips, shared trip links and synced chats are removed for good. Chats stored in this browser stay here."), t("Delete everything")))) return;
+    try { await deleteAccount(); chats.forEach((c) => { delete c.synced; }); store.del(LS.owner); clearPendingDeletes(); save(); /* kept here as plain guest chats */ toast(t("Account deleted")); setTimeout(() => location.reload(), 600); } catch (e) { toast(e.message); }
   };
   $("#prof").addEventListener("close", () => {
     if ($("#prof").returnValue !== "save") return;
-    profile = { halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value) };
-    store.set(LS.profile, JSON.stringify(profile));
-    if (acct.signedIn) pushProfile(profile).then(() => toast("Profile saved to your account"), () => toast("Saved here, but it could not sync to your account.")); else toast("Profile saved");
+    profile = normProfile({ ...profile, halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value), name: $("#pName").value, lang: $("#pLang").value, use_style: $("#pUseStyle").checked }, ALLERGENS);
+    store.set(LS.profile, JSON.stringify(profile)); profileChanged();
+    if (acct.signedIn) pushProfile(profile).then(() => toast(t("Profile saved to your account")), () => toast(t("Saved here, but it could not sync to your account."))); else toast(t("Profile saved"));
   });
-  const net = () => { const off = !navigator.onLine; showBanner(off ? "You're offline. Messages can't be sent until you reconnect." : (storageBlocked ? "Your browser blocks saving, so chats will be lost when you close this tab." : "")); refreshSend(); };
-  window.addEventListener("online", net); window.addEventListener("offline", net); net();
+  $("#pLang").append(...LANGS.map((l) => el("option", null, l.label, { value: l.code })));
+  $("#retake").onclick = () => { $("#prof").close(); runSetup("quiz"); };
+  $("#setupBtn").onclick = () => runSetup("lang");
+  window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();
+  onLangChange(relocalize);
+  showLoc(() => setLocState("off")); // replaces the static English label from the HTML
   autosize();
   initTrips();
   startAccount();

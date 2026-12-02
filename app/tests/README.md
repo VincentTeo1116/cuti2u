@@ -56,3 +56,6 @@ Screenshots from these runs are written to `../docs/screenshots/` and are eviden
 3. Use mocked answers (`helpers.mjs`) for UI behaviour; reserve real AI calls for a few integration checks (they cost credits and are not deterministic).
 4. Do not loosen a flaky assertion to make it pass. Find the cause, or document it in `../docs/VERIFICATION.md`.
 5. Tests must not contain secrets. Use `x-test-ip` so tests do not trip the real rate limiter.
+
+### Added with the trip planner
+`unit_v10.test.mjs` (planner logic), `integration_v6.mjs` (`npm run test:integration:v6`), `e2e/planner.spec.mjs`, `e2e/menus.spec.mjs` (popover placement), `e2e/maps.spec.mjs`, `e2e/setup.spec.mjs`. E2E helpers pre-skip the first-run wizard (`prepare()`, `skipSetup()`); pass `{ fresh: true }` to see it.

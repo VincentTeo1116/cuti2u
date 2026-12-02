@@ -1,6 +1,8 @@
 // Turnstile in the browser (R30). Part 1 fakes Cloudflare's script for deterministic UI behaviour; part 2 uses the REAL widget on localhost.
 import { test, expect } from "@playwright/test";
-import { sse, freshIp } from "./helpers.mjs";
+import { sse, freshIp, skipSetup } from "./helpers.mjs";
+
+test.beforeEach(async ({ page }) => { await skipSetup(page); }); // the first-time setup wizard would cover the page
 
 const ENFORCE = (page, ip = freshIp()) => page.route("**/api/**", (r) => r.continue({ headers: { ...r.request().headers(), "x-test-ip": ip, "x-turnstile-enforce": "1" } }));
 const FAKE_SCRIPT = `window.turnstile = { render(el, o) { window.__renders = (window.__renders || 0) + 1; window.__opts = { sitekey: o.sitekey, action: o.action, appearance: o.appearance }; setTimeout(() => o.callback("FAKE-TOKEN-" + window.__renders), 20); return "w" + window.__renders; }, remove() { window.__removed = (window.__removed || 0) + 1; } };`;

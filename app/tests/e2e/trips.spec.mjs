@@ -95,7 +95,7 @@ test("signed in: save into a trip with a smart default, trip chip, budget, route
 test("safety badges in a trip match the profile", async ({ page }) => {
   await prepare(page); await mockCards(page);
   await login(page, uniq());
-  await page.request.put("/api/me/profile", { headers: { "x-test-ip": freshIp(), "x-requested-with": "cuti2u", "content-type": "application/json" }, data: { halal: true } });
+  await page.request.put("/api/me/profile", { headers: { "x-test-ip": freshIp(), "x-requested-with": "cuti2u", "content-type": "application/json" }, data: { halal: true, setup: "skipped" } });
   await page.goto("/");
   await ask(page);
   await page.getByTestId("save-place").first().click();

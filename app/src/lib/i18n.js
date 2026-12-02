@@ -6,6 +6,23 @@ export function detectLang(text) {
   return "en";
 }
 
+const EN_WORDS = new Set("the a an in for to of and with what where which best good near day days trip food eat i we me my is are can please".split(" "));
+// Clearly English = at least 2 distinct common English words (one word like "hi" or "a" is ambiguous).
+export function looksEnglish(text) {
+  const seen = new Set();
+  for (const w of String(text).toLowerCase().match(/[a-z']+/g) || []) if (EN_WORDS.has(w)) seen.add(w);
+  return seen.size >= 2;
+}
+
+// Reply language: follow what they type; only when the text is ambiguous fall back to the saved choice.
+export function pickLanguage(message, modelLang, profileLang, ruleLang = "en") {
+  if (/[㐀-鿿]/.test(message)) return "zh";
+  if (detectLang(message) === "ms") return "ms";
+  if (looksEnglish(message)) return "en";
+  if (["en", "ms", "zh"].includes(profileLang)) return profileLang;
+  return ["en", "ms", "zh"].includes(modelLang) ? modelLang : ruleLang;
+}
+
 export const T = {
   en: {
     greet: "Hi! I'm cuti2u, your Malaysia trip and food guide. Tell me a state or city and what you like (heritage, nature, beaches, street food...). I can plan a trip or find food that fits your halal and allergy needs.",
@@ -16,6 +33,8 @@ export const T = {
     no_results: "I couldn't find a match for those exact needs. Try a nearby city, relax one filter (for example allow unverified halal places) or ask for a different cuisine.",
     intro_food: "Here are places I found for you:",
     intro_trip: "Here is a plan based on your request:",
+    plan_flight: "A flight is needed between Peninsular Malaysia and Borneo (not included).", plan_no_places: "We have no sights listed for this state yet.",
+    plan_budget: { within: "Estimated food and attraction fees: RM{min}-{max} per person, within your RM{budget} budget.", tight: "Estimated food and attraction fees: RM{min}-{max} per person, close to your RM{budget} budget.", over: "Estimated food and attraction fees: RM{min}-{max} per person, above your RM{budget} budget." }, plan_not_included: "Hotels, flights and transport are not included.",
     day: "Day", meals: "Food", halal_note: "Halal status is not always verified. Please confirm with the restaurant.",
     allergen_note: "Allergen data is AI-assisted and may be incomplete. Always confirm with the staff.",
     interrupted: "The answer was interrupted. Please try again.",
@@ -37,6 +56,8 @@ export const T = {
     no_results: "Saya tidak jumpa padanan untuk keperluan tersebut. Cuba bandar berdekatan, longgarkan satu tapisan (contohnya benarkan tempat halal yang belum disahkan) atau pilih masakan lain.",
     intro_food: "Ini tempat yang saya jumpa untuk anda:",
     intro_trip: "Ini pelan berdasarkan permintaan anda:",
+    plan_flight: "Penerbangan diperlukan antara Semenanjung Malaysia dan Borneo (tidak termasuk).", plan_no_places: "Belum ada tempat menarik disenaraikan untuk negeri ini.",
+    plan_budget: { within: "Anggaran makanan dan bayaran tarikan: RM{min}-{max} seorang, dalam bajet RM{budget} anda.", tight: "Anggaran makanan dan bayaran tarikan: RM{min}-{max} seorang, hampir bajet RM{budget} anda.", over: "Anggaran makanan dan bayaran tarikan: RM{min}-{max} seorang, melebihi bajet RM{budget} anda." }, plan_not_included: "Hotel, penerbangan dan pengangkutan tidak termasuk.",
     day: "Hari", meals: "Makanan", halal_note: "Status halal tidak sentiasa disahkan. Sila sahkan dengan restoran.",
     allergen_note: "Data alergen dibantu AI dan mungkin tidak lengkap. Sentiasa sahkan dengan kakitangan.",
     interrupted: "Jawapan terganggu. Sila cuba lagi.",
@@ -58,6 +79,8 @@ export const T = {
     no_results: "没有找到完全符合这些条件的地方。可以试试附近城市、放宽一个条件（例如接受未验证清真的餐厅），或换一种菜系。",
     intro_food: "为你找到以下地方：",
     intro_trip: "根据你的需求，行程如下：",
+    plan_flight: "马来西亚半岛与婆罗洲之间需要搭飞机（不含机票）。", plan_no_places: "我们暂时没有收录这个州的景点。",
+    plan_budget: { within: "餐饮和景点门票预计每人 RM{min}-{max}，在您 RM{budget} 的预算内。", tight: "餐饮和景点门票预计每人 RM{min}-{max}，接近您 RM{budget} 的预算。", over: "餐饮和景点门票预计每人 RM{min}-{max}，超出您 RM{budget} 的预算。" }, plan_not_included: "不含酒店、机票和交通费用。",
     day: "第", meals: "美食", halal_note: "清真状态不一定已验证，请向餐厅确认。",
     allergen_note: "过敏原数据由 AI 协助整理，可能不完整，请务必向店员确认。",
     interrupted: "回答被中断，请重试。",

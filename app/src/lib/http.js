@@ -28,7 +28,7 @@ export function jsonResponse(obj, status = 200, extra = {}) {
 // Never leaks internal messages: unknown errors become a generic 500 with a reference id.
 export function errorResponse(err, rid) {
   if (err instanceof ApiError) {
-    return jsonResponse({ detail: err.detail, code: err.code, request_id: rid }, err.status, err.headers);
+    return jsonResponse({ detail: err.detail, code: err.code, request_id: rid, ...(Array.isArray(err.errors) ? { errors: err.errors } : {}) }, err.status, err.headers);
   }
   console.error(JSON.stringify({ rid, level: "error", type: err?.name, msg: String(err?.message || err).slice(0, 200) }));
   return jsonResponse(

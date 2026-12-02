@@ -22,6 +22,7 @@ All server code. One Worker serves the API (`/api/*`), the shared pages (`/s/*`,
 | `guard.js` | Client IP, rate limits, daily cost cap, origin check, admin auth, test-only fault injection. |
 | `turnstile.js` | Server-side Turnstile verification and the signed human-pass cookie. |
 | `tripcalc.js` | Pure trip rules: route order, day split, Maps link, budget, safety badges. |
+| `style.js` | Pure travel-style helpers: profile style/name/language cleaning, soft ranking boost (never adds or removes rows), summary for the prompt, stops per day. |
 | `smalltalk.js` | Greetings and thanks answered without any AI call. |
 | `i18n.js` | Localised error and notice text (en/ms/zh). |
 | `http.js` | `ApiError`, JSON responses, security headers, request ids. |

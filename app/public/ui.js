@@ -1,4 +1,5 @@
 // Small shared UI helpers (DOM builder, inline-SVG icons, toast, clipboard, confirm box). No framework, no emoji, no inline styles (CSP).
+import { t, N_ } from "/i18n.js";
 export const $ = (s, r = document) => r.querySelector(s);
 export function el(tag, cls, text, attrs) {
   const e = document.createElement(tag);
@@ -36,11 +37,11 @@ export function actBtn(name, text, attrs) { const b = el("button", "act", null, 
 
 let toastTimer;
 export function toast(msg) {
-  const t = $("#toast");
-  t.textContent = msg;
-  t.classList.add("show");
+  const box = $("#toast");
+  box.textContent = msg;
+  box.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
 }
 
 export async function copyText(text) {
@@ -52,10 +53,10 @@ export async function copyText(text) {
 }
 
 // Promise-based use of the shared #confirm dialog; restores its default wording afterwards (the chat-delete code relies on it).
-export function confirmBox(title, text, okLabel = "Delete") {
+export function confirmBox(title, text, okLabel = t("Delete")) {
   return new Promise((resolve) => {
     const d = $("#confirm");
-    const t0 = $("#confTitle").textContent, o0 = $("#confOk").textContent;
+    const t0 = $("#confTitle").textContent, o0 = $("#confOk").textContent; // restored afterwards, so the language in force then is kept
     $("#confTitle").textContent = title; $("#confText").textContent = text; $("#confOk").textContent = okLabel;
     d.returnValue = "";
     d.onclose = () => { $("#confTitle").textContent = t0; $("#confOk").textContent = o0; d.onclose = null; resolve(d.returnValue === "ok"); };
@@ -63,4 +64,44 @@ export function confirmBox(title, text, okLabel = "Delete") {
   });
 }
 
-export function closeMenus() { document.querySelectorAll(".menu").forEach((x) => x.remove()); }
+export function closeMenus() { document.querySelectorAll(".menu").forEach((x) => { x._off?.(); x.remove(); }); }
+
+// Places a popover next to its button, in the viewport (position: fixed), so the chat's scroll area and the message box can never cover it.
+// Rule: a button in the lower half of the screen opens its menu ABOVE it, a button in the upper half opens it BELOW; if that side is too tight the other side is used,
+// and the menu scrolls inside itself when neither side fits. It follows scrolling, resizing and its own content changes, and cleans up after itself.
+export function placeMenu(menu, anchor) {
+  const GAP = 8, EDGE = 8;
+  const place = () => {
+    if (!menu.isConnected || !anchor.isConnected) { off(); return; }
+    const a = anchor.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
+    menu.style.maxHeight = "";
+    const natural = menu.offsetHeight, w = menu.offsetWidth;
+    const room = { up: a.top - GAP - EDGE, down: vh - a.bottom - GAP - EDGE };
+    let dir = a.top + a.height / 2 > vh / 2 ? "up" : "down";
+    if (room[dir] < natural && room[dir === "up" ? "down" : "up"] > room[dir]) dir = dir === "up" ? "down" : "up";
+    const h = Math.min(natural, Math.max(120, room[dir]));
+    menu.style.maxHeight = h + "px";
+    menu.style.top = (dir === "up" ? a.top - GAP - h : a.bottom + GAP) + "px";
+    menu.style.left = Math.max(EDGE, Math.min(a.left, vw - w - EDGE)) + "px";
+    menu.dataset.dir = dir;
+  };
+  const ro = new ResizeObserver(place);
+  // The height is capped to the space available, so a menu that is capped cannot report that its content grew: also watch the content itself
+  const mo = new MutationObserver(place);
+  anchor.setAttribute("aria-expanded", "true"); // the button looks 'open' while its menu is showing
+  const off = () => { anchor.removeAttribute("aria-expanded"); ro.disconnect(); mo.disconnect(); window.removeEventListener("scroll", place, true); window.removeEventListener("resize", place); };
+  menu._off = off;
+  ro.observe(menu); mo.observe(menu, { childList: true, subtree: true, characterData: true }); window.addEventListener("scroll", place, true); window.addEventListener("resize", place);
+  place();
+}
+
+// Enumerations the UI prints raw (dataset categories, cuisines, allergens): English display text -> translation; anything unknown is shown as is.
+const KNOWN = {
+  category: [N_("modern city"), N_("nature"), N_("religious cultural"), N_("heritage"), N_("market"), N_("shopping"), N_("wildlife"), N_("museum art"), N_("adventure"), N_("beach"), N_("theme park"), N_("island")],
+  cuisine: [N_("chinese"), N_("indian"), N_("mamak"), N_("western"), N_("malay"), N_("nyonya"), N_("peranakan"), N_("fusion"), N_("vegetarian"), N_("japanese"), N_("korean"), N_("cafe"), N_("dessert"), N_("seafood"), N_("thai"), N_("middle eastern"), N_("indigenous")],
+  allergen: [N_("peanut"), N_("shellfish"), N_("fish"), N_("egg"), N_("dairy"), N_("gluten"), N_("soy"), N_("tree nut"), N_("sesame")],
+};
+export function label(kind, value) {
+  const k = String(value).replace(/_/g, " ");
+  return KNOWN[kind]?.includes(k) ? t(k) : k;
+}

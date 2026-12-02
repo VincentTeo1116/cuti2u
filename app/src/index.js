@@ -12,10 +12,12 @@ import { handleAuthRoute, getUser, csrfOk } from "./auth.js";
 import { handleTripRoute, handleTripShareGet, tripContext } from "./trips.js";
 import { enforcing, verifyToken, requireHuman, makePass, passCookie } from "./lib/turnstile.js";
 import { tr } from "./lib/i18n.js";
-import { understand } from "./lib/nlu.js";
+import { understand, understandPlan } from "./lib/nlu.js";
+import { findPlan, slimDays } from "./lib/planner.js";
 import { findFood, findTrip, hav } from "./lib/retrieve.js";
 import { chatStream, streamText, breaker, UpstreamError } from "./lib/ilmu.js";
 import { buildSystemPrompt, wrapUser, templateAnswer } from "./lib/answer.js";
+import { styleSummary } from "./lib/style.js";
 
 const PIPELINE_BUDGET_MS = 50000; // after this we stop calling the model and answer from the template
 const PROMPT_CLIP = 6000;          // prompts shown in the UI are clipped (the full prompt is still what the model gets)
@@ -61,7 +63,7 @@ async function runPipeline(env, req, rid, faults, send) {
   const done = (q, n, status) => logUsage(env, { rid, session, intent: q.intent, region: q.region || null, lang: q.language, n, ms: Date.now() - t0, degraded: [...st.degraded].join(",") || null, status });
 
   // 1. greetings etc: fixed reply, no AI call at all
-  const talk = smallTalk(req.message);
+  const talk = smallTalk(req.message, req.profile.lang);
   if (talk) {
     const q = { intent: "chat", language: talk.lang };
     await emit("shortcut", "done", { note: "Greeting recognised, so a fixed reply is used. No AI call was needed." });
@@ -71,14 +73,21 @@ async function runPipeline(env, req, rid, faults, send) {
   }
 
   // 2. understand (AI, else rules)
-  await emit("understand", "start", { model: env.CHAT_MODEL });
   const tU = Date.now();
-  const { q, degraded: nluDown, trace: uTrace } = await understand(env, req.message, req.history, req.profile, req.mode, st.opts);
+  let q, nluDown, uTrace;
+  if (req.plan) { // R36: the form is already structured, so no AI call is made to understand it
+    await emit("understand", "start", { model: null });
+    q = understandPlan(req.message, req.profile); q.intent = "trip"; q.region = req.plan.states[0]; q.days = req.plan.days; q.categories = []; q.near_me = false;
+    nluDown = false; uTrace = { method: "form", model: null, system: null, user: req.message, raw: null };
+  } else {
+    await emit("understand", "start", { model: env.CHAT_MODEL });
+    ({ q, degraded: nluDown, trace: uTrace } = await understand(env, req.message, req.history, req.profile, req.mode, st.opts));
+  }
   if (nluDown) st.degraded.add("rule_based_understanding");
   await emit("understand", "done", {
     ms: Date.now() - tU, ...uTrace,
-    result: { intent: q.intent, region: q.region, language: q.language, halal_required: q.halal_required, avoid_allergens: q.avoid_allergens, vegetarian: q.vegetarian, days: q.days, categories: q.categories, near_me: q.near_me },
-    note: nluDown ? "The AI was unavailable, so deterministic rules extracted the constraints instead." : "Your saved profile (halal, allergies) is always merged in as a safety constraint.",
+    result: { intent: q.intent, region: q.region, language: q.language, halal_required: q.halal_required, avoid_allergens: q.avoid_allergens, vegetarian: q.vegetarian, days: q.days, categories: q.categories, near_me: q.near_me, style_used: !!styleSummary(q.style) },
+    note: req.plan ? "The trip planner form is already structured, so no AI call was needed to understand it. Your saved profile (halal, allergies) is still merged in as a safety constraint." : nluDown ? "The AI was unavailable, so deterministic rules extracted the constraints instead." : "Your saved profile (halal, allergies) is always merged in as a safety constraint.",
   });
   const t = tr(q.language);
 
@@ -92,9 +101,9 @@ async function runPipeline(env, req, rid, faults, send) {
   }
 
   // 4. retrieve + rerank (hard filters always applied; throws ApiError 503 if the database is down). Stages emit their own traces.
-  const data = q.intent === "trip" ? await findTrip(env, q, req.location, st) : await findFood(env, q, req.location, st);
+  const data = req.plan ? await findPlan(env, q, req.location, st, req.plan) : q.intent === "trip" ? await findTrip(env, q, req.location, st) : await findFood(env, q, req.location, st);
   const n = q.intent === "trip" ? data.days.reduce((s, d) => s + d.stops.length, 0) : data.items.length;
-  const cards = q.intent === "trip" ? { days: data.days } : { items: data.items, note: data.halalNote };
+  const cards = q.intent === "trip" ? { days: data.days, ...(req.plan ? { plan: data.plan } : {}) } : { items: data.items, note: data.halalNote };
   await send("meta", { request_id: rid, query: q, cards, degraded: [...st.degraded] });
 
   if (n === 0) {
@@ -104,8 +113,8 @@ async function runPipeline(env, req, rid, faults, send) {
   }
 
   // 5. generate (AI stream, else template). A stream that breaks mid-way is NOT retried: that would repeat or garble text.
-  const context = q.intent === "trip" ? data.days : data.items;
-  const system = buildSystemPrompt(q, context, req.tripCtx || null);
+  const context = req.plan ? slimDays(data.days) : q.intent === "trip" ? data.days : data.items;
+  const system = buildSystemPrompt(q, context, req.tripCtx || null, req.plan ? data.plan : null);
   const gStart = Date.now();
   const gTrace = { model: env.CHAT_MODEL, prompt: clip(system, PROMPT_CLIP), prompt_chars: system.length, prompt_clipped: system.length > PROMPT_CLIP, history_turns: req.history.length, context_items: n };
   await emit("generate", "start", gTrace);
@@ -263,6 +272,22 @@ async function handleHuman(request, env) {
   return new Response(JSON.stringify({ ok: true }), { status: 200, headers: h });
 }
 
+// R36: how many places we hold per state, so the planner can warn before the user picks a state we know little about. Public, cached, no personal data.
+async function handleCoverage(request, env) {
+  if (!(await checkRate(env, "cov:" + clientIp(request, env), 30, 60000))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
+  let a, r;
+  try {
+    [a, r] = await Promise.all([
+      env.DB.prepare("SELECT region, COUNT(*) AS n FROM attractions GROUP BY region").all(),
+      env.DB.prepare("SELECT region, COUNT(*) AS n FROM restaurants GROUP BY region").all(),
+    ]);
+  } catch { throw new ApiError(503, "data_unavailable", "Coverage is temporarily unavailable.", { "Retry-After": "10" }); }
+  const regions = {};
+  for (const x of a.results) (regions[x.region] ||= { attractions: 0, restaurants: 0 }).attractions = x.n;
+  for (const x of r.results) (regions[x.region] ||= { attractions: 0, restaurants: 0 }).restaurants = x.n;
+  return jsonResponse({ regions }, 200, { "Cache-Control": "public, max-age=3600" });
+}
+
 async function handleStats(request, env) {
   await requireAdmin(request, env);
   const q = (sql) => env.DB.prepare(sql).all().then((r) => r.results);
@@ -319,6 +344,10 @@ export default {
         return await handleHuman(request, env);
       }
       if (path === "/api/health") return jsonResponse({ ok: true });
+      if (path === "/api/coverage") {
+        if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET.", { Allow: "GET" });
+        return await handleCoverage(request, env);
+      }
       if (path === "/api/stats") return await handleStats(request, env);
       if (path.startsWith("/api/")) throw new ApiError(404, "not_found", "Not found");
       if (path.startsWith("/s/")) { // shared conversation page; the id is validated when the page fetches /api/share/<id>

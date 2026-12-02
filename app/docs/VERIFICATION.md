@@ -156,3 +156,37 @@ Mutation checks: removing the wipe at sign-out alone is NOT detected (the owner 
 Regression after the change: browser 74 passed, 1 skipped; unit 30; API v3 81/81.
 
 Known limits: unsynced chats are lost if the browser is cleared while offline and the owner confirms "Sign out anyway"; chats above the server cap (50) or size cap are not synced; a chat edited on two devices at once keeps the newest (last write wins); the pending-delete retry has no browser test; real Google sign-in on a phone not tested.
+
+## Update: backend for setup, travel style and language (R31-R34) (local; deploy pending)
+
+| Rule | Status | Evidence |
+|---|---|---|
+| Profile stores and returns `lang`, `name`, `style`, `use_style`, `setup`; old profiles get defaults | Verified | `unit_v5` sanitizeProfile tests; `integration_v5` round trip via PUT /api/me/profile and GET /api/me |
+| Hostile input is cleaned: markup and control characters in the nickname, 10,000-character names, NaN / Infinity / strings in style, unknown keys, bad lang or setup | Verified | `unit_v5` and `integration_v5` |
+| Chat request accepts only `lang` and `style` (style dropped when `use_style` is false); the nickname is not accepted | Verified | `unit_v5` validateChat; `integration_v5` |
+| Style only reorders rows that already passed the filters; with a strongly opposed style every halal card is still halal-OK, region and allergen filters hold | Verified | SAFETY unit test (same id set before and after); `integration_v5` halal, region and allergen checks with style null / quiet / lively |
+| Style boost is bounded (0.05 semantic, 0.5 keyword), deterministic, a no-op for null style | Verified | `unit_v5` |
+| Pace sets stops per day (3 / 4 / 5, total at most 20) | Verified (rule and a live trip with slow vs fast pace) | `unit_v5`, `integration_v5` |
+| Row signals (which tags and categories count as quiet, lively, nature, budget and so on) are sensible | Partly | Mapping chosen from the real dataset values and unit-tested for direction; not tuned or judged on real users |
+| Does the style actually change the places a person sees in a useful way | Not verified | Only structure and safety are tested, not quality |
+| The AI prompt carries the preference line and never overrides safety | Partly | Prompt text unit-tested; whether the model obeys it is not tested |
+| Reply language: Chinese -> zh, Malay words -> ms, clear English -> en, ambiguous -> saved language; greetings follow the same rule | Verified | `unit_v5` (pickLanguage, understand with the AI unavailable, smallTalk); `integration_v5` (q.language in meta and trace) |
+| Trace shows `style_applied` (search step) and `style_used` (understand step) | Verified | `integration_v5` |
+
+Mutation check: `applyStyle` was changed to push an extra row after sorting. Three unit tests failed (the SAFETY test, the "only reorders" test and the bounded-boost test). Code restored and the file is back to passing.
+One existing test was adjusted, not weakened: `unit_v3` "profile sanitiser" now expects the new default fields too, because the profile contract grew.
+Regression: unit (`npm test`) 30/30; `unit_v3` + `unit_v4` + `unit_v5` 47/47 (`unit_v5` has 26); integration 41/41, v2 26/26, v3 81/81, v4 20/20, v5 47/47. The first full run of `integration.mjs` aborted once on a dropped connection to the local dev server (the front end was being edited at the same time); it passed on re-run.
+
+## Release candidate: wizard, languages, Maps links, trip planner, popovers (not yet deployed)
+
+Run on `wrangler dev` (APP_ENV=test), nothing else using the server.
+
+| Area | Evidence | Result |
+|---|---|---|
+| Unit | `npm test` 30; `unit_v3..v10` 92 (v10 = planner logic: validation, ordering, day split, map data, translations) | pass |
+| API | integration v1 41, v2 26, v3 81, v4 20, v5 47, **v6 40** (planner: coverage, invalid plans, ordering, Borneo flight, safety filters, budget, long trips, abuse) | pass |
+| Browser | 119 passed, 1 skipped (opt-in real Turnstile widget). New: `planner.spec` 18 (map hover/click/keyboard, validation, calendar, phone 3 steps at 320/375, axe light/dark, ms/zh), `menus.spec` 6 (popovers), `maps.spec` 2, `setup.spec` 11 | pass |
+| Mutation | 13 deliberate breaks of planner rules (past dates, days<states, budget minimum, departure airport ignored, server skipping validation, form skipping validation, phone step skipping validation, tick removed, ...): all caught after two weak tests were strengthened. Old `position:absolute` popover CSS fails all 6 menu tests | caught |
+| Not verified | Real Google sign-in/sign-out on the live site; Malay and Chinese text (drafts, no native speaker review); Chinese wrapping on a real phone; airport coordinates (approximate, from memory of public data, used only to order states); real AI answers for multi-state plans; Maps links on real devices | open |
+
+Known limits: synced chats keep only role and text, so a plan chat restored on another device loses its cards and form data. Budget covers food and attraction fees per person only (hotels, flights, transport are not in our data). The map is schematic (peninsula enlarged, East Malaysia placed beside it) and says so under the map. A planner trip of 14 days over few states returns fewer days when we hold fewer places than days (said in the plan summary).

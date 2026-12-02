@@ -1,6 +1,6 @@
 // Pure greetings / thanks / goodbye / help get a fixed reply with NO model call (fast, free, always works).
 // A real question that merely starts with "hi," is not matched because the whole message must be the greeting.
-import { detectLang } from "./i18n.js";
+import { detectLang, looksEnglish } from "./i18n.js";
 
 const END = "[\\s!.,，。！？?~]*$";
 const RULES = [
@@ -10,9 +10,13 @@ const RULES = [
   ["help", new RegExp("^(help|what can you do|who are you|what are you|siapa awak|awak siapa|apa boleh awak buat|你是谁|你能做什么|帮助|帮忙)" + END, "i")],
 ];
 
-export function smallTalk(message) {
+// defaultLang (the saved language) is used only when the greeting itself is ambiguous, e.g. "hi" or "thanks".
+export function smallTalk(message, defaultLang = null) {
   const m = message.trim();
   if (m.length > 40) return null;
-  for (const [kind, re] of RULES) if (re.test(m)) return { kind, lang: detectLang(m) };
+  for (const [kind, re] of RULES) if (re.test(m)) {
+    const lang = detectLang(m);
+    return { kind, lang: lang === "en" && !looksEnglish(m) && ["en", "ms", "zh"].includes(defaultLang) ? defaultLang : lang };
+  }
   return null;
 }

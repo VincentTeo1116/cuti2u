@@ -25,3 +25,6 @@ Then load the SQL into the database (see `../seed/README.md`).
 - If `emb.json` is missing, `make_seed.py` still works but the rows have **no embeddings**, so search falls back to keyword matching and quality drops. Run `embed.py` first.
 - The scripts only read the dataset; they never modify `../dataset`. To change the places themselves, edit the raw data and rebuild it as described in `../../dataset/README.md`, then re-run these two steps.
 - Keep them idempotent: running twice must give the same files.
+
+### build_map.mjs
+Rebuilds `public/map-my.js` and `public/regions.js` from Natural Earth admin-1 (public domain): `node scripts/build_map.mjs path/to/ne_10m_admin_1_states_provinces.geojson` (download it from the natural-earth-vector GitHub repo, `geojson/` folder).

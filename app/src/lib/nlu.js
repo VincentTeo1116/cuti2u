@@ -1,7 +1,7 @@
 // Query understanding. Primary: ILMU JSON extraction. Fallback: deterministic rules (works with no AI at all).
 // Safety rule: the user's saved profile (halal, allergens, vegetarian) ALWAYS applies, whatever the model returns.
 import { chatJson } from "./ilmu.js";
-import { detectLang } from "./i18n.js";
+import { detectLang, pickLanguage } from "./i18n.js";
 import { ALLERGENS } from "./validate.js";
 
 export const REGIONS = {
@@ -94,7 +94,8 @@ function sanitize(raw, h, message, profile, mode) {
   const q = { ...h, ...raw };
   q.intent = mode !== "auto" ? mode : ["food", "trip", "chat"].includes(q.intent) ? q.intent : h.intent;
   // deterministic signals beat the model for language and region mapping
-  q.language = /[㐀-鿿]/.test(message) ? "zh" : ["en", "ms", "zh"].includes(q.language) ? q.language : h.language;
+  q.language = pickLanguage(message, q.language, profile?.lang, h.language);
+  q.style = profile?.style || null; // soft preference only; never touches the safety filters
   q.region = REGIONS[q.region] ? q.region : h.region;
   if (h.region && q.region !== h.region) q.region = h.region;
   const arr = (v, allowed) => (Array.isArray(v) ? v.filter((x) => allowed.includes(x)) : []);
@@ -120,6 +121,11 @@ cuisines (array of cuisine words), categories (array from ${Object.keys(CATEGORY
 vegetarian (bool), max_price_tier (1-4 or null), days (int or null), near_me (bool), start (string or null), end (string or null),
 query_text (short English search phrase of what they want).
 If the user only chats, greets, or asks something unrelated to Malaysian travel or food, intent="chat".`;
+
+// Plan form (R36): the constraints are already structured, so no AI call is needed. The profile's safety constraints (halal, allergens, vegetarian) still merge in.
+export function understandPlan(message, profile) {
+  return sanitize({}, heuristic(message), message, profile, "trip");
+}
 
 // Never throws: if the model fails for any reason the rule-based result is used.
 // Also returns a trace (prompt, raw model output, method) so the UI can show how the query was understood.

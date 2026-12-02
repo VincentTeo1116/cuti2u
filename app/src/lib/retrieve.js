@@ -3,6 +3,7 @@
 // Each stage reports to the UI through st.emit (R16); nested calls (meals inside a trip) pass emit=null.
 import { embed, rerank } from "./ilmu.js";
 import { ApiError } from "./http.js";
+import { applyStyle, stopsPerDay } from "./style.js";
 
 const HALAL_OK = ["jakim_certified", "muslim_owned"];
 const emit = (st, step, status, data) => (st.emit ? st.emit(step, status, data) : undefined);
@@ -112,9 +113,10 @@ export async function findFood(env, q, loc, st, limit = 6, exclude = []) {
 
   const query = q.query_text || "good local food";
   const method = await score(env, query, rows, (r) => `${r.name} ${r.cuisine} ${r.desc_en} ${r.tags}`, st);
+  const styled = applyStyle(rows, q.style, "food", method); // reorders rows that already passed every filter
   const top = rows.slice(0, 15);
   await emit(st, "search", "done", {
-    ms: Date.now() - t0, query, filters: describeFilters(q), sql_rows: afterSql, candidates: rows.length, method,
+    ms: Date.now() - t0, query, filters: describeFilters(q), sql_rows: afterSql, candidates: rows.length, method, style_applied: q.style ? styled : null,
     halal_fallback: halalNote === "few_verified_halal",
     top: top.map((r) => ({ name: r.name, score: r3(r.score), halal: r.halal_status })),
   });
@@ -177,17 +179,18 @@ export async function findTrip(env, q, loc, st) {
     await emit(st, "search", "done", { ms: Date.now() - t0, filters: describeFilters(q, extra), sql_rows: afterSql, candidates: 0, method: null, top: [] });
     return { days: [] };
   }
-  const days = Math.min(Math.max(q.days || 1, 1), 5);
-  const want = Math.min(days * 4, 16);
+  const days = Math.min(Math.max(q.days || 1, 1), q.days_cap || 5); // days_cap: only the multi-state planner asks for more than 5
+  const want = Math.min(days * stopsPerDay(q.style), 20);
   const query = q.query_text || "top attractions";
   const method = await score(env, query, rows, (r) => `${r.name_en} ${r.name_zh} ${r.categories} ${r.tags} ${r.desc_en}`, st);
+  const styled = applyStyle(rows, q.style, "trip", method);
   // keep the trip in one area: only stops within 70 km of the best match (a day-trip radius)
   const anchor = rows[0];
   const near = rows.filter((r) => hav(anchor.lat, anchor.lng, r.lat, r.lng) <= 70);
   if (near.length >= Math.min(want, 4)) { rows = near; extra.push("within 70 km of the best match"); }
   const top = rows.slice(0, Math.max(want * 2, 12));
   await emit(st, "search", "done", {
-    ms: Date.now() - t0, query, filters: describeFilters(q, extra), sql_rows: afterSql, candidates: rows.length, method,
+    ms: Date.now() - t0, query, filters: describeFilters(q, extra), sql_rows: afterSql, candidates: rows.length, method, style_applied: q.style ? styled : null,
     top: top.map((r) => ({ name: r.name_en, score: r3(r.score) })),
   });
 

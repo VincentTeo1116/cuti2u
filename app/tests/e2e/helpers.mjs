@@ -2,8 +2,16 @@
 let n = 0;
 export const freshIp = () => `10.7.${Math.floor(++n / 250)}.${n % 250}`;
 
+// Pre-skips the first-time setup wizard (profile.setup = "skipped") so it does not cover the page under test. Never overwrites a profile a test seeded.
+export async function skipSetup(page) {
+  await page.addInitScript(() => {
+    try { if (!localStorage.getItem("cuti2u.profile.v1")) localStorage.setItem("cuti2u.profile.v1", JSON.stringify({ halal: false, vegetarian: false, allergens: [], setup: "skipped" })); } catch { /* storage blocked */ }
+  });
+}
 // Gives every request a unique client IP (test mode only) so the per-IP rate limit never interferes, and optionally injects faults.
-export async function prepare(page, { fault } = {}) {
+// Unless fresh:true the setup wizard is pre-skipped (see skipSetup).
+export async function prepare(page, { fault, fresh } = {}) {
+  if (!fresh) await skipSetup(page);
   const ip = freshIp();
   await page.route("**/api/**", (route) => {
     const headers = { ...route.request().headers(), "x-test-ip": ip };

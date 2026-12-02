@@ -49,3 +49,28 @@ Fallbacks: Google down or sign-in fails -> guest mode continues with a clear mes
 1. A Google Cloud OAuth client (steps given in chat) and its client id + secret set as Worker secrets.
 2. Decisions on R27 (guest mode) and R28 (sync scope).
 3. Consent-screen publishing: while the app is in "Testing", only listed test users can sign in. Judges and teammates would have to be added by email, or the screen must be published.
+
+## Backend for setup, travel style and language (R31-R34)
+
+New users get a first-time setup (language, nickname, a 7-question travel-style quiz, food needs). The server side is built and tested; the front end is separate.
+
+| Id | Requirement |
+|---|---|
+| R31 | Profile fields. `users.profile` (JSON, no migration) and `PUT /api/me/profile` accept and return: `halal`, `vegetarian`, `allergens` (unchanged hard filters), `lang` ("en" / "ms" / "zh" / null), `name` (string, "" if none), `style` (null or the 7 axes), `use_style` (default true; false only when explicitly false), `setup` ("done" / "skipped" / null). Old stored profiles get defaults. |
+| R32 | Style-aware ranking, soft only. Each axis is a number in [-1,1] (2 decimals; unknown keys dropped; missing = 0; no valid key = null). It only reorders rows that already passed the halal, allergen, region, category and radius filters, so it can never add or remove a place. `pace` sets stops per day (<= -0.4: 3, >= 0.4: 5, else 4; at most 20 in total). `plan` and a short text summary go to the AI prompt as a hint that never overrides the safety rules. Chat requests carry only `lang` and `style` (style is dropped when `use_style` is false). |
+| R33 | Reply language: follow what the user types (Chinese characters -> zh; Malay words -> ms; clearly English -> en); if the text is ambiguous ("hi", a place name) use the saved `lang`, else the AI's guess, else English. Ambiguous greetings and thanks use the saved language too. |
+| R34 | Nickname sanitising. Control characters and `< > & " '` are removed, whitespace collapsed, at most 30 characters. The nickname is never sent in chat requests (data minimisation). |
+
+Axes (negative / positive): pace slow / packed, social quiet / lively, nature culture-and-history / nature-and-outdoors, adventure comfort / adventurous, spend budget / treat-yourself, food familiar / adventurous eater, plan planned / spontaneous. Row signals come from categories, tags, price tier and venue type (`src/lib/style.js`); `pace` and `plan` have no row signal.
+
+Trace additions for the UI: the search step reports `style_applied` (rows that were nudged, or null with no style); the understand step reports `style_used`.
+
+## R36 Trip planner (state map, gateways, dates, budget)
+- New chat offers two paths: "Plan a trip" (form) or just type. The form needs 1 to 6 states (map or chips) and an arrival airport; the departure airport defaults to the arrival (round trip); dates and budget are optional.
+- Rules live in `public/plan.js` and run in the browser and in the Worker (the server re-validates; invalid plans return 422 `invalid_plan` with a list of stable error codes): real dates only, not before today (Malaysia time), within a year, end not before start, 1 to 14 days, at least one day per state, whole-number budget RM30 to RM100000.
+- States are visited in the order that is shortest by straight-line distance between the arrival and departure airport (exhaustive search, at most 720 orders); Peninsula to Borneo hops are counted and shown as "flight needed".
+- Each state is planned with the normal trip retrieval (hard halal/allergen filters unchanged); days are numbered across the trip and carry dates. The "understand" AI call is skipped for the form. Budget verdict (within / close / above) is computed from our prices, not by the AI.
+- `GET /api/coverage` returns sights and restaurants per state (public, cached 1 hour) for the map tooltips.
+
+## R35 Maps links
+Place links search by name + city centred on our coordinates (see `public/maps.js`); routes use the same.

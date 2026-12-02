@@ -1,7 +1,8 @@
 // Trips UI (R17-R25): "Save" on cards with a smart default, the trip chip in the composer, and the My trips dialog.
-import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus } from "/ui.js";
+import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus, label, placeMenu } from "/ui.js";
 import { api } from "/api.js";
 import { acct, signInUrl } from "/account.js";
+import { t, N_ } from "/i18n.js";
 
 const KEY = "cuti2u.trip";
 let trips = [];
@@ -9,7 +10,8 @@ let activeId = null;
 try { activeId = localStorage.getItem(KEY) || null; } catch { /* storage blocked: chip just resets on reload */ }
 
 export const activeTripId = () => activeId;
-const tripById = (id) => trips.find((t) => t.id === id);
+const tripById = (id) => trips.find((x) => x.id === id);
+const places = (n) => (n === 1 ? t("{n} place", { n }) : t("{n} places", { n }));
 function setActive(id) {
   activeId = id || null;
   try { if (activeId) localStorage.setItem(KEY, activeId); else localStorage.removeItem(KEY); } catch { /* ignore */ }
@@ -27,26 +29,26 @@ function renderChip() {
   const b = $("#tripBtn");
   if (!b) return;
   b.hidden = !acct.signedIn;
-  const t = tripById(activeId);
-  $("#tripLabel").textContent = t ? t.name : "No trip";
-  b.setAttribute("aria-label", t ? `Active trip: ${t.name}. Press to change` : "No active trip. Press to choose one");
-  b.dataset.on = t ? "1" : "0";
-  b.title = t ? "Chat answers use this trip's saved places" : "Choose a trip so answers know what you saved";
+  const cur = tripById(activeId);
+  $("#tripLabel").textContent = cur ? cur.name : t("No trip");
+  b.setAttribute("aria-label", cur ? t("Active trip: {name}. Press to change", { name: cur.name }) : t("No active trip. Press to choose one"));
+  b.dataset.on = cur ? "1" : "0";
+  b.title = cur ? t("Chat answers use this trip's saved places") : t("Choose a trip so answers know what you saved");
 }
 function closeTripMenu() { const m = $("#tripMenu"); if (m) m.hidden = true; $("#tripBtn")?.setAttribute("aria-expanded", "false"); }
 function openTripMenu() {
   const menu = $("#tripMenu");
   menu.replaceChildren();
-  const item = (label, sub, on, fn) => {
+  const item = (name, sub, on, fn) => {
     const b = el("button", "mi", null, { type: "button", role: "menuitemradio", "aria-checked": String(on) });
-    b.append(el("b", null, label)); if (sub) b.append(el("small", null, sub));
+    b.append(el("b", null, name)); if (sub) b.append(el("small", null, sub));
     b.onclick = () => { closeTripMenu(); fn(); $("#q").focus(); };
     return b;
   };
-  menu.append(item("No trip", "Answers ignore your saved places", !activeId, () => setActive(null)));
-  for (const t of trips) menu.append(item(t.name, `${t.places} place${t.places === 1 ? "" : "s"}`, t.id === activeId, () => setActive(t.id)));
+  menu.append(item(t("No trip"), t("Answers ignore your saved places"), !activeId, () => setActive(null)));
+  for (const tr of trips) menu.append(item(tr.name, places(tr.places), tr.id === activeId, () => setActive(tr.id)));
   const manage = el("button", "mi", null, { type: "button", role: "menuitem" });
-  manage.append(el("b", null, "Manage trips…"));
+  manage.append(el("b", null, t("Manage trips…")));
   manage.onclick = () => { closeTripMenu(); openTripsDialog(); };
   menu.append(manage);
   menu.hidden = false; $("#tripBtn").setAttribute("aria-expanded", "true");
@@ -56,46 +58,46 @@ function openTripMenu() {
 // ---------------------------------------------------------------- "Save" on a result card (R17)
 export function saveButton(item) {
   const wrap = el("div", "tripwrap");
-  const btn = actBtn("bookmark", "Save", { type: "button", "aria-expanded": "false", "aria-pressed": "false", "data-testid": "save-place" });
+  const btn = actBtn("bookmark", t("Save"), { type: "button", "aria-expanded": "false", "aria-pressed": "false", "data-testid": "save-place" });
   btn.onclick = (e) => { e.stopPropagation(); const had = wrap.querySelector(".menu"); closeMenus(); if (!had) openAddMenu(wrap, btn, item); };
   wrap.append(btn);
   return wrap;
 }
 function markSaved(btn, name) {
   btn.setAttribute("aria-pressed", "true");
-  btn.replaceChildren(icon("check", 16), document.createTextNode("Saved"));
-  btn.title = "Saved to " + name;
+  btn.replaceChildren(icon("check", 16), document.createTextNode(t("Saved")));
+  btn.title = t("Saved to {name}", { name });
 }
 async function openAddMenu(wrap, btn, item) {
-  const menu = el("div", "menu", null, { role: "group", "aria-label": "Save to a trip", "data-testid": "add-menu" });
-  wrap.append(menu);
+  const menu = el("div", "menu", null, { role: "group", "aria-label": t("Save to a trip"), "data-testid": "add-menu" });
+  wrap.append(menu); placeMenu(menu, btn);
   if (!acct.signedIn) {
-    menu.append(el("div", "menu-note", "Sign in to save places into a trip and keep them on every device."));
-    menu.append(el("a", "btn primary", "Sign in with Google", { href: signInUrl("/") }));
+    menu.append(el("div", "menu-note", t("Sign in to save places into a trip and keep them on every device.")));
+    menu.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/") }));
     return;
   }
-  menu.append(el("div", "menu-note", "Loading your trips…"));
+  menu.append(el("div", "menu-note", t("Loading your trips…")));
   let s;
   try { s = await api("GET", `/api/trips/suggest?type=${encodeURIComponent(item.type)}&id=${encodeURIComponent(item.id)}`); }
   catch (e) { menu.replaceChildren(el("div", "menu-note", e.message)); return; }
-  menu.replaceChildren(el("div", "menu-note", "Add to which trip?"));
+  menu.replaceChildren(el("div", "menu-note", t("Add to which trip?")));
   const already = new Set(s.already_in_trip_ids);
   const ordered = [...s.trips].sort((a, b) => (b.id === s.suggested_trip_id) - (a.id === s.suggested_trip_id));
-  for (const t of ordered) {
-    const isIn = already.has(t.id);
-    const b = el("button", null, t.name + (t.id === s.suggested_trip_id ? "  (suggested)" : "") + (isIn ? "  (already added)" : ""), { type: "button", "data-testid": "add-to-trip" });
+  for (const tr of ordered) {
+    const isIn = already.has(tr.id);
+    const b = el("button", null, tr.name + (tr.id === s.suggested_trip_id ? "  " + t("(suggested)") : "") + (isIn ? "  " + t("(already added)") : ""), { type: "button", "data-testid": "add-to-trip" });
     b.disabled = isIn;
-    b.onclick = () => addTo(item, t, btn);
+    b.onclick = () => addTo(item, tr, btn);
     menu.append(b);
   }
   const row = el("div", "linkrow");
-  row.append(el("span", null, ordered.length ? "Or start a new trip:" : "Start your first trip:"));
-  const input = el("input", null, null, { type: "text", maxlength: "60", "aria-label": "New trip name", "data-testid": "new-trip-name" });
+  row.append(el("span", null, ordered.length ? t("Or start a new trip:") : t("Start your first trip:")));
+  const input = el("input", null, null, { type: "text", maxlength: "60", "aria-label": t("New trip name"), "data-testid": "new-trip-name" });
   input.value = s.new_trip_name;
-  const create = el("button", "btn primary", "Create and add", { type: "button", "data-testid": "create-trip-add" });
+  const create = el("button", "btn primary", t("Create and add"), { type: "button", "data-testid": "create-trip-add" });
   create.onclick = async () => {
     const name = input.value.trim();
-    if (!name) { toast("Please name the trip."); return; }
+    if (!name) { toast(t("Please name the trip.")); return; }
     create.disabled = true;
     try {
       const d = await api("POST", "/api/trips", { name, region: s.region });
@@ -109,43 +111,53 @@ async function addTo(item, trip, btn) {
   try {
     await api("POST", `/api/trips/${trip.id}/places`, { type: item.type, place_id: item.id });
     closeMenus(); markSaved(btn, trip.name);
-    toast("Added to " + trip.name);
+    toast(t("Added to {name}", { name: trip.name }));
     await refreshTrips();
     if (!activeId) setActive(trip.id); // the first trip you save into becomes the active one, so chat knows about it
   } catch (e) {
     closeMenus();
-    toast(e.code === "duplicate" ? "That place is already in " + trip.name : e.message);
+    toast(e.code === "duplicate" ? t("That place is already in {name}", { name: trip.name }) : e.message);
   }
 }
 
 // ---------------------------------------------------------------- My trips dialog (R19-R23, R25)
-const REASON = { visited: "already visited", no_coordinates: "no map position in our data", unavailable: "no longer in our data" };
+const REASON = { visited: N_("already visited"), no_coordinates: N_("no map position in our data"), unavailable: N_("no longer in our data") };
+// The server sends English badge texts; they are chosen by code here so they follow the UI language.
+const BADGE = { unavailable: N_("No longer in our data"), non_halal: N_("Not halal"), halal_uncertified: N_("Pork-free, not certified halal"), halal_unverified: N_("Halal not verified") };
+const badgeText = (x) => (x.code?.startsWith("allergen_") ? t("Contains {allergen}", { allergen: label("allergen", x.code.slice(9)) }) : BADGE[x.code] ? t(BADGE[x.code]) : x.text);
+const SERVER_NOTES = [N_("Order is by nearest next stop (straight-line distance), not by traffic or opening hours.")];
 const dlg = () => $("#tripsDlg");
 const body = () => $("#tripsBody");
 const rm = (n) => "RM" + n;
+let view = null; // what the dialog shows, so a language switch can redraw it
 
 export async function openTripsDialog(openId) {
-  if (!acct.signedIn) { toast("Sign in to see your trips."); return; }
+  if (!acct.signedIn) { toast(t("Sign in to see your trips.")); return; }
   if (!dlg().open) dlg().showModal();
   if (openId) await showTrip(openId); else await showList();
 }
+export function relocalizeTrips() {
+  renderChip();
+  if (dlg()?.open && view) (view.id ? showTrip(view.id) : showList());
+}
 function head(title, onBack) {
   const h = el("header", "dlg-head");
-  if (onBack) { const b = actBtn("back", "Back", { type: "button", "data-testid": "trips-back" }); b.onclick = onBack; h.append(b); }
+  if (onBack) { const b = actBtn("back", t("Back"), { type: "button", "data-testid": "trips-back" }); b.onclick = onBack; h.append(b); }
   h.append(el("h2", null, title, { id: "tripsTitle" }));
-  const x = el("button", "icon", null, { type: "button", "aria-label": "Close trips", "data-testid": "trips-close" }); x.append(icon("close", 20));
+  const x = el("button", "icon", null, { type: "button", "aria-label": t("Close trips"), "data-testid": "trips-close" }); x.append(icon("close", 20));
   x.onclick = () => dlg().close();
   h.append(x);
   return h;
 }
 
 async function showList() {
-  body().replaceChildren(head("My trips"), el("p", "mut", "Loading…"));
+  view = { id: null };
+  body().replaceChildren(head(t("My trips")), el("p", "mut", t("Loading…")));
   await refreshTrips();
-  const b = body(); b.replaceChildren(head("My trips"));
+  const b = body(); b.replaceChildren(head(t("My trips")));
   const form = el("form", "inline-form");
-  const input = el("input", null, null, { type: "text", maxlength: "60", placeholder: "New trip name, e.g. Penang long weekend", "aria-label": "New trip name", "data-testid": "trip-name-input" });
-  const add = el("button", "btn primary", "Create trip", { type: "submit" });
+  const input = el("input", null, null, { type: "text", maxlength: "60", placeholder: t("New trip name, e.g. Penang long weekend"), "aria-label": t("New trip name"), "data-testid": "trip-name-input" });
+  const add = el("button", "btn primary", t("Create trip"), { type: "submit" });
   form.append(input, add);
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -155,35 +167,42 @@ async function showList() {
     catch (err) { add.disabled = false; toast(err.message); }
   };
   b.append(form);
-  if (!trips.length) { b.append(el("p", "mut", "No trips yet. Press Save on any place in an answer to start one.")); return; }
+  if (!trips.length) { b.append(el("p", "mut", t("No trips yet. Press Save on any place in an answer to start one."))); return; }
   const ul = el("ul", "tlist");
-  for (const t of trips) {
+  for (const tr of trips) {
     const li = el("li");
     const o = el("button", "trow", null, { type: "button", "data-testid": "trip-row" });
-    o.append(el("span", null, t.name), el("small", "mut", `${t.places} place${t.places === 1 ? "" : "s"}${t.id === activeId ? " · active in chat" : ""}`));
-    o.onclick = () => showTrip(t.id);
+    o.append(el("span", null, tr.name), el("small", "mut", places(tr.places) + (tr.id === activeId ? " · " + t("active in chat") : "")));
+    o.onclick = () => showTrip(tr.id);
     li.append(o); ul.append(li);
   }
   b.append(ul);
 }
 
+function budgetText(bud) {
+  if (!bud.priced) return t("No prices in our data for these places yet.");
+  const v = { min: bud.min, max: bud.max, priced: bud.priced, unknown: bud.unknown };
+  return bud.unknown ? t("Rough cost per person: RM{min}–RM{max} ({priced} priced, {unknown} with no price in our data).", v) : t("Rough cost per person: RM{min}–RM{max} ({priced} priced).", v);
+}
+
 async function showTrip(id) {
-  body().replaceChildren(head("Trip", showList), el("p", "mut", "Loading…"));
+  view = { id };
+  body().replaceChildren(head(t("Trip"), showList), el("p", "mut", t("Loading…")));
   let v;
   try { v = await api("GET", "/api/trips/" + id); } catch (e) { toast(e.message); await showList(); return; }
   const b = body(); b.replaceChildren(head(v.trip.name, showList));
   const reload = () => showTrip(id);
 
   const bar = el("div", "trip-actions");
-  const useB = actBtn("trip", activeId === id ? "Active in chat" : "Use in chat", { type: "button", "aria-pressed": String(activeId === id), "data-testid": "use-trip" });
+  const useB = actBtn("trip", activeId === id ? t("Active in chat") : t("Use in chat"), { type: "button", "aria-pressed": String(activeId === id), "data-testid": "use-trip" });
   useB.onclick = () => { setActive(activeId === id ? null : id); reload(); };
-  const ren = actBtn("pencil", "Rename", { type: "button" });
+  const ren = actBtn("pencil", t("Rename"), { type: "button" });
   ren.onclick = () => renameTrip(v.trip, reload);
-  const sh = actBtn("share", "Share link", { type: "button", "data-testid": "share-trip" });
-  const del = actBtn("trash", "Delete", { type: "button", "data-testid": "delete-trip" });
+  const sh = actBtn("share", t("Share link"), { type: "button", "data-testid": "share-trip" });
+  const del = actBtn("trash", t("Delete"), { type: "button", "data-testid": "delete-trip" });
   del.onclick = async () => {
-    if (!(await confirmBox("Delete this trip?", `"${v.trip.name}" and its saved places will be removed.`))) return;
-    try { await api("DELETE", "/api/trips/" + id); if (activeId === id) setActive(null); toast("Trip deleted"); await showList(); } catch (e) { toast(e.message); }
+    if (!(await confirmBox(t("Delete this trip?"), t('"{name}" and its saved places will be removed.', { name: v.trip.name })))) return;
+    try { await api("DELETE", "/api/trips/" + id); if (activeId === id) setActive(null); toast(t("Trip deleted")); await showList(); } catch (e) { toast(e.message); }
   };
   bar.append(useB, ren, sh, del);
   b.append(bar);
@@ -194,40 +213,42 @@ async function showTrip(id) {
       const d = await api("POST", `/api/trips/${id}/share`, {});
       shareHost.replaceChildren();
       const row = el("div", "linkrow");
-      const input = el("input", null, null, { type: "text", readonly: "", "aria-label": "Trip link", "data-testid": "trip-share-url" }); input.value = d.url;
-      const cp = el("button", "btn primary", "Copy link", { type: "button" });
-      cp.onclick = async () => toast((await copyText(d.url)) ? "Link copied" : "Couldn't copy");
-      row.append(el("span", "mut", "Anyone with this link can see this trip (places, tiers, budget) for 30 days. It never shows your name or your halal/allergy profile."), input, cp);
+      const input = el("input", null, null, { type: "text", readonly: "", "aria-label": t("Trip link"), "data-testid": "trip-share-url" }); input.value = d.url;
+      const cp = el("button", "btn primary", t("Copy link"), { type: "button" });
+      cp.onclick = async () => toast((await copyText(d.url)) ? t("Link copied") : t("Couldn't copy"));
+      row.append(el("span", "mut", t("Anyone with this link can see this trip (places, tiers, budget) for 30 days. It never shows your name or your halal/allergy profile.")), input, cp);
       shareHost.append(row); input.select();
     } catch (e) { toast(e.message); }
     sh.disabled = false;
   };
 
   // budget (R23): a range, with unknowns stated instead of counted as zero
-  const bud = v.budget;
-  b.append(el("p", "budget", bud.priced ? `Rough cost per person: ${rm(bud.min)}–${rm(bud.max)} (${bud.priced} priced${bud.unknown ? `, ${bud.unknown} with no price in our data` : ""}).` : "No prices in our data for these places yet.", { "data-testid": "budget" }));
-  if (v.warnings) b.append(el("div", "notice", `${v.warnings} place${v.warnings === 1 ? "" : "s"} may not suit your halal/allergy profile. Look for the labels below.`, { role: "status" }));
+  b.append(el("p", "budget", budgetText(v.budget), { "data-testid": "budget" }));
+  if (v.warnings) b.append(el("div", "notice", v.warnings === 1 ? t("{n} place may not suit your halal/allergy profile. Look for the labels below.", { n: v.warnings }) : t("{n} places may not suit your halal/allergy profile. Look for the labels below.", { n: v.warnings }), { role: "status" }));
 
-  if (!v.places.length) { b.append(el("p", "mut", "This trip is empty. Press Save on places in an answer.")); return; }
+  if (!v.places.length) { b.append(el("p", "mut", t("This trip is empty. Press Save on places in an answer."))); return; }
 
   // places, grouped by day
   const groups = new Map();
   for (const e of v.places) { const k = e.day || 0; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
   for (const k of [...groups.keys()].sort((a, c) => (a || 99) - (c || 99))) {
-    b.append(el("h3", "daylabel", k ? "Day " + k : "Not scheduled yet"));
+    b.append(el("h3", "daylabel", k ? t("Day {n}", { n: k }) : t("Not scheduled yet")));
     const ul = el("ul", "plist");
     for (const e of groups.get(k)) ul.append(placeRow(id, e, reload));
     b.append(ul);
   }
+  b.append(routeBox(id));
+}
 
-  // route planner (R22)
-  const rt = el("section", "route-box", null, { "aria-label": "Plan a route" });
-  rt.append(el("h3", null, "Plan a route"));
+// route planner (R22)
+function routeBox(id) {
+  const rt = el("section", "route-box", null, { "aria-label": t("Plan a route") });
+  rt.append(el("h3", null, t("Plan a route")));
   const form = el("form", "inline-form");
-  const sel = el("select", null, null, { "aria-label": "Number of days", "data-testid": "route-days" });
-  for (let i = 1; i <= 7; i++) sel.append(new Option(i + (i === 1 ? " day" : " days"), String(i)));
-  const go = el("button", "btn primary", "Plan route", { type: "submit", "data-testid": "plan-route" });
-  const inc = el("label", "chk"); const cb = el("input", null, null, { type: "checkbox" }); cb.checked = true; inc.append(cb, document.createTextNode(" Include Maybe places"));
+  const sel = el("select", null, null, { "aria-label": t("Number of days"), "data-testid": "route-days" });
+  for (let i = 1; i <= 7; i++) sel.append(new Option(i === 1 ? t("{n} day", { n: i }) : t("{n} days", { n: i }), String(i)));
+  const go = el("button", "btn primary", t("Plan route"), { type: "submit", "data-testid": "plan-route" });
+  const inc = el("label", "chk"); const cb = el("input", null, null, { type: "checkbox" }); cb.checked = true; inc.append(cb, document.createTextNode(" " + t("Include Maybe places")));
   form.append(sel, go, inc);
   const out = el("div", "route-out", null, { "aria-live": "polite" });
   form.onsubmit = async (ev) => {
@@ -237,31 +258,31 @@ async function showTrip(id) {
     go.disabled = false;
   };
   rt.append(form, out);
-  b.append(rt);
+  return rt;
 }
 
 function placeRow(tripId, e, reload) {
   const li = el("li", "prow", null, { "data-testid": "place-row" });
   const p = e.place;
   const top = el("div", "prow-top");
-  top.append(el("b", null, p ? p.name : "Place no longer in our data"));
-  if (p) top.append(el("span", "mut", [p.type === "restaurant" ? "Food" : "Sight", p.city, p.price ? (p.price.max > 0 ? `${rm(p.price.min)}–${rm(p.price.max)}` : "Free") : ""].filter(Boolean).join(" · ")));
+  top.append(el("b", null, p ? p.name : t("Place no longer in our data")));
+  if (p) top.append(el("span", "mut", [p.type === "restaurant" ? t("Food") : t("Sight"), p.city, p.price ? (p.price.max > 0 ? `${rm(p.price.min)}–${rm(p.price.max)}` : t("Free")) : ""].filter(Boolean).join(" · ")));
   li.append(top);
-  if (e.badges.length) { const bw = el("div", "kv"); for (const x of e.badges) bw.append(el("span", "badge warn", x.text, { "data-testid": "safety-badge" })); li.append(bw); }
+  if (e.badges.length) { const bw = el("div", "kv"); for (const x of e.badges) bw.append(el("span", "badge warn", badgeText(x), { "data-testid": "safety-badge" })); li.append(bw); }
   const ctl = el("div", "prow-ctl");
-  const tier = el("select", null, null, { "aria-label": "Priority" });
-  tier.append(new Option("Must-go", "must"), new Option("Maybe", "maybe")); tier.value = e.tier;
-  const day = el("select", null, null, { "aria-label": "Day" });
-  day.append(new Option("No day", ""));
-  for (let i = 1; i <= 14; i++) day.append(new Option("Day " + i, String(i)));
+  const tier = el("select", null, null, { "aria-label": t("Priority") });
+  tier.append(new Option(t("Must-go"), "must"), new Option(t("Maybe"), "maybe")); tier.value = e.tier;
+  const day = el("select", null, null, { "aria-label": t("Day") });
+  day.append(new Option(t("No day"), ""));
+  for (let i = 1; i <= 14; i++) day.append(new Option(t("Day {n}", { n: i }), String(i)));
   day.value = e.day ? String(e.day) : "";
-  const vis = el("label", "chk"); const vc = el("input", null, null, { type: "checkbox", "data-testid": "visited" }); vc.checked = e.visited; vis.append(vc, document.createTextNode(" Visited"));
-  const rem = el("button", "act", null, { type: "button", "aria-label": "Remove " + (p ? p.name : "place") }); rem.append(icon("trash", 16));
+  const vis = el("label", "chk"); const vc = el("input", null, null, { type: "checkbox", "data-testid": "visited" }); vc.checked = e.visited; vis.append(vc, document.createTextNode(" " + t("Visited")));
+  const rem = el("button", "act", null, { type: "button", "aria-label": t("Remove {name}", { name: p ? p.name : t("place") }) }); rem.append(icon("trash", 16));
   const patch = async (b) => { try { await api("PATCH", `/api/trips/${tripId}/places/${e.id}`, b); await reload(); } catch (err) { toast(err.message); } };
   tier.onchange = () => patch({ tier: tier.value });
   day.onchange = () => patch({ day: day.value ? Number(day.value) : null });
   vc.onchange = () => patch({ visited: vc.checked });
-  rem.onclick = async () => { try { await api("DELETE", `/api/trips/${tripId}/places/${e.id}`); toast("Removed"); await reload(); } catch (err) { toast(err.message); } };
+  rem.onclick = async () => { try { await api("DELETE", `/api/trips/${tripId}/places/${e.id}`); toast(t("Removed")); await reload(); } catch (err) { toast(err.message); } };
   ctl.append(tier, day, vis, rem);
   li.append(ctl);
   return li;
@@ -269,25 +290,25 @@ function placeRow(tripId, e, reload) {
 
 function renderRoute(out, r) {
   out.replaceChildren();
-  if (!r.days.length) out.append(el("p", "mut", "Nothing to route yet: no unvisited places with a map position."));
+  if (!r.days.length) out.append(el("p", "mut", t("Nothing to route yet: no unvisited places with a map position.")));
   for (const d of r.days) {
     const sec = el("div", "route-day", null, { "data-testid": "route-day" });
-    sec.append(el("h4", null, d.stops.length > 1 ? `Day ${d.day} · about ${d.distance_km} km between stops` : `Day ${d.day}`));
+    sec.append(el("h4", null, d.stops.length > 1 ? t("Day {n} · about {km} km between stops", { n: d.day, km: d.distance_km }) : t("Day {n}", { n: d.day })));
     const ol = el("ol");
     d.stops.forEach((s) => ol.append(el("li", null, s.name)));
     sec.append(ol);
-    if (d.maps_url) sec.append(el("a", "act", "Open day " + d.day + " in Google Maps", { href: d.maps_url, target: "_blank", rel: "noopener noreferrer" }));
-    if (d.maps_truncated) sec.append(el("div", "mut", "Google Maps accepts at most 9 middle stops, so the link skips some."));
+    if (d.maps_url) sec.append(el("a", "act", t("Open day {n} in Google Maps", { n: d.day }), { href: d.maps_url, target: "_blank", rel: "noopener noreferrer" }));
+    if (d.maps_truncated) sec.append(el("div", "mut", t("Google Maps accepts at most 9 middle stops, so the link skips some.")));
     out.append(sec);
   }
-  if (r.skipped.length) out.append(el("p", "mut", "Not routed: " + r.skipped.map((s) => (s.name || "a place") + " (" + (REASON[s.reason] || s.reason) + ")").join(", ") + "."));
-  out.append(el("p", "mut", r.note));
+  if (r.skipped.length) out.append(el("p", "mut", t("Not routed: {list}.", { list: r.skipped.map((s) => (s.name || t("a place")) + " (" + t(REASON[s.reason] || s.reason) + ")").join(", ") })));
+  out.append(el("p", "mut", t(r.note)));
 }
 
 // Inline rename (window.prompt is blocked in some embedded browsers and unfriendly on mobile)
 function renameTrip(trip, reload) {
   const h = body().querySelector(".dlg-head h2");
-  const input = el("input", "rename-input", null, { type: "text", maxlength: "60", "aria-label": "Trip name", "data-testid": "rename-trip" });
+  const input = el("input", "rename-input", null, { type: "text", maxlength: "60", "aria-label": t("Trip name"), "data-testid": "rename-trip" });
   input.value = trip.name;
   h.replaceWith(input); input.focus(); input.select();
   let done = false;

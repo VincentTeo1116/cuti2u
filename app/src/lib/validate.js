@@ -1,5 +1,7 @@
 // Strict input validation. Anything outside the limits is rejected (422) or dropped; nothing is trusted.
 import { ApiError } from "./http.js";
+import { sanitizeLang, sanitizeStyle } from "./style.js";
+import { validatePlan, todayMY } from "../../public/plan.js";
 
 export const ALLERGENS = ["peanut", "shellfish", "fish", "egg", "dairy", "gluten", "soy", "tree_nut", "sesame"];
 export const MODES = ["auto", "food", "trip"];
@@ -31,6 +33,10 @@ export function validateChat(body) {
     vegetarian: p.vegetarian === true,
     allergens: Array.isArray(p.allergens) ? [...new Set(p.allergens.filter((a) => ALLERGENS.includes(a)))] : [],
   };
+  // lang/style are added only when valid so older clients and tests see the same shape; the nickname is deliberately not accepted here
+  const lang = sanitizeLang(p.lang), style = p.use_style === false ? null : sanitizeStyle(p.style);
+  if (lang) profile.lang = lang;
+  if (style) profile.style = style;
 
   let location = null;
   const l = body.location;
@@ -40,7 +46,14 @@ export function validateChat(body) {
 
   const session = typeof body.session === "string" && /^[A-Za-z0-9-]{8,64}$/.test(body.session) ? body.session : "anonymous";
   const trip_id = typeof body.trip_id === "string" && /^[a-f0-9]{12}$/.test(body.trip_id) ? body.trip_id : null;
-  return { message, mode, history, profile, location, session, trip_id };
+  // R36: the trip-planner form. Checked with the SAME rules as the browser form; a bad plan is refused with the list of problems (stable codes).
+  let plan = null;
+  if (body.plan !== undefined && body.plan !== null) {
+    const v = validatePlan(body.plan, { today: todayMY() });
+    if (!v.ok) { const e = new ApiError(422, "invalid_plan", "The trip plan is not valid."); e.errors = v.errors; throw e; }
+    plan = v.plan;
+  }
+  return { message, mode, history, profile, location, session, trip_id, plan };
 }
 
 // ---------- share + feedback (R7, R9, R15) ----------
