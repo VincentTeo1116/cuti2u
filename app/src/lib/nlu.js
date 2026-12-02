@@ -82,9 +82,12 @@ export function heuristic(message) {
   if (ALLERGY_CTX.test(message)) for (const [a, re] of Object.entries(ALLERGEN_WORDS)) if (re.test(message)) q.avoid_allergens.push(a);
   for (const [c, re] of Object.entries(CATEGORY_WORDS)) if (re.test(message)) q.categories.push(c);
   for (const [c, re] of Object.entries(CUISINES)) if (re.test(message)) q.cuisines.push(c);
-  const d = /(\d{1,2})\s*(days?|hari|天|日)/i.exec(message) || /([一二三四五六七])\s*(天|日)/.exec(message);
+  const d = /\b(\d{1,2})\s*d\s*\d{1,2}\s*n\b/i.exec(message) || /(\d{1,2})\s*(days?|hari|天|日)/i.exec(message) || /([一二三四五六七])\s*(天|日)/.exec(message);
+  const nights = /(\d{1,2})\s*(nights?|malam|晚)/i.exec(message); // "2 nights" alone means 3 days
   if (d) q.days = Number.isNaN(Number(d[1])) ? "一二三四五六七".indexOf(d[1]) + 1 : Number(d[1]);
+  else if (nights) q.days = Number(nights[1]) + 1;
   else if (/weekend|hujung minggu|周末/i.test(message)) q.days = 2;
+  q.days_said = !!(d || nights); // the user wrote the length of the trip: it beats the model's reading
   const food = FOOD_RE.test(message), trip = TRIP_RE.test(message) || q.days || q.categories.length > 0;
   q.intent = food && !(trip && q.days) ? "food" : trip ? "trip" : q.region ? "trip" : "chat";
   return q;
@@ -102,7 +105,7 @@ function sanitize(raw, h, message, profile, mode) {
   q.avoid_allergens = arr(q.avoid_allergens, ALLERGENS);
   q.categories = arr(q.categories, Object.keys(CATEGORY_WORDS));
   q.cuisines = Array.isArray(q.cuisines) ? q.cuisines.filter((x) => typeof x === "string").slice(0, 6) : [];
-  q.days = Number.isInteger(q.days) && q.days > 0 ? Math.min(q.days, 5) : h.days ? Math.min(h.days, 5) : null;
+  q.days = h.days_said && h.days > 0 ? Math.min(h.days, 5) : Number.isInteger(q.days) && q.days > 0 ? Math.min(q.days, 5) : h.days ? Math.min(h.days, 5) : null;
   q.max_price_tier = [1, 2, 3, 4].includes(q.max_price_tier) ? q.max_price_tier : null;
   q.near_me = !!(q.near_me || h.near_me);
   q.query_text = typeof q.query_text === "string" && q.query_text.trim() ? q.query_text.slice(0, 200) : message.slice(0, 200);

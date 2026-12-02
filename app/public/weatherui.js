@@ -1,7 +1,7 @@
 // Weather on the pages: a small chip (icon, high temperature, chance of rain), notes for wet days, and the loader that gets forecasts for a trip.
 // Forecasts come from our own /api/weather (cached on the server). A day with no forecast shows nothing, never a guess.
 import { el, icon } from "/ui.js";
-import { t, N_ } from "/i18n.js";
+import { t, N_, getLang } from "/i18n.js";
 import { wmo, risk, bestWindow, WINDOW_TEXT, inForecastRange, outdoorness, rain_likely, seasonNotes } from "/weather.js";
 import { todayMYT, addDaysISO, validISO } from "/when.js";
 
@@ -71,7 +71,32 @@ export async function loadTripWeather(places, start, fetcher = fetch) {
 }
 
 // These keys are built at run time (weather.js is shared with the Worker and has no translation helper), so they are registered here for the translation files.
+// A row of large day cards: the forecast at a glance. items: [{ day, date, w }]. Tapping a card scrolls to that day inside root.
+export function forecastStrip(items, root) {
+  const rows = (items || []).filter((x) => x && x.w && (Number.isFinite(x.w.pop) || Number.isFinite(x.w.tmax)));
+  if (!rows.length) return null;
+  const strip = el("div", "wxs", null, { "data-testid": "wx-strip", role: "list", "aria-label": t("Weather forecast by day") });
+  const loc = { en: "en-MY", ms: "ms-MY", zh: "zh-CN" }[getLang()] || "en-MY";
+  for (const { day, date, w } of rows) {
+    const r = risk(w) || "dry";
+    const card = el("button", "wxs-card wx-" + r, null, { type: "button", role: "listitem", "data-testid": "wx-card", "data-risk": r, "data-strip-day": String(day), "aria-label": t("Day {n}", { n: day }) + ", " + weatherText(w) });
+    card.append(el("b", null, t("Day {n}", { n: day })));
+    if (date) card.append(el("span", "mut", new Date(date + "T00:00:00Z").toLocaleDateString(loc, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })));
+    card.append(icon(wmo(w.code).icon, 28));
+    if (Number.isFinite(w.tmax)) card.append(el("span", "wxs-temp", Math.round(w.tmax) + "°"));
+    if (Number.isFinite(w.pop)) card.append(el("span", "wxs-rain", t("{n}% rain", { n: Math.round(w.pop) })));
+    const k = bestWindow(w); card.append(el("span", "wxs-note", k ? t("Driest: {part}", { part: t(WINDOW_TEXT[k]) }) : riskText(w)));
+    card.addEventListener("click", () => {
+      const target = root?.querySelector('[data-jump-day="' + day + '"],[data-wx-day="' + day + '"]');
+      if (target) target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+    strip.append(card);
+  }
+  return strip;
+}
+
 export const WEATHER_KEYS = [
+  N_("Weather forecast by day"), N_("Driest: {part}"),
   N_("Sunny"), N_("Partly cloudy"), N_("Cloudy"), N_("Fog"), N_("Drizzle"), N_("Rain"), N_("Showers"), N_("Thunderstorms"),
   N_("the morning"), N_("the afternoon"), N_("the evening"),
   N_("Northeast monsoon season (about November to March): heavy rain and rough seas are common on the east coast."),
@@ -96,6 +121,7 @@ export function paintWeather(root, wx, byDay = {}) {
 // The line under the start date: where the forecast comes from, or why there is none, plus typical-season notes for dates beyond the forecast.
 export function fillWeatherBox(box, wx, trip, places) {
   box.replaceChildren();
+  if (wx.state === "ok" && trip.start_date) { const s = forecastStrip(Object.keys(wx.byDay || {}).map(Number).sort((a, b) => a - b).map((n) => ({ day: n, date: addDaysISO(trip.start_date, n - 1), w: wx.byDay[n] })), box.parentElement); if (s) box.append(s); }
   if (wx.state === "ok" && wx.updated) box.append(el("span", "mut small", t("Forecast from Open-Meteo, updated {time}. Forecasts change, so check again the day before.", { time: fmtTime(wx.updated) }), { "data-testid": "wx-source" }));
   if (wx.state === "unavailable") box.append(el("div", "notice", t("The weather forecast is not available right now. Please check the forecast before you go."), { "data-testid": "wx-unavailable" }));
   if (wx.state === "beyond") box.append(el("div", "notice", t("These dates are more than 16 days away, so there is no forecast yet. Check again closer to the trip."), { "data-testid": "wx-beyond" }));

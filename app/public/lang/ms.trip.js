@@ -90,4 +90,6 @@ export default {
   "Many east-coast island resorts and boat services reduce or stop between about November and February. Confirm with the operator before you plan.": "Banyak resort pulau di pantai timur dan perkhidmatan bot dikurangkan atau dihentikan antara kira-kira November hingga Februari. Sahkan dengan pengendali sebelum anda merancang.",
   "Haze from regional fires can affect air quality between June and October. Check the air quality index before outdoor plans.": "Jerebu daripada kebakaran serantau boleh menjejaskan kualiti udara antara Jun dan Oktober. Semak indeks kualiti udara sebelum merancang aktiviti luar.",
   "{n}% rain": "{n}% hujan",
+  "Weather forecast by day": "Ramalan cuaca mengikut hari",
+  "Driest: {part}": "Paling kering: {part}",
 };

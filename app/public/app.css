@@ -524,3 +524,16 @@ dialog::-webkit-scrollbar,dialog *::-webkit-scrollbar,.menu::-webkit-scrollbar,.
 .plan-head{flex-wrap:wrap}
 .tl-day .daylabel{display:flex}
 @media (prefers-color-scheme:dark){.wx-wet,.wx-storm{background:rgba(99,160,230,.2)}.wx-storm{background:rgba(167,139,250,.22)}.wx-tip{background:rgba(99,160,230,.14)}}
+
+/* forecast strip: big day cards above the plan */
+.wxs{display:flex;gap:var(--s2);overflow-x:auto;padding:var(--s1) 0 var(--s2);scroll-snap-type:x proximity;margin:var(--s2) 0}
+.wxs-card{flex:0 0 auto;min-width:96px;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--s2) var(--s3);border:2px solid var(--line);border-radius:var(--r);background:var(--panel,transparent);color:var(--ink);font:inherit;cursor:pointer;scroll-snap-align:start;text-align:center}
+.wxs-card:hover{filter:brightness(.97)}
+.wxs-temp{font-size:1.25rem;font-weight:700}
+.wxs-rain{font-size:.9rem;font-weight:600}
+.wxs-note{font-size:.8rem;color:var(--muted,inherit)}
+.wxs-card.wx-dry{border-color:var(--ok,#2e7d32)}
+.wxs-card.wx-showers{border-color:#b7791f}
+.wxs-card.wx-wet{border-color:#2b6cb0;background:rgba(43,108,176,.12)}
+.wxs-card.wx-storm{border-color:#6b46c1;background:rgba(107,70,193,.14)}
+@media (prefers-color-scheme:dark){.wxs-card.wx-wet{background:rgba(99,160,230,.2)}.wxs-card.wx-storm{background:rgba(167,139,250,.22)}}

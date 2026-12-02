@@ -195,3 +195,34 @@ test("language: chip descriptions, notes and notices follow Malay and Chinese", 
     await ctx.close();
   }
 });
+
+test("forecast strip: big day cards on top in chat and in My trips; tapping a card jumps to that day; phone width, axe", async ({ page }) => {
+  await prepare(page); await mockPlan(page, CARDS); await ask(page);
+  const cards = page.getByTestId("wx-card");
+  await expect(cards).toHaveCount(2);
+  await expect(page.getByTestId("wx-strip")).toBeVisible();
+  await expect(cards.first()).toContainText("Day 1"); await expect(cards.first()).toContainText("°"); await expect(cards.first()).toContainText("% rain");
+  await expect(cards.first()).toHaveAttribute("aria-label", /Day 1, .*percent chance of rain/);
+  const box = await cards.first().boundingBox(); expect(box.height).toBeGreaterThanOrEqual(44);
+  // strip sits above the first day's cards
+  const stripY = (await page.getByTestId("wx-strip").boundingBox()).y, dayY = (await page.getByTestId("day-label").first().boundingBox()).y;
+  expect(stripY).toBeLessThan(dayY);
+  await cards.nth(1).click();
+  await expect(page.getByTestId("day-label").nth(1)).toBeInViewport();
+  await page.setViewportSize({ width: 375, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  const r = await new AxeBuilder({ page }).include('[data-testid="wx-strip"]').withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(r.violations.map((v) => v.id)).toEqual([]);
+  // My trips
+  const p2 = await page.context().newPage();
+  await seed(p2, { start: addDays(today, 3), places: P }); await mockWeather(p2); await openTrip(p2);
+  await expect(p2.getByTestId("wx-box").getByTestId("wx-card").first()).toBeVisible();
+  await expect(p2.getByTestId("wx-box").getByTestId("wx-card")).toHaveCount(2); // only days that have places (the restored chat above has its own strip)
+  await p2.screenshot({ path: "docs/screenshots/weather-strip-trip.png" });
+  await p2.getByTestId("wx-box").getByTestId("wx-card").nth(1).click();
+  await expect(p2.getByTestId("day-head").nth(1)).toBeInViewport();
+});
+test("forecast strip: no strip without a forecast", async ({ page }) => {
+  await prepare(page); await mockPlan(page, { days: [{ day: 1, date: d1, region: "MLK", stops: [A("att-mlk-001", "A Famosa")], meals: [] }], weather: { state: "unavailable", season: [], moved: [] } }); await ask(page);
+  await expect(page.getByTestId("wx-strip")).toHaveCount(0);
+});

@@ -90,4 +90,6 @@ export default {
   "Many east-coast island resorts and boat services reduce or stop between about November and February. Confirm with the operator before you plan.": "东海岸许多岛屿度假村和船班在大约 11 月至 2 月期间减少或停开。规划前请向营运方确认。",
   "Haze from regional fires can affect air quality between June and October. Check the air quality index before outdoor plans.": "6 月至 10 月期间，区域性火灾造成的烟霾可能影响空气质量。户外活动前请查看空气质量指数。",
   "{n}% rain": "降雨 {n}%",
+  "Weather forecast by day": "每日天气预报",
+  "Driest: {part}": "最干燥：{part}",
 };

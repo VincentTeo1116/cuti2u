@@ -158,3 +158,19 @@ test("factFor: plain words for the model, nothing for a missing forecast", () =>
   assert.equal(f.summary, "Thunderstorms"); assert.equal(f.risk, "storm"); assert.equal(f.driest_part_of_day, "the morning"); assert.equal(f.rain_chance_percent, 90);
   assert.equal(factFor(null), null);
 });
+
+test("trip length: 3D2N, nights, and explicit days are read exactly; explicit days beat the model", async () => {
+  const { heuristic } = await import("../src/lib/nlu.js");
+  const days = (m) => heuristic(m, {}).days;
+  assert.equal(days("3D2N Johor esok include Desaru"), 3);
+  assert.equal(days("3d2n Penang next friday"), 3);
+  assert.equal(days("2D1N KL esok"), 2);
+  assert.equal(days("3 hari 2 malam Johor"), 3);
+  assert.equal(days("3 days 2 nights Melaka"), 3);
+  assert.equal(days("2 nights in Langkawi"), 3);
+  assert.equal(days("Johor 3天2晚"), 3);
+  assert.equal(days("trip to Ipoh"), null);
+  assert.equal(days("dinner at 7 near KLCC"), null); // "7" alone is not a trip length
+  assert.equal(heuristic("3D2N Johor", {}).days_said, true);
+  assert.equal(heuristic("trip to Ipoh", {}).days_said, false);
+});

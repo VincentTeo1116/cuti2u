@@ -6,7 +6,7 @@ import { blankProfile, normProfile, profileIsBlank, chatProfile } from "/profile
 import { openSetup } from "/setup.js";
 import { placeUrl } from "/maps.js";
 import { bookingUrl } from "/booking.js";
-import { weatherChip, windowNote, fmtTime } from "/weatherui.js";
+import { weatherChip, windowNote, fmtTime, forecastStrip } from "/weatherui.js";
 import { headline, hasStyle } from "/quizcore.js";
 import { openPlanner } from "/planner.js";
 import { orderStates, planSentence } from "/plan.js";
@@ -225,13 +225,14 @@ function renderCards(host, cards) {
   if (cards.note === "few_verified_halal") host.append(el("div", "notice", t("Few verified-halal places matched, so unverified ones are included and clearly labelled.")));
   if (cards.plan) host.append(planSummary(cards.plan));
   const wxc = cards.weather;
+  if (wxc && wxc.state === "ok" && cards.days) { const s = forecastStrip(cards.days.map((d) => ({ day: d.day, date: d.date, w: d.weather })), host); if (s) host.append(s); }
   if (wxc) weatherNotices(host, wxc, cards);
   if (cards.days) {
     let prev = null;
     for (const d of cards.days) {
       if (cards.plan && prev && REGIONS[prev] && REGIONS[d.region] && REGIONS[prev].east !== REGIONS[d.region].east) host.append(el("div", "notice", t("A flight is needed here, between Peninsular Malaysia and Borneo.")));
       prev = d.region;
-      const dl = el("div", "daylabel", null, { "data-testid": "day-label" });
+      const dl = el("div", "daylabel", null, { "data-testid": "day-label", "data-jump-day": String(d.day) });
       dl.append(el("span", null, [t("Day {n}", { n: d.day }), d.date ? shortDate(d.date) : "", cards.plan && REGIONS[d.region] ? t(REGIONS[d.region].name) : ""].filter(Boolean).join(" · ")));
       const chip = weatherChip(d.weather); if (chip) { dl.append(chip); const wn = windowNote(d.weather); if (wn) dl.append(el("span", "mut wx-note", wn)); }
       if (d.reordered) dl.append(el("span", "badge", t("Moved for the weather"), { "data-testid": "wx-moved" }));
