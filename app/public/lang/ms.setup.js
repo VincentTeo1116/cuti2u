@@ -128,4 +128,7 @@ export default {
   "Your travel style": "Gaya melancong anda",
   "{left} or {right}": "{left} atau {right}",
   "{n} short questions about places and food. They only nudge your results, and you can adjust the outcome afterwards.": "{n} soalan pendek tentang tempat dan makanan. Ia hanya sedikit mempengaruhi hasil, dan anda boleh melaras keputusan selepas ini.",
+  "Extra question {n} of {total}": "Soalan tambahan {n} daripada {total}",
+  "Sharpen my result ({n} more questions)": "Pertajamkan keputusan saya ({n} soalan lagi)",
+  "Optional. The sliders will be recalculated from all your answers.": "Pilihan. Peluncur akan dikira semula daripada semua jawapan anda.",
 };

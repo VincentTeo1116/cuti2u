@@ -175,3 +175,50 @@ for (const scheme of ["light", "dark"]) {
     });
   }
 }
+
+test("deeper round: optional, 6 new questions, sliders recomputed from all answers, back works, offered once", async ({ page }) => {
+  await fresh(page); await page.goto("/");
+  await expect(wiz(page)).toBeVisible();
+  await throughToFood(page); await page.getByTestId("setup-next").click(); // food step -> quiz intro
+  await runQuiz(page, 0);
+  await expect(page.getByTestId("style-title")).toBeVisible();
+  const before = {}; for (const ax of ["pace", "social", "nature", "adventure", "spend", "food", "plan"]) before[ax] = await page.getByTestId("axis-" + ax).inputValue();
+  // the deeper round is only an offer: finishing now works exactly as before
+  await expect(page.getByTestId("quiz-deeper")).toContainText("6 soalan lagi");
+  await page.getByTestId("quiz-deeper").click();
+  await expect(page.locator(".setup-step")).toContainText("Soalan tambahan 1 daripada 6");
+  const seen = [];
+  for (let i = 0; i < 6; i++) {
+    await expect(page.locator("progress.setup-bar")).toHaveJSProperty("value", i + 1);
+    seen.push(await page.locator("#setupTitle").innerText());
+    await page.getByTestId("quiz-opt").first().click();
+  }
+  expect(new Set(seen).size).toBe(6); // six different questions
+  await expect(page.getByTestId("style-title")).toBeVisible();
+  await expect(page.getByTestId("quiz-deeper")).toHaveCount(0); // offered once
+  let changed = 0; for (const ax of Object.keys(before)) if ((await page.getByTestId("axis-" + ax).inputValue()) !== before[ax]) changed++;
+  expect(changed).toBeGreaterThanOrEqual(1); // the extra answers moved at least one slider
+  await page.getByTestId("setup-next").click(); // Finish
+  await expect(wiz(page)).toHaveCount(0);
+  const p = await getProfile(page); expect(p.style).toBeTruthy(); expect(Object.keys(p.style)).toHaveLength(7);
+});
+
+test("deeper round: Back from the first extra question returns to the result; first-round questions are intact", async ({ page }) => {
+  await fresh(page); await page.goto("/");
+  await throughToFood(page); await page.getByTestId("setup-next").click();
+  await runQuiz(page, 1);
+  await page.getByTestId("quiz-deeper").click();
+  await page.getByTestId("setup-back").click();
+  await expect(page.getByTestId("style-title")).toBeVisible();
+  await expect(page.getByTestId("quiz-deeper")).toBeVisible(); // still offered: it was not completed
+  await page.getByTestId("setup-back").click(); // result -> quiz intro of the FIRST round
+  await expect(wiz(page)).toContainText("8 soalan pendek");
+});
+
+test("deeper round: skipping it still saves a profile with all 7 scores (guests)", async ({ page }) => {
+  await fresh(page); await page.goto("/");
+  await throughToFood(page); await page.getByTestId("setup-next").click();
+  await runQuiz(page, 0);
+  await page.getByTestId("setup-next").click(); // Finish without the extra round
+  const p = await getProfile(page); expect(Object.keys(p.style)).toHaveLength(7);
+});

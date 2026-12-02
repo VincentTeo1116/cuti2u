@@ -508,3 +508,4 @@ dialog::-webkit-scrollbar,dialog *::-webkit-scrollbar,.menu::-webkit-scrollbar,.
 .savetrip-form label{font-weight:600;font-size:.9rem}
 .route-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:var(--s2) 0}
 .route-btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.deeper{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start;margin:var(--s2) 0 var(--s3)}

@@ -4,9 +4,10 @@
 import { el } from "/ui.js";
 import { t, setLang, LANGS, detectBrowserLang } from "/i18n.js";
 import { BANK } from "/quiz-bank.js";
-import { AXES, AXIS_KEYS, pickQuestions, scoreAnswers, headline, hasStyle } from "/quizcore.js";
+import { AXES, AXIS_KEYS, pickQuestions, pickDeeper, scoreAnswers, headline, hasStyle } from "/quizcore.js";
 
 const QUIZ_LEN = 8;
+const DEEP_LEN = 6;
 const NAME_MAX = 30;
 
 export function openSetup({ profile = {}, signedInName = "", allergens = [], labelAllergen = (a) => a, startAt = "lang", rng = Math.random } = {}) {
@@ -18,9 +19,10 @@ export function openSetup({ profile = {}, signedInName = "", allergens = [], lab
       lang: profile.lang || detectBrowserLang(),
       name: profile.name || String(signedInName || "").trim().split(/\s+/)[0] || "",
       halal: !!profile.halal, vegetarian: !!profile.vegetarian, allergens: [...(profile.allergens || [])],
-      qs: pickQuestions(BANK, QUIZ_LEN, rng), qi: -1, answers: {}, order: {},
+      qs: pickQuestions(BANK, QUIZ_LEN, rng), qi: -1, answers: {}, order: {}, round: 1, deepDone: false,
       style: profile.style || null, useStyle: profile.use_style !== false, err: "",
     };
+    s.qs1 = s.qs; // the first round, restored when the extra round ends
     setLang(s.lang);
 
     const d = document.createElement("dialog");
@@ -95,7 +97,7 @@ export function openSetup({ profile = {}, signedInName = "", allergens = [], lab
       }
       const q = s.qs[s.qi];
       const opts = s.order[q.id] || (s.order[q.id] = rng() < 0.5 ? [0, 1] : [1, 0]); // option order is shuffled so "A" is not always the same side
-      const h = head(t(q.q)); h.querySelector(".setup-step").textContent = t("Question {n} of {total}", { n: s.qi + 1, total: s.qs.length });
+      const h = head(t(q.q)); h.querySelector(".setup-step").textContent = s.round === 2 ? t("Extra question {n} of {total}", { n: s.qi + 1, total: s.qs.length }) : t("Question {n} of {total}", { n: s.qi + 1, total: s.qs.length });
       const bar = el("progress", "setup-bar", null, { max: String(s.qs.length), "aria-label": t("Quiz progress") }); bar.value = s.qi + 1;
       const answer = (v) => { s.answers[q.id] = v; if (s.qi + 1 < s.qs.length) { s.qi += 1; render(); } else finishQuiz(); };
       const list = el("div", "quiz-opts");
@@ -103,11 +105,13 @@ export function openSetup({ profile = {}, signedInName = "", allergens = [], lab
       const either = el("button", "btn choice-btn quiet", t("Either / not sure"), { type: "button", "data-testid": "quiz-either" }); either.onclick = () => answer(0);
       list.append(either);
       const f = foot({ back: false, hideNext: true });
-      const back = el("button", "btn", t("Back"), { type: "button", "data-testid": "setup-back" }); back.onclick = () => { s.qi -= 1; render(); };
+      const back = el("button", "btn", t("Back"), { type: "button", "data-testid": "setup-back" }); back.onclick = () => { if (s.round === 2 && s.qi === 0) { s.round = 1; s.qs = s.qs1; s.qi = -1; go(steps.indexOf("result")); } else { s.qi -= 1; render(); } };
       f.insertBefore(back, f.querySelector(".spacer").nextSibling);
       return [h, bar, list, f];
     }
-    function finishQuiz() { s.style = scoreAnswers(BANK, s.answers).style; s.qi = -1; go(s.step + 1); }
+    function finishQuiz() { s.style = scoreAnswers(BANK, s.answers).style; s.qi = -1; s.deepDone = s.round === 2; s.round = 1; s.qs = s.qs1; go(steps.indexOf("result")); }
+    // Optional second round: more questions on the axes the first answers left unsure. Everything is scored together, so the sliders are recomputed from all answers.
+    function startDeeper() { const more = pickDeeper(BANK, s.answers, DEEP_LEN, rng); if (!more.length) return; s.qs = more; s.round = 2; s.qi = 0; go(steps.indexOf("quiz")); }
 
     function viewResult() {
       if (!s.style) s.style = Object.fromEntries(AXIS_KEYS.map((a) => [a, 0]));
@@ -125,7 +129,10 @@ export function openSetup({ profile = {}, signedInName = "", allergens = [], lab
       }
       const useL = el("label"); const use = el("input", null, null, { type: "checkbox", "data-testid": "use-style" }); use.checked = s.useStyle; use.onchange = () => { s.useStyle = use.checked; };
       useL.append(use, " " + t("Use my travel style to rank places and food"));
-      return [head(t("Your travel style")), title, el("p", "mut", t("Based on your answers. Drag any slider to adjust it.")), rows, useL,
+      const canDeepen = !s.deepDone && Object.keys(s.answers).length > 0 && pickDeeper(BANK, s.answers, DEEP_LEN, () => 0.5).length > 0;
+      const deepBox = canDeepen ? el("div", "deeper") : null;
+      if (deepBox) { const bt = el("button", "btn", t("Sharpen my result ({n} more questions)", { n: DEEP_LEN }), { type: "button", "data-testid": "quiz-deeper" }); bt.onclick = startDeeper; deepBox.append(bt, el("p", "mut small", t("Optional. The sliders will be recalculated from all your answers."))); }
+      return [head(t("Your travel style")), title, el("p", "mut", t("Based on your answers. Drag any slider to adjust it.")), ...(deepBox ? [deepBox] : []), rows, useL,
         el("p", "mut small", t("This is about your taste in places and food, not a personality test. It never changes your halal or allergy filters.")),
         foot({ nextLabel: t("Finish"), onNext: () => end("done") })];
     }

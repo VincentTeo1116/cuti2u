@@ -34,6 +34,27 @@ export function pickQuestions(bank, n = 8, rng = Math.random) {
   return shuffle(bank, rng).slice(0, size); // unreachable with the real bank; keeps the function total
 }
 
+// The optional deeper round: n more questions from those not asked yet, aimed where the first answers say least.
+// An axis is "unsure" when it has few answers, or its answers cancel out or were "either". Ranking: fewest answers first, then weakest score, then random.
+// At most 2 extra questions per axis. Returns fewer than n only when the bank has no unasked questions left. The first round is never repeated.
+export function pickDeeper(bank, answers, n = 6, rng = Math.random) {
+  const asked = {}, sum = {};
+  for (const ax of AXIS_KEYS) { asked[ax] = 0; sum[ax] = 0; }
+  for (const q of bank) if (Object.prototype.hasOwnProperty.call(answers, q.id) && [-1, 0, 1].includes(answers[q.id])) { asked[q.axis] += 1; sum[q.axis] += answers[q.id]; }
+  const pools = {};
+  for (const ax of AXIS_KEYS) pools[ax] = shuffle(bank.filter((q) => q.axis === ax && !Object.prototype.hasOwnProperty.call(answers, q.id)), rng);
+  const extra = {}; for (const ax of AXIS_KEYS) extra[ax] = 0;
+  const tie = Object.fromEntries(AXIS_KEYS.map((ax) => [ax, rng()]));
+  const out = [];
+  while (out.length < n) {
+    const open = AXIS_KEYS.filter((ax) => pools[ax].length && extra[ax] < 2);
+    if (!open.length) break;
+    open.sort((a, b) => (asked[a] + extra[a]) - (asked[b] + extra[b]) || Math.abs(sum[a]) - Math.abs(sum[b]) || tie[a] - tie[b]);
+    const ax = open[0]; out.push(pools[ax].shift()); extra[ax] += 1;
+  }
+  return shuffle(out, rng);
+}
+
 // answers: { questionId: -1 | 0 | 1 } (0 = "either / not sure"). Returns { style, asked } where asked[axis] = number of answers on that axis.
 // Shrinkage sum/(n+1): one answer gives +-0.5, two agreeing answers +-0.67. A single answer is weak evidence, so it moves the ranking only a little.
 export function scoreAnswers(bank, answers) {

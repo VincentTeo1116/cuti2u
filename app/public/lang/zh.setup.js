@@ -128,4 +128,7 @@ export default {
   "Your travel style": "你的旅行风格",
   "{left} or {right}": "{left} 或 {right}",
   "{n} short questions about places and food. They only nudge your results, and you can adjust the outcome afterwards.": "{n} 个关于地点和美食的小问题。它们只会略微影响结果，之后你也可以自行调整。",
+  "Extra question {n} of {total}": "附加问题 {n} / {total}",
+  "Sharpen my result ({n} more questions)": "让结果更准确（再答 {n} 题）",
+  "Optional. The sliders will be recalculated from all your answers.": "可选。滑块将根据您的全部答案重新计算。",
 };

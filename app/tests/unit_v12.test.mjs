@@ -153,3 +153,51 @@ test("booking links: every id is a real attraction, https, no resellers, no trac
   assert.equal(bookingUrl("att-sgr-002"), "https://sunwaylagoon.com/etickets/");
   assert.equal(bookingUrl("att-nope"), null); assert.equal(bookingUrl("constructor"), null); assert.equal(bookingUrl("__proto__"), null);
 });
+
+// ---- deeper quiz round ----
+import { BANK } from "../public/quiz-bank.js";
+import { pickQuestions, pickDeeper, scoreAnswers, AXIS_KEYS as AK } from "../public/quizcore.js";
+import { mulberry32 } from "../public/quizcore.js";
+const answerAll = (qs, v) => Object.fromEntries(qs.map((q) => [q.id, typeof v === "function" ? v(q) : v]));
+test("deeper round: 6 new questions, never a repeat of the first round, none twice, at most 2 per axis", () => {
+  for (let seed = 1; seed <= 60; seed++) {
+    const rng = mulberry32(seed); const first = pickQuestions(BANK, 8, rng); const ans = answerAll(first, (q) => (q.opts[0].v));
+    const more = pickDeeper(BANK, ans, 6, rng);
+    assert.equal(more.length, 6);
+    assert.equal(new Set(more.map((q) => q.id)).size, 6);
+    for (const q of more) assert.ok(!first.some((f) => f.id === q.id), "repeated " + q.id);
+    const per = {}; for (const q of more) per[q.axis] = (per[q.axis] || 0) + 1;
+    assert.ok(Math.max(...Object.values(per)) <= 2);
+  }
+});
+test("deeper round: goes to the axes with the least evidence (unasked, 'either' or cancelling answers first)", () => {
+  // axes answered clearly twice (pace, social, nature) vs unasked (food, plan): the unasked axes must get questions first
+  const ans = { p1: 1, p2: 1, s1: -1, s2: -1, n1: 1, n2: 1 };
+  const ids = pickDeeper(BANK, ans, 4, mulberry32(7)).map((q) => q.axis);
+  assert.ok(ids.includes("food") && ids.includes("plan") && ids.includes("spend") && ids.includes("adventure"), ids.join());
+  // an axis whose answers cancel out is "unsure" and outranks a clear one with the same count
+  const ans2 = { p1: 1, p2: -1, s1: 1, s2: 1, n1: 1, n2: 1, a1: 1, a2: 1, m1: 1, m2: 1, f1: 1, f2: 1, l1: 1, l2: 1 };
+  assert.equal(pickDeeper(BANK, ans2, 1, mulberry32(3))[0].axis, "pace");
+  // "either" answers count as little evidence as cancelling ones
+  const ans3 = { p1: 0, p2: 0, s1: 1, s2: 1, n1: 1, n2: 1, a1: 1, a2: 1, m1: 1, m2: 1, f1: 1, f2: 1, l1: 1, l2: 1 };
+  assert.equal(pickDeeper(BANK, ans3, 1, mulberry32(3))[0].axis, "pace");
+});
+test("deeper round: combined scoring uses all answers; unaffected axes keep their value; stays in [-1,1]", () => {
+  const first = { p1: 1, p2: 1, s1: -1 }; const base = scoreAnswers(BANK, first);
+  const more = { ...first, p3: 1, s2: -1, s3: -1 }; const all = scoreAnswers(BANK, more);
+  assert.ok(all.style.pace > base.style.pace, "a third agreeing answer strengthens pace");
+  assert.ok(all.style.social < base.style.social);
+  assert.equal(all.style.nature, base.style.nature);
+  for (const ax of AK) assert.ok(Math.abs(all.style[ax]) < 1);
+  assert.deepEqual(all.asked.pace, 3);
+});
+test("deeper round: runs out gracefully", () => {
+  const every = answerAll(BANK, 1); assert.deepEqual(pickDeeper(BANK, every, 6), []);
+  const most = answerAll(BANK.slice(0, 17), 1); const r = pickDeeper(BANK, most, 6); assert.equal(r.length, 3);
+  assert.deepEqual(pickDeeper(BANK, {}, 0), []);
+  assert.equal(pickDeeper(BANK, { zz: 1, p1: 7 }, 6).length, 6, "unknown ids and bad values are ignored");
+  assert.equal(pickDeeper([], {}, 6).length, 0);
+});
+test("deeper round: does not change the first round (pickQuestions still balanced, 8 questions)", () => {
+  for (let s = 1; s <= 40; s++) { const q = pickQuestions(BANK, 8, mulberry32(s)); assert.equal(q.length, 8); assert.equal(new Set(q.map((x) => x.axis)).size, 7); }
+});
