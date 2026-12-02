@@ -174,3 +174,32 @@ test("trip length: 3D2N, nights, and explicit days are read exactly; explicit da
   assert.equal(heuristic("3D2N Johor", {}).days_said, true);
   assert.equal(heuristic("trip to Ipoh", {}).days_said, false);
 });
+
+test("streamText reports finish_reason, so a cut-off answer can be flagged", async () => {
+  const { streamText } = await import("../src/lib/ilmu.js");
+  const body = (chunks) => new Response(chunks.map((c) => "data: " + JSON.stringify(c) + "\n\n").join("") + "data: [DONE]\n\n");
+  const cut = {}, ok = {};
+  let text = ""; for await (const p of streamText(body([{ choices: [{ delta: { content: "Day 1" } }] }, { choices: [{ delta: {}, finish_reason: "length" }] }]), 5000, cut)) text += p;
+  assert.equal(text, "Day 1"); assert.equal(cut.finish, "length");
+  for await (const p of streamText(body([{ choices: [{ delta: { content: "ok" } }] }, { choices: [{ delta: {}, finish_reason: "stop" }] }]), 5000, ok)) void p;
+  assert.equal(ok.finish, "stop");
+});
+test("prompt: with no forecast the model is told not to write any weather", async () => {
+  const { buildSystemPrompt } = await import("../src/lib/answer.js");
+  const q = { language: "en", intent: "trip", days: 2 };
+  assert.match(buildSystemPrompt(q, [], null, null, null), /NO FORECAST/);
+  assert.doesNotMatch(buildSystemPrompt(q, [], null, null, { rows: [] }), /NO FORECAST/);
+});
+
+test("free text naming several states becomes a multi-state plan with visible assumed airports", async () => {
+  const { inferPlan } = await import("../src/lib/multistate.js");
+  const { findRegions } = await import("../src/lib/nlu.js");
+  assert.deepEqual(findRegions("how if i want go sabah and kuching for a 5D4N trip?"), ["SBH", "SWK"]);
+  assert.deepEqual(findRegions("Kuching then Sabah"), ["SWK", "SBH"]); // order of mention, not of the table
+  const p = inferPlan("how if i want go sabah and kuching for a 5D4N trip?", 5);
+  assert.deepEqual(p.states, ["SBH", "SWK"]); assert.equal(p.from, "bki"); assert.equal(p.to, "kch"); assert.equal(p.days, 5);
+  assert.equal(inferPlan("trip to sabah 5 days", 5), null);          // one state: unchanged behaviour
+  assert.equal(inferPlan("sabah and kuching", null), null);          // no length given
+  assert.equal(inferPlan("sabah and kuching 1 day", 1), null);       // too short for two states
+  assert.equal(inferPlan("sabah kuching penang langkawi johor melaka kl 7 days", 7), null); // more states than the form allows
+});

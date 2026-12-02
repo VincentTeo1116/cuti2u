@@ -32,6 +32,12 @@ const REGION_WORDS = {
 const wordRe = (w) => (/[^\x00-\x7f]/.test(w) ? new RegExp(w) : new RegExp("(^|[^a-z])" + w.replace(/ /g, "\\s+") + "([^a-z]|$)", "i"));
 const REGION_RE = Object.entries(REGION_WORDS).map(([code, ws]) => [code, ws.map(wordRe)]);
 
+// Every state named in the text, in the order they are first mentioned.
+export function findRegions(text) {
+  const hits = [];
+  for (const [code, res] of REGION_RE) { const at = res.map((re) => re.exec(text)?.index).filter((i) => i !== undefined); if (at.length) hits.push([Math.min(...at), code]); }
+  return hits.sort((a, b) => a[0] - b[0]).map((h) => h[1]);
+}
 export function findRegion(text) {
   for (const [code, res] of REGION_RE) if (res.some((re) => re.test(text))) return code;
   return null;

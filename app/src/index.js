@@ -19,6 +19,7 @@ import { enforcing, verifyToken, requireHuman, makePass, passCookie } from "./li
 import { tr } from "./lib/i18n.js";
 import { understand, understandPlan } from "./lib/nlu.js";
 import { findPlan, slimDays } from "./lib/planner.js";
+import { inferPlan } from "./lib/multistate.js";
 import { findFood, findTrip, hav } from "./lib/retrieve.js";
 import { chatStream, streamText, breaker, UpstreamError } from "./lib/ilmu.js";
 import { buildSystemPrompt, wrapUser, templateAnswer } from "./lib/answer.js";
@@ -89,6 +90,10 @@ async function runPipeline(env, req, rid, faults, send) {
     ({ q, degraded: nluDown, trace: uTrace } = await understand(env, req.message, req.history, req.profile, req.mode, st.opts));
   }
   if (nluDown) st.degraded.add("rule_based_understanding");
+  if (!req.plan && q.intent === "trip") { // free text naming several states: plan it as a multi-state trip (assumed airports are shown on the plan)
+    const inferred = inferPlan(req.message, q.days);
+    if (inferred) { req.plan = inferred; q.region = inferred.states[0]; q.days = inferred.days; q.categories = []; q.near_me = false; }
+  }
   await emit("understand", "done", {
     ms: Date.now() - tU, ...traceFor(env, uTrace),
     result: { intent: q.intent, region: q.region, language: q.language, halal_required: q.halal_required, avoid_allergens: q.avoid_allergens, vegetarian: q.vegetarian, days: q.days, categories: q.categories, near_me: q.near_me, style_used: !!styleSummary(q.style) },
@@ -143,19 +148,21 @@ async function runPipeline(env, req, rid, faults, send) {
   if (Date.now() - t0 > PIPELINE_BUDGET_MS) return fallback("time_budget", "time budget exceeded");
   let upstream;
   try {
+    const maxTokens = q.intent === "trip" ? Math.min(4500, 800 + 700 * (q.days || 2)) : 1200; // about 700 tokens per planned day (more in Malay and Chinese)
     upstream = await chatStream(env, [
       { role: "system", content: system },
       ...req.history,
       { role: "user", content: wrapUser(req.message) },
-    ], st.opts);
+    ], { ...st.opts, maxTokens });
   } catch (e) { return fallback("template_answer", String(e?.message || "unavailable").slice(0, 60)); }
 
   // Prompt privacy: a message that asks about our instructions is answered only after the whole text has been checked (nothing is shown
   // mid-stream); any answer that contains markers of our instructions is replaced by a polite refusal.
   const probing = probesPrompt(req.message);
   let sent = 0, ttft = null, held = "", leaked = false;
+  const info = {};
   try {
-    for await (const piece of streamText(upstream, 20000)) {
+    for await (const piece of streamText(upstream, 20000, info)) {
       if (ttft === null) ttft = Date.now() - gStart;
       sent += piece.length;
       if (!leaked) {
@@ -176,7 +183,8 @@ async function runPipeline(env, req, rid, faults, send) {
     return done(q, n, "interrupted");
   }
   if (sent === 0) return fallback("template_answer", "empty answer");
-  await emit("generate", "done", { ms: Date.now() - gStart, ttft_ms: ttft, chars: sent, method: "ai", model: env.CHAT_MODEL });
+  if (info.finish === "length") { await send("notice", { code: "truncated", detail: t.truncated }); st.degraded.add("truncated"); } // never leave a cut-off answer looking finished
+  await emit("generate", "done", { ms: Date.now() - gStart, ttft_ms: ttft, chars: sent, method: "ai", model: env.CHAT_MODEL, finish: info.finish || null });
   return done(q, n, "ok");
 }
 

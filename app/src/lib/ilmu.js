@@ -76,13 +76,15 @@ export async function rerank(env, query, docs, topN, opts = {}) {
 
 // Resolves once the response headers arrive (retry/timeout apply up to here). Mid-stream failures are handled by the caller.
 export function chatStream(env, messages, opts = {}) {
+  const { maxTokens = 1200, ...rest } = opts; // a multi-day plan needs far more than a short answer: the caller sizes it
   return call(env, "/chat/completions", {
-    model: env.CHAT_MODEL, stream: true, temperature: 0.4, max_tokens: 900, reasoning_effort: "none", messages,
-  }, { name: "generate", timeoutMs: 30000, retries: 1, ...opts });
+    model: env.CHAT_MODEL, stream: true, temperature: 0.4, max_tokens: maxTokens, reasoning_effort: "none", messages,
+  }, { name: "generate", timeoutMs: 30000, retries: 1, ...rest });
 }
 
 // Turns ILMU's SSE body into an async iterator of text pieces. Throws UpstreamError("stream_idle") if it stalls.
-export async function* streamText(response, idleMs = 20000) {
+// info.finish receives the model's finish_reason ("length" means the answer was cut off by the size limit).
+export async function* streamText(response, idleMs = 20000, info = {}) {
   const reader = response.body.getReader();
   const dec = new TextDecoder();
   let buf = "";
@@ -102,7 +104,9 @@ export async function* streamText(response, idleMs = 20000) {
         const data = line.slice(5).trim();
         if (!data || data === "[DONE]") continue;
         try {
-          const piece = JSON.parse(data)?.choices?.[0]?.delta?.content;
+          const ch = JSON.parse(data)?.choices?.[0];
+          if (ch?.finish_reason) info.finish = ch.finish_reason;
+          const piece = ch?.delta?.content;
           if (piece) yield piece;
         } catch { /* ignore a malformed chunk */ }
       }
