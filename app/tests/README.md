@@ -59,3 +59,6 @@ Screenshots from these runs are written to `../docs/screenshots/` and are eviden
 
 ### Added with the trip planner
 `unit_v10.test.mjs` (planner logic), `integration_v6.mjs` (`npm run test:integration:v6`), `e2e/planner.spec.mjs`, `e2e/menus.spec.mjs` (popover placement), `e2e/maps.spec.mjs`, `e2e/setup.spec.mjs`. E2E helpers pre-skip the first-run wizard (`prepare()`, `skipSetup()`); pass `{ fresh: true }` to see it.
+
+### Added with saved trips, booking links, the deeper quiz and weather
+`integration_v8.mjs` (saved trips: import from an answer, order, start date; `npm run test:integration:v8`), `integration_v9.mjs` (weather API and chat grounding with a deterministic provider fixture; `npm run test:integration:v9`), `unit_v13.test.mjs` (date reader, weather rules, reordering property test), `e2e/savedtrips.spec.mjs`, `e2e/weather.spec.mjs` (the forecast service is replaced by `page.route`; register that route AFTER `prepare()`, because the later route wins). In test mode the header `x-fault: weather_fixture` gives fixed forecasts (odd days stormy, even days dry) and `weather_down` simulates the provider being down.

@@ -3,6 +3,7 @@ import { t, N_ } from "/i18n.js";
 import { placeUrl, routeUrl } from "/maps.js";
 import { dateLabel } from "/tripviz.js";
 import { getLang } from "/i18n.js";
+import { loadTripWeather, paintWeather, fillWeatherBox } from "/weatherui.js";
 const id = location.pathname.split("/").pop();
 const $ = (s) => document.querySelector(s);
 const HALAL = { jakim_certified: N_("JAKIM certified"), muslim_owned: N_("Muslim-owned"), pork_free: N_("Pork-free, not certified"), non_halal: N_("Non-halal"), unknown: N_("Halal unverified") };
@@ -31,7 +32,9 @@ try {
   for (const p of d.places) { const k = p.day || 0; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
   const host = $("#places");
   for (const k of [...groups.keys()].sort((a, c) => (a || 99) - (c || 99))) {
-    host.append(mk("h3", "daylabel", k ? [t("Day {n}", { n: k }), dateLabel(d.start_date, k, LOCALE)].filter(Boolean).join(" · ") : t("Places")));
+    const dh = mk("h3", "daylabel", k ? [t("Day {n}", { n: k }), dateLabel(d.start_date, k, LOCALE)].filter(Boolean).join(" · ") : t("Places"));
+    if (k) dh.dataset.wxDay = String(k);
+    host.append(dh);
     const dayStops = groups.get(k).filter(hasPos);
     const dl = k && dayStops.length >= 1 ? routeLink(dayStops, t("Open day {n} in Google Maps", { n: k })) : null;
     if (dl) { const row = mk("div", "route-row"); row.append(dl.a); if (dl.truncated) row.append(mk("div", "mut", t("Google Maps accepts at most 9 middle stops, so the link skips some."))); host.append(row); }
@@ -53,6 +56,11 @@ try {
     host.append(ul);
   }
   if (!d.places.length) host.append(mk("p", "mut", t("This trip has no places yet.")));
+  // weather for the trip days (only with a start date); shown after the page, and a missing forecast just means no chips
+  if (d.start_date && d.places.some((p) => p.day)) {
+    const box = mk("div", "wx-box"); box.dataset.testid = "wx-box"; box.setAttribute("aria-live", "polite"); host.before(box);
+    loadTripWeather(d.places.map((p) => ({ day: p.day, lat: p.lat, lng: p.lng })), d.start_date).then((wx) => { paintWeather(host, wx, {}); fillWeatherBox(box, wx, { region: null, start_date: d.start_date }, []); });
+  }
 } catch (e) {
   $("#title").textContent = t("Link not available");
   $("#meta").textContent = "";

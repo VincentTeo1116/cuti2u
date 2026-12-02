@@ -23,7 +23,7 @@ export function renderTimeline(entries, start = null) {
   if (!days.length) { root.append(el("p", "mut", t("Nothing on the timeline yet."))); return root; }
   for (const d of days) {
     const sec = el("section", "tl-day", null, { "data-testid": "tl-day" });
-    sec.append(el("h3", "daylabel", d.day ? [t("Day {n}", { n: d.day }), dateLabel(start, d.day, LOCALE())].filter(Boolean).join(" · ") : t("Not scheduled yet")));
+    sec.append(el("h3", "daylabel", d.day ? [t("Day {n}", { n: d.day }), dateLabel(start, d.day, LOCALE())].filter(Boolean).join(" · ") : t("Not scheduled yet"), d.day ? { "data-wx-day": String(d.day) } : undefined));
     const ol = el("ol", "tl-list");
     d.items.forEach((e) => {
       const p = e.place;

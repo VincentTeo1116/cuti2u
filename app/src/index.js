@@ -7,6 +7,9 @@
 import { ApiError, errorResponse, jsonResponse, secureHeaders, newId, shortHash } from "./lib/http.js";
 import { traceFor } from "./lib/trace.js";
 import { probesPrompt, leaksPrompt } from "./lib/leak.js";
+import { applyWeather } from "./lib/weatherctx.js";
+import { fetchForecast, clampRange, inMalaysia } from "./lib/weather.js";
+import { validISO, todayMYT } from "../public/when.js";
 import { clientIp, checkRate, memLimit, dailyCapReached, originOk, requireAdmin, faultsFrom } from "./lib/guard.js";
 import { validateChat, validateShare, validateFeedback, MAX_BODY } from "./lib/validate.js";
 import { smallTalk } from "./lib/smalltalk.js";
@@ -104,8 +107,18 @@ async function runPipeline(env, req, rid, faults, send) {
 
   // 4. retrieve + rerank (hard filters always applied; throws ApiError 503 if the database is down). Stages emit their own traces.
   const data = req.plan ? await findPlan(env, q, req.location, st, req.plan) : q.intent === "trip" ? await findTrip(env, q, req.location, st) : await findFood(env, q, req.location, st);
+  // 4b. weather (never blocks the answer): dates from the planner form or the message; a failure just means no forecast
+  let wx = null;
+  if (q.intent !== "chat") {
+    try {
+      const r = await applyWeather(env, q, req, q.intent === "trip" ? data.days : null, faults);
+      if (q.intent === "trip") data.days = r.days;
+      wx = r.weather;
+    } catch { wx = null; }
+  }
+  const wxCard = wx && (wx.state || wx.season.length) ? { state: wx.state, updated: wx.updated, season: wx.season, moved: wx.moved, single: wx.single || undefined } : undefined;
   const n = q.intent === "trip" ? data.days.reduce((s, d) => s + d.stops.length, 0) : data.items.length;
-  const cards = q.intent === "trip" ? { days: data.days, ...(req.plan ? { plan: data.plan } : {}) } : { items: data.items, note: data.halalNote };
+  const cards = q.intent === "trip" ? { days: data.days, ...(req.plan ? { plan: data.plan } : {}), ...(wxCard ? { weather: wxCard } : {}) } : { items: data.items, note: data.halalNote, ...(wxCard ? { weather: wxCard } : {}) };
   await send("meta", { request_id: rid, query: q, cards, degraded: [...st.degraded] });
 
   if (n === 0) {
@@ -116,7 +129,7 @@ async function runPipeline(env, req, rid, faults, send) {
 
   // 5. generate (AI stream, else template). A stream that breaks mid-way is NOT retried: that would repeat or garble text.
   const context = req.plan ? slimDays(data.days) : q.intent === "trip" ? data.days : data.items;
-  const system = buildSystemPrompt(q, context, req.tripCtx || null, req.plan ? data.plan : null);
+  const system = buildSystemPrompt(q, context, req.tripCtx || null, req.plan ? data.plan : null, wx?.ctx || null);
   const gStart = Date.now();
   const gTrace = { model: env.CHAT_MODEL, prompt: clip(system, PROMPT_CLIP), prompt_chars: system.length, prompt_clipped: system.length > PROMPT_CLIP, history_turns: req.history.length, context_items: n };
   await emit("generate", "start", traceFor(env, gTrace));
@@ -285,6 +298,23 @@ async function handleHuman(request, env) {
 }
 
 // R36: how many places we hold per state, so the planner can warn before the user picks a state we know little about. Public, cached, no personal data.
+// GET /api/weather?lat=&lng=&start=&end= : the forecast for one spot in Malaysia and up to 16 dates, from Open-Meteo, cached 3 hours.
+// Public (the shared trip page needs it) and limited per IP. Only the coordinates (rounded) go to the provider. A failure answers 200 with unavailable:true.
+async function handleWeather(request, env) {
+  if (!(await checkRate(env, "wx:" + clientIp(request, env), 40, 60000))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
+  const u = new URL(request.url);
+  const num = (k) => (u.searchParams.has(k) && u.searchParams.get(k).trim() !== "" ? Number(u.searchParams.get(k)) : NaN);
+  const lat = num("lat"), lng = num("lng"), start = u.searchParams.get("start") || "", end = u.searchParams.get("end") || start;
+  if (!inMalaysia(lat, lng)) throw new ApiError(422, "invalid_request", "lat and lng must be a position in Malaysia.");
+  if (!validISO(start) || !validISO(end) || end < start || Date.parse(end + "T00:00:00Z") - Date.parse(start + "T00:00:00Z") > 15 * 86400000) throw new ApiError(422, "invalid_request", "start and end must be dates (YYYY-MM-DD), at most 16 days apart.");
+  const cache = env.APP_ENV === "test" ? { "Cache-Control": "no-store" } : { "Cache-Control": "public, max-age=900" };
+  const r = clampRange(start, end, todayMYT());
+  if (!r) return jsonResponse({ days: [], beyond: true }, 200, cache);
+  const f = await fetchForecast(env, { lat, lng, ...r }, faultsFrom(request, env));
+  if (!f) return jsonResponse({ days: [], unavailable: true }, 200, { "Cache-Control": "no-store" });
+  return jsonResponse({ days: f.days, updated: f.updated, source: f.source, clamped: r.start !== start || r.end !== end }, 200, cache);
+}
+
 async function handleCoverage(request, env) {
   if (!(await checkRate(env, "cov:" + clientIp(request, env), 30, 60000))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
   let a, r;
@@ -356,6 +386,10 @@ export default {
         return await handleHuman(request, env);
       }
       if (path === "/api/health") return jsonResponse({ ok: true });
+      if (path === "/api/weather") {
+        if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET.", { Allow: "GET" });
+        return await handleWeather(request, env);
+      }
       if (path === "/api/coverage") {
         if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET.", { Allow: "GET" });
         return await handleCoverage(request, env);

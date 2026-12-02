@@ -36,3 +36,6 @@ All server code. One Worker serves the API (`/api/*`), the shared pages (`/s/*`,
 5. **New route?** Add it in `index.js`, a validator in `validate.js`, an integration test in `../tests/`, and a row in the API table in `../README.md`.
 6. **Test-only hooks** (`x-test-ip`, `x-fault`, `/api/auth/test-login`, relaxed Turnstile) must stay behind `APP_ENV === "test"`.
 7. Change the SSE event shapes (`trace`, `meta`, `delta`, `notice`, `error`, `done`) only together with `../public/app.js` and the tests.
+
+### Weather
+`lib/weather.js` fetches Open-Meteo (3 s timeout, 3 h edge cache, rounded coordinates only), `lib/weatherctx.js` dates a chat answer, attaches forecasts, reorders outdoor stops and builds the facts for the model. Any failure returns no forecast, never a guess.

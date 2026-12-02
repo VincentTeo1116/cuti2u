@@ -36,8 +36,8 @@ async function loadPlaces(env, refs) {
   const res = [...new Set(refs.filter((r) => r.place_type === "restaurant").map((r) => r.place_id))];
   const out = new Map();
   if (att.length) {
-    const r = await env.DB.prepare(`SELECT id, name_en, city, region, lat, lng, fee_min, fee_max, duration_min, opening_hours, categories FROM attractions WHERE id IN (${marks(att.length)})`).bind(...att).all();
-    for (const x of r.results) out.set("attraction:" + x.id, { kind: kinds(x.categories), id: x.id, type: "attraction", name: x.name_en, city: x.city, region: x.region, lat: num(x.lat), lng: num(x.lng), price: price(x.fee_min, x.fee_max), halal_status: null, allergens: [], duration_min: x.duration_min ?? null, opening_hours: x.opening_hours ?? null });
+    const r = await env.DB.prepare(`SELECT id, name_en, city, region, lat, lng, fee_min, fee_max, duration_min, opening_hours, categories, setting, rain_friendly FROM attractions WHERE id IN (${marks(att.length)})`).bind(...att).all();
+    for (const x of r.results) out.set("attraction:" + x.id, { kind: kinds(x.categories), id: x.id, type: "attraction", setting: x.setting || null, rain_friendly: !!x.rain_friendly, name: x.name_en, city: x.city, region: x.region, lat: num(x.lat), lng: num(x.lng), price: price(x.fee_min, x.fee_max), halal_status: null, allergens: [], duration_min: x.duration_min ?? null, opening_hours: x.opening_hours ?? null });
   }
   if (res.length) {
     const [r, al] = await Promise.all([
@@ -74,12 +74,12 @@ async function placeRegion(env, type, id) {
 // ---- chat context (R24): a short, validated summary of one of the user's trips, names only ----
 export async function tripContext(env, userId, tripId) {
   if (typeof tripId !== "string" || !ID.test(tripId)) return null;
-  const t = await env.DB.prepare("SELECT id, name, region FROM trips WHERE id = ? AND user_id = ?").bind(tripId, userId).first();
+  const t = await env.DB.prepare("SELECT t.id, t.name, t.region, m.start_date FROM trips t LEFT JOIN trip_meta m ON m.trip_id = t.id WHERE t.id = ? AND t.user_id = ?").bind(tripId, userId).first();
   if (!t) return null;
   const rows = (await env.DB.prepare("SELECT place_type, place_id, tier, visited, day FROM trip_places WHERE trip_id = ? LIMIT 40").bind(t.id).all()).results;
   const facts = await loadPlaces(env, rows);
   return {
-    name: clean(t.name, 60), region: t.region || null,
+    name: clean(t.name, 60), region: t.region || null, start_date: t.start_date || null,
     places: rows.map((r) => ({ p: facts.get(r.place_type + ":" + r.place_id), r })).filter((x) => x.p)
       .map(({ p, r }) => ({ name: p.name, type: p.type, city: p.city, tier: r.tier, visited: !!r.visited, day: r.day })),
   };

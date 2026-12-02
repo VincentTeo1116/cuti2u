@@ -6,6 +6,7 @@ import { blankProfile, normProfile, profileIsBlank, chatProfile } from "/profile
 import { openSetup } from "/setup.js";
 import { placeUrl } from "/maps.js";
 import { bookingUrl } from "/booking.js";
+import { weatherChip, windowNote, fmtTime } from "/weatherui.js";
 import { headline, hasStyle } from "/quizcore.js";
 import { openPlanner } from "/planner.js";
 import { orderStates, planSentence } from "/plan.js";
@@ -223,12 +224,18 @@ function renderCards(host, cards) {
   if (!cards) return;
   if (cards.note === "few_verified_halal") host.append(el("div", "notice", t("Few verified-halal places matched, so unverified ones are included and clearly labelled.")));
   if (cards.plan) host.append(planSummary(cards.plan));
+  const wxc = cards.weather;
+  if (wxc) weatherNotices(host, wxc, cards);
   if (cards.days) {
     let prev = null;
     for (const d of cards.days) {
       if (cards.plan && prev && REGIONS[prev] && REGIONS[d.region] && REGIONS[prev].east !== REGIONS[d.region].east) host.append(el("div", "notice", t("A flight is needed here, between Peninsular Malaysia and Borneo.")));
       prev = d.region;
-      host.append(el("div", "daylabel", [t("Day {n}", { n: d.day }), d.date ? shortDate(d.date) : "", cards.plan && REGIONS[d.region] ? t(REGIONS[d.region].name) : ""].filter(Boolean).join(" · ")));
+      const dl = el("div", "daylabel", null, { "data-testid": "day-label" });
+      dl.append(el("span", null, [t("Day {n}", { n: d.day }), d.date ? shortDate(d.date) : "", cards.plan && REGIONS[d.region] ? t(REGIONS[d.region].name) : ""].filter(Boolean).join(" · ")));
+      const chip = weatherChip(d.weather); if (chip) { dl.append(chip); const wn = windowNote(d.weather); if (wn) dl.append(el("span", "mut wx-note", wn)); }
+      if (d.reordered) dl.append(el("span", "badge", t("Moved for the weather"), { "data-testid": "wx-moved" }));
+      host.append(dl);
       const g = el("div", "cards");
       d.stops.forEach((s) => g.append(attCard(s)));
       (d.meals || []).forEach((m) => g.append(restCard(m)));
@@ -239,6 +246,16 @@ function renderCards(host, cards) {
     cards.items.forEach((r) => g.append(restCard(r)));
     host.append(g);
   }
+}
+
+// Notices above an answer that has dates: what the forecast covers, what was rearranged, why there is none. Wording is plain and hedged.
+function weatherNotices(host, wx, cards) {
+  if (wx.state === "unavailable") host.append(el("div", "notice", t("The weather forecast is not available right now. Please check the forecast before you go."), { "data-testid": "wx-unavailable" }));
+  if (wx.state === "beyond") host.append(el("div", "notice", t("These dates are more than 16 days away, so there is no forecast yet. Check again closer to the trip."), { "data-testid": "wx-beyond" }));
+  if (wx.moved?.length) host.append(el("div", "notice", t("To keep outdoor places for the driest days, we moved some plans between days: {days}.", { days: wx.moved.map((n) => t("Day {n}", { n })).join(", ") }), { "data-testid": "wx-rearranged" }));
+  if (wx.state === "ok" && wx.single) { const row = el("div", "daylabel", null, { "data-testid": "wx-single" }); row.append(el("span", null, shortDate(wx.single.date)), weatherChip(wx.single) || ""); const wn = windowNote(wx.single); if (wn) row.append(el("span", "mut wx-note", wn)); host.append(row); }
+  if (wx.state === "ok" && wx.updated) host.append(el("div", "mut small", t("Forecast from Open-Meteo, updated {time}. Forecasts change, so check again the day before.", { time: fmtTime(wx.updated) }), { "data-testid": "wx-source" }));
+  for (const s of wx.season || []) host.append(el("div", "notice", t(s), { "data-testid": "wx-season" }));
 }
 
 // ---------------------------------------------------------------- trip planner (R36)

@@ -21,7 +21,7 @@ export function renderPlanEditor(entries, { start, makeRow, save }) {
     flat.forEach((x, i) => {
       if (x.t === "h") {
         const hasAfter = flat[i + 1] && flat[i + 1].t === "e";
-        const li = el("li", "plan-head", null, { "data-testid": "day-head", "data-day": x.day === null ? "none" : String(x.day) });
+        const li = el("li", "plan-head", null, { "data-testid": "day-head", "data-day": x.day === null ? "none" : String(x.day), ...(x.day ? { "data-wx-day": String(x.day) } : {}) });
         const label = x.day ? [t("Day {n}", { n: x.day }), dateLabel(start, x.day, LOCALE())].filter(Boolean).join(" · ") : t("Not scheduled yet");
         li.append(el("h3", "daylabel", label));
         if (!hasAfter) li.append(el("span", "mut plan-empty", t("Drop a place here")));

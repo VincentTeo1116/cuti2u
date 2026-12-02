@@ -509,3 +509,18 @@ dialog::-webkit-scrollbar,dialog *::-webkit-scrollbar,.menu::-webkit-scrollbar,.
 .route-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:var(--s2) 0}
 .route-btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .deeper{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start;margin:var(--s2) 0 var(--s3)}
+
+/* ---------- weather: chips, notes, rainy-day tips ---------- */
+.wx{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;font-weight:600;white-space:nowrap;background:var(--surface);color:var(--ink);vertical-align:middle;margin-left:var(--s2)}
+.wx svg{flex:none}
+.wx-dry{border-color:var(--ok,#2e7d32);color:var(--ink)}
+.wx-showers{border-color:#b7791f}
+.wx-wet,.wx-storm{border-color:#2b6cb0;background:rgba(43,108,176,.12)}
+.wx-storm{border-color:#6b46c1;background:rgba(107,70,193,.14)}
+.wx-note{font-size:.85rem;margin-left:var(--s2)}
+.wx-tip{flex-basis:100%;font-size:.9rem;color:var(--ink);padding:var(--s2) var(--s3);border-left:3px solid #2b6cb0;background:rgba(43,108,176,.08);border-radius:0 var(--r) var(--r) 0;margin-top:var(--s2)}
+.wx-box{display:flex;flex-direction:column;gap:var(--s2);margin:var(--s2) 0}
+.daylabel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.plan-head{flex-wrap:wrap}
+.tl-day .daylabel{display:flex}
+@media (prefers-color-scheme:dark){.wx-wet,.wx-storm{background:rgba(99,160,230,.2)}.wx-storm{background:rgba(167,139,250,.22)}.wx-tip{background:rgba(99,160,230,.14)}}

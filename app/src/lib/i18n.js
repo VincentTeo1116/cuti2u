@@ -99,3 +99,12 @@ export const T = {
 };
 
 export const tr = (lang) => T[lang] || T.en;
+
+// Weather words for the fixed answer (used when the AI is down). Keys are the English labels from public/weather.js.
+export const WX = {
+  en: { line: "Forecast: {label}, up to {tmax}°C, {pop}% chance of rain.", wet: "Rain is likely, so indoor places are the better choice.", names: {} },
+  ms: { line: "Ramalan: {label}, sehingga {tmax}°C, {pop}% kebarangkalian hujan.", wet: "Hujan mungkin turun, jadi tempat dalam bangunan lebih sesuai.",
+    names: { Sunny: "Cerah", "Partly cloudy": "Separa mendung", Cloudy: "Mendung", Fog: "Kabus", Drizzle: "Hujan renyai", Rain: "Hujan", Showers: "Hujan sekejap", Thunderstorms: "Ribut petir" } },
+  zh: { line: "天气预报：{label}，最高 {tmax}°C，降雨概率 {pop}%。", wet: "可能下雨，建议选择室内地点。",
+    names: { Sunny: "晴", "Partly cloudy": "多云", Cloudy: "阴", Fog: "有雾", Drizzle: "毛毛雨", Rain: "下雨", Showers: "阵雨", Thunderstorms: "雷暴" } },
+};

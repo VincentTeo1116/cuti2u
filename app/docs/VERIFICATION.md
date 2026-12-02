@@ -206,3 +206,24 @@ Known limits: synced chats keep only role and text, so a plan chat restored on a
 
 Found and fixed while building: swap button closed its own menu (click reached the document handler), places added in the same second had no stable order (now rowid), the native "required" bubble blocked our own date message, the first route map squashed a Melaka cluster into one dot beside Sabah.
 Limits: the order of places inside one day is the order they were added; there is no drag to reorder yet. Malay and Chinese text are drafts.
+
+## Release 3 (2026-12-02): saved trips, booking links, deeper quiz, weather
+
+Deployed: save-as-trip with reorder, start date and Google Maps route buttons (version cfe3e663, migration 004 applied to the remote D1 first); official booking links (7348d92f); optional deeper quiz round (5d4a8c73). **Weather (below) is built and tested locally; NOT deployed.**
+
+### Weather (R40, local)
+| Requirement | Evidence | Status |
+|---|---|---|
+| Forecast for a trip date, with chance of rain, temperature and the driest part of the day | `/api/weather` (Open-Meteo, cached 3 h); `integration_v9` (47), `unit_v13` (17) | Verified locally |
+| Chat answers use the forecast and never invent weather | live check with the real model and real forecast: day-by-day clauses ("Showers likely, 29 C"), no claims for days without a forecast; prompt rules tested for presence | Verified once by reading one real answer (model wording is not asserted) |
+| Dates in free text ("next Friday", "esok", "明天") | `public/when.js`, 17 unit assertions in 3 languages, plus refusal cases ("2.5 hours", "1/2 day") | Verified |
+| Outdoor stops placed on the driest days (inside one state only) | property test over 400 random trips (nothing lost or duplicated, wetter days never hold more outdoor places), API test, 4 mutation checks all caught | Verified |
+| Weather in My trips, timeline and the shared page | `e2e/weather.spec.mjs` (12 tests, light and dark, 320/375 px, axe) | Verified locally |
+| Failure and far dates are honest | provider down: notice, no numbers; dates beyond 16 days: no request is sent, only typical-season notes worded as "often/common" | Verified |
+| Privacy: only rounded coordinates reach the provider | e2e asserts the query is exactly lat, lng, start, end with at most 3 decimals; user location is never used (state centre or place coordinates) | Verified |
+
+**Bugs the tests found and I fixed before release:** Chinese "12月20日" read as February; a missing weather code shown as "Sunny"; rain amounts rounded to whole millimetres; one day without a forecast blocked reordering of its whole run; the model once claimed it had moved places when it had not (prompt rule added and re-checked on a live answer).
+
+**Not verified:** real Open-Meteo availability at scale (free tier is for non-commercial use; a launch needs a paid key); forecast accuracy itself; the typical-season notes (monsoon months, island closures) are general knowledge, not checked against an operator or MET Malaysia; BM/ZH wording is an unreviewed draft; the quality of the model's weather wording varies between runs.
+
+Counts at this point: unit 170, API v2-v9 all passing (v9: 47), e2e 167 passed / 1 skipped.

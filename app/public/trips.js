@@ -2,6 +2,8 @@
 import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus, label, placeMenu, skeleton } from "/ui.js";
 import { renderPlanEditor } from "/tripedit.js";
 import { bookingUrl } from "/booking.js";
+import { loadTripWeather, paintWeather, fillWeatherBox } from "/weatherui.js";
+let wxCache = null; // the last forecast of the open trip, so a reorder does not blank the chips while the trip reloads
 import { validDate } from "/tripviz.js";
 import { renderTimeline, renderRouteMap, renderMix, renderChecklist, renderExport, renderPrintSheet, openSwapMenu } from "/tripviews.js";
 import { api } from "/api.js";
@@ -287,6 +289,7 @@ async function showTrip(id) {
   const TABS = [["places", t("Places")], ["checklist", t("Checklist")], ["timeline", t("Timeline")], ["map", t("Route map")], ["mix", t("Chart")]];
   const tabs = el("div", "tabs", null, { role: "tablist", "aria-label": t("Trip views") });
   const panel = el("div", "tabpanel", null, { role: "tabpanel", "data-testid": "trip-panel" });
+  const byDay = {}; for (const e of v.places) if (e.day && e.place) (byDay[e.day] ||= []).push(e.place);
   const draw = (name, focus) => {
     view.tab = name;
     for (const x of tabs.children) { const on = x.dataset.tab === name; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; if (on && focus) x.focus(); }
@@ -294,14 +297,26 @@ async function showTrip(id) {
     panel.replaceChildren(name === "checklist" ? renderChecklist(v.places, { onRemove: async (list) => { try { for (const e of list) await api("DELETE", `/api/trips/${id}/places/${e.id}`); toast(t("Removed")); } catch (err) { toast(err.message); } await reload(); } })
       : name === "timeline" ? renderTimeline(v.places, v.trip.start_date) : name === "map" ? renderRouteMap(v.places) : name === "mix" ? renderMix(v.places) : placesPanel(id, v, reload));
   };
+  const afterDraw = () => { if (v.wx) paintWeather(panel, v.wx, byDay); };
+  new MutationObserver(afterDraw).observe(panel, { childList: true }); // every redraw of the panel (tab change, move) gets its chips
   TABS.forEach(([name, text], i) => {
     const tb = el("button", "tab", text, { type: "button", role: "tab", id: "tab-" + name, "data-tab": name, "data-testid": "tab-" + name });
     tb.onclick = () => draw(name);
     tb.onkeydown = (ev) => { const k = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (k) { ev.preventDefault(); draw(TABS[(i + k + TABS.length) % TABS.length][0], true); } else if (ev.key === "Home") { ev.preventDefault(); draw(TABS[0][0], true); } else if (ev.key === "End") { ev.preventDefault(); draw(TABS.at(-1)[0], true); } };
     tabs.append(tb);
   });
+  // weather: shown after the page so it never delays it; no forecast simply means no chips
+  const wxBox = el("div", "wx-box", null, { "data-testid": "wx-box", "aria-live": "polite" });
+  startRow.after(wxBox);
   b.append(tabs, panel);
   draw(TABS.some(([n]) => n === view.tab) ? view.tab : "places");
+  if (v.trip.start_date && v.places.some((e) => e.day)) {
+    if (wxCache && wxCache.id === id && wxCache.start === v.trip.start_date) { v.wx = wxCache.wx; fillWeatherBox(wxBox, v.wx, v.trip, v.places.filter((e) => e.place).map((e) => e.place)); afterDraw(); }
+    loadTripWeather(v.places.filter((e) => e.place).map((e) => ({ day: e.day, lat: e.place.lat, lng: e.place.lng })), v.trip.start_date).then((wx) => {
+      if (!view || view.id !== id || !panel.isConnected) return;
+      v.wx = wx; wxCache = { id, start: v.trip.start_date, wx }; fillWeatherBox(wxBox, wx, v.trip, v.places.filter((e) => e.place).map((e) => e.place)); afterDraw();
+    });
+  }
   b.append(renderPrintSheet(v.trip, v.places, budgetText(v.budget)));
 }
 
