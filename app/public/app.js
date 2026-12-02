@@ -1,17 +1,18 @@
 // cuti2u chat UI v2. Requirements R1-R13 (see docs/REQUIREMENTS.md). No framework, no build step.
 import { renderMd, toPlain } from "/md.js";
 import { $, el, icon, actBtn, toast, copyText, closeMenus, confirmBox } from "/ui.js";
-import { acct, loadMe, signInUrl, signOut, deleteAccount, pushProfile, pushChat, deleteRemoteChat, mergeChats } from "/account.js";
+import { acct, loadMe, signInUrl, signOut, deleteAccount, pushProfile, pushChat, deleteRemoteChat, mergeChats, flushChats, flushDeletes, pendingDeletes, clearPendingDeletes } from "/account.js";
 import { ensureHuman, resetHuman } from "/human.js";
 import { initTrips, saveButton, refreshTrips, activeTripId } from "/trips.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
-const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid" };
+const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
 const mem = {};
 let storageBlocked = false;
 const store = {
   get(k) { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch { storageBlocked = true; return mem[k] ?? null; } },
   set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch { storageBlocked = true; } },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch { /* blocked */ } },
 };
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
 const session = store.get(LS.sid) || (() => { const s = uid(); store.set(LS.sid, s); return s; })();
@@ -66,6 +67,24 @@ function save() {
 
 const activeChat = () => chats.find((c) => c.id === activeId);
 
+// ---------------------------------------------------------------- account data on this browser
+// Push one chat and remember that it is on the server (chat.synced), so a failed push is retried later.
+function syncChat(c) { pushChat(c).then((ok) => { if (ok) save(); }); }
+// Retry everything that never reached the server (after being offline, a failed request, or a closed tab).
+let syncing = false;
+async function syncAll() {
+  if (syncing || !acct.signedIn || busy) return;
+  syncing = true;
+  try { await flushDeletes(); const r = await flushChats(chats); if (r.pushed) save(); } finally { syncing = false; }
+}
+// Sign-out and "someone else signed in" must not leave an account's chats or profile behind on a shared computer.
+// Everything is still on the server and comes back at the next sign-in.
+function wipeLocalAccountData() {
+  chats = []; activeId = null;
+  profile = { halal: false, vegetarian: false, allergens: [] };
+  store.del(LS.chats); store.del(LS.profile); store.del(LS.owner); clearPendingDeletes();
+}
+
 // ---------------------------------------------------------------- small helpers
 function showBanner(msg) { const b = $("#banner"); b.textContent = msg; b.hidden = !msg; }
 const fmtMs = (ms) => (ms == null ? "" : ms >= 1000 ? (ms / 1000).toFixed(1) + " s" : Math.round(ms) + " ms");
@@ -96,7 +115,7 @@ function startRename(c, li) {
   li.replaceChildren(input);
   input.focus(); input.select();
   let done = false;
-  const finish = (ok) => { if (done) return; done = true; if (ok && input.value.trim()) { c.title = input.value.trim().slice(0, 60); c.updated = Date.now(); save(); pushChat(c); } renderSidebar(); if (c.id === activeId) $("#chatTitle").textContent = c.title; };
+  const finish = (ok) => { if (done) return; done = true; if (ok && input.value.trim()) { c.title = input.value.trim().slice(0, 60); c.updated = Date.now(); save(); syncChat(c); } renderSidebar(); if (c.id === activeId) $("#chatTitle").textContent = c.title; };
   input.onkeydown = (e) => { if (e.key === "Enter") finish(true); if (e.key === "Escape") finish(false); };
   input.onblur = () => finish(true);
 }
@@ -605,7 +624,7 @@ async function run(chat, user, bot) {
     refs.setText(); refs.setCards(); refs.setNotes(); refs.setError(); refs.setPipe(); refs.setActions();
     if (!Object.keys(bot.trace.steps).length) { refs.pipe.hidden = true; refs.details.hidden = true; }
     chat.updated = Date.now();
-    save(); renderSidebar(); pushChat(chat);
+    save(); renderSidebar(); syncChat(chat);
     setBusy(false); ctrl = null;
     log.scrollTop = log.scrollHeight;
     $("#q").focus();
@@ -737,7 +756,16 @@ function renderAccount() {
     const who = el("span", "acct-name", acct.user.name || acct.user.email || "Signed in", { "data-testid": "acct-name" });
     who.prepend(icon("user", 16));
     const out = actBtn("logout", "Sign out", { type: "button", "data-testid": "sign-out" });
-    out.onclick = async () => { try { await signOut(); } catch (e) { toast(e.message); return; } location.reload(); };
+    out.onclick = async () => {
+      out.disabled = true;
+      // 1. save anything the server does not have yet; 2. only then end the session and clear this browser
+      await flushDeletes(); const r = await flushChats(chats);
+      const left = r.failed + pendingDeletes();
+      if (left && !(await confirmBox("Some chats are not saved yet", `${left} change${left === 1 ? "" : "s"} could not be saved to your account (are you offline?). If you sign out now, ${left === 1 ? "it" : "they"} will be lost from this browser.`, "Sign out anyway"))) { out.disabled = false; return; }
+      try { await signOut(); } catch (e) { toast(e.message); out.disabled = false; return; }
+      wipeLocalAccountData();
+      location.reload();
+    };
     row.append(who, out); a.append(row);
   } else {
     a.append(el("a", "btn primary", "Sign in with Google", { href: signInUrl("/"), "data-testid": "sign-in" }));
@@ -747,6 +775,11 @@ async function startAccount() {
   const q = new URLSearchParams(location.search);
   if (q.get("auth_error")) { toast(AUTH_ERR[q.get("auth_error")] || "Sign-in failed. Please try again."); history.replaceState(null, "", location.pathname); }
   await loadMe();
+  // Whose chats are in this browser? The owner is recorded at sign-in. A mismatch means the session ended (expired, or signed out elsewhere)
+  // or another person signed in: those chats must not be shown to, or merged into, the wrong account. Offline = unknown, so keep everything.
+  const owner = store.get(LS.owner);
+  if (!acct.offline && owner && (!acct.signedIn || owner !== acct.user.id)) { wipeLocalAccountData(); newChat(); }
+  if (acct.signedIn) store.set(LS.owner, acct.user.id);
   renderAccount();
   gated = acct.loginRequired && !acct.signedIn;
   $("#q").disabled = gated;
@@ -757,7 +790,8 @@ async function startAccount() {
   if (serverEmpty && (profile.halal || profile.vegetarian || profile.allergens.length)) pushProfile(profile).catch(() => {});
   else if (!serverEmpty) { profile = { halal: !!sp.halal, vegetarian: !!sp.vegetarian, allergens: sp.allergens.filter((x) => ALLERGENS.includes(x)) }; store.set(LS.profile, JSON.stringify(profile)); }
   const r = await mergeChats(chats, uid);
-  if (r.changed) { save(); if (!busy) { if (!activeChat()) activeId = chats[0]?.id; renderChat(); } }
+  chats = r.chats;
+  if (r.changed) { if (!chats.length) newChat(); save(); if (!busy) { if (!activeChat()) activeId = chats[0]?.id; renderChat(); } }
   renderSidebar();
   await refreshTrips();
 }
@@ -811,7 +845,7 @@ function init() {
   $("#delAcct").onclick = async () => {
     $("#prof").close();
     if (!(await confirmBox("Delete your account?", "Your account, trips, shared trip links and synced chats are removed for good. Chats stored in this browser stay here.", "Delete everything"))) return;
-    try { await deleteAccount(); toast("Account deleted"); setTimeout(() => location.reload(), 600); } catch (e) { toast(e.message); }
+    try { await deleteAccount(); chats.forEach((c) => { delete c.synced; }); store.del(LS.owner); clearPendingDeletes(); save(); /* kept here as plain guest chats */ toast("Account deleted"); setTimeout(() => location.reload(), 600); } catch (e) { toast(e.message); }
   };
   $("#prof").addEventListener("close", () => {
     if ($("#prof").returnValue !== "save") return;
@@ -824,5 +858,7 @@ function init() {
   autosize();
   initTrips();
   startAccount();
+  window.addEventListener("online", syncAll);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncAll(); });
 }
 init();

@@ -136,3 +136,23 @@ Widget created with `wrangler turnstile widget create` (sitekey 0x4AAAAAAGcJ4KXH
 Rollback if the real widget misbehaves in production (guests would be blocked, because it fails closed): `npx wrangler secret delete TURNSTILE_SECRET` turns enforcement off at once, no deploy needed.
 
 Totals: unit 30 + 21, API v1 41/41 (one earlier run 40/41, passed on re-run), v2 26/26, v3 81/81, v4 20/20, browser 66 passed, 1 skipped (the opt-in real-widget test); one browser test failed once in an earlier run and passed on re-run, cause not identified.
+
+## Update: chat sync lifecycle and sign-out (R28 revised) (local; deploy pending)
+
+Bug reported by the owner: after sign-in the guest chats merged (intended), but after sign-out the chats stayed visible in the browser. Rules now implemented:
+
+| Rule | Status | Evidence |
+|---|---|---|
+| Sign-out first pushes every unsynced chat, then ends the session and clears this browser's chats, profile and owner marker | Verified | `chat-sync.spec` test 1 |
+| If something cannot be saved (offline), sign-out warns; Cancel keeps everything, "Sign out anyway" clears | Verified | test 3 |
+| Sign-in again recovers every synced chat from the server | Verified | test 1 |
+| A chat that failed to sync is marked unsynced (`updated > synced`) and retried on reconnect, tab focus and the next sign-in | Verified | test 2 (blocked requests, then `online` event) |
+| A different account on the same browser never sees or inherits the first account's chats (owner marker) | Verified | test 4 |
+| Session ended (cookie gone or expired): the account's chats are removed from view; but if the account status cannot be read (offline) nothing is wiped | Verified | tests 5 and 7 |
+| A chat deleted on another device disappears here at the next sync; failed deletes are remembered so the chat is not resurrected | Verified (delete-elsewhere); pending-delete retry Not verified | test 6 |
+| Deleting the account keeps local chats as plain guest chats a new account can adopt | Verified | test 8 |
+
+Mutation checks: removing the wipe at sign-out alone is NOT detected (the owner check on the next page load wipes the data as a second net), so both were removed together and tests 1, 3, 5 failed. Removing the owner check plus the delete-elsewhere rule failed tests 4, 5, 6. Marking failed pushes as synced failed the retry tests. Code restored (files identical).
+Regression after the change: browser 74 passed, 1 skipped; unit 30; API v3 81/81.
+
+Known limits: unsynced chats are lost if the browser is cleared while offline and the owner confirms "Sign out anyway"; chats above the server cap (50) or size cap are not synced; a chat edited on two devices at once keeps the newest (last write wins); the pending-delete retry has no browser test; real Google sign-in on a phone not tested.

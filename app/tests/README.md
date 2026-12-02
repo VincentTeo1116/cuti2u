@@ -42,6 +42,7 @@ Run against the live site instead with `BASE=https://cuti2u.vincent16.workers.de
 | `responsive.spec.mjs` | 320 to 1920 px, light and dark: no overflow, 44 px targets, axe scan, screenshots. |
 | `security.spec.mjs` | No console or CSP errors, hostile shared content, security headers. |
 | `trips.spec.mjs` | Sign-in state, Save with smart default, trip chip, route, share, chat sync, delete account (real backend). |
+| `chat-sync.spec.mjs` | Sign-out clears the browser, sign-in recovers, unsynced chats retry, other-account isolation, session expiry, offline safety, account deletion. |
 | `trips-a11y.spec.mjs` | Sign-in gate, 401 message, axe and sizes for the trips screens. |
 | `turnstile.spec.mjs` | Human check flow with a fake widget. One opt-in test uses the real widget (`REAL_TURNSTILE=1 npx playwright test turnstile.spec.mjs --headed`, needs a human click). |
 | `helpers.mjs` | Shared helpers: unique test IP, fake SSE answer, `send()`. |
