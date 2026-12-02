@@ -4,6 +4,7 @@
 import { embed, rerank } from "./ilmu.js";
 import { ApiError } from "./http.js";
 import { applyStyle, stopsPerDay } from "./style.js";
+import { groupDays, DAY_RADIUS_KM } from "./daygroup.js";
 
 const HALAL_OK = ["jakim_certified", "muslim_owned"];
 const emit = (st, step, status, data) => (st.emit ? st.emit(step, status, data) : undefined);
@@ -184,10 +185,7 @@ export async function findTrip(env, q, loc, st) {
   const query = q.query_text || "top attractions";
   const method = await score(env, query, rows, (r) => `${r.name_en} ${r.name_zh} ${r.categories} ${r.tags} ${r.desc_en}`, st);
   const styled = applyStyle(rows, q.style, "trip", method);
-  // keep the trip in one area: only stops within 70 km of the best match (a day-trip radius)
-  const anchor = rows[0];
-  const near = rows.filter((r) => hav(anchor.lat, anchor.lng, r.lat, r.lng) <= 70);
-  if (near.length >= Math.min(want, 4)) { rows = near; extra.push("within 70 km of the best match"); }
+  // (each day is kept inside one area later, by groupDays; a trip may still visit several areas of a large state)
   const top = rows.slice(0, Math.max(want * 2, 12));
   await emit(st, "search", "done", {
     ms: Date.now() - t0, query, filters: describeFilters(q, extra), sql_rows: afterSql, candidates: rows.length, method, style_applied: q.style ? styled : null,
@@ -200,23 +198,14 @@ export async function findTrip(env, q, loc, st) {
   await emit(st, "rerank", "done", {
     ms: Date.now() - t1, method: rrMethod, model: rrMethod === "ai" ? env.RERANK_MODEL : null, inputs: top.length,
     results: chosen.map((r) => ({ name: r.name_en, relevance: r.rr != null ? r3(r.rr) : null, before: top.indexOf(r) + 1 })),
-    note: `Stops are then ordered by distance and split into ${days} day(s); meals are picked near each day.`,
+    note: `Stops are grouped by area (within ${DAY_RADIUS_KM} km of each other) into up to ${days} day(s), so a day never mixes far-apart towns; meals are picked near each day.`,
   });
 
-  const pool = [...chosen];
-  let cur = pool.shift();
-  const ordered = [cur];
-  while (pool.length) { // nearest-neighbour order so each day is geographically compact
-    pool.sort((a, b) => hav(cur.lat, cur.lng, a.lat, a.lng) - hav(cur.lat, cur.lng, b.lat, b.lng));
-    cur = pool.shift();
-    ordered.push(cur);
-  }
-  const per = Math.ceil(ordered.length / days);
+  const dayStops = groupDays(chosen, rows, days, stopsPerDay(q.style), hav);
   const plan = [], usedMeals = [];
   const quiet = { ...st, emit: null }; // meals are a sub-step: do not emit separate trace events
-  for (let d = 0; d < days; d++) {
-    const stops = ordered.slice(d * per, (d + 1) * per);
-    if (!stops.length) break;
+  for (let d = 0; d < dayStops.length; d++) {
+    const stops = dayStops[d];
     const c = { lat: stops.reduce((s, x) => s + x.lat, 0) / stops.length, lng: stops.reduce((s, x) => s + x.lng, 0) / stops.length };
     let meals = [];
     try {

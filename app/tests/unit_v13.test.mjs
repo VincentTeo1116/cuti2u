@@ -203,3 +203,26 @@ test("free text naming several states becomes a multi-state plan with visible as
   assert.equal(inferPlan("sabah and kuching 1 day", 1), null);       // too short for two states
   assert.equal(inferPlan("sabah kuching penang langkawi johor melaka kl 7 days", 7), null); // more states than the form allows
 });
+
+test("day grouping on the real dataset: no day mixes far-apart towns, nothing duplicated, never more days than asked", async () => {
+  const { groupDays } = await import("../src/lib/daygroup.js");
+  const { hav } = await import("../src/lib/retrieve.js");
+  const { readFileSync } = await import("node:fs");
+  const all = JSON.parse(readFileSync(new URL("../../dataset/out/attractions.json", import.meta.url), "utf8"));
+  const rows = Array.isArray(all) ? all : all.items;
+  const byRegion = {}; for (const r of rows) (byRegion[r.region] ||= []).push(r);
+  let checked = 0;
+  for (const [region, list] of Object.entries(byRegion)) {
+    for (let seed = 0; seed < 3; seed++) for (const days of [1, 2, 3, 4, 5]) {
+      const ranked = list.map((r, i) => ({ r, k: ((i + 1) * 7919 * (seed + 1)) % 997 })).sort((a, b) => a.k - b.k).map((x) => x.r); // a different "relevance" order each seed
+      const perDay = 3, chosen = ranked.slice(0, Math.min(days * perDay, 20));
+      const out = groupDays(chosen, ranked, days, perDay, hav);
+      assert.ok(out.length <= days, region + " returned more days than asked");
+      const ids = out.flat().map((s) => s.id); assert.equal(new Set(ids).size, ids.length, region + " duplicated a stop");
+      for (const d of out) { assert.ok(d.length >= 1 && d.length <= perDay + 1, region + " day size " + d.length); for (const a of d) for (const b of d) assert.ok(hav(a.lat, a.lng, b.lat, b.lng) <= 70.0001, `${region}: ${a.id} and ${b.id} are ${Math.round(hav(a.lat, a.lng, b.lat, b.lng))} km apart on one day`); }
+      if (list.length >= days * perDay + 3 && region !== "SBH" && region !== "SWK") assert.equal(out.length, days, region + " " + days + " days: got " + out.length);
+      checked++;
+    }
+  }
+  assert.ok(checked >= 40);
+});
