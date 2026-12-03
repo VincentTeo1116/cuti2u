@@ -24,7 +24,7 @@ export function sniffAudio(b) {
 }
 
 // Decoding hint (documented "prompt" field): spelling of local words, so "tapau" is not heard as "the pow". Kept short on purpose.
-export const ASR_PROMPT = "Malaysian conversation that may mix Bahasa Malaysia, English and Mandarin. Local words: lah, lor, meh, boss, tapau, bungkus, makan, lepak, kaw, teh tarik, teh ais, kopi O, kosong, kurang manis, mamak, nasi lemak, roti canai, jalan jem, alamak, cincai, abang, kakak, ringgit.";
+export const ASR_PROMPT = "Malaysian conversation that may mix Bahasa Malaysia, English and Mandarin. Local words: lah, lor, meh, boss, tapau, bungkus, makan, lepak, kaw, teh tarik, teh ais, kopi O, kosong, kurang manis, mamak, nasi lemak, roti canai, jalan jem, alamak, cincai, abang, kakak, ringgit, siew york, char siew, wan tan mee, kuey teow, bihun, yong tau foo, chee cheong fun, bak kut teh, roti telur, tosai, Milo ais, sirap bandung, limau ais, teh O, kopi C, siu dai, peng, kurang pedas, tak nak, sambal, kicap, kangkung, belok kiri, belok kanan, jalan terus, berhenti sini, boleh kurang.";
 
 // Debug-only prompt modes (VOICE_DEBUG=1, see src/voice.js). PRODUCTION ALWAYS USES "default" = ASR_PROMPT above, unchanged.
 //   none  : no prompt field at all

@@ -112,3 +112,25 @@ The one path that keeps content is **Ask cuti2u**: it copies the transcript into
 - The service supports English, Malay and Mandarin only, as documented by ILMU. Hokkien, Cantonese and regional Malay dialects are not claimed.
 - The lexicons in `speakcheck.js` cover common cases. Anything they cannot read is reported as "review", never as "ok".
 - The Cache API may be a no-op on `workers.dev`. When it is, every Play of a new phrase costs TTS characters.
+
+## Food and phrase dictionary (3 Dec 2026)
+
+`public/lexicon.js` holds about 250 checked local words (常用词汇) with the Chinese and English ways a tourist writes them:
+kopitiam and mamak drinks (kopi O kosong, teh O ais limau, Milo dinosaur, sirap bandung, siu dai, peng, kaw), how a dish is made
+(kurang pedas, tak nak sayur, kuah banjir, asingkan, kering), Chinese hawker and roast dishes (siew york, char siew, mee wan tan,
+telur kicap, chee cheong fun, yong tau foo), Malay and mamak dishes, meat, seafood, vegetables, sauces, cooking methods, measure
+words, taxi directions (belok kiri, pusing balik, lampu isyarat, pintu utama) and shopping (boleh kurang, saiz besar, resit).
+Agreed with the team: 烧肉 = siew york (siew yuk, siu yuk, siew yoke also accepted), 云吞面 = mee wan tan, 卤蛋 = telur kicap,
+走青 = tak nak sayur, 干捞 = kering. Sources are listed at the top of the file; the Malay is a draft awaiting a native-speaker review.
+
+It is used in four places:
+- Speak for me: only the entries the request mentions are given to the model as "LOCAL WORDS" (rule 12).
+- The checker: a dish, drink or ingredient named in the request but missing from the Malay asks the user to check
+  ("item_word", review only, never a lock), with the expected word shown, e.g. "卤蛋 (telur kicap)". Word order may differ.
+- Listen to a local: the local words found in the transcript are given to the model with their English meaning.
+- Speech to text: about 30 of the most often misheard words were added to the short recognition hint.
+
+Stress re-run with the real model (16 complicated orders): the 9 orders of the first stress test went from 6 locked to 2 locked;
+the 7 new dictionary orders (云吞面干捞走青, 咖啡乌冰少甜, 叉烧饭, roti telur / tosai / limau ais, nasi kandar kuah banjir,
+猪肠粉 / 酿豆腐 / 炒粿条, 红绿灯掉头) all passed with the local words. The run also found and fixed checker false alarms:
+半公斤 is a quantity, "tak pedas" means not spicy, 猪肠粉 is not pork, and a quantity of 1 the tourist never said is not demanded.

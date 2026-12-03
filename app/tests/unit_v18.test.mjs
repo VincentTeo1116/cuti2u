@@ -47,7 +47,7 @@ test("copied examples, invented quantities, duplicate lines and off-topic drink 
 test("pork stays pork, steamed is not boiled, and Chinese text is never accepted as Malay", () => {
   assert.deepEqual(codes(run("我要两盘烧肉饭", { items: [item("两盘烧肉饭", "Dua pinggan nasi ayam bakar", 2)] }, "Dua pinggan nasi ayam bakar.")), ["pork_changed"]);
   assert.equal(run("我要两盘烧肉饭", { items: [item("两盘烧肉饭", "Dua pinggan nasi siu yuk", 2)] }, "Dua pinggan nasi siu yuk.").status, "ok");
-  assert.deepEqual(codes(run("Steam the prawns", { items: [item("prawns", "udang")] }, "Udang rebus.")), ["item_word:steamed"]);
+  assert.deepEqual(codes(run("Steam the prawns", { items: [item("prawns", "udang")] }, "Udang rebus.")), ["item_word:steam (kukus)"]);
   assert.ok(codes(run("红色的不要，要黑色", { items: [item("黑色", "要黑色")] }, "红色的不要，要黑色")).includes("not_malay"));
 });
 

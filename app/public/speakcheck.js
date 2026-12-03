@@ -1,3 +1,4 @@
+import { findLexicon, usesWord, CHECKED_CATS } from "./lexicon.js";
 // Speak-For-Me meaning checks (R39). Shared by the Worker and the browser (no DOM, no network), the same way plan.js is shared.
 // The model returns a structured intent plus the Malay sentence. This code then checks, with plain rules and no further AI call:
 //   C1 source -> intent : every number, price, time, negation, qualifier, direction, takeaway and capitalised name the tourist typed is in the intent;
@@ -76,7 +77,7 @@ const SRC_LEVEL = {
 };
 const MS_LEVEL = {
   less: /\bkurang(?: sikit| sedikit)?\b|\b(?:sikit|sedikit)\b(?! lagi)/gi,
-  none: /\b(?:tanpa|kosong|taknak|xnak)\b|\btak\s?(?:nak|mahu|mau|payah|letak|guna|pakai|perlu|usah)\b|\btidak\s?(?:mahu|mau|perlu|payah)\b|\bjangan\s?(?:letak|bubuh|tambah|guna|pakai|masuk|bagi)\b/gi,
+  none: /\b(?:tanpa|kosong|taknak|xnak)\b|\btak\s?(?:nak|mahu|mau|payah|letak|guna|pakai|perlu|usah|pedas|manis)\b|\btidak\s?(?:mahu|mau|perlu|payah)\b|\bjangan\s?(?:letak|bubuh|tambah|guna|pakai|masuk|bagi)\b/gi,
   more: /\b(?:lebih|tambah|extra|banyak)\b/gi,
   half: /\b(?:separuh|setengah)\b/gi,
 };
@@ -106,8 +107,8 @@ const FOOD = [
   [/\bwater\b|水(?!果)/i, /\bair\b/i], [/\b(?:prawns?|shrimps?)\b|虾/i, /\budang\b/i],
 ];
 // A pork dish must stay pork: turning 烧肉饭 (roast pork rice) into "nasi ayam" orders a different dish (and matters to Muslim stalls).
-const PORK_SRC = /\bpork\b|\bbacon\b|\bham\b|\bchar ?siu\b|\bsiu ?yuk\b|\bsiew ?yuk\b|猪|烧肉|叉烧|腊肉|五花肉|肉骨茶/i;
-const PORK_MS = /\bbabi\b|\bchar ?siu\b|\bcha ?siu\b|\bsiu ?yuk\b|\bsiew ?yuk\b|\bbak ?kut ?teh\b|\bbacon\b|\bham\b/i;
+const PORK_SRC = /\bpork\b|\bbacon\b|\bham\b|\bchar ?siu\b|\bsiu ?yuk\b|\bsiew ?yuk\b|猪(?!肠粉)|烧肉|叉烧|腊肉|五花肉|肉骨茶/i;
+const PORK_MS = /\bbabi\b|\bcha[r]? ?si(?:u|ew)\b|\bsi(?:u|ew) ?yo?(?:uk|ke|rk)\b|\bsio ?bak\b|\bbak ?kut ?teh\b|\blap ?che(?:o|u)ng\b|\bbacon\b|\bham\b/i;
 
 const fold = (s) => String(s).toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const CJK = /[㐀-鿿]/;
@@ -163,7 +164,9 @@ function supported(source, text) {
 function groundIn(source, intent) {
   const said = numbersIn(toDigits(source));
   const ok = (x) => supported(source, x.src);
-  const items = intent.items.filter(ok).map((it) => ({ ...it, qty: it.qty == null || it.qty === 1 || said.includes(it.qty) ? it.qty : null }));
+  // qty 1 only when this item says "one" ("a coffee", 一杯, satu): the model has given "teh tarik" qty 1 in "roti telur two, teh tarik"
+  const one = (t) => /\b(?:one|a|an|single|satu|sebiji|secawan|segelas|sepinggan|semangkuk|sebungkus|sekeping|seekor)\b|一|(?<![\d.])1(?![\d.])/i.test(t);
+  const items = intent.items.filter(ok).map((it) => ({ ...it, qty: it.qty == null || (it.qty === 1 ? one(it.src) : said.includes(it.qty)) ? it.qty : null }));
   const itemSrc = new Set(items.map((i) => fold(i.src)));
   return {
     ...intent,
@@ -208,7 +211,9 @@ export function checkSource(source, intent) {
   const cleaned = src.replace(NOT_NEG, " ");
   const anyNone = intent.items.some((i) => i.mods.some((m) => m.level === "none"));
   if (NEG.test(cleaned) && !intent.negations.length && !anyNone) push("missing_negation", "mismatch");
-  for (const lv of ["less", "more", "half"]) if (SRC_LEVEL[lv].test(cleaned.replace(/多少/g, " ")) && !intent.items.some((i) => i.mods.some((m) => m.level === lv))) push("missing_level", "mismatch", lv);
+  // "half" may be a quantity, not a qualifier: 半公斤的鸡 = "setengah kilo ayam" is an item that already carries it
+  const halfInItem = intent.items.some((i) => SRC_LEVEL.half.test(i.src) && count(i.ms, MS_LEVEL.half) > 0);
+  for (const lv of ["less", "more", "half"]) if (SRC_LEVEL[lv].test(cleaned.replace(/多少/g, " ")) && !intent.items.some((i) => i.mods.some((m) => m.level === lv)) && !(lv === "half" && halfInItem)) push("missing_level", "mismatch", lv);
   if (SRC_LEVEL.none.test(cleaned) && !anyNone && !intent.negations.length) push("missing_level", "mismatch", "none");
   if (TAKEAWAY.test(src) && intent.takeaway !== true) push("missing_takeaway", "mismatch");
   if (DINE_IN.test(src) && intent.takeaway !== false) push("missing_dinein", "mismatch");
@@ -262,7 +267,10 @@ export function checkMalay(intent, malay, source = "") {
   for (const w of allCaps(source)) if (!has(m, w)) push("missing_name", "mismatch", w);
   for (const it of intent.items) for (const [k, v] of FOOD) if (k.test(it.src) && it.ms && !v.test(it.ms)) { push("item_word", "review", it.src); break; }
   if (PORK_SRC.test(source) && !PORK_MS.test(m)) push("pork_changed", "mismatch");
-  if (/\bsteam(?:ed)?\b|蒸/i.test(source) && !/\b(?:kukus|stim|steam)\b/i.test(m)) push("item_word", "review", "steamed"); // not "rebus" (boiled)
+  // the food dictionary (lexicon.js): a dish, drink or ingredient the tourist named should appear in the Malay under its local name or an
+  // accepted variant (烧肉 -> siew york / siew yuk / siu yuk). Review only: a fluent speaker may still word it another way.
+  const porkLocked = issues.some((i) => i.code === "pork_changed");
+  for (const h of findLexicon(source)) if (CHECKED_CATS.has(h.entry.cat) && !(porkLocked && h.entry.pork) && !usesWord(m, h.entry)) push("item_word", "review", h.form + " (" + h.entry.ms + ")");
   if (CJK.test(m)) push("not_malay", "mismatch"); // the model has returned the Chinese request unchanged as the "Malay"
   return issues;
 }
