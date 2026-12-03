@@ -149,7 +149,7 @@ const RANK = { ok: 0, review: 1, mismatch: 2 };
 async function handleSpeak(request, env, ctx, rid, readBody) {
   const ip = await guard(request, env, "speak");
   const b = await readBody(request);
-  if (typeof b?.text === "string" && b.text.length > 600) throw new ApiError(422, "invalid_request", "The text is too long (maximum 300 characters).");
+  if (typeof b?.text === "string" && b.text.trim().length > 300) throw new ApiError(422, "invalid_request", "The text is too long (maximum 300 characters).");
   const text = clean(b?.text, 300);
   if (!text || !/[\p{L}\p{N}]/u.test(text)) throw new ApiError(422, "empty_text", "Please type what you want to say.");
   const style = STYLES.includes(b?.style) ? b.style : "natural";
@@ -198,6 +198,7 @@ async function handleTts(request, env, ctx, rid, readBody) {
   const text = clean(b?.text, TTS_MAX_CHARS + 1).replace(/\s+/g, " ");
   if (!text || !/\p{L}/u.test(text)) throw new ApiError(422, "empty_text", "There is no text to speak.");
   if (text.length > TTS_MAX_CHARS) throw new ApiError(422, "invalid_request", "The text is too long (maximum 300 characters).");
+  if (/[㐀-鿿]/.test(text)) throw new ApiError(422, "not_malay", "Only Malay text can be played. Press Make it again."); // the voice is Malay-only: Chinese text comes out as gibberish
   if (env.VOICE_TTS === "0") throw new ApiError(503, "tts_disabled", "Spoken audio is switched off. Use Show text instead.");
   const subject = await identify(request, env, ip);
 

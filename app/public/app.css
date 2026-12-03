@@ -174,12 +174,12 @@ button:disabled{cursor:not-allowed}
 #q::placeholder{color:var(--mut)}
 .ctools{display:flex;align-items:center;gap:var(--s1)}
 .spacer{flex:1}
-.count{font-size:.78rem;color:var(--mut);margin-right:var(--s2)}
+.count{font-size:.78rem;color:var(--mut);margin-right:var(--s2);min-width:0;overflow:hidden;white-space:nowrap}
 .mode-btn{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 var(--s3);border:1px solid var(--line);background:transparent;border-radius:var(--r);cursor:pointer;font-size:.92rem}
 .mode-btn:hover{background:var(--surface2)}
 .mode-btn .caret{color:var(--mut)}
 .mi-ico{display:inline-flex}
-.tool-icon{width:44px;height:44px;border-radius:var(--r);border:1px solid transparent;background:none;display:grid;place-items:center;cursor:pointer;color:var(--mut);position:relative}
+.tool-icon{flex:none;width:44px;height:44px;border-radius:var(--r);border:1px solid transparent;background:none;display:grid;place-items:center;cursor:pointer;color:var(--mut);position:relative}
 .tool-icon:hover{background:var(--surface2);color:var(--ink)}
 .tool-icon[data-state=on]{color:var(--ok);border-color:var(--ok)}
 .tool-icon[data-state=approx]{color:var(--warn);border-color:var(--warn)}

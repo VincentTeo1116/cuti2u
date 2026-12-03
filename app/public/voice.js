@@ -73,6 +73,10 @@ const LEVEL = { less: N_("less {attr}"), none: N_("no {attr}"), more: N_("extra 
 const ISSUE = {
   missing_number: N_("The number {value} is missing or changed."),
   missing_price: N_("The price {value} is missing or changed."),
+  added_price: N_("The Malay adds a price you did not give ({value})."),
+  added_takeaway: N_("The Malay asks for takeaway, which you did not ask for."),
+  pork_changed: N_("You asked for pork, but the Malay names a different meat."),
+  not_malay: N_("This is not in Malay yet. Press Make it again."),
   missing_time: N_("The time or day is missing."),
   missing_negation: N_("Something you don't want is missing."),
   missing_level_less: N_("A \"less\" request is missing (for example less sugar)."),

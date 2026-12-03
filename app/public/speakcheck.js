@@ -90,7 +90,7 @@ const MS_DIR = {
   stop: /\bberhenti\b|\bstop\b|\bturun\b|\bsini\b/i, reverse: /\b(?:undur|gostan)\b|\bpatah balik\b/i,
 };
 const CAPS_SKIP = new Set(["OK", "AM", "PM", "RM", "MYR", "USD", "NO", "I", "A"]);
-const allCaps = (s) => [...new Set([...String(s).matchAll(/\b[A-Z][A-Z0-9&]{1,}\b/g)].map((m) => m[0]).filter((w) => !CAPS_SKIP.has(w)))];
+const allCaps = (s) => [...new Set([...String(s).matchAll(/\b[A-Z][A-Z0-9&]{1,}\b/g)].map((m) => m[0]).filter((w) => !CAPS_SKIP.has(w) && !/^(?:RM|MYR|USD)\d/.test(w)))]; // RM12 is a price, not a name like KLCC
 const NAME_SKIP = /^(?:I|I'm|Can|Could|Please|Thank|Thanks|Hello|Hi|Boss|Uncle|Auntie|Aunty|Sorry|Excuse|How|What|Where|When|Is|Are|Do|Does|My|The|One|Two|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Boleh|Saya|Tolong|Terima)$/;
 function capNames(s) {
   const out = [];
@@ -105,35 +105,74 @@ const FOOD = [
   [/\bchicken\b|鸡/i, /\bayam\b/i], [/\bbeef\b|牛肉/i, /\bdaging\b/i], [/\bfish\b|鱼/i, /\bikan\b/i], [/\beggs?\b|蛋/i, /\btelur\b/i],
   [/\bwater\b|水(?!果)/i, /\bair\b/i], [/\b(?:prawns?|shrimps?)\b|虾/i, /\budang\b/i],
 ];
+// A pork dish must stay pork: turning 烧肉饭 (roast pork rice) into "nasi ayam" orders a different dish (and matters to Muslim stalls).
+const PORK_SRC = /\bpork\b|\bbacon\b|\bham\b|\bchar ?siu\b|\bsiu ?yuk\b|\bsiew ?yuk\b|猪|烧肉|叉烧|腊肉|五花肉|肉骨茶/i;
+const PORK_MS = /\bbabi\b|\bchar ?siu\b|\bcha ?siu\b|\bsiu ?yuk\b|\bsiew ?yuk\b|\bbak ?kut ?teh\b|\bbacon\b|\bham\b/i;
 
 const fold = (s) => String(s).toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const CJK = /[㐀-鿿]/;
 const has = (hay, needle) => { const n = fold(needle); if (!n) return true; return CJK.test(n) ? fold(hay).includes(n) : (" " + fold(hay) + " ").includes(" " + n + " "); };
 const count = (s, re) => [...String(s).matchAll(re)].length;
+// the words that carry meaning in a Malay phrase: not numbers, measure words or qualifier words (those are checked separately)
+const FILLER = new Set("satu dua tiga empat lima enam tujuh lapan sembilan sepuluh belas puluh se tak nak tidak mahu tanpa jangan kosong kurang lebih tambah banyak sikit sedikit separuh yang dan lagi pun je ya ke tu ni ini itu saya boleh mangkuk cawan gelas pinggan piring biji batang cucuk keping hidangan bungkus tapau".split(" "));
+const contentWords = (s) => fold(s).split(" ").filter((w) => w.length >= 3 && !FILLER.has(w) && !/^\d/.test(w));
 
 // ---------- intent shape (the model's output is never trusted as is) ----------
 const str = (v, n = 120) => (typeof v === "string" ? v.replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "");
 const pair = (o) => (o && typeof o === "object" && (str(o.src) || str(o.ms)) ? { src: str(o.src), ms: str(o.ms) } : null);
 const pairs = (a) => (Array.isArray(a) ? a.map(pair).filter(Boolean).slice(0, 6) : []);
-export function sanitizeIntent(raw) {
+// source (optional): what the tourist typed. Parts of the intent that the tourist's words do not support are dropped, because the
+// checks below trust the intent: the model has filled "price": {"amount": 0} when no price was said (the checks then demanded "RM0"
+// in the Malay), added takeaway to a plain order, invented directions, marked qualifiers the tourist never used, copied examples
+// from its instructions ("KLCC", "pukul 3 petang", "milk tea or plain tea?") and invented quantities.
+export function sanitizeIntent(raw, source = null) {
   const r = raw && typeof raw === "object" ? raw : {};
+  const src = source == null ? null : String(source);
+  const said = (re) => src == null || re.test(src.replace(NOT_NEG, " ").replace(/多少/g, " "));
+  const levelSaid = (lv) => lv === "normal" || (lv === "none" ? said(SRC_LEVEL.none) || said(NEG) : said(SRC_LEVEL[lv]));
   const items = (Array.isArray(r.items) ? r.items : []).slice(0, 10).map((it) => ({
     src: str(it?.src, 80), ms: str(it?.ms, 80),
     qty: it?.qty == null || it.qty === "" || !Number.isFinite(Number(it.qty)) ? null : Math.max(0, Math.min(999, Math.round(Number(it.qty)))),
-    mods: (Array.isArray(it?.mods) ? it.mods : []).slice(0, 6).map((m) => ({ attr: str(m?.attr, 30).toLowerCase(), level: LEVELS.includes(m?.level) ? m.level : "normal", ms: str(m?.ms, 60) })).filter((m) => m.attr || m.ms),
+    mods: (Array.isArray(it?.mods) ? it.mods : []).slice(0, 6).map((m) => ({ attr: str(m?.attr, 30).toLowerCase(), level: LEVELS.includes(m?.level) && levelSaid(m.level) ? m.level : "normal", ms: str(m?.ms, 60) })).filter((m) => m.attr || m.ms),
   })).filter((it) => it.src || it.ms);
   const p = Array.isArray(r.price) ? r.price[0] : r.price;
   const amount = p && typeof p === "object" ? Number(p.amount) : NaN;
-  return {
+  const out = {
     items,
-    takeaway: r.takeaway === true ? true : r.takeaway === false ? false : null,
+    takeaway: r.takeaway === true && said(TAKEAWAY) ? true : r.takeaway === false && said(DINE_IN) ? false : null,
     destination: pair(r.destination),
-    directions: [...new Set((Array.isArray(r.directions) ? r.directions : []).filter((d) => DIRS.includes(d)))],
-    price: Number.isFinite(amount) && amount >= 0 ? { amount: Math.round(amount * 100) / 100, currency: str(p.currency, 8) || "MYR", ms: str(p.ms, 40) } : null,
+    directions: [...new Set((Array.isArray(r.directions) ? r.directions : []).filter((d) => DIRS.includes(d) && said(SRC_DIR[d])))],
+    price: Number.isFinite(amount) && amount >= 0 && (src == null || numbersIn(toDigits(src)).some((n) => Math.abs(n - amount) < 0.005)) ? { amount: Math.round(amount * 100) / 100, currency: str(p.currency, 8) || "MYR", ms: str(p.ms, 40) } : null,
     datetime: pair(r.datetime),
     negations: pairs(r.negations),
     other: pairs(r.other),
     ambiguous: (Array.isArray(r.ambiguous) ? r.ambiguous : []).map((q) => str(q, 200)).filter(Boolean).slice(0, 3),
+  };
+  return src == null ? out : groundIn(src, out);
+}
+
+const DRINK = /\b(?:tea|teh|coffee|kopi|milo|drink|minum|air)\b|茶|咖啡|美禄|饮|喝/i;
+// true when most of the words (or Chinese characters) of text appear in what the tourist typed
+function supported(source, text) {
+  const s = fold(source), t = fold(text);
+  if (!t) return true;
+  if (CJK.test(t)) { const cs = [...t].filter((c) => CJK.test(c)); return cs.filter((c) => s.includes(c)).length >= 0.6 * cs.length; }
+  const ws = t.split(" ").filter((w) => w.length >= 2);
+  return !ws.length || ws.filter((w) => (" " + s + " ").includes(" " + w + " ")).length >= 0.6 * ws.length;
+}
+function groundIn(source, intent) {
+  const said = numbersIn(toDigits(source));
+  const ok = (x) => supported(source, x.src);
+  const items = intent.items.filter(ok).map((it) => ({ ...it, qty: it.qty == null || it.qty === 1 || said.includes(it.qty) ? it.qty : null }));
+  const itemSrc = new Set(items.map((i) => fold(i.src)));
+  return {
+    ...intent,
+    items,
+    destination: intent.destination && ok(intent.destination) ? intent.destination : null,
+    datetime: intent.datetime && ok(intent.datetime) ? intent.datetime : null,
+    negations: intent.negations.filter(ok),
+    other: intent.other.filter((o) => ok(o) && !itemSrc.has(fold(o.src))), // the same sentence as an item and as "other" was shown twice
+    ambiguous: intent.ambiguous.filter((q) => !DRINK.test(q) || DRINK.test(source)), // no "tea or coffee?" for a request with no drink
   };
 }
 
@@ -158,7 +197,9 @@ export function checkSource(source, intent) {
   const push = (code, sev, value) => { if (!issues.some((i) => i.code === code && i.value === value)) issues.push(value == null ? { code, sev } : { code, sev, value: String(value) }); };
   const src = String(source);
   const allowed = allowedNumbers(intent);
-  const strong = numbersIn(src.replace(/(\d),(\d{3})\b/g, "$1$2"));
+  // digits, and Chinese numerals with a measure word (四串牛 = 4 sticks of beef satay), are certain quantities; a bare 一 may be 一点 ("a bit")
+  const zhCounted = [...src.matchAll(/([零一二两三四五六七八九十百]+)\s*(?:串|碗|杯|盘|碟|份|粒|颗|个|只|包|瓶|罐|盒|块|件|位|张|条|支|斤|公斤)/g)].map((x) => parseZh(x[1]));
+  const strong = [...numbersIn(src.replace(/(\d),(\d{3})\b/g, "$1$2")), ...zhCounted];
   const all = numbersIn(toDigits(src));
   for (const n of strong) if (!inSet(allowed, n)) push("missing_number", "mismatch", n);
   for (const n of all) if (!strong.includes(n) && !inSet(allowed, n)) push("missing_number", "review", n);
@@ -188,7 +229,9 @@ export function checkMalay(intent, malay, source = "") {
   for (const it of intent.items) { if (it.ms) spans.push(it.ms); for (const md of it.mods) if (md.ms) spans.push(md.ms); }
   for (const x of [intent.destination, intent.datetime, ...intent.negations, ...intent.other]) if (x?.ms) spans.push(x.ms);
   if (intent.price?.ms) spans.push(intent.price.ms);
-  for (const s of spans) if (!has(m, s)) push("missing_span", "mismatch", s);
+  // a part not copied word for word: locked only when one of its meaningful words is really missing ("tak nak dada ayam" with no
+  // "dada"); when every meaningful word is in the Malay ("satu tanpa sayur" for "Satu mangkuk mee wan tan tanpa sayur"), ask to check
+  for (const s of spans) if (!has(m, s)) push("missing_span", contentWords(s).every((w) => has(m, w)) ? "review" : "mismatch", s);
   // quantities, with multiplicity: two items of qty 1 need "satu"/"1" twice
   const mNums = numbersIn(toDigits(m));
   const need = {};
@@ -197,18 +240,30 @@ export function checkMalay(intent, malay, source = "") {
   // qualifier classes, counted: "kurang manis" twice cannot stand for one less-sugar and one no-sugar drink
   for (const lv of ["less", "none", "more", "half"]) {
     const want = intent.items.reduce((a, i) => a + i.mods.filter((md) => md.level === lv).length, 0);
-    if (want && count(m, MS_LEVEL[lv]) < want) push("missing_level", "mismatch", lv);
+    if (want && count(m, MS_LEVEL[lv]) < want) {
+      // one "tak nak" can cover several different things ("timun dan bawang merah tak nak"); two drinks that both need "kurang manis"
+      // cannot share one, so this only applies when every qualifier names a different thing and all of them are in the Malay
+      const objs = intent.items.flatMap((i) => i.mods.filter((md) => md.level === lv).map((md) => contentWords(md.ms).join(" ")));
+      const covered = count(m, MS_LEVEL[lv]) > 0 && objs.every(Boolean) && new Set(objs).size === objs.length && objs.every((o) => o.split(" ").every((w) => has(m, w)));
+      push("missing_level", covered ? "review" : "mismatch", lv);
+    }
   }
   if (intent.negations.length && !NEG_MS.test(m)) push("missing_negation", "mismatch");
   if (intent.price) {
     const got = moneyIn(toDigits(m));
     if (!got.some((x) => Math.abs(x - intent.price.amount) < 0.005)) push("missing_price", "mismatch", "RM" + intent.price.amount);
   }
+  // a price in the Malay that the tourist never gave (e.g. "RM0") would tell the stall a price nobody said
+  for (const x of moneyIn(toDigits(m))) if (!(intent.price && Math.abs(x - intent.price.amount) < 0.005)) push("added_price", "mismatch", "RM" + x);
   if (intent.takeaway === true && !TAKEAWAY_MS.test(m)) push("missing_takeaway", "mismatch");
+  if (intent.takeaway !== true && TAKEAWAY_MS.test(m)) push("added_takeaway", "mismatch"); // "tapau" on an order that never asked for takeaway
   if (intent.takeaway === false && !DINE_IN_MS.test(m)) push("missing_dinein", "mismatch");
   for (const d of intent.directions) if (!MS_DIR[d].test(m)) push("missing_direction", "mismatch", d);
   for (const w of allCaps(source)) if (!has(m, w)) push("missing_name", "mismatch", w);
   for (const it of intent.items) for (const [k, v] of FOOD) if (k.test(it.src) && it.ms && !v.test(it.ms)) { push("item_word", "review", it.src); break; }
+  if (PORK_SRC.test(source) && !PORK_MS.test(m)) push("pork_changed", "mismatch");
+  if (/\bsteam(?:ed)?\b|蒸/i.test(source) && !/\b(?:kukus|stim|steam)\b/i.test(m)) push("item_word", "review", "steamed"); // not "rebus" (boiled)
+  if (CJK.test(m)) push("not_malay", "mismatch"); // the model has returned the Chinese request unchanged as the "Malay"
   return issues;
 }
 

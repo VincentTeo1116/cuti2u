@@ -5,7 +5,17 @@ The mic button in the composer opens the voice helper. It has two tabs:
 - **Listen to a local.** Record → stop → transcribe (ILMU ASR) → explain (one ILMU LLM call). This is file-based: the speech is not transcribed in real time.
 - **Speak for me.** Type a request in English, Chinese or Malay → natural Malaysian Malay plus a structured intent (one LLM call) → rule checks → the user confirms → **Show text** (always available) or **Play** (ILMU TTS, only when pressed).
 
-Status: implemented. **Not yet tested.** ILMU TTS has not passed the voice-quality gate (see below), and the Malay and Chinese UI strings are drafts that no native speaker has reviewed.
+Status: implemented and tested (3 Dec 2026, after merging main): browser tests `tests/e2e/voice.spec.mjs` (fake microphone, stubbed services), API tests `tests/integration_v11.mjs` (protection, input checks, services down) and unit tests `tests/unit_v18.test.mjs` (the Speak for me checks). ILMU TTS has still not passed the voice-quality gate (see below), and the Malay and Chinese UI strings are drafts that no native speaker has reviewed.
+
+## Stress test (3 Dec 2026)
+
+Nine demanding orders (e.g. 我要两盘烧肉饭，四碗汤，半公斤的鸡，酱油，蛋四粒; mixed one-bowl-each noodle orders; a taxi route with a price) went through the real services.
+
+- **TTS then ASR round trip:** the Malay came back with 0 to 27% of words wrong; numbers survived. Misses are dish names ("wan tan" -> "mewah tak", "dhal" -> "kandar").
+- **ASR on spoken English** (Windows voice): 0 to 3% wrong for plain English, identical on repeat; Malay words in an English accent are weaker ("roti kanai", "teller"); "no MSG" was heard as "no message".
+- **The weak step is the Malay writing (LLM).** Seen: 烧肉 (roast pork) written as "ayam" (chicken); the Chinese request returned unchanged as the "Malay"; "three no onion" instead of "one"; steamed written as boiled; a whole item (四串牛) dropped; prices, takeaway, directions and examples from the instructions (KLCC, pukul 3 petang, "tea or coffee?") added.
+- **Fixes in `speakcheck.js`:** the intent is grounded in what the tourist typed (unsupported price, takeaway, directions, qualifiers, quantities, copied examples and off-topic questions are dropped; a sentence shown both as an item and as "other" is shown once); the Malay is locked when it adds a price or takeaway, changes pork to another meat, is not Malay, or drops a counted Chinese quantity (四串); steamed-as-boiled asks for a check. A part not copied word for word, or one "tak nak" covering two different things, asks for a check instead of locking. The server refuses to voice Chinese text and refuses (never cuts) requests over 300 characters.
+- After the fixes every wrong Malay in the test was locked or flagged; correct Malay passed or asked for a check. A native speaker should still review the Malay before this is called reliable.
 
 ## Requirements
 
