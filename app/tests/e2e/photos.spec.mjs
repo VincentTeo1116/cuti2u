@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const stop = (id, name) => ({ type: "attraction", id, name, region: "KUL", city: "Kuala Lumpur", lat: 3.2, lng: 101.7, categories: ["culture"], fee_myr: [0, 0], confidence: "high" });
 const meal = { type: "restaurant", id: "res-x", name: "Test Kopitiam", region: "KUL", city: "Kuala Lumpur", lat: 3.1, lng: 101.7, cuisine: ["malay"], halal_status: "muslim_owned", price_myr: [8, 15], confidence: "high" };
-const CARDS = { days: [{ day: 1, region: "KUL", stops: [stop("att-kul-005", "Batu Caves"), stop("att-kul-016", "National Textile Museum"), stop("att-zzz-999", "No Photo Place")], meals: [meal] }] };
+const CARDS = { days: [{ day: 1, region: "KUL", stops: [stop("att-sgr-001", "Batu Caves"), stop("att-kul-016", "National Textile Museum"), stop("att-zzz-999", "No Photo Place")], meals: [meal] }] };
 const body = sse([["meta", { request_id: "abcdef012345", query: { intent: "trip" }, cards: CARDS, degraded: [] }], ["delta", { text: "### Day 1\n1. **Batu Caves**" }], ["done", {}]]);
 
 async function open(page, { w = 375, h = 812 } = {}) {
@@ -41,7 +41,7 @@ test("photo strip: on attraction cards with photos only; credit links to the sou
   await expect(s).toHaveAttribute("data-index", "1");
   // images are our own copies, lazy-loaded, with a meaningful alt
   const img = s.locator("img").first();
-  expect(await img.getAttribute("src")).toMatch(/^\/images\/places\/att-kul-005-\d-sm\.webp$/);
+  expect(await img.getAttribute("src")).toMatch(/^\/images\/places\/att-sgr-001-\d-sm\.webp$/);
   expect(await img.getAttribute("loading")).toBe("lazy");
   expect(await img.getAttribute("alt")).toBe("Batu Caves, photo 1 of 3");
   const card = page.locator("article.card", { hasText: "Test Kopitiam" });
@@ -67,7 +67,7 @@ test("viewer: opens on the tapped photo, prev/next wrap, keyboard, zoom, close r
   const v = page.getByTestId("photo-viewer");
   await expect(v).toBeVisible();
   await expect(page.getByTestId("viewer-count")).toHaveText("2 of 3");
-  expect(await page.getByTestId("viewer-img").getAttribute("src")).toBe("/images/places/att-kul-005-2.webp"); // the big version
+  expect(await page.getByTestId("viewer-img").getAttribute("src")).toBe("/images/places/att-sgr-001-2.webp"); // the big version
   await page.getByTestId("viewer-next").click();
   await expect(page.getByTestId("viewer-count")).toHaveText("3 of 3");
   await page.getByTestId("viewer-next").click();

@@ -207,62 +207,6 @@
   "data_source": "llm_knowledge_v1"
  },
  {
-  "id": "att-kul-005",
-  "name": {
-   "en": "Batu Caves",
-   "ms": "Gua Batu",
-   "zh": "黑风洞"
-  },
-  "region": "KUL",
-  "city": "Gombak (Kuala Lumpur border)",
-  "categories": [
-   "religious_cultural",
-   "nature",
-   "heritage"
-  ],
-  "description": {
-   "en": "A limestone hill with a large Hindu temple cave reached by 272 rainbow-coloured steps, guarded by a 42.7 m golden statue of Lord Murugan. Wild macaques roam the stairs. Thaipusam in January or February draws huge crowds.",
-   "ms": "Bukit batu kapur dengan gua kuil Hindu besar yang dicapai melalui 272 anak tangga berwarna-warni, dikawal patung emas Dewa Murugan setinggi 42.7 m. Monyet liar berkeliaran. Thaipusam menarik ribuan jemaah.",
-   "zh": "石灰岩山中的印度教洞穴神庙,需登272级彩色阶梯,入口有42.7米高金色慕鲁甘神像,猴子众多。大宝森节期间人潮极多。"
-  },
-  "history_note": "The caves were popularised as a Hindu shrine in 1891 by Tamil trader K. Thamboosamy Pillay, who dedicated the Sri Subramaniar Swamy temple to Murugan. The limestone is around 400 million years old.",
-  "lat": 3.2379,
-  "lng": 101.684,
-  "entry_fee_myr": {
-   "min": 0,
-   "max": 0
-  },
-  "price_tier": 0,
-  "opening_hours": "Daily approx 6am-9pm",
-  "best_time": "Early morning to avoid heat and crowds",
-  "duration_min": 120,
-  "setting": "outdoor",
-  "rain_friendly": false,
-  "family_friendly": true,
-  "accessible": false,
-  "etiquette": "Modest dress (shoulders and knees covered); secure food and phones from monkeys; remove shoes inside temple areas.",
-  "nearest_transit": {
-   "name": "Batu Caves KTM",
-   "type": "KTM",
-   "distance_m": 150
-  },
-  "tags": [
-   "spiritual",
-   "instagrammable",
-   "photography",
-   "lively",
-   "budget"
-  ],
-  "nearby_dishes": [
-   "banana-leaf-rice",
-   "roti-canai",
-   "teh-tarik"
-  ],
-  "wiki_url": "https://en.wikipedia.org/wiki/Batu_Caves",
-  "confidence": "high",
-  "data_source": "llm_knowledge_v1"
- },
- {
   "id": "att-kul-006",
   "name": {
    "en": "Sultan Abdul Samad Building & Merdeka Square",
@@ -9028,7 +8972,7 @@
   "rain_friendly": false,
   "family_friendly": false,
   "accessible": false,
-  "etiquette": "Access via lodge arrangements only; costs approximate.",
+  "etiquette": "Access via lodge arrangements only; costs approximate. There are no restaurants nearby: meals are usually included with your lodge or field-centre stay, so check when booking.",
   "nearest_transit": null,
   "tags": [
    "adventurous",
@@ -9518,7 +9462,7 @@
   "rain_friendly": false,
   "family_friendly": false,
   "accessible": false,
-  "etiquette": "Access via lodge tours only; costs approximate.",
+  "etiquette": "Access via lodge tours only; costs approximate. There are no restaurants nearby: meals are usually included with your lodge stay, so check when booking.",
   "nearest_transit": null,
   "tags": [
    "adventurous",
@@ -12824,5 +12768,671 @@
   "wiki_url": "https://en.wikipedia.org/wiki/Setiu_Wetlands",
   "confidence": "medium",
   "data_source": "llm_knowledge_v1"
+ },
+ {
+  "id": "att-sgr-011",
+  "name": {
+   "en": "Zoo Negara (National Zoo)",
+   "ms": "Zoo Negara",
+   "zh": "马来西亚国家动物园"
+  },
+  "region": "SGR",
+  "city": "Ulu Klang, Ampang",
+  "categories": [
+   "wildlife"
+  ],
+  "description": {
+   "en": "Malaysia's national zoo, in the forested hills of Ulu Klang just outside Kuala Lumpur, with more than 300 animal species including a pair of giant pandas. Good for a half day with children, with a tram, animal shows and a children's area.",
+   "ms": "Zoo kebangsaan Malaysia di kawasan berbukit berhutan di Ulu Klang, di pinggir Kuala Lumpur, dengan lebih 300 spesies haiwan termasuk sepasang panda gergasi. Sesuai untuk setengah hari bersama kanak-kanak, dengan trem, pertunjukan haiwan dan kawasan kanak-kanak.",
+   "zh": "马来西亚国家动物园，位于吉隆坡近郊乌鲁巴生的山林间，有300多种动物，包括一对大熊猫。适合带孩子游玩半天，园内有游园车、动物表演和儿童区。"
+  },
+  "history_note": "The zoo was opened on 14 November 1963 by Tunku Abdul Rahman, Malaysia's first prime minister. Giant pandas Xing Xing and Liang Liang arrived on loan from China in 2014 and had three cubs in Malaysia before returning to China on 18 May 2025. A new pair, Chen Xing and Xiao Yue, arrived in November 2025 under a 2025-2035 loan.",
+  "lat": 3.20972,
+  "lng": 101.75778,
+  "entry_fee_myr": {
+   "min": 55,
+   "max": 93
+  },
+  "price_tier": 2,
+  "opening_hours": "Daily 9am-5pm; animal show 11am and 3pm (none on Fridays except holidays)",
+  "best_time": "Morning, before the midday heat",
+  "duration_min": 180,
+  "setting": "outdoor",
+  "rain_friendly": false,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Bring your passport or MyKad for the correct ticket rate; outside food is not allowed (baby food excepted). Giant pandas Chen Xing and Xiao Yue have been on show since January 2026.",
+  "nearest_transit": null,
+  "tags": [
+   "kids",
+   "educational",
+   "photography"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": "https://en.wikipedia.org/wiki/National_Zoo_of_Malaysia",
+  "confidence": "high",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://www.zoonegara.my",
+   "https://www.zoonegara.my/visitor-guide/tickets",
+   "https://en.wikipedia.org/wiki/National_Zoo_of_Malaysia",
+   "https://www.thestar.com.my/news/nation/2025/05/18/goodbye-xing-xing-and-liang-liang-panda-fans-gather-at-zoo-negara-for-emotional-farewell",
+   "https://www.thestar.com.my/news/nation/2025/11/19/zoo-negara-welcomes-new-fluffy-ambassadors"
+  ]
+ },
+ {
+  "id": "att-sgr-012",
+  "name": {
+   "en": "FRIM Forest Skywalk (Forest Research Institute Malaysia)",
+   "ms": "Institut Penyelidikan Perhutanan Malaysia (FRIM)",
+   "zh": "马来西亚森林研究院（FRIM）"
+  },
+  "region": "SGR",
+  "city": "Kepong",
+  "categories": [
+   "nature",
+   "adventure"
+  ],
+  "description": {
+   "en": "A 545-hectare research forest and UNESCO World Heritage Site in Kepong, on the edge of Kuala Lumpur, with jungle trails, waterfalls, picnic spots and the Forest Skywalk, a walkway high in the tree canopy. Entry to the grounds costs only a few ringgit.",
+   "ms": "Hutan penyelidikan seluas 545 hektar dan Tapak Warisan Dunia UNESCO di Kepong, di pinggir Kuala Lumpur, dengan denai hutan, air terjun, tempat berkelah dan Forest Skywalk, laluan tinggi di kanopi pokok. Bayaran masuk kawasan hanya beberapa ringgit.",
+   "zh": "位于吉隆坡边缘甲洞、占地545公顷的研究森林，也是联合国教科文组织世界遗产，有丛林步道、瀑布、野餐区和高架在树冠间的森林天空步道（Forest Skywalk）。入园费只需几令吉。"
+  },
+  "history_note": "FRIM dates from 1926, when chief conservator of forests G.E.S. Cubitt asked Frederick William Foxworthy to set up a forest research unit; Foxworthy chose the Kepong site and became its first chief research officer. The grounds were extended in 1962 and 1964. It was gazetted as National Heritage in January 2015 and inscribed on the UNESCO World Heritage List on 11 July 2025.",
+  "lat": 3.2369,
+  "lng": 101.6378,
+  "entry_fee_myr": {
+   "min": 1,
+   "max": 5
+  },
+  "price_tier": 1,
+  "opening_hours": "Grounds daily 6am-7pm; Forest Skywalk Sat-Thu 8:30am-12:30pm and 2:30-3:30pm, closed Fridays, weather permitting",
+  "best_time": "Early morning",
+  "duration_min": 150,
+  "setting": "outdoor",
+  "rain_friendly": false,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "The Forest Skywalk is an extra ticket (RM15 with MyKad, RM40 without) and children under 7 may not go on it; it closes in rain and on Fridays. The old canopy walkway is permanently closed.",
+  "nearest_transit": null,
+  "tags": [
+   "adventurous",
+   "educational",
+   "photography",
+   "budget"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": "https://en.wikipedia.org/wiki/Forest_Research_Institute_Malaysia",
+  "confidence": "high",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://www.frim.gov.my/attractions/visitors-guide/",
+   "https://www.frim.gov.my/attractions/information-for-visitors/admission-fees/",
+   "https://skywalk.frim.gov.my",
+   "https://skywalk.frim.gov.my/ticket.cfm",
+   "https://en.wikipedia.org/wiki/Forest_Research_Institute_Malaysia"
+  ]
+ },
+ {
+  "id": "att-kul-031",
+  "name": {
+   "en": "Royal Selangor Visitor Centre",
+   "ms": "Pusat Pelawat Royal Selangor",
+   "zh": "皇家雪兰莪锡器访客中心"
+  },
+  "region": "KUL",
+  "city": "Setapak Jaya, Kuala Lumpur",
+  "categories": [
+   "museum_art",
+   "shopping"
+  ],
+  "description": {
+   "en": "The home of Royal Selangor pewter in Setapak Jaya, Kuala Lumpur, with a free guided tour of the factory, live craft demonstrations and a shop. You can hammer your own pewter bowl in a short paid workshop.",
+   "ms": "Pusat Royal Selangor di Setapak Jaya, Kuala Lumpur, dengan lawatan berpandu percuma ke kilang, demonstrasi kraf secara langsung dan kedai. Anda boleh mengetuk mangkuk piuter sendiri dalam bengkel berbayar yang singkat.",
+   "zh": "位于吉隆坡斯达巴再也的皇家雪兰莪锡器总部，提供免费工厂导览、现场工艺示范和商店。也可参加付费短课，亲手敲制自己的锡碗。"
+  },
+  "history_note": "Royal Selangor was founded in 1885 by Yong Koon, who handcrafted ceremonial pewter in a small shop called Ngeok Foh. The company moved its headquarters to Setapak Jaya in 1977, received a royal warrant in 1979 and took the name Royal Selangor in 1992. The current visitor centre was inaugurated on 2 March 2004 by Sultan Sharafuddin Idris Shah.",
+  "lat": 3.19592,
+  "lng": 101.72462,
+  "entry_fee_myr": {
+   "min": 0,
+   "max": 0
+  },
+  "price_tier": 0,
+  "opening_hours": "Daily 9am-5pm, including public holidays",
+  "best_time": "Any time; book ahead for a workshop",
+  "duration_min": 90,
+  "setting": "indoor",
+  "rain_friendly": true,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Entry and the guided tour are free; hands-on pewter workshops (School of Hard Knocks, The Foundry) are paid and best booked ahead.",
+  "nearest_transit": {
+   "name": "Wangsa Maju LRT",
+   "type": "LRT",
+   "distance_m": 1600
+  },
+  "tags": [
+   "educational",
+   "kids",
+   "elderly_friendly"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": "https://en.wikipedia.org/wiki/Royal_Selangor",
+  "confidence": "high",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://visitorcentre.royalselangor.com/",
+   "https://mrem.bernama.com/viewsm.php?idm=48152",
+   "https://www.visitselangor.com/?p=3272",
+   "https://en.wikipedia.org/wiki/Royal_Selangor",
+   "https://www.wikidata.org/wiki/Q6150863"
+  ]
+ },
+ {
+  "id": "att-sgr-013",
+  "name": {
+   "en": "Sky Mirror (Kuala Selangor)",
+   "ms": "Sky Mirror Kuala Selangor",
+   "zh": "瓜雪天空之镜"
+  },
+  "region": "SGR",
+  "city": "Kuala Selangor",
+  "categories": [
+   "nature",
+   "adventure"
+  ],
+  "description": {
+   "en": "A sandbar off the coast of Kuala Selangor that appears only at low tide on a few days each month. A thin layer of water reflects the sky like a mirror, making it a favourite spot for photos.",
+   "ms": "Beting pasir di luar pantai Kuala Selangor yang hanya muncul ketika air surut pada beberapa hari setiap bulan. Lapisan air yang nipis memantulkan langit seperti cermin, menjadikannya lokasi popular untuk bergambar.",
+   "zh": "瓜拉雪兰莪外海的沙洲，每月只有几天在退潮时露出水面。薄薄的海水像镜子一样倒映天空，是热门的拍照地点。"
+  },
+  "history_note": "According to a 2021 guide published by the operator, travellers learned of the sandbar from local fishermen in 2016, and it was introduced as an attraction that year with support from the local council and residents. An official jetty opened in 2017. Trips are run by Sky Mirror Tour & Travel Sdn Bhd.",
+  "lat": 3.20934,
+  "lng": 101.18689,
+  "entry_fee_myr": {
+   "min": 80,
+   "max": 100
+  },
+  "price_tier": 3,
+  "opening_hours": "Only on certain days around the 1st and 15th of each lunar month, at low tide; departure times follow the tide",
+  "best_time": "Low tide on the operator's listed days; mornings are common",
+  "duration_min": 150,
+  "setting": "outdoor",
+  "rain_friendly": false,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Only reachable by a booked boat tour, and only on the operator's tide dates; check the timetable before planning. You will wade in shallow water, so wear clothes and footwear that can get wet.",
+  "nearest_transit": null,
+  "tags": [
+   "instagrammable",
+   "photography",
+   "adventurous"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": null,
+  "confidence": "medium",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://www.skymirrortour.com",
+   "https://www.goodreads.com/author_blog_posts/21239676-a-guide-to-sky-mirror-kuala-selangor",
+   "https://www.holidify.com/places/kuala-selangor/sasaran-beach-sightseeing-1259985.html",
+   "https://www.myfunnow.com/en/products/3627556465886",
+   "https://www.headout.com/kuala-selangor-sky-mirror-adventures/sky-mirror-experience-in-kuala-selangor-e-17846"
+  ]
+ },
+ {
+  "id": "att-phg-011",
+  "name": {
+   "en": "Kuala Gandah Elephant Conservation Centre",
+   "ms": "Pusat Konservasi Gajah Kebangsaan Kuala Gandah",
+   "zh": "瓜拉甘达大象保育中心"
+  },
+  "region": "PHG",
+  "city": "Lanchang, Temerloh",
+  "categories": [
+   "wildlife",
+   "nature"
+  ],
+  "description": {
+   "en": "The national elephant conservation centre run by the Department of Wildlife and National Parks, in the Krau Wildlife Reserve near Lanchang. It cares for elephants rescued or relocated from conflict areas, with talks and a daily elephant programme for visitors.",
+   "ms": "Pusat konservasi gajah kebangsaan kendalian Jabatan PERHILITAN, di Rizab Hidupan Liar Krau berhampiran Lanchang. Ia menjaga gajah yang diselamatkan atau dipindahkan dari kawasan konflik, dengan ceramah dan program gajah harian untuk pelawat.",
+   "zh": "由野生动物及国家公园局管理的国家大象保育中心，位于蓝章附近的高乌野生动物保护区内。中心照顾从冲突地区救出或迁移的大象，每天为游客举办讲解和大象活动。"
+  },
+  "history_note": "The centre was founded in 1989 by PERHILITAN as the base of its Elephant Relocation Team, which has rescued problem Asian elephants since 1974 and moved them to habitats such as Taman Negara. Its existence became public in 1997, after which it became a popular tourist attraction. A 2025 report says the team has relocated more than 700 wild elephants.",
+  "lat": 3.5923,
+  "lng": 102.14282,
+  "entry_fee_myr": {
+   "min": 0,
+   "max": 0
+  },
+  "price_tier": 0,
+  "opening_hours": "Daily 8am-1pm and 2:30-4:30pm (Friday break from 12:30pm); talk 2:15pm, elephant programme from 3:15pm",
+  "best_time": "Arrive early for the afternoon programme",
+  "duration_min": 180,
+  "setting": "outdoor",
+  "rain_friendly": false,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Entry is free but registration is compulsory and daily numbers are capped. Elephant riding is not allowed. Bathing with young elephants (when offered) needs early registration.",
+  "nearest_transit": null,
+  "tags": [
+   "kids",
+   "educational"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": "https://en.wikipedia.org/wiki/Kuala_Gandah_Elephant_Conservation_Centre",
+  "confidence": "medium",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://www.nres.gov.my/en-my/KetsaEcoPark/Pages/NationalElephantConservationCentre.aspx",
+   "https://en.wikipedia.org/wiki/Kuala_Gandah_Elephant_Conservation_Centre",
+   "https://www.malaysia-traveller.com/kuala-gandah.html",
+   "https://thesun.my/news/malaysia-news/love-for-elephants-led-ain-to-become-a-mahout-gb11896022/",
+   "https://www.freemalaysiatoday.com/category/nation/2025/07/11/kuala-gandah-elephant-shelter-or-jumbo-torment"
+  ]
+ },
+ {
+  "id": "att-phg-012",
+  "name": {
+   "en": "Cherating Beach",
+   "ms": "Pantai Cherating",
+   "zh": "遮拉汀海滩"
+  },
+  "region": "PHG",
+  "city": "Cherating",
+  "categories": [
+   "beach"
+  ],
+  "description": {
+   "en": "A laid-back beach village about 47 km north of Kuantan, known for surfing in the monsoon months, a turtle hatchery and firefly river cruises. A good stop on an east-coast road trip.",
+   "ms": "Perkampungan pantai yang santai kira-kira 47 km ke utara Kuantan, terkenal dengan luncur ombak pada musim monsun, pusat penetasan penyu dan pelayaran sungai melihat kelip-kelip. Persinggahan yang baik dalam perjalanan pantai timur.",
+   "zh": "关丹以北约47公里的悠闲海滨村庄，以季风季节冲浪、海龟孵化场和萤火虫游河闻名，是东海岸自驾游的好去处。"
+  },
+  "history_note": "Cherating was the site of Asia's first Club Med. A turtle hatchery was set up there in 1972 to protect turtles that come ashore in Pahang to lay eggs.",
+  "lat": 4.12928,
+  "lng": 103.38697,
+  "entry_fee_myr": {
+   "min": 0,
+   "max": 0
+  },
+  "price_tier": 0,
+  "opening_hours": "Public beach, open all the time",
+  "best_time": "April to October for calm sea; November to December for surfing",
+  "duration_min": 180,
+  "setting": "outdoor",
+  "rain_friendly": false,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Big waves and rough seas in the north-east monsoon (November to March), when many places close. Visit the turtle hatchery at night.",
+  "nearest_transit": null,
+  "tags": [
+   "relaxing",
+   "sporty",
+   "sunset",
+   "budget"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": "https://en.wikipedia.org/wiki/Cherating",
+  "confidence": "high",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cherating",
+   "https://www.wonderfulmalaysia.com/attractions/?p=1005",
+   "https://www.wikidata.org/wiki/Q5091844"
+  ]
+ },
+ {
+  "id": "att-phg-013",
+  "name": {
+   "en": "Bharat Tea Plantation (Cameron Valley Tea House)",
+   "ms": "Ladang Teh Bharat (Cameron Valley Tea House)",
+   "zh": "巴拉茶园（金马仑山谷茶屋）"
+  },
+  "region": "PHG",
+  "city": "Cameron Highlands (Tanah Rata-Ringlet road)",
+  "categories": [
+   "nature"
+  ],
+  "description": {
+   "en": "The second-largest tea estate in Cameron Highlands, with roadside tea houses overlooking terraced tea slopes on the way between Tanah Rata and Ringlet. Stop for tea and scones and a walk among the tea bushes.",
+   "ms": "Ladang teh kedua terbesar di Cameron Highlands, dengan rumah teh tepi jalan yang menghadap lereng teh bertingkat di antara Tanah Rata dan Ringlet. Singgah untuk teh dan scone serta berjalan di celah pokok teh.",
+   "zh": "金马仑高原第二大茶园，位于丹那拉打和冷力之间的路边，茶屋俯瞰梯田式茶坡。可在此喝茶配司康饼，并在茶树间散步。"
+  },
+  "history_note": "The estate belongs to Bharat Tea Plantations. Sources disagree on its early history, so we do not give a founding date.",
+  "lat": 4.45287,
+  "lng": 101.36696,
+  "entry_fee_myr": null,
+  "price_tier": null,
+  "opening_hours": "About 8am-7pm daily (listings differ)",
+  "best_time": "Weekday mornings, when it is quieter",
+  "duration_min": 60,
+  "setting": "mixed",
+  "rain_friendly": false,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "The tea houses are on the main road between Tanah Rata and Ringlet; watch for the signboard. Some listings mention a small fee to walk into the plantation.",
+  "nearest_transit": null,
+  "tags": [
+   "instagrammable",
+   "relaxing",
+   "photography"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": null,
+  "confidence": "low",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://penang-traveltips.com/malaysia/pahang/cameron-highlands/bharat-tea-plantation.htm",
+   "https://forevervacation.com/cameron-highlands/cameron-valley-tea-house",
+   "https://trustedmalaysia.com/guide-to-bharat-tea-plantations",
+   "https://penang-traveltips.com/malaysia/pahang/cameron-highlands/cameron-valley-tea-house-1.htm"
+  ]
+ },
+ {
+  "id": "att-phg-014",
+  "name": {
+   "en": "Skytropolis Indoor Theme Park",
+   "ms": "Taman Tema Dalaman Skytropolis",
+   "zh": "Skytropolis云顶室内主题乐园"
+  },
+  "region": "PHG",
+  "city": "Genting Highlands",
+  "categories": [
+   "theme_park"
+  ],
+  "description": {
+   "en": "An indoor theme park in First World Plaza at Resorts World Genting, with about two dozen family and thrill rides and an arcade. A good rainy-day option at the top of Genting.",
+   "ms": "Taman tema dalaman di First World Plaza, Resorts World Genting, dengan kira-kira dua dozen permainan keluarga dan mendebarkan serta arked. Pilihan baik ketika hujan di puncak Genting.",
+   "zh": "位于云顶世界第一世界广场的室内主题乐园，有约二十多项家庭和刺激游乐设施以及游戏厅，是云顶下雨天的好选择。"
+  },
+  "history_note": "First World Plaza and its indoor theme park opened in 2001. The space was revamped and relaunched as Skytropolis Funland in December 2018, with 13 rides at launch and more added later. It is now branded Skytropolis Indoor Theme Park.",
+  "lat": 3.4247,
+  "lng": 101.7952,
+  "entry_fee_myr": {
+   "min": 70,
+   "max": 110
+  },
+  "price_tier": 2,
+  "opening_hours": "Sun-Fri 11am-9pm, Sat 11am-10pm",
+  "best_time": "Any weather (indoors); weekdays are less crowded",
+  "duration_min": 180,
+  "setting": "indoor",
+  "rain_friendly": true,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Height limits apply on many rides and pregnant visitors may not ride. Online tickets are cheaper than walk-in and valid on the chosen day only.",
+  "nearest_transit": {
+   "name": "Awana SkyWay cable car (SkyAvenue)",
+   "type": "None",
+   "distance_m": 300
+  },
+  "tags": [
+   "kids",
+   "lively"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": null,
+  "confidence": "medium",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://www.rwgenting.com/Theme_Parks/Skytropolis",
+   "https://rwgenting.com/en/blog/skytropolis-indoor-theme-parks-new-calendar-for-operating-hours.html",
+   "https://www.thestar.com.my/lifestyle/travel/2019/03/10/enjoy-thrilling-rides-at-skytropolis-funland",
+   "https://en.wikipedia.org/wiki/Genting_Highlands"
+  ]
+ },
+ {
+  "id": "att-kdh-011",
+  "name": {
+   "en": "Underwater World Langkawi",
+   "ms": "Underwater World Langkawi",
+   "zh": "兰卡威海底世界"
+  },
+  "region": "KDH",
+  "city": "Pantai Cenang, Langkawi",
+  "categories": [
+   "wildlife"
+  ],
+  "description": {
+   "en": "A large aquarium at the end of Pantai Cenang with a walk-through tunnel tank, penguins, seals and turtles. Air-conditioned, so it makes a good break from the heat or rain.",
+   "ms": "Akuarium besar di hujung Pantai Cenang dengan terowong tangki, penguin, anjing laut dan penyu. Berhawa dingin, jadi sesuai untuk berehat daripada panas atau hujan.",
+   "zh": "位于珍南海滩尽头的大型水族馆，有海底隧道、企鹅、海豹和海龟。馆内有冷气，适合避暑或避雨。"
+  },
+  "history_note": null,
+  "lat": 6.28784,
+  "lng": 99.72861,
+  "entry_fee_myr": {
+   "min": 50,
+   "max": 62
+  },
+  "price_tier": 2,
+  "opening_hours": "Daily 10am-6pm; holidays 9:30am-6:30pm",
+  "best_time": "A hot or rainy afternoon after the beach",
+  "duration_min": 60,
+  "setting": "indoor",
+  "rain_friendly": true,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Feeding times for seals and penguins are posted at the entrance; the exit passes through a shop.",
+  "nearest_transit": null,
+  "tags": [
+   "kids",
+   "educational"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": null,
+  "confidence": "medium",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://www.malaysia-traveller.com/underwater-world-langkawi.html",
+   "https://www.klook.com/activity/9259-underwater-world-langkawi/",
+   "https://www.aaa.com/tripcanvas/attraction/underwater-world-langkawi-VA2323"
+  ]
+ },
+ {
+  "id": "att-kdh-012",
+  "name": {
+   "en": "Tanjung Rhu Beach",
+   "ms": "Pantai Tanjung Rhu",
+   "zh": "丹绒鲁海滩"
+  },
+  "region": "KDH",
+  "city": "Tanjung Rhu, Langkawi",
+  "categories": [
+   "beach"
+  ],
+  "description": {
+   "en": "A quiet white-sand beach on Langkawi's north coast with calm, shallow water and small islands offshore. At low tide a sandbar lets you walk out towards the islets, and boats to the Kilim mangroves leave nearby.",
+   "ms": "Pantai pasir putih yang tenang di pantai utara Langkawi dengan air cetek yang tenang dan pulau-pulau kecil di luar pantai. Ketika air surut, beting pasir membolehkan anda berjalan ke arah pulau kecil, dan bot ke paya bakau Kilim bertolak berhampiran.",
+   "zh": "兰卡威北岸宁静的白沙海滩，海水平静清浅，外海有小岛。退潮时可沿沙洲走向小岛，附近也有前往基林红树林的船。"
+  },
+  "history_note": null,
+  "lat": 6.45647,
+  "lng": 99.82426,
+  "entry_fee_myr": {
+   "min": 0,
+   "max": 0
+  },
+  "price_tier": 0,
+  "opening_hours": "Public beach",
+  "best_time": "Low tide, to walk the sandbar to nearby islets (not in the monsoon)",
+  "duration_min": 150,
+  "setting": "outdoor",
+  "rain_friendly": false,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Jellyfish are reported at times: check with staff before swimming. The northern end is for resort guests only. Bring water shoes for the sandbar.",
+  "nearest_transit": null,
+  "tags": [
+   "relaxing",
+   "sunset",
+   "photography",
+   "couples"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": null,
+  "confidence": "medium",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://www.lonelyplanet.com/points-of-interest/tanjung-rhu/1213348",
+   "https://foreverbreak.com/travel/malaysia/langkawi/tanjung-rhu-beach/",
+   "https://www.expedia.com.my/Tanjung-Rhu-Beach-Langkawi.d6070003.Place-To-Visit",
+   "https://www.travelfish.org/sight_profile/malaysia/peninsular_malaysia/perlis/langkawi/1823"
+  ]
+ },
+ {
+  "id": "att-kdh-013",
+  "name": {
+   "en": "Pulau Payar Marine Park",
+   "ms": "Taman Laut Pulau Payar",
+   "zh": "芭雅岛海洋公园"
+  },
+  "region": "KDH",
+  "city": "off Langkawi",
+  "categories": [
+   "island",
+   "nature"
+  ],
+  "description": {
+   "en": "A marine park of four small islands about 35 km south of Langkawi, famous for its coral reefs and reef fish in clear, sheltered water. One of the best snorkelling day trips on the west coast.",
+   "ms": "Taman laut empat pulau kecil kira-kira 35 km ke selatan Langkawi, terkenal dengan terumbu karang dan ikan karang dalam air jernih yang terlindung. Antara lawatan snorkel sehari terbaik di pantai barat.",
+   "zh": "兰卡威以南约35公里、由四个小岛组成的海洋公园，以清澈避风海域中的珊瑚礁和礁鱼闻名，是西海岸最好的浮潜一日游之一。"
+  },
+  "history_note": "The park's islands lie in Kedah waters and are managed under Marine Parks Malaysia, with access limited to tour operators registered with the Kedah Fisheries Department. Coral bleaching hit the reefs in 2010 and more severely in 2016. The park now closes each year from March to May and weekly on Tuesdays and Wednesdays for conservation.",
+  "lat": 6.06253,
+  "lng": 100.04,
+  "entry_fee_myr": {
+   "min": 5,
+   "max": 30
+  },
+  "price_tier": 3,
+  "opening_hours": "Day trips about 8am-2:30pm; closed Tuesdays, Wednesdays and every March to May",
+  "best_time": "June to February",
+  "duration_min": 300,
+  "setting": "outdoor",
+  "rain_friendly": false,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Visits are only by registered tour boats from Langkawi (about 45-60 minutes each way); book at least two days ahead. The fee shown is the park charge; snorkelling packages cost about RM300.",
+  "nearest_transit": {
+   "name": "Langkawi jetties (Kuah)",
+   "type": "Ferry",
+   "distance_m": 30000
+  },
+  "tags": [
+   "adventurous",
+   "photography",
+   "sporty"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": "https://en.wikipedia.org/wiki/Payar_Island",
+  "confidence": "high",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://www.dof.gov.my/en/services/marine-park-resource-management/conservation-charge-fee-rates",
+   "https://www.langkawibook.my/attractions/pulau-payar-langkawi",
+   "https://en.wikipedia.org/wiki/Payar_Island",
+   "https://malaysia.travel/explore/pulau-payar-marine-park",
+   "https://www.wikidata.org/wiki/Q3274383"
+  ]
+ },
+ {
+  "id": "att-prk-011",
+  "name": {
+   "en": "Gua Tempurung",
+   "ms": "Gua Tempurung",
+   "zh": "椰壳洞"
+  },
+  "region": "PRK",
+  "city": "Gopeng",
+  "categories": [
+   "nature",
+   "adventure"
+  ],
+  "description": {
+   "en": "One of the longest limestone caves in Peninsular Malaysia, about 24 km south of Ipoh, with huge chambers, flowstone and an underground river. Choose an easy walkway tour or a wet adventure tour through the river passage.",
+   "ms": "Antara gua batu kapur terpanjang di Semenanjung Malaysia, kira-kira 24 km ke selatan Ipoh, dengan kebuk besar, batu alir dan sungai bawah tanah. Pilih lawatan laluan pejalan kaki yang mudah atau lawatan basah melalui sungai.",
+   "zh": "马来西亚半岛最长的石灰岩洞之一，位于怡保以南约24公里，有巨大洞室、流石和地下河。可选择轻松的步道游，或涉水穿越地下河的探险游。"
+  },
+  "history_note": "The cave formed in limestone of the Kinta Valley, once a seabed. Communist guerrillas used it as a hideout during the Malayan Emergency (around 1950-1960), and some of their graffiti remains. Small-scale tin mining took place there, and tourist development began in 1995, with the Perak state government adding lights, stairs and bridges.",
+  "lat": 4.41695,
+  "lng": 101.18794,
+  "entry_fee_myr": {
+   "min": 8,
+   "max": 50
+  },
+  "price_tier": 1,
+  "opening_hours": "Tours from 9am; last dry tour about 4pm, wet tours only in the morning",
+  "best_time": "Morning, when every tour is available",
+  "duration_min": 40,
+  "setting": "indoor",
+  "rain_friendly": true,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Dry tours (40 minutes to 2 hours) need no special gear; wet river tours need a ranger guide, a group of at least 8 and clothes that can get wet, and may be cancelled after heavy rain. Do not touch the formations.",
+  "nearest_transit": null,
+  "tags": [
+   "adventurous",
+   "educational"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": "https://en.wikipedia.org/wiki/Tempurung_Cave",
+  "confidence": "medium",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://www.malaysia-traveller.com/gua-tempurung.html",
+   "https://en.wikipedia.org/wiki/Tempurung_Cave",
+   "https://www.freemalaysiatoday.com/category/top-lifestyle/2020/12/22/gua-tempurung-an-extraordinary-cave-complex",
+   "https://www.wikidata.org/wiki/Q2407453"
+  ]
+ },
+ {
+  "id": "att-prk-012",
+  "name": {
+   "en": "Gopeng White-Water Rafting (Sungai Kampar)",
+   "ms": "Arung Jeram Gopeng (Sungai Kampar)",
+   "zh": "务边激流泛舟（金宝河）"
+  },
+  "region": "PRK",
+  "city": "Gopeng",
+  "categories": [
+   "adventure",
+   "nature"
+  ],
+  "description": {
+   "en": "White-water rafting on the Sungai Kampar near Gopeng, rated Class I to III, about 90 minutes from Kuala Lumpur. Local outfitters also run family trips, and the area has eco-resorts and Gua Tempurung nearby.",
+   "ms": "Arung jeram di Sungai Kampar berhampiran Gopeng, gred I hingga III, kira-kira 90 minit dari Kuala Lumpur. Pengusaha tempatan juga menganjurkan trip keluarga, dan kawasan ini mempunyai resort eko serta Gua Tempurung berhampiran.",
+   "zh": "在务边附近的金宝河激流泛舟，等级为I至III级，距吉隆坡约90分钟。当地业者也有家庭行程，附近还有生态度假村和椰壳洞。"
+  },
+  "history_note": "Gopeng was the leading town of the Kinta Valley until about 1890, when Ipoh overtook it. European and Chinese miners worked the area intensively, with many Hakka miners under Kapitan Chung Keng Quee, who won Gopeng's street-lighting contracts in 1892. Today the former mining town draws visitors to its rivers.",
+  "lat": 4.46667,
+  "lng": 101.167,
+  "entry_fee_myr": null,
+  "price_tier": null,
+  "opening_hours": "By booking with local outfitters",
+  "best_time": "Morning; water levels change with rain",
+  "duration_min": 120,
+  "setting": "outdoor",
+  "rain_friendly": false,
+  "family_friendly": true,
+  "accessible": false,
+  "etiquette": "Book with an outfitter with a good safety record; gear and a safety briefing are included. Family trips take children from about 5, the white-water run from about 12.",
+  "nearest_transit": null,
+  "tags": [
+   "adventurous",
+   "sporty"
+  ],
+  "nearby_dishes": [],
+  "wiki_url": "https://en.wikipedia.org/wiki/Gopeng",
+  "confidence": "medium",
+  "data_source": "wikipedia+wikidata+osm+web_2026-12",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gopeng",
+   "https://www.thestar.com.my/lifestyle/travel/2025/05/20/thrown-into-the-flow",
+   "https://www.aaa.com/tripcanvas/thing-to-do/gopeng-whitewater-rafting-from-kuala-lumpur-11036P101",
+   "https://www.expedia.com/things-to-do/terengganu-country-side-tour.a1255507.activity-details",
+   "https://www.wikidata.org/wiki/Q5584261"
+  ]
  }
 ]

@@ -208,62 +208,6 @@
    "data_source": "llm_knowledge_v1"
   },
   {
-   "id": "att-kul-005",
-   "name": {
-    "en": "Batu Caves",
-    "ms": "Gua Batu",
-    "zh": "黑风洞"
-   },
-   "region": "KUL",
-   "city": "Gombak (Kuala Lumpur border)",
-   "categories": [
-    "religious_cultural",
-    "nature",
-    "heritage"
-   ],
-   "description": {
-    "en": "A limestone hill with a large Hindu temple cave reached by 272 rainbow-coloured steps, guarded by a 42.7 m golden statue of Lord Murugan. Wild macaques roam the stairs. Thaipusam in January or February draws huge crowds.",
-    "ms": "Bukit batu kapur dengan gua kuil Hindu besar yang dicapai melalui 272 anak tangga berwarna-warni, dikawal patung emas Dewa Murugan setinggi 42.7 m. Monyet liar berkeliaran. Thaipusam menarik ribuan jemaah.",
-    "zh": "石灰岩山中的印度教洞穴神庙,需登272级彩色阶梯,入口有42.7米高金色慕鲁甘神像,猴子众多。大宝森节期间人潮极多。"
-   },
-   "history_note": "The caves were popularised as a Hindu shrine in 1891 by Tamil trader K. Thamboosamy Pillay, who dedicated the Sri Subramaniar Swamy temple to Murugan. The limestone is around 400 million years old.",
-   "lat": 3.2379,
-   "lng": 101.684,
-   "entry_fee_myr": {
-    "min": 0,
-    "max": 0
-   },
-   "price_tier": 0,
-   "opening_hours": "Daily approx 6am-9pm",
-   "best_time": "Early morning to avoid heat and crowds",
-   "duration_min": 120,
-   "setting": "outdoor",
-   "rain_friendly": false,
-   "family_friendly": true,
-   "accessible": false,
-   "etiquette": "Modest dress (shoulders and knees covered); secure food and phones from monkeys; remove shoes inside temple areas.",
-   "nearest_transit": {
-    "name": "Batu Caves KTM",
-    "type": "KTM",
-    "distance_m": 150
-   },
-   "tags": [
-    "spiritual",
-    "instagrammable",
-    "photography",
-    "lively",
-    "budget"
-   ],
-   "nearby_dishes": [
-    "banana-leaf-rice",
-    "roti-canai",
-    "teh-tarik"
-   ],
-   "wiki_url": "https://en.wikipedia.org/wiki/Batu_Caves",
-   "confidence": "high",
-   "data_source": "llm_knowledge_v1"
-  },
-  {
    "id": "att-kul-006",
    "name": {
     "en": "Sultan Abdul Samad Building & Merdeka Square",

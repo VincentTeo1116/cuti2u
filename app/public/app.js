@@ -213,6 +213,7 @@ function restCard(r) {
   if (r.menu?.length) c.append(el("div", null, r.menu.slice(0, 3).join(", ")));
   if (r.transit) c.append(el("div", "mut", t("Transit: {text}", { text: r.transit })));
   if (r.allergens_present?.length) c.append(el("div", "mut", t("Contains: {list}", { list: r.allergens_present.map((x) => label("allergen", x)).join(", ") })));
+  if (r.allergens_unknown) c.append(el("div", "mut", t("Allergens not checked: ask the staff")));
   const acts = el("div", "card-acts"); acts.append(mapLink(r), saveButton(r));
   if (hasNeeds(cardNeeds(profile))) { const w = actBtn("food", t("Ask the waiter"), { type: "button", "data-testid": "ask-waiter" }); w.onclick = () => showWaiter(); acts.append(w); }
   c.append(acts);

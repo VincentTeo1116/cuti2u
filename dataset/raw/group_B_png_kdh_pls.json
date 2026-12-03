@@ -2488,7 +2488,7 @@
     "egg",
     "gluten"
    ],
-   "vegetarian_options": false,
+   "vegetarian_options": true,
    "tags": [
     "famous",
     "local_favourite"
@@ -4026,7 +4026,7 @@
     "shellfish",
     "soy"
    ],
-   "vegetarian_options": false,
+   "vegetarian_options": true,
    "tags": [
     "local_favourite",
     "budget"
@@ -4159,7 +4159,7 @@
     "shellfish",
     "soy"
    ],
-   "vegetarian_options": false,
+   "vegetarian_options": true,
    "tags": [
     "breakfast",
     "local_favourite",
@@ -4523,7 +4523,7 @@
     "fish",
     "gluten"
    ],
-   "vegetarian_options": false,
+   "vegetarian_options": true,
    "tags": [
     "local_life",
     "budget",
@@ -4817,7 +4817,7 @@
     "egg",
     "gluten"
    ],
-   "vegetarian_options": false,
+   "vegetarian_options": true,
    "tags": [
     "local_life",
     "budget"

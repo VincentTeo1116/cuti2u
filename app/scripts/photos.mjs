@@ -3,6 +3,7 @@
 //   node scripts/photos.mjs fetch <workdir>     -> <workdir>/candidates.json + downloaded thumbnails
 //   node scripts/photos.mjs convert <workdir>   -> public/images/places/*.webp + <workdir>/sheets/*.png
 //   node scripts/photos.mjs publish <workdir>   -> public/photos.json from <workdir>/approved.json (ids/files a person approved)
+//   node scripts/photos.mjs add <workdir>       -> same for a batch of new places (fetched with PHOTO_IDS=...): merges, keeps existing photos
 //   node scripts/photos.mjs drop <names>         -> removes published photos (names as in docs/PHOTOS_REVIEW.md)
 //   node scripts/photos.mjs review               -> rewrites docs/PHOTOS_REVIEW.md
 // Only CC0, public-domain, CC BY and CC BY-SA files are used; non-free (fair-use) files, maps, logos and flags are skipped.
@@ -33,7 +34,8 @@ const strip = (html) => String(html || "").replace(/<[^>]+>/g, " ").replace(/&am
 const titleOf = (url) => decodeURIComponent(String(url).split("/wiki/")[1] || "").replace(/_/g, " ").split("#")[0];
 
 async function fetchAll() {
-  const atts = JSON.parse(fs.readFileSync("../dataset/out/attractions.json", "utf8")).filter((a) => a.wiki_url && /en\.wikipedia\.org\/wiki\//.test(a.wiki_url));
+  const only = process.env.PHOTO_IDS ? new Set(process.env.PHOTO_IDS.split(",")) : null; // PHOTO_IDS=att-sgr-011,... fetches just those (for "add")
+  const atts = JSON.parse(fs.readFileSync("../dataset/out/attractions.json", "utf8")).filter((a) => a.wiki_url && /en\.wikipedia\.org\/wiki\//.test(a.wiki_url) && (!only || only.has(a.id)));
   console.log("attractions with an English Wikipedia link:", atts.length);
   const out = [];
   for (let i = 0; i < atts.length; i += 20) {
@@ -133,6 +135,26 @@ async function convert() {
 // Commons author fields can be a sentence ("This Photo was taken by X . Feel free..."): keep just the name.
 const cleanAuthor = (a) => String(a).replace(/^This Photo was taken by\s+/i, "").replace(/^User:\s*/i, "").split(/\s+\.\s|\s+Original uploader|\s+\d{1,2}:\d{2}, /i)[0].trim().slice(0, 60) || "Unknown author";
 
+// "add": like publish, but for a batch of NEW places: merges into the existing public/photos.json and removes only this batch's
+// unapproved files (publish rewrites the whole file and deletes every file it does not list, so it is only for a full rebuild).
+function add() {
+  const cands = JSON.parse(fs.readFileSync(path.join(work, "candidates.json"), "utf8"));
+  const ok = JSON.parse(fs.readFileSync(path.join(work, "approved.json"), "utf8"));
+  const data = JSON.parse(fs.readFileSync("public/photos.json", "utf8"));
+  let added = 0, removed = 0;
+  for (const o of cands) {
+    const keep = (ok[o.id] || []).map(Number);
+    o.files.forEach((f, k) => {
+      if (!f.out || keep.includes(k + 1)) return;
+      for (const x of [f.out + ".webp", f.out + "-sm.webp"]) if (fs.existsSync(path.join("public/images/places", x))) { fs.unlinkSync(path.join("public/images/places", x)); removed++; }
+    });
+    const files = o.files.filter((f, k) => f.out && keep.includes(k + 1));
+    if (files.length) { data[o.id] = files.map((f) => ({ src: `/images/places/${f.out}.webp`, sm: `/images/places/${f.out}-sm.webp`, author: cleanAuthor(f.author), licence: f.licence, licence_url: f.licence_url, source: f.page })); added += files.length; }
+  }
+  fs.writeFileSync("public/photos.json", JSON.stringify(data));
+  console.log(`added ${added} photos; removed ${removed} unapproved files from this batch`);
+}
+
 function publish() {
   // approved.json: { "<id>": [1, 3], ... } photo numbers per place that a person checked; anything not listed is not published
   const cands = JSON.parse(fs.readFileSync(path.join(work, "candidates.json"), "utf8"));
@@ -195,4 +217,5 @@ else if (mode === "review") review();
 else if (mode === "fetch") await fetchAll();
 else if (mode === "convert") await convert();
 else if (mode === "publish") publish();
+else if (mode === "add") add();
 else { console.error("unknown mode"); process.exit(1); }

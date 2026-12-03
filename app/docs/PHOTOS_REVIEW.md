@@ -1,6 +1,6 @@
 # Place photos: review list
 
-212 photos for 117 attractions, shown on attraction cards and in saved trips. Restaurants have no photos.
+218 photos for 122 attractions, shown on attraction cards and in saved trips. Restaurants have no photos.
 
 **Where they come from:** Wikimedia Commons files used on each attraction's English Wikipedia page, licensed CC0, public domain, CC BY or CC BY-SA only (no fair-use files). The app serves its own resized WebP copies (960x540 and 400x225), so users' browsers never contact Wikimedia. Every photo shows its author and licence, linked to the source page.
 
@@ -15,9 +15,6 @@
 | Merdeka 118 | `att-kul-003-1` | <img src="../public/images/places/att-kul-003-1-sm.webp" width="160"> | Renek78 | CC0 | [source](https://commons.wikimedia.org/wiki/File:Inside_base_of_Merdeka_118_on_2025-07-17.jpg) |
 | Merdeka 118 | `att-kul-003-2` | <img src="../public/images/places/att-kul-003-2-sm.webp" width="160"> | Renek78 | CC0 | [source](https://commons.wikimedia.org/wiki/File:Inside_base_of_Merdeka_118_on_2025-07-17_(2).jpg) |
 | KL Forest Eco Park (Bukit Nanas) | `att-kul-004-3` | <img src="../public/images/places/att-kul-004-3-sm.webp" width="160"> | CEphoto, Uwe Aranas | CC BY-SA 3.0 | [source](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Menara-Kuala-Lumpur-02.jpg) |
-| Batu Caves | `att-kul-005-1` | <img src="../public/images/places/att-kul-005-1-sm.webp" width="160"> | Chainwit. | CC BY-SA 4.0 | [source](https://commons.wikimedia.org/wiki/File:Batu_Caves_stairs_2022-05.jpg) |
-| Batu Caves | `att-kul-005-2` | <img src="../public/images/places/att-kul-005-2-sm.webp" width="160"> | Unknown author | CC0 | [source](https://commons.wikimedia.org/wiki/File:20190821_Batu_Caves_temple-1.jpg) |
-| Batu Caves | `att-kul-005-3` | <img src="../public/images/places/att-kul-005-3-sm.webp" width="160"> | MithunAhamed | CC BY-SA 4.0 | [source](https://commons.wikimedia.org/wiki/File:Sunshine_on_the_Rocks.jpg) |
 | Sultan Abdul Samad Building & Merdeka Square | `att-kul-006-1` | <img src="../public/images/places/att-kul-006-1-sm.webp" width="160"> | Gerold Kogler | CC BY-SA 3.0 | [source](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Sultan_Abdul_Building.jpg) |
 | Sultan Abdul Samad Building & Merdeka Square | `att-kul-006-2` | <img src="../public/images/places/att-kul-006-2-sm.webp" width="160"> | Renek78 | CC0 | [source](https://commons.wikimedia.org/wiki/File:February_2026_-_Sultan_Abdul_Samad_Building_01.jpg) |
 | National Mosque (Masjid Negara) | `att-kul-007-1` | <img src="../public/images/places/att-kul-007-1-sm.webp" width="160"> | Santaria Fi | CC BY 4.0 | [source](https://commons.wikimedia.org/wiki/File:National_Mosque_of_Malaysia,_Kuala_Lumpur_2026.jpg) |
@@ -222,3 +219,12 @@
 | Tasik Kenyir (Kenyir Lake) | `att-trg-009-1` | <img src="../public/images/places/att-trg-009-1-sm.webp" width="160"> | RoB | CC BY-SA 3.0 | [source](https://commons.wikimedia.org/wiki/File:Kenyir_Lake_1.JPG) |
 | Tasik Kenyir (Kenyir Lake) | `att-trg-009-2` | <img src="../public/images/places/att-trg-009-2-sm.webp" width="160"> | RoB | CC BY-SA 3.0 | [source](https://commons.wikimedia.org/wiki/File:Kenyir_Lake_2.JPG) |
 | Setiu Wetlands | `att-trg-010-1` | <img src="../public/images/places/att-trg-010-1-sm.webp" width="160"> | Fikku fiq | CC BY 4.0 | [source](https://commons.wikimedia.org/wiki/File:The_boardwalk_of_Setiu_Wetlands_State_Park.jpg) |
+| Zoo Negara (National Zoo) | `att-sgr-011-1` | <img src="../public/images/places/att-sgr-011-1-sm.webp" width="160"> | Haiqal08 | CC BY-SA 4.0 | [source](https://commons.wikimedia.org/wiki/File:Zoo_Negara_entrance_with_elephant_sculpture.jpg) |
+| Zoo Negara (National Zoo) | `att-sgr-011-2` | <img src="../public/images/places/att-sgr-011-2-sm.webp" width="160"> | Brian0918 | CC BY-SA 2.5 | [source](https://commons.wikimedia.org/wiki/File:Wapiti_from_Wagon_Trails.jpg) |
+| Zoo Negara (National Zoo) | `att-sgr-011-3` | <img src="../public/images/places/att-sgr-011-3-sm.webp" width="160"> | Yblieb | CC BY-SA 3.0 | [source](https://commons.wikimedia.org/wiki/File:Orangutan_at_Kuala_Lumpur_Zoo_-_Kuala_Lumpur,_Malaysia..JPG) |
+| Royal Selangor Visitor Centre | `att-kul-031-1` | <img src="../public/images/places/att-kul-031-1-sm.webp" width="160"> | Chlod | CC BY-SA 4.0 | [source](https://commons.wikimedia.org/wiki/File:World%27s_Largest_Pewter_Tankard_at_the_Royal_Selangor_Visitor_Centre.jpg) |
+| Kuala Gandah Elephant Conservation Centre | `att-phg-011-1` | <img src="../public/images/places/att-phg-011-1-sm.webp" width="160"> | U.S. Navy photo by Mass Communication Specialist 2nd Class J | Public domain | [source](https://commons.wikimedia.org/wiki/File:US_Navy_080820-N-4009P-267_Boatswain%27s_Mate_3rd_Class_Neenah_Jones_along_with_other_Sailors_and_tourists,_washes_a_young_Asian_elephant%27s_head_at_the_Kuala_Gandha_Elephant_Conservation_Center.jpg) |
+| Kuala Gandah Elephant Conservation Centre | `att-phg-011-2` | <img src="../public/images/places/att-phg-011-2-sm.webp" width="160"> | U.S. Navy photo by Mass Communication Specialist 3rd Class A | Public domain | [source](https://commons.wikimedia.org/wiki/File:US_Navy_080819-N-4005H-078_Sailors_assigned_to_the_Nimitz-class_aircraft_carrier_USS_Ronald_Reagan_(CVN_76)_feed_an_elephant_at_the_Kuala_Gandah_Elephant_Sanctuary.jpg) |
+| Cherating Beach | `att-phg-012-1` | <img src="../public/images/places/att-phg-012-1-sm.webp" width="160"> | Vyacheslav Argenberg | CC BY 4.0 | [source](https://commons.wikimedia.org/wiki/File:Cherating,_Malaysia,_Cherating_Beach_Tower.jpg) |
+| Pulau Payar Marine Park | `att-kdh-013-1` | <img src="../public/images/places/att-kdh-013-1-sm.webp" width="160"> | No machine-readable author provided. Shmunmun assumed (based | Public domain | [source](https://commons.wikimedia.org/wiki/File:Malaysia_Pulau_Payar.JPG) |
+| Gua Tempurung | `att-prk-011-1` | <img src="../public/images/places/att-prk-011-1-sm.webp" width="160"> | No machine-readable author provided. Calvin Teo assumed (bas | CC BY-SA 2.5 | [source](https://commons.wikimedia.org/wiki/File:Gua_Tempurung.jpg) |

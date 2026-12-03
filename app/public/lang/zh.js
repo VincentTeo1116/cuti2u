@@ -499,4 +499,7 @@ export default {
   "Vegetarian options": "有素食选择",
   "Has some vegetarian dishes; not a vegetarian restaurant. Ask the staff.": "有部分素食菜肴，但不是素食餐厅。请向店员确认。",
   "Far from this day's stops": "离当天景点较远",
+  // OpenStreetMap listings without a menu
+  "Allergens not known": "过敏原未知",
+  "Allergens not checked: ask the staff": "过敏原未经核实，请询问店员",
 };

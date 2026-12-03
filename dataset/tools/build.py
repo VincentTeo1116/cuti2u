@@ -106,8 +106,13 @@ for r in restaurants:
     if r.get("rating") is not None:
         err(f"{i}: rating must be null (do not invent ratings)")
     menu = r.get("menu") or []
-    if not menu:
-        err(f"{i}: empty menu")
+    # a listing with no known menu (e.g. from OpenStreetMap) must say so: its allergens are unknown, and the app then hides it
+    # from anyone with an allergy filter (seeded as the allergen "unknown")
+    if r.get("allergens_unknown") is True:
+        if r.get("allergens"):
+            err(f"{i}: allergens_unknown but allergens listed")
+    elif not menu:
+        err(f"{i}: empty menu (set allergens_unknown: true if the menu is genuinely not known)")
     allergens = set()
     pork = False
     for m in menu:
@@ -121,7 +126,7 @@ for r in restaurants:
     if declared - ALLERGENS:
         err(f"{i}: bad allergen values {declared - ALLERGENS}")
     # safety check: declared allergens must cover every menu dish allergen
-    if allergens - declared:
+    if allergens - declared and not r.get("allergens_unknown"):  # an "unknown" listing keeps no allergen list: it is hidden from allergy filters instead
         warn(f"{i}: allergens auto-extended with {sorted(allergens - declared)}")
         r["allergens"] = sorted(declared | allergens)
     # consistency: pork on menu but claimed halal-ish

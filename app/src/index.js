@@ -25,6 +25,7 @@ import { findFood, findTrip, hav } from "./lib/retrieve.js";
 import { chatStream, streamText, breaker, UpstreamError } from "./lib/ilmu.js";
 import { buildSystemPrompt, wrapUser, templateAnswer, forModel } from "./lib/answer.js";
 import { styleSummary } from "./lib/style.js";
+import { regionFromNames, namedIn } from "./lib/placeref.js";
 
 const PIPELINE_BUDGET_MS = 50000; // after this we stop calling the model and answer from the template
 const PROMPT_CLIP = 12000;         // test-mode only: clip for the trace (the full prompt is still what the model gets)
@@ -103,6 +104,21 @@ async function runPipeline(env, req, rid, faults, send) {
     note: req.plan ? "The trip planner form is already structured, so no AI call was needed to understand it. Your saved profile (halal, allergies) is still merged in as a safety constraint." : nluDown ? "The AI was unavailable, so deterministic rules extracted the constraints instead." : "Your saved profile (halal, allergies) is always merged in as a safety constraint.",
   });
   const t = tr(q.language);
+
+  // 2b. the question names one of our places. With no state ("Tell me about Zoo Negara"), take the state from the place if it is in only
+  // one state (also when the rules called it "chat": naming one of our places makes it a travel question). Either way, the named places
+  // are pinned first in the answer, so asking for a place by name always shows that place.
+  if (!req.plan) {
+    try {
+      const rows = (await env.DB.prepare("SELECT id, region, name_en, name_ms, name_zh FROM attractions").all()).results
+        .map((r) => ({ id: r.id, region: r.region, names: [r.name_en, r.name_ms, r.name_zh] }));
+      if (!q.region) {
+        const hit = regionFromNames(req.message, rows);
+        if (hit) { q.region = hit.region; if (q.intent === "chat") q.intent = "trip"; }
+      }
+      if (q.region && q.intent !== "food") q.pin_ids = namedIn(req.message, rows, q.region);
+    } catch { /* no database: fall through to asking for the state */ }
+  }
 
   // 3. off-topic chat or missing region: fixed guidance instead of guessing places
   const canLocate = q.intent === "food" && q.near_me && req.location;

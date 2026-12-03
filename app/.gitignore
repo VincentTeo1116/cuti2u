@@ -3,3 +3,4 @@ node_modules
 .wrangler
 seed/*.sql
 seed/emb.json
+seed/reload/

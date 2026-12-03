@@ -130,8 +130,8 @@ async function addTo(item, trip, btn) {
 // ---------------------------------------------------------------- My trips dialog (R19-R23, R25)
 const REASON = { visited: N_("already visited"), no_coordinates: N_("no map position in our data"), unavailable: N_("no longer in our data") };
 // The server sends English badge texts; they are chosen by code here so they follow the UI language.
-const BADGE = { unavailable: N_("No longer in our data"), non_halal: N_("Not halal"), halal_uncertified: N_("Pork-free, not certified halal"), halal_unverified: N_("Halal not verified") };
-const badgeText = (x) => (x.code?.startsWith("allergen_") ? t("Contains {allergen}", { allergen: label("allergen", x.code.slice(9)) }) : BADGE[x.code] ? t(BADGE[x.code]) : x.text);
+const BADGE = { unavailable: N_("No longer in our data"), non_halal: N_("Not halal"), halal_uncertified: N_("Pork-free, not certified halal"), halal_unverified: N_("Halal not verified"), allergens_unknown: N_("Allergens not known") };
+const badgeText = (x) => (x.code?.startsWith("allergen_") && x.code !== "allergens_unknown" ? t("Contains {allergen}", { allergen: label("allergen", x.code.slice(9)) }) : BADGE[x.code] ? t(BADGE[x.code]) : x.text);
 const SERVER_NOTES = [N_("Order is by nearest next stop (straight-line distance), not by traffic or opening hours.")];
 const dlg = () => $("#tripsDlg");
 const body = () => $("#tripsBody");

@@ -499,4 +499,7 @@ export default {
   "Vegetarian options": "Ada pilihan vegetarian",
   "Has some vegetarian dishes; not a vegetarian restaurant. Ask the staff.": "Ada beberapa hidangan vegetarian; bukan restoran vegetarian. Tanya kakitangan.",
   "Far from this day's stops": "Jauh dari tempat menarik hari ini",
+  // OpenStreetMap listings without a menu
+  "Allergens not known": "Alergen tidak diketahui",
+  "Allergens not checked: ask the staff": "Alergen belum disemak: tanya kakitangan",
 };

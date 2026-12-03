@@ -34,3 +34,14 @@ The live database is already seeded. Only reload it if the dataset changed, and 
 - Never edit these SQL files by hand: change the dataset or the scripts and regenerate.
 - Never commit them (the ignore rule is on purpose). Do commit changes to `../scripts/`.
 - Check the result: `npx wrangler d1 execute cuti2u --local --command "SELECT (SELECT COUNT(*) FROM attractions), (SELECT COUNT(*) FROM restaurants)"`.
+
+## Updating places in a live database
+
+`schema.sql` drops the place tables, so never use it on the live database. Instead, after `scripts/make_seed.py`:
+
+```
+python -I scripts/reload_places.py [retired_id=replacement_id ...]   # e.g. att-kul-005=att-sgr-001
+for f in seed/reload/*.sql; do npx wrangler d1 execute cuti2u --remote --file="$f"; done
+```
+
+This swaps places in place, rewrites the allergen and menu tables in one batch each, deletes places no longer in the dataset, and moves saved trips from a retired place to its replacement. No user table is touched otherwise.

@@ -17,6 +17,7 @@ export function badgesFor(profile, place) {
     }
     const mine = Array.isArray(p.allergens) ? p.allergens : [];
     for (const a of mine) if ((place.allergens || []).includes(a)) out.push({ code: "allergen_" + a, text: "Contains " + a.replace("_", " ") });
+    if (mine.length && (place.allergens || []).includes("unknown")) out.push({ code: "allergens_unknown", text: "Allergens not known" });
   }
   return out;
 }

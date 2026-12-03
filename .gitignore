@@ -23,3 +23,6 @@ ILMU Hack.docx
 Thumbs.db
 .vscode/
 .idea/
+
+# Nominatim lookup cache (rebuilt by dataset/tools/osm_candidates.py)
+dataset/out/osm_cache/

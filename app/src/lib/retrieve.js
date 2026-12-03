@@ -85,6 +85,8 @@ export async function findFood(env, q, loc, st, limit = 6, exclude = []) {
     where.push("NOT EXISTS (SELECT 1 FROM restaurant_allergen ra WHERE ra.restaurant_id = restaurants.id AND ra.allergen = ?)");
     args.push(a);
   }
+  // safety: a restaurant whose allergens are not known (marked "unknown", e.g. an OpenStreetMap listing without a menu) cannot be shown as safe
+  if (q.avoid_allergens.length) where.push("NOT EXISTS (SELECT 1 FROM restaurant_allergen ra WHERE ra.restaurant_id = restaurants.id AND ra.allergen = 'unknown')");
   if (q.halal_required) {
     // safety: never offer a place serving a pork dish to a halal user, whatever its (possibly wrong) halal label says
     where.push("NOT EXISTS (SELECT 1 FROM restaurant_menu m JOIN dishes d ON d.slug = m.dish_slug WHERE m.restaurant_id = restaurants.id AND d.contains_pork = 1)");
@@ -152,8 +154,9 @@ export async function findFood(env, q, loc, st, limit = 6, exclude = []) {
       price_myr: [r.price_min, r.price_max], hours: r.opening_hours, description: r.desc_en,
       dist_km: r.dist_km != null ? Math.round(r.dist_km * 10) / 10 : null,
       transit: r.transit_name ? `${r.transit_name} (${r.transit_type}, ${r.transit_m} m)` : null,
-      menu: menu.filter((m) => m.restaurant_id === r.id).map((m) => `${m.local_name} RM${m.price_myr}`),
-      allergens_present: al.filter((a) => a.restaurant_id === r.id).map((a) => a.allergen),
+      menu: menu.filter((m) => m.restaurant_id === r.id).map((m) => (m.price_myr != null ? `${m.local_name} RM${m.price_myr}` : m.local_name)),
+      allergens_present: al.filter((a) => a.restaurant_id === r.id && a.allergen !== "unknown").map((a) => a.allergen),
+      allergens_unknown: al.some((a) => a.restaurant_id === r.id && a.allergen === "unknown"),
       confidence: r.confidence,
     })),
   };
@@ -194,14 +197,17 @@ export async function findTrip(env, q, loc, st) {
 
   await emit(st, "rerank", "start", { model: env.RERANK_MODEL, inputs: top.length });
   const t1 = Date.now();
-  const { picked: chosen, method: rrMethod } = await rank(env, query, top, (r) => `${r.name_en}. ${r.categories}. ${r.desc_en}`, want, st);
+  let { picked: chosen, method: rrMethod } = await rank(env, query, top, (r) => `${r.name_en}. ${r.categories}. ${r.desc_en}`, want, st);
+  // places the question names ("Tell me about Zoo Negara") always come first, even if the ranking missed them
+  const pins = (q.pin_ids || []).map((id) => rows.find((r) => r.id === id)).filter(Boolean);
+  if (pins.length) chosen = [...pins, ...chosen.filter((r) => !pins.includes(r))].slice(0, Math.max(want, pins.length));
   await emit(st, "rerank", "done", {
     ms: Date.now() - t1, method: rrMethod, model: rrMethod === "ai" ? env.RERANK_MODEL : null, inputs: top.length,
     results: chosen.map((r) => ({ name: r.name_en, relevance: r.rr != null ? r3(r.rr) : null, before: top.indexOf(r) + 1 })),
     note: `Stops are grouped by area (within ${DAY_RADIUS_KM} km of each other) into up to ${days} day(s), so a day never mixes far-apart towns; meals are picked near each day.`,
   });
 
-  const dayStops = groupDays(chosen, rows, days, stopsPerDay(q.style), hav);
+  const dayStops = groupDays(chosen, rows, days, stopsPerDay(q.style), hav, undefined, q.pin_ids || []);
   const plan = [], usedMeals = [];
   const quiet = { ...st, emit: null }; // meals are a sub-step: do not emit separate trace events
   for (let d = 0; d < dayStops.length; d++) {

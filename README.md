@@ -64,7 +64,8 @@ Pipeline per question: **understand** (AI, else rules) -> **search** (SQL hard f
 - **Public holidays:** Bahagian Kabinet, Perlembagaan dan Perhubungan Antara Kerajaan, Jabatan Perdana Menteri, *Jadual Hari Kelepasan Am Persekutuan dan Negeri 2027*.
 - **Weather:** [Open-Meteo](https://open-meteo.com/) forecast API (CC BY 4.0).
 - **Map shapes:** [Natural Earth](https://www.naturalearthdata.com/) (public domain).
-- **Transit data:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), used by the dataset tools.
+- **Transit data and 55 restaurants (Dec 2026):** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), found through Nominatim and checked against each place's own web listings. Their allergens are not known, so they are never shown to someone with an allergy filter.
+- **Attraction facts (Dec 2026 additions):** Wikipedia and Wikidata (CC BY-SA), with the source in each place's notes.
 - **Place photos:** Wikimedia Commons contributors; each photo names its author and licence (CC0, public domain, CC BY or CC BY-SA) in the app and in [`app/docs/PHOTOS_REVIEW.md`](app/docs/PHOTOS_REVIEW.md).
 - **Font:** Plus Jakarta Sans (SIL Open Font License 1.1, `app/public/fonts/OFL.txt`).
 - **Hosting:** Cloudflare Workers, D1 and Turnstile.
