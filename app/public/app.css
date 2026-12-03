@@ -19,6 +19,10 @@
   --serif:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans SC",sans-serif; /* headings use the brand font too */
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
+/* Tell the browser the page has a dark theme too, so native parts (the open drop-down list of a select, date pickers,
+   scrollbars) are drawn dark in dark mode. Without it the open state list was white with near-white text. */
+:root{color-scheme:light dark}
+option,optgroup{background:var(--surface);color:var(--ink)}
 @media (prefers-color-scheme:dark){:root{
   --bg:#0c1413; --surface:#13201e; --surface2:#192927; --ink:#eef5f3; --mut:#9fb8b2; --line:#2a403b;
   --sel:#1f5e55; --bad-ink:#2a0d0a; --pri:#2dd4bf; --pri-hover:#5eead4; --pri-ink:#06211d; --pri-soft:#10332e; --hov:#17403a;
@@ -727,7 +731,7 @@ dialog.waiter{max-width:none;width:min(640px,calc(100vw - 2 * var(--s4)));max-he
 .wc-lang[aria-checked="true"]{background:var(--pri);color:var(--pri-ink)}
 .wc-lang:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 /* the part held out to the staff: always light paper and large text, whatever the theme */
-.wc-card{background:#fffdf8;color:#111c1a;border:2px solid #145243;border-radius:var(--r-lg);padding:var(--s5);box-shadow:var(--shadow-1)}
+.wc-card{color-scheme:light;background:#fffdf8;color:#111c1a;border:2px solid #145243;border-radius:var(--r-lg);padding:var(--s5);box-shadow:var(--shadow-1)}
 .wc-card h3{margin:0 0 var(--s3);font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.2;color:#111c1a}
 .wc-card p{margin:0 0 var(--s3);font-size:clamp(1.1rem,4.2vw,1.3rem);line-height:1.45}
 .wc-card .wc-lead{font-weight:700}
