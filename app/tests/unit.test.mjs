@@ -100,11 +100,11 @@ test("allergen words are only used as constraints when an allergy is stated", ()
 const rest = { name: "Test Cafe", city: "Melaka", halal_status: "unknown", price_myr: [10, 20], transit: null };
 test("template answer works with no AI and is honest about halal status", () => {
   const text = templateAnswer({ intent: "food", language: "en", halal_required: true, avoid_allergens: ["peanut"] }, { items: [rest] });
-  assert.match(text, /Test Cafe/); assert.match(text, /halal unverified/); assert.match(text, /confirm/i); assert.match(text, /Allergen/);
+  assert.match(text, /Test Cafe/); assert.match(text, /halal not verified/); assert.match(text, /confirm/i); assert.match(text, /Allergen/);
   assert.doesNotMatch(text, /JAKIM/);
 });
 test("template answer is localised and handles empty results", () => {
-  assert.match(templateAnswer({ intent: "food", language: "zh", avoid_allergens: [] }, { items: [rest] }), /清真未验证/);
+  assert.match(templateAnswer({ intent: "food", language: "zh", avoid_allergens: [] }, { items: [rest] }), /清真未核实/);
   assert.match(templateAnswer({ intent: "food", language: "ms", avoid_allergens: [] }, { items: [] }), /tidak jumpa/);
   const trip = templateAnswer({ intent: "trip", language: "en", avoid_allergens: [] }, { days: [{ day: 1, stops: [{ name: "Fort", city: "X", hours: "9-5" }], meals: [rest] }] });
   assert.match(trip, /Day 1/); assert.match(trip, /Fort/);

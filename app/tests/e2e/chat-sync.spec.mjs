@@ -140,3 +140,25 @@ test("deleting the account keeps this browser's chats as plain guest chats that 
   await expect(page.getByTestId("chat-item").filter({ hasText: "eta" })).toHaveCount(1);
   await expect.poll(async () => (await remoteChats(page)).length).toBe(1);
 });
+
+// Regression (found under load): the sign-in sync must not drop a chat that was uploaded while it ran, and must not redraw the chat
+// (closing an open menu) when all it did was upload.
+test("a slow sign-in sync keeps the chat being used and does not close an open menu", async ({ page }) => {
+  await prepare(page); await mockAnswer(page);
+  await login(page, uniq());
+  let release; const gate = new Promise((r) => { release = r; });
+  await page.route("**/api/chats", async (route) => { // the server makes the list now (without the new chat) but it arrives late
+    if (route.request().method() !== "GET") return route.continue();
+    const res = await route.fetch(); const body = await res.text(); await gate; await route.fulfill({ response: res, body });
+  });
+  await page.goto("/");
+  await ask(page, "food in Melaka");
+  await page.getByTestId("share").last().click();
+  await expect(page.locator(".menu")).toBeVisible();
+  release();
+  await page.waitForTimeout(1500); // the sync finishes: merges, uploads
+  await expect(page.locator(".menu"), "an upload alone does not redraw the chat").toBeVisible();
+  await expect(page.getByTestId("bot-text")).toHaveCount(1);
+  await page.reload();
+  await expect(page.getByTestId("bot-text").last(), "the chat survived the sync").toContainText("two ideas");
+});

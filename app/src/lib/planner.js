@@ -30,7 +30,7 @@ export function slimDays(days) {
   return days.map((d) => ({
     day: d.day, date: d.date, state: REGIONS[d.region]?.name,
     stops: d.stops.map((s) => ({ name: s.name, city: s.city, categories: s.categories, fee_myr: s.fee_myr, hours: s.hours, duration_min: s.duration_min, best_time: s.best_time, setting: s.setting, rain_friendly: s.rain_friendly, transit: s.transit, note: cut(s.etiquette, 90) })),
-    meals: (d.meals || []).map((m) => ({ name: m.name, city: m.city, halal_status: m.halal_status, price_myr: m.price_myr, cuisine: m.cuisine, allergens_present: m.allergens_present, transit: m.transit })),
+    meals: (d.meals || []).map((m) => ({ name: m.name, city: m.city, halal_status: m.halal_status, price_myr: m.price_myr, cuisine: m.cuisine, allergens_present: m.allergens_present, transit: m.transit, vegetarian_options: m.vegetarian_options, dist_km: m.dist_km, ...(m.far ? { far: true } : {}) })),
   }));
 }
 

@@ -7,7 +7,9 @@ test.beforeEach(async ({ page }) => { await skipSetup(page); }); // the first-ti
 const ENFORCE = (page, ip = freshIp()) => page.route("**/api/**", (r) => r.continue({ headers: { ...r.request().headers(), "x-test-ip": ip, "x-turnstile-enforce": "1" } }));
 const FAKE_SCRIPT = `window.turnstile = { render(el, o) { window.__renders = (window.__renders || 0) + 1; window.__opts = { sitekey: o.sitekey, action: o.action, appearance: o.appearance }; setTimeout(() => o.callback("FAKE-TOKEN-" + window.__renders), 20); return "w" + window.__renders; }, remove() { window.__removed = (window.__removed || 0) + 1; } };`;
 const ANSWER = sse([["meta", { request_id: "abcdef012345", query: {}, cards: null, degraded: [] }], ["delta", { text: "All good." }], ["done", {}]]);
-async function ask(page, t) { await page.getByTestId("composer").fill(t); await page.getByTestId("send").click(); }
+// the page learns whether a guest must be checked from /api/me; under load a question typed before that answer arrives would skip
+// the check in the browser (the real server still refuses it, but these tests fake /api/chat), so wait for the account status first
+async function ask(page, t) { await page.waitForFunction(() => document.documentElement.dataset.acct === "ready", null, { timeout: 30000 }).catch(() => {}); await page.getByTestId("composer").fill(t); await page.getByTestId("send").click(); }
 
 test.describe("with a faked widget script", () => {
   test("a guest is checked once, then the pass covers later messages", async ({ page }) => {

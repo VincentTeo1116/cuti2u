@@ -62,7 +62,7 @@ for r in load("restaurants"):
             r.get("reservation"), r.get("opening_hours"), d["en"], d["ms"], d["zh"],
             r.get("vegetarian_options"), pipe(r.get("tags", [])), r["lat"], r["lng"], tn, tt, tm,
             r.get("confidence"), EMB.get(r["id"])]) + ");")
-    for al in r.get("allergens", []):
+    for al in r.get("allergens", []) + (["unknown"] if r.get("allergens_unknown") else []):
         stmts["restaurant_allergen"].append(f"INSERT INTO restaurant_allergen VALUES ({q(r['id'])},{q(al)});")
     for m in r.get("menu", []):
         stmts["restaurant_menu"].append(

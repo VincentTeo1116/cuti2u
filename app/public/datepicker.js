@@ -11,7 +11,10 @@ const monthOf = (iso) => iso.slice(0, 7);
 const monthShift = (ym, k) => { const [y, m] = ym.split("-").map(Number); const d = new Date(Date.UTC(y, m - 1 + k, 1)); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`; };
 const weekdayMon0 = (iso) => (new Date(iso + "T00:00:00Z").getUTCDay() + 6) % 7; // Monday = 0
 
-export function createCalendar({ min, max, start = "", end = "", onChange }) {
+// info(iso) (optional) -> { holidays: [text], school: [text] } for that day, or null. Holidays get a dot, school holidays a thin bar.
+// The names show on hover (title), and on tap or keyboard focus in the line under the calendar (phones cannot hover);
+// a second line lists the holidays inside the chosen dates.
+export function createCalendar({ min, max, start = "", end = "", onChange, info = null }) {
   let s = start, e = end, view = monthOf(s || min), cursor = s || min;
   const root = el("div", "cal", null, { "data-testid": "calendar" });
   const head = el("div", "cal-head");
@@ -21,7 +24,21 @@ export function createCalendar({ min, max, start = "", end = "", onChange }) {
   head.append(prev, title, next);
   const wd = el("div", "cal-wd", null, { "aria-hidden": "true" });
   const grid = el("div", "cal-grid", null, { role: "group" });
-  root.append(head, wd, grid);
+  const note = el("p", "cal-note", null, { "aria-live": "polite", "data-testid": "cal-note" });
+  const legend = el("p", "cal-legend mut", null, { "data-testid": "cal-legend" });
+  const hols = el("p", "cal-hols", null, { "data-testid": "cal-hols" });
+  root.append(head, wd, grid, note, legend, hols);
+  const infoOf = (iso) => { const x = info?.(iso); return x && (x.holidays.length || x.school.length) ? x : null; };
+  const describe = (iso, x) => fmt(iso, { weekday: "short", day: "numeric", month: "short" }) + ": " + [...x.holidays, ...x.school].join(" · ");
+  const showNote = (iso) => { const x = infoOf(iso); note.textContent = x ? describe(iso, x) : ""; };
+  function drawRange() {
+    // only for real dates (the fields may hold a half-typed or impossible one such as 30/02), and at most 60 days
+    const ok = (x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) && dayNumber(x) !== null;
+    if (!info || !ok(s) || (e && !ok(e))) { hols.textContent = ""; return; }
+    const last = e || s, found = [];
+    for (let d = s, i = 0; d <= last && i < 60 && found.length < 12; d = addDays(d, 1), i++) { const x = info(d); if (x?.holidays.length) found.push(fmt(d, { day: "numeric", month: "short" }) + ": " + x.holidays.join("; ")); }
+    hols.textContent = found.length ? t("Holidays on your dates: {list}", { list: found.join(" · ") }) : "";
+  }
 
   const inRange = (iso) => iso >= min && iso <= max;
   function draw() {
@@ -34,6 +51,9 @@ export function createCalendar({ min, max, start = "", end = "", onChange }) {
     const first = view + "-01", lead = weekdayMon0(first);
     const total = new Date(Date.UTC(+view.slice(0, 4), +view.slice(5), 0)).getUTCDate();
     for (let i = 0; i < lead; i++) grid.append(el("span", "cal-pad"));
+    legend.replaceChildren();
+    if (info) { const k = (cls, txt) => { const w = el("span", "cal-key"); w.append(el("span", cls, null, { "aria-hidden": "true" }), txt); return w; }; legend.append(k("cal-dot", t("Public holiday")), k("cal-bar", t("School holidays"))); }
+    drawRange();
     const tabDay = cursor && monthOf(cursor) === view ? cursor : (inRange(first) ? first : min);
     for (let n = 1; n <= total; n++) {
       const iso = `${view}-${pad(n)}`;
@@ -45,6 +65,15 @@ export function createCalendar({ min, max, start = "", end = "", onChange }) {
       if (isEnd) b.classList.add("sel", "sel-end");
       if (s && e && iso > s && iso < e) b.classList.add("mid");
       if (isStart || isEnd) b.setAttribute("aria-pressed", "true");
+      const x = infoOf(iso);
+      if (x) {
+        if (x.holidays.length) { b.classList.add("hol"); b.append(el("span", "cal-dot", null, { "aria-hidden": "true" })); }
+        if (x.school.length) { b.classList.add("sch"); b.append(el("span", "cal-bar", null, { "aria-hidden": "true" })); }
+        b.title = [...x.holidays, ...x.school].join("\n");
+        b.setAttribute("aria-label", b.getAttribute("aria-label") + ". " + [...x.holidays, ...x.school].join(". "));
+        b.dataset.info = x.holidays.length ? "holiday" : "school";
+      }
+      b.onmouseenter = b.onfocus = () => showNote(iso);
       b.onclick = () => pick(iso);
       b.onkeydown = (ev) => key(ev, iso);
       grid.append(b);
@@ -53,7 +82,7 @@ export function createCalendar({ min, max, start = "", end = "", onChange }) {
   function pick(iso) {
     if (!s || (s && e) || iso < s) { s = iso; e = ""; } // a new range starts; a second click on a later day completes it
     else e = iso;
-    cursor = iso; draw(); focusDay(iso);
+    cursor = iso; draw(); focusDay(iso); showNote(iso);
     onChange?.(s, e);
   }
   function focusDay(iso) {
@@ -80,5 +109,7 @@ export function createCalendar({ min, max, start = "", end = "", onChange }) {
     el: root,
     // called when the typed fields change: show that range (and its month) without firing onChange
     set(a, b) { s = a || ""; e = b || ""; if (s && dayNumber(s) !== null && s >= min && s <= max) { view = monthOf(s); cursor = s; } draw(); },
+    // the chosen states changed: redraw the marks (the info function reads them)
+    refresh() { note.textContent = ""; draw(); },
   };
 }

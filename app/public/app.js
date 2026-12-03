@@ -19,6 +19,11 @@ import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, ope
 import { initVoice } from "/voice.js";
 import { createDictation, cancelAllDictation, fmtClock } from "/voiceinput.js";
 import { transcribeForm } from "/voiceapi.js";
+import { openWaiterCard, relocalizeWaiter } from "/waiter.js";
+import { cardNeeds, hasNeeds } from "/waiter-text.js";
+import { loadPhotos, photosFor, photoStrip, relocalizeViewer } from "/photos.js";
+import { openLongWeekends, stateOptions, nextLongWeekend, breakDates, breakName } from "/longweekend.js";
+import { holidayName } from "/holidays.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
 const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
@@ -185,6 +190,9 @@ const HALAL_LABEL = {
   jakim_certified: [N_("JAKIM certified"), ""], muslim_owned: [N_("Muslim-owned"), ""],
   pork_free: [N_("Pork-free, not certified"), "warn"], non_halal: [N_("Non-halal"), "bad"], unknown: [N_("Halal unverified"), "warn"],
 };
+// Safety net: the prompt forbids printing halal codes; if the model still does, the user sees the words (screen, copy, share).
+const HALAL_CODES = /\b(jakim_certified|muslim_owned|pork_free|non_halal)\b/g;
+const readable = (text) => String(text || "").replace(HALAL_CODES, (c) => t(HALAL_LABEL[c][0]));
 const pinUrl = (x) => `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`; // the user's own position: a pin is right here
 // "Book / buy tickets": only for places with a checked official page. It opens the venue's own site; cuti2u takes no booking or payment.
 function bookLink(x) {
@@ -200,17 +208,23 @@ function restCard(r) {
   const h = HALAL_LABEL[r.halal_status] || HALAL_LABEL.unknown;
   row.append(el("span", "badge " + h[1], t(h[0])));
   if (r.confidence !== "high") row.append(el("span", "badge warn", t("Details unverified")));
+  if (r.vegetarian_options) row.append(el("span", "badge", t("Vegetarian options"), { "data-testid": "veg-options", title: t("Has some vegetarian dishes; not a vegetarian restaurant. Ask the staff.") }));
+  if (r.far) row.append(el("span", "badge warn", t("Far from this day's stops"), { "data-testid": "meal-far" }));
   c.append(row);
   c.append(el("div", "mut", [r.city, (r.cuisine || []).map((x) => label("cuisine", x)).join(", "), r.price_myr?.[0] != null ? `RM${r.price_myr[0]}–${r.price_myr[1]}` : ""].filter(Boolean).join(" · ")));
   if (r.dist_km != null) c.append(el("div", "mut", t("{km} km away", { km: r.dist_km })));
   if (r.menu?.length) c.append(el("div", null, r.menu.slice(0, 3).join(", ")));
   if (r.transit) c.append(el("div", "mut", t("Transit: {text}", { text: r.transit })));
   if (r.allergens_present?.length) c.append(el("div", "mut", t("Contains: {list}", { list: r.allergens_present.map((x) => label("allergen", x)).join(", ") })));
-  const acts = el("div", "card-acts"); acts.append(mapLink(r), saveButton(r)); c.append(acts);
+  if (r.allergens_unknown) c.append(el("div", "mut", t("Allergens not checked: ask the staff")));
+  const acts = el("div", "card-acts"); acts.append(mapLink(r), saveButton(r));
+  if (hasNeeds(cardNeeds(profile))) { const w = actBtn("food", t("Ask the waiter"), { type: "button", "data-testid": "ask-waiter" }); w.onclick = () => showWaiter(); acts.append(w); }
+  c.append(acts);
   return c;
 }
 function attCard(s) {
   const c = el("article", "card");
+  const ph = photoStrip(s.id, s.name); if (ph) { c.classList.add("has-ph"); c.append(ph); }
   c.append(el("h3", null, s.name));
   const row = el("div");
   (s.categories || []).slice(0, 3).forEach((cat) => row.append(el("span", "badge", label("category", cat))));
@@ -224,6 +238,7 @@ function attCard(s) {
 }
 function renderCards(host, cards) {
   host.replaceChildren();
+  shownWaiter = hasNeeds(cardNeeds(profile)); // what the cards now show, so a profile sync that changes nothing does not redraw them
   if (!cards) return;
   if (cards.note === "few_verified_halal") host.append(el("div", "notice", t("Few verified-halal places matched, so unverified ones are included and clearly labelled.")));
   if (cards.plan) host.append(planSummary(cards.plan));
@@ -237,6 +252,9 @@ function renderCards(host, cards) {
       prev = d.region;
       const dl = el("div", "daylabel", null, { "data-testid": "day-label", "data-jump-day": String(d.day) });
       dl.append(el("span", null, [t("Day {n}", { n: d.day }), d.date ? shortDate(d.date) : "", cards.plan && REGIONS[d.region] ? t(REGIONS[d.region].name) : ""].filter(Boolean).join(" · ")));
+      // public / school holidays on this day (official lists, added by the server)
+      if (d.holidays?.length) dl.append(el("span", "badge hol-badge", d.holidays.map((h) => holidayName(h, getLang()) + (h.expected ? " · " + t("expected") : "")).join(", "), { "data-testid": "day-holiday", title: t("Public holiday: expect crowds; some places may close or change hours.") }));
+      if (d.school) dl.append(el("span", "badge", t("School holidays"), { "data-testid": "day-school", title: t("Schools are on holiday, so places may be busier.") }));
       const chip = weatherChip(d.weather); if (chip) { dl.append(chip); const wn = windowNote(d.weather); if (wn) dl.append(el("span", "mut wx-note", wn)); }
       if (d.reordered) dl.append(el("span", "badge", t("Moved for the weather"), { "data-testid": "wx-moved" }));
       host.append(dl);
@@ -296,9 +314,10 @@ function planText(plan) {
   return parts.join(" · ");
 }
 let lastPlan = null;
-async function startPlan() {
+// initial: dates from the long-weekend list ({start, end, days}); otherwise the last plan is offered again
+async function startPlan(initial) {
   if (busy) return;
-  const plan = await openPlanner({ initial: lastPlan || {} });
+  const plan = await openPlanner({ initial: initial ? { ...(lastPlan || {}), ...initial } : lastPlan || {} });
   if (!plan) return;
   lastPlan = plan;
   const { order } = orderStates(plan);
@@ -363,7 +382,7 @@ function stepBody(key, s, trace) {
     }
   } else if (key === "generate") {
     frag.append(kv([[t("method"), s.method === "ai" ? t("AI ({model})", { model: s.model || "" }) : s.method === "template" ? t("template (AI unavailable)") : s.method], [t("first word"), s.ttft_ms != null ? fmtMs(s.ttft_ms) : null], [t("characters"), s.chars], [t("places in prompt"), s.context_items]]));
-    if (s.note) frag.append(el("div", "step-sum", t(s.note)));
+    if (s.note && (s.method === "template" || s.chars)) frag.append(el("div", "step-sum", t(s.note))); // otherwise the summary line already is this note
     if (s.reason) frag.append(el("div", "notice", t("Why: {reason}", { reason: s.reason })));
   }
   return frag;
@@ -398,7 +417,7 @@ function renderPipeline(m, ol, finished) {
     body.append(h);
     const sum = stepSummary(def.key, s && { ...s, status });
     if (sum) body.append(el("div", "step-sum", sum));
-    if (s && s.status !== "start") body.append(def.key === "shortcut" ? el("div", "step-sum", t(s.note || "")) : stepBody(def.key, s, m.trace));
+    if (s && s.status !== "start" && def.key !== "shortcut") body.append(stepBody(def.key, s, m.trace)); // an instant reply's only detail is its note, already the summary line
     if (status === "skipped" && steps.clarify && def.key === "search") body.append(el("div", "step-sum", t(steps.clarify.note || "")));
     li.append(dot, body);
     ol.append(li);
@@ -482,7 +501,7 @@ function mountBot(m, streaming) {
 
   const refs = { row, bubble, errHost, cardsHost, notes, actions, pipe, ol, details, strip, m };
   mounted.push(refs);
-  refs.setText = () => { bubble.innerHTML = renderMd(m.content); bubble.classList.toggle("typing", !m.finished && !!streaming); };
+  refs.setText = () => { bubble.innerHTML = renderMd(readable(m.content)); bubble.classList.toggle("typing", !m.finished && !!streaming); };
   refs.setPipe = () => { renderStrip(m, strip, !!m.finished, !details.hidden); renderPipeline(m, ol, !!m.finished); };
   refs.setCards = () => renderCards(cardsHost, m.cards);
   refs.setNotes = () => {
@@ -532,7 +551,7 @@ function buildActions(refs) {
   actions.replaceChildren();
   if (!m.finished || (!m.content && !m.cards)) return;
   const copy = actBtn("copy", t("Copy"), { type: "button", "data-testid": "copy" });
-  copy.onclick = async () => { const ok = await copyText(toPlain(m.content)); toast(ok ? t("Answer copied") : t("Couldn't copy. Select the text and copy it manually.")); };
+  copy.onclick = async () => { const ok = await copyText(toPlain(readable(m.content))); toast(ok ? t("Answer copied") : t("Couldn't copy. Select the text and copy it manually.")); };
   const share = actBtn("share", t("Share"), { type: "button", "aria-haspopup": "menu", "data-share": "1", "data-testid": "share" });
   share.onclick = (e) => { e.stopPropagation(); const had = actions.querySelector(".menu"); closeMenus(); if (!had) openShareMenu(refs, share); };
   const up = actBtn("up", "", { type: "button", "aria-label": t("Good answer"), "aria-pressed": String(m.feedback === "up"), "data-testid": "thumb-up" });
@@ -562,13 +581,13 @@ function buildActions(refs) {
 // ---------------------------------------------------------------- share (R7)
 function conversationUpTo(m) {
   const c = activeChat(); const out = [];
-  for (const x of c.messages) { out.push({ role: x.role, content: x.role === "assistant" ? toPlain(x.content) : x.content }); if (x.id === m.id) break; }
+  for (const x of c.messages) { out.push({ role: x.role, content: x.role === "assistant" ? toPlain(readable(x.content)) : x.content }); if (x.id === m.id) break; }
   return out.filter((x) => x.content).slice(-20); // the server accepts at most 20 messages
 }
 function shareTextFor(m) {
   const c = activeChat(); const i = c.messages.findIndex((x) => x.id === m.id);
   const q = i > 0 ? c.messages[i - 1].content : "";
-  return `${q ? q + "\n\n" : ""}${toPlain(m.content)}\n\n— cuti2u ${location.origin}`;
+  return `${q ? q + "\n\n" : ""}${toPlain(readable(m.content))}\n\n— cuti2u ${location.origin}`;
 }
 function openShareMenu(refs, anchor) {
   const { m, actions } = refs;
@@ -617,6 +636,22 @@ function renderChat() {
     go.append(icon("trip", 18), el("span", null, t("Plan a trip")));
     go.onclick = () => startPlan();
     hero.append(go, el("p", "mut", t("Pick states, airports, dates and budget on a map. Or just ask your question below.")));
+    // the next long weekend where the user lives (only when a home state is set)
+    const lw = profile.home ? nextLongWeekend(profile.home) : null;
+    if (lw) {
+      const box = el("div", "next-lw", null, { "data-testid": "next-lw" });
+      const txt = el("p", "next-lw-text");
+      txt.append(el("b", null, t("Next long weekend in {state}", { state: t(REGIONS[profile.home].name) })), el("span", null, `${breakDates(lw)} · ${t("{n} days", { n: lw.days })} · ${breakName(lw)}`));
+      const plan = el("button", "act", null, { type: "button", "data-testid": "next-lw-plan" });
+      plan.append(icon("trip", 16), document.createTextNode(t("Plan it")));
+      plan.onclick = () => startPlan({ start: lw.start, end: lw.end, days: Math.min(lw.days, 14) });
+      const all = el("button", "act", null, { type: "button", "data-testid": "next-lw-all" });
+      all.append(icon("calendar", 16), document.createTextNode(t("All long weekends")));
+      all.onclick = showLongWeekends;
+      const acts = el("div", "next-lw-acts"); acts.append(plan, all);
+      box.append(txt, acts);
+      hero.append(box);
+    }
     const chips = el("div", "chips");
     SAMPLES.forEach((s) => { const b = el("button", "chip", null, { type: "button", "data-testid": "sample" }); b.append(el("span", null, s), icon("arrow", 16)); b.onclick = () => send(s); chips.append(b); });
     hero.append(chips);
@@ -689,14 +724,18 @@ async function run(chat, user, bot) {
   let raf = 0;
   const paint = () => { raf = 0; refs.setText(); if (nearBottom(log)) log.scrollTop = log.scrollHeight; };
   try {
-    const payload = JSON.stringify({ message: user.wire || user.content, history: historyFor(chat, idx - 1), profile: user.plan ? { ...chatProfile(profile), lang: profile.lang || getLang() } : chatProfile(profile), mode, location: loc, session, trip_id: activeTripId() || undefined, ...(user.plan ? { plan: user.plan } : {}) });
+    const payload = JSON.stringify({ message: user.wire || user.content, history: historyFor(chat, idx - 1), profile: user.plan ? { ...chatProfile(profile), lang: getLang() } : chatProfile(profile) /* a plan is sent as a fixed English sentence: reply in the language on screen */, mode, location: loc, session, trip_id: activeTripId() || undefined, ...(user.plan ? { plan: user.plan } : {}) });
     const post = () => fetch("/api/chat", { method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json" }, body: payload });
     const human = () => ensureHuman().catch((e) => { throw Object.assign(e, { human: true }); }); // Turnstile for guests (R30)
     await human();
     let res = await post();
     if (res.status === 403) { // the pass may have expired server-side: check once more and retry once
       const j = await res.clone().json().catch(() => ({}));
-      if (j.code === "human_check_required") { resetHuman(); await human(); res = await post(); }
+      if (j.code === "human_check_required") { // also when the question was sent before the account status had loaded
+        acct.humanRequired = true; resetHuman();
+        if (!acct.sitekey) await loadMe().catch(() => {});
+        await human(); res = await post();
+      }
     }
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
@@ -922,9 +961,13 @@ async function accountSync() {
   const sp = normProfile(acct.profile, ALLERGENS);
   if (profileIsBlank(sp)) { if (!profileIsBlank(profile)) pushProfile(profile).catch(() => {}); }
   else { profile = sp; store.set(LS.profile, JSON.stringify(profile)); if (profile.lang && profile.lang !== getLang()) setLang(profile.lang); renderAccount(); }
+  const before = new Set(chats);
   const r = await mergeChats(chats, uid);
-  chats = r.chats;
-  if (r.changed) { if (!chats.length) newChat(); save(); if (!busy) { if (!activeChat()) activeId = chats[0]?.id; renderChat(); } }
+  const startedMeanwhile = chats.filter((c) => !before.has(c)); // a chat begun while the sync was running is kept
+  chats = [...startedMeanwhile, ...r.chats.filter((c) => !startedMeanwhile.includes(c))];
+  if (startedMeanwhile.length) r.changed = true;
+  // redraw only when the sync changed what is shown: a redraw after a mere upload would close an open menu
+  if (r.changed) { if (!chats.length) newChat(); save(); if (!busy && (r.redraw || !activeChat())) { if (!activeChat()) activeId = chats[0]?.id; renderChat(); } }
   renderSidebar();
   await refreshTrips();
 }
@@ -940,6 +983,28 @@ function profileChanged() {
   if (profile.lang && profile.lang !== getLang()) setLang(profile.lang);
   renderAccount();
   const c = activeChat(); if (c && !c.messages.length && !live) renderChat();
+  // the "Ask the waiter" button depends on the saved needs: redraw cards only when that changes (a redraw would close an open menu)
+  const waiter = hasNeeds(cardNeeds(profile));
+  if (waiter !== shownWaiter) { shownWaiter = waiter; for (const r of mounted) r.setCards(); }
+}
+let shownWaiter = null;
+// "Show the waiter" card: built here from the profile; needs picked inside the card are saved to the profile (they filter answers too).
+// Long weekends for the home state; choosing a state there saves it to the profile; "Plan a trip" opens the planner on those dates.
+function showLongWeekends() {
+  closeDrawer();
+  openLongWeekends({
+    home: profile.home,
+    onHome: (code) => { profile = normProfile({ ...profile, home: code || null }, ALLERGENS); persistProfile(); profileChanged(); }, // profileChanged: the home screen shows the next long weekend
+    onPlan: ({ start, end, days }) => startPlan({ start, end, days }),
+  });
+}
+function showWaiter() {
+  closeDrawer();
+  openWaiterCard({
+    profile, allergens: ALLERGENS,
+    onSaveNeeds: (n) => { profile = normProfile({ ...profile, ...n }, ALLERGENS); persistProfile(); profileChanged(); toast(t("Saved to My profile")); },
+    onEdit: () => $("#profBtn").click(),
+  });
 }
 async function runSetup(startAt = "lang") {
   if (setupOpen) return;
@@ -1043,6 +1108,7 @@ function relocalize() {
   renderAccount();
   buildModeMenu();
   relocalizeTrips();
+  relocalizeWaiter(); relocalizeViewer();
   locView?.();
   for (const [a, node] of allergenTexts) node.textContent = " " + label("allergen", a);
   netBanner();
@@ -1052,6 +1118,8 @@ function netBanner() { const off = !navigator.onLine; showBanner(off ? t("You're
 function init() {
   setLang(savedLang()); // before the first render, so nothing flashes in English
   loadState();
+  // cards drawn before the photo list arrived get their photos; only those answers are redrawn (a redraw would close an open menu)
+  loadPhotos().then((any) => { if (any) for (const r of mounted) if (r.m.cards?.days?.some((d) => d.stops?.some((x) => photosFor(x.id).length)) && !r.cardsHost.querySelector(".ph")) r.setCards(); });
   if (!chats.length) newChat(); else { activeId = chats[0].id; renderSidebar(); renderChat(); }
   if (storageBlocked) showBanner(t("Your browser blocks saving, so chats will be lost when you close this tab."));
 
@@ -1090,6 +1158,8 @@ function init() {
   $("#profBtn").onclick = () => {
     $("#pHalal").checked = profile.halal; $("#pVeg").checked = profile.vegetarian;
     $("#pName").value = profile.name; $("#pLang").value = profile.lang || getLang();
+    $("#pHome").replaceChildren(el("option", null, t("Not set"), { value: "" }), ...stateOptions().map(([c, n]) => el("option", null, n, { value: c }))); // rebuilt each time: names follow the language
+    $("#pHome").value = profile.home || "";
     $("#pUseStyle").checked = profile.use_style;
     $("#pStyle").textContent = hasStyle(profile.style) ? headline(profile.style).map((x) => t(x)).join(" · ") : t("Not set yet");
     $("#pAl").querySelectorAll("input").forEach((i) => { i.checked = profile.allergens.includes(i.value); });
@@ -1102,12 +1172,15 @@ function init() {
   };
   $("#prof").addEventListener("close", () => {
     if ($("#prof").returnValue !== "save") return;
-    profile = normProfile({ ...profile, halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value), name: $("#pName").value, lang: $("#pLang").value, use_style: $("#pUseStyle").checked }, ALLERGENS);
+    profile = normProfile({ ...profile, halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value), name: $("#pName").value, lang: $("#pLang").value, home: $("#pHome").value || null, use_style: $("#pUseStyle").checked }, ALLERGENS);
     store.set(LS.profile, JSON.stringify(profile)); profileChanged();
     if (acct.signedIn) pushProfile(profile).then(() => toast(t("Profile saved to your account")), () => toast(t("Saved here, but it could not sync to your account."))); else toast(t("Profile saved"));
   });
   $("#pLang").append(...LANGS.map((l) => el("option", null, l.label, { value: l.code })));
   $("#retake").onclick = () => { $("#prof").close(); runSetup("quiz"); };
+  $("#waiterBtn").onclick = showWaiter;
+  $("#lwBtn").onclick = showLongWeekends;
+  $("#pWaiter").onclick = () => { $("#prof").close(); showWaiter(); }; // unsaved profile edits are dropped, as with Cancel
   $("#setupBtn").onclick = () => runSetup("lang");
   window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();
   onLangChange(relocalize);

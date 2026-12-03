@@ -2,6 +2,7 @@
 import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus, label, placeMenu, skeleton } from "/ui.js";
 import { renderPlanEditor } from "/tripedit.js";
 import { bookingUrl } from "/booking.js";
+import { loadPhotos, photosFor, openViewer } from "/photos.js";
 import { loadTripWeather, paintWeather, fillWeatherBox } from "/weatherui.js";
 let wxCache = null; // the last forecast of the open trip, so a reorder does not blank the chips while the trip reloads
 import { validDate } from "/tripviz.js";
@@ -129,8 +130,8 @@ async function addTo(item, trip, btn) {
 // ---------------------------------------------------------------- My trips dialog (R19-R23, R25)
 const REASON = { visited: N_("already visited"), no_coordinates: N_("no map position in our data"), unavailable: N_("no longer in our data") };
 // The server sends English badge texts; they are chosen by code here so they follow the UI language.
-const BADGE = { unavailable: N_("No longer in our data"), non_halal: N_("Not halal"), halal_uncertified: N_("Pork-free, not certified halal"), halal_unverified: N_("Halal not verified") };
-const badgeText = (x) => (x.code?.startsWith("allergen_") ? t("Contains {allergen}", { allergen: label("allergen", x.code.slice(9)) }) : BADGE[x.code] ? t(BADGE[x.code]) : x.text);
+const BADGE = { unavailable: N_("No longer in our data"), non_halal: N_("Not halal"), halal_uncertified: N_("Pork-free, not certified halal"), halal_unverified: N_("Halal not verified"), allergens_unknown: N_("Allergens not known") };
+const badgeText = (x) => (x.code?.startsWith("allergen_") && x.code !== "allergens_unknown" ? t("Contains {allergen}", { allergen: label("allergen", x.code.slice(9)) }) : BADGE[x.code] ? t(BADGE[x.code]) : x.text);
 const SERVER_NOTES = [N_("Order is by nearest next stop (straight-line distance), not by traffic or opening hours.")];
 const dlg = () => $("#tripsDlg");
 const body = () => $("#tripsBody");
@@ -232,7 +233,7 @@ async function showTrip(id) {
   view = { id, tab: view?.id === id ? view.tab : "places" };
   body().replaceChildren(head(t("Trip"), showList), el("span", "sr", t("Loading…")), skeleton(5));
   let v;
-  try { v = await api("GET", "/api/trips/" + id); } catch (e) { toast(e.message); await showList(); return; }
+  try { [v] = await Promise.all([api("GET", "/api/trips/" + id), loadPhotos()]); } catch (e) { toast(e.message); await showList(); return; }
   const b = body(); b.replaceChildren(head(v.trip.name, showList));
   const reload = () => showTrip(id);
 
@@ -356,6 +357,13 @@ function placeRow(tripId, e, reload) {
   const li = el("li", "prow", null, { "data-testid": "place-row" });
   const p = e.place;
   const top = el("div", "prow-top");
+  const pics = p && p.type !== "restaurant" ? photosFor(p.id) : [];
+  if (pics.length) { // a small photo of a sight; opens the full-screen viewer
+    const th = el("button", "prow-ph", null, { type: "button", "aria-label": t("Open photo {n} of {total} full screen", { n: 1, total: pics.length }) + ": " + p.name, "data-testid": "trip-photo" });
+    th.append(el("img", null, null, { src: pics[0].sm, width: "400", height: "225", alt: "", loading: "lazy", decoding: "async" }));
+    th.onclick = () => openViewer(p.id, p.name, 0);
+    top.append(th);
+  }
   top.append(el("b", null, p ? p.name : t("Place no longer in our data")));
   if (p) top.append(el("span", "mut", [p.type === "restaurant" ? t("Food") : t("Sight"), p.city, p.price ? (p.price.max > 0 ? `${rm(p.price.min)}–${rm(p.price.max)}` : t("Free")) : ""].filter(Boolean).join(" · ")));
   li.append(top);

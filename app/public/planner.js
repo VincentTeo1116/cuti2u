@@ -2,12 +2,13 @@
 // All validation is the shared /plan.js (the Worker re-checks with the very same function), so the form can never accept what the server refuses.
 // Resolves to the validated plan, or null when the user cancels.
 import { el } from "/ui.js";
-import { t, N_ } from "/i18n.js";
+import { t, N_, getLang } from "/i18n.js";
 import { REGIONS, REGION_CODES } from "/regions.js";
 import { GATEWAYS, GATEWAY } from "/gateways.js";
 import { validatePlan, orderStates, todayMY, addDays, dayNumber, LIMITS } from "/plan.js";
 import { createMap } from "/mapview.js";
 import { createCalendar } from "/datepicker.js";
+import { dayInfo, holidayName } from "/holidays.js";
 
 // Every message the server or this form can produce, keyed by the stable error code (the scanner reads N_ calls, t() fills the {placeholders}).
 const ERR = {
@@ -78,7 +79,22 @@ export function openPlanner({ initial = {} } = {}) {
     const inDays = el("input", "pl-input", null, { id: "plDays", type: "text", inputmode: "numeric", autocomplete: "off", maxlength: "2", "data-testid": "pl-days" });
     const inBudget = el("input", "pl-input", null, { id: "plBudget", type: "text", inputmode: "numeric", pattern: "[0-9]*", autocomplete: "off", maxlength: "6", placeholder: t("Optional"), "data-testid": "pl-budget" });
     inStart.value = s.startText; inEnd.value = s.endText; inDays.value = s.days; inBudget.value = s.budget;
-    const cal = createCalendar({ min: today, max: addDays(maxDate, LIMITS.maxDays), start: parseDate(s.startText), end: parseDate(s.endText), onChange: (a, b) => { s.startText = display(a); s.endText = b ? display(b) : ""; inStart.value = s.startText; inEnd.value = s.endText; touch("start"); touch("end"); sync(); } });
+    // Holiday dots for the states chosen on the map; with none chosen yet, the holidays observed in every state.
+    const stName = (c) => t(REGIONS[c].name).replace(/ \(.*\)$/, "");
+    const hName = (h) => holidayName(h, getLang());
+    const calInfo = (iso) => {
+      const chosen = [...s.states].filter((c) => REGIONS[c]);
+      const st = chosen.length ? chosen : REGION_CODES;
+      const x = dayInfo(iso, st);
+      const where = (list) => (list.length === st.length ? "" : " (" + list.map(stName).join(", ") + ")");
+      const hol = x.holidays.filter((h) => chosen.length || h.states.length === st.length);
+      const sch = chosen.length ? x.school : [];
+      return {
+        holidays: hol.map((h) => hName(h) + (h.expected ? " · " + t("expected") : "") + where(h.states)),
+        school: sch.length ? [t("School holidays") + where([...new Set(sch.flatMap((p) => p.states))])] : [],
+      };
+    };
+    const cal = createCalendar({ info: calInfo, min: today, max: addDays(maxDate, LIMITS.maxDays), start: parseDate(s.startText), end: parseDate(s.endText), onChange: (a, b) => { s.startText = display(a); s.endText = b ? display(b) : ""; inStart.value = s.startText; inEnd.value = s.endText; touch("start"); touch("end"); sync(); } });
     const clearDates = el("button", "act", t("Clear dates"), { type: "button", "data-testid": "pl-clear-dates" });
     const preview = el("p", "pl-preview", null, { "aria-live": "polite", "data-testid": "pl-preview" });
     const note = el("p", "mut pl-note", t("The budget counts food and attraction fees per person for the whole trip. Hotels, flights and transport are not included."));
@@ -120,7 +136,7 @@ export function openPlanner({ initial = {} } = {}) {
       touch("states"); sync();
     }
     function renderStates() {
-      map.setSelected(s.states);
+      map.setSelected(s.states); cal.refresh();
       tags.replaceChildren();
       for (const c of REGION_CODES.filter((x) => s.states.has(x))) {
         const b = el("button", "pl-tag", t(REGIONS[c].name), { type: "button", "aria-label": t("Remove {name}", { name: t(REGIONS[c].name) }) });

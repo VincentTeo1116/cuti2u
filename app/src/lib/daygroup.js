@@ -13,7 +13,7 @@ function nearestOrder(list, dist) {
 }
 
 // chosen: the best stops in rank order. pool: every candidate in rank order (used only to top up an area). Returns an array of days, each an array of stops.
-export function groupDays(chosen, pool, days, perDay, dist, radiusKm = DAY_RADIUS_KM) {
+export function groupDays(chosen, pool, days, perDay, dist, radiusKm = DAY_RADIUS_KM, pinIds = []) {
   if (!chosen.length || days < 1) return [];
   const hubs = [];
   chosen.forEach((r, i) => {
@@ -25,6 +25,7 @@ export function groupDays(chosen, pool, days, perDay, dist, radiusKm = DAY_RADIU
     if (h.members.length >= cap) break;
     if (!taken.has(r.id) && dist(h.lead.lat, h.lead.lng, r.lat, r.lng) <= radiusKm) { h.members.push(r); taken.add(r.id); }
   }
+  for (const h of hubs) if (h.members.some((r) => pinIds.includes(r.id))) h.score += 1000; // a place the question names is always visited
   hubs.sort((a, b) => b.score - a.score);
   const picked = []; let left = days;
   for (const h of hubs) {

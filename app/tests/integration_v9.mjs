@@ -124,6 +124,52 @@ console.log("== prompt-injection through the date text ==");
   ok(r.status === 200 && /WEATHER: <weather> holds/.test(r.prompt) && (r.meta.cards.days || []).every((d) => !d.weather || Number.isFinite(d.weather.pop)), "the forecast shown comes from the service, not from the message");
 }
 
+console.log("== trip planner: reply language follows the app ==");
+for (const lang of ["zh", "ms", "en"]) {
+  const r = await chat({ message: "Plan a 2-day trip through Penang, arriving at Penang International Airport and leaving from the same place.", plan: PLAN, profile: { lang }, mode: "trip" }, FIX);
+  ok(r.status === 200 && r.meta.query.language === lang, "plan sent as an English sentence, app in " + lang + " -> replies in " + lang, r.meta?.query?.language);
+}
+{
+  const r = await chat({ message: "Plan a trip.", plan: PLAN, profile: { lang: "xx" }, mode: "trip" }, FIX);
+  ok(r.status === 200 && r.meta.query.language === "en", "an unknown language falls back to the text language");
+}
+
+console.log("== holidays on plan days (official lists) ==");
+{
+  // the next Christmas Eve that is still ahead (the planner refuses past dates)
+  const y = today < today.slice(0, 4) + "-12-24" ? +today.slice(0, 4) : +today.slice(0, 4) + 1;
+  const plan = { states: ["KUL"], from: "kul-t1", days: 2, start: y + "-12-24" };
+  for (const lang of ["en", "ms", "zh"]) {
+    const r = await chat({ message: "Plan a trip.", plan, profile: { lang }, mode: "trip" }, FIX);
+    const d2 = r.meta?.cards?.days?.[1];
+    ok(r.status === 200 && d2?.date === y + "-12-25" && d2.holidays?.some((h) => h.en === "Christmas Day" && h.ms === "Hari Krismas"), lang + ": 25 Dec carries Christmas Day in the cards", JSON.stringify(d2?.holidays));
+    ok(r.meta.cards.days[0].school === true, lang + ": school holidays flagged on 24 Dec");
+    ok(/HOLIDAYS: <holidays>/.test(r.prompt) && /Christmas Day/.test(r.prompt), lang + ": the model is given the holidays as facts");
+    ok(/do not mention flights/.test(r.prompt), lang + ": a route without a flight tells the model not to mention flights");
+    const want = { en: "Public holiday: Christmas Day", ms: "Cuti umum: Hari Krismas", zh: "公共假期：圣诞节" }[lang];
+    ok(r.answer.includes(want), lang + ": the fixed answer names the holiday on its day", r.answer.slice(0, 160));
+  }
+  const plain = await chat({ message: "Plan a trip.", plan: { states: ["KUL"], from: "kul-t1", days: 2 }, profile: {}, mode: "trip" }, FIX);
+  ok(/NO HOLIDAYS/.test(plain.prompt) && !plain.meta.cards.days.some((d) => d.holidays), "no dates: no holidays, and the model is told not to mention any");
+}
+
+console.log("== reply language gate ==");
+{
+  const EN_TEXT = "Hello! Here is a lovely plan for your trip with great food and sights to enjoy. Day 1 starts in the city centre with a walk, then lunch at a local favourite. ";
+  const W = { "x-fault": "weather_fixture,reply_en" };
+  const P = { states: ["PNG"], from: "pen", days: 2 };
+  const fell = (r) => r.events.some((e) => e.ev === "notice" && e.d.code === "fallback_answer");
+  const zh = await chat({ message: "Plan a trip.", plan: P, profile: { lang: "zh" }, mode: "trip" }, W);
+  ok(zh.status === 200 && /[一-鿿]/.test(zh.answer) && !/lovely plan/.test(zh.answer), "an English reply to a Chinese plan is replaced by the Chinese fixed answer", zh.answer.slice(0, 80));
+  ok(fell(zh), "and the page is told it is the simpler answer");
+  const en = await chat({ message: "Plan a trip.", plan: P, profile: { lang: "en" }, mode: "trip" }, W);
+  ok(en.status === 200 && en.answer === EN_TEXT + EN_TEXT && !fell(en), "an English reply in English passes through whole: nothing lost or repeated by the hold-back", en.answer.length);
+  const zh2 = await chat({ message: "Plan a trip.", plan: P, profile: { lang: "zh" }, mode: "trip" }, { "x-fault": "weather_fixture,reply_zh" });
+  ok(/你好/.test(zh2.answer) && !fell(zh2), "a Chinese reply in Chinese passes");
+  const ms = await chat({ message: "Plan a trip.", plan: P, profile: { lang: "ms" }, mode: "trip" }, W);
+  ok(!/lovely plan/.test(ms.answer) && /Hari 1/.test(ms.answer) && fell(ms), "an English reply to a Malay plan is replaced too", ms.answer.slice(0, 80));
+}
+
 console.log("== real provider (shape only) ==");
 {
   const r = await wx(`lat=3.139&lng=101.687&start=${addDays(today, 1)}&end=${addDays(today, 2)}`);

@@ -726,7 +726,7 @@
    "rain_friendly": false,
    "family_friendly": false,
    "accessible": false,
-   "etiquette": "Access via lodge arrangements only; costs approximate.",
+   "etiquette": "Access via lodge arrangements only; costs approximate. There are no restaurants nearby: meals are usually included with your lodge or field-centre stay, so check when booking.",
    "nearest_transit": null,
    "tags": [
     "adventurous",
@@ -1216,7 +1216,7 @@
    "rain_friendly": false,
    "family_friendly": false,
    "accessible": false,
-   "etiquette": "Access via lodge tours only; costs approximate.",
+   "etiquette": "Access via lodge tours only; costs approximate. There are no restaurants nearby: meals are usually included with your lodge stay, so check when booking.",
    "nearest_transit": null,
    "tags": [
     "adventurous",
@@ -2379,7 +2379,7 @@
     "fish",
     "gluten"
    ],
-   "vegetarian_options": false,
+   "vegetarian_options": true,
    "tags": [
     "local_life"
    ],
@@ -2437,7 +2437,7 @@
     "gluten",
     "peanut"
    ],
-   "vegetarian_options": false,
+   "vegetarian_options": true,
    "tags": [
     "lively",
     "local_life"
@@ -3212,7 +3212,7 @@
     "fish",
     "gluten"
    ],
-   "vegetarian_options": false,
+   "vegetarian_options": true,
    "tags": [
     "local_life"
    ],
@@ -3670,7 +3670,7 @@
     "gluten",
     "peanut"
    ],
-   "vegetarian_options": false,
+   "vegetarian_options": true,
    "tags": [
     "breakfast"
    ],

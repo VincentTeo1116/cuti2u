@@ -47,3 +47,12 @@ Static files served by the Worker. Plain HTML, CSS and ES modules: **no framewor
 
 ### Design (ported from the `joker` branch design, Dec 2026)
 Visual only: palette (emerald + limestone, dark mode follows the OS), Plus Jakarta Sans (self-hosted in `/fonts`, SIL OFL, see `fonts/OFL.txt`), rounded cards and dialogs, the sun-bear brand (`images/logo-96.webp`, `images/logo-192.png` favicon) and the onboarding look for the setup wizard (`images/onboarding.webp`; tokens are redefined inside `dialog.setup`). The splash is CSS-only (fades by itself, never takes clicks, hidden for reduced motion). Delete/remove buttons carry `.danger` (red on hover and press). Text selection uses `--sel`. No service worker, no third-party scripts or fonts.
+
+### "Show the waiter" allergy card (`waiter.js`, `waiter-text.js`)
+A full-screen card the user holds out to restaurant staff: their allergies (with local dishes where each often hides), halal and vegetarian needs, in English (default), Malay or Chinese, plus Yes / No / Not sure buttons in the same language whose meaning is then shown in the user's own language. Built on the phone from the saved profile; nothing is sent to the server or the AI. The staff sentences are fixed, hand-written and must be checked by a native speaker (`docs/WAITER_CARD_REVIEW.md`; `REVIEWED` in `waiter-text.js`). Opens from the sidebar, My profile and restaurant cards ("Ask the waiter", only when needs are saved). Keeps the screen on while open (Wake Lock, ignored where unsupported) and can be saved as a PNG for when the app cannot load.
+
+### Place photos (`photos.js`, `photos.json`, `images/places/`)
+Attraction cards show a swipeable photo strip; tapping a photo opens a full-screen viewer (prev/next, zoom, 3-second slideshow that stops on touch and is off for reduced motion). Saved trips show a small thumbnail. `photos.json` maps an attraction id to its photos with author, licence and source; it is built and checked with `scripts/photos.mjs` (see `docs/PHOTOS_REVIEW.md`). Restaurants have no photos.
+
+### Long weekends (`longweekend.js`, `holidays.js`)
+Sidebar "Long weekends": upcoming breaks for the user's home state from the official 2027 public holiday list, with leave-day ideas and a button that opens the trip planner on those dates. `holidays.js` is pure data and logic (no DOM) and names its source; Islamic and replacement days are labelled "expected". The home state is part of the profile (My profile and an optional setup step).

@@ -16,7 +16,7 @@ const livelyCity = { pace: 1, social: 1, nature: -1, adventure: 1, spend: 1, foo
 // ---- sanitizeProfile ----
 test("sanitizeProfile: old stored shape gets defaults", () => {
   assert.deepEqual(sanitizeProfile({ halal: true, vegetarian: false, allergens: ["peanut", "bogus"] }),
-    { halal: true, vegetarian: false, allergens: ["peanut"], lang: null, name: "", style: null, use_style: true, setup: null });
+    { halal: true, vegetarian: false, allergens: ["peanut"], lang: null, name: "", style: null, use_style: true, setup: null, home: null });
 });
 test("sanitizeProfile: junk and null inputs give safe defaults", () => {
   for (const x of [null, undefined, "x", 5, [], {}]) {

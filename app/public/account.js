@@ -12,6 +12,7 @@ export async function loadMe() {
     acct.signedIn = !!d.signed_in; acct.user = d.user || null; acct.profile = d.profile || null; acct.loginRequired = !!d.login_required; acct.humanRequired = !!d.human_required; acct.sitekey = d.turnstile_sitekey || null;
   } catch { acct.signedIn = false; acct.user = null; acct.offline = true; } // offline = we do NOT know, so never treat it as signed out
   acct.ready = true;
+  if (typeof document !== "undefined") document.documentElement.dataset.acct = "ready"; // a marker for tests: the account status has loaded
   return acct;
 }
 export async function signOut() { await api("POST", "/api/auth/logout", {}); acct.signedIn = false; acct.user = null; }
@@ -34,7 +35,7 @@ export const clearPendingDeletes = () => writePD([]);
 export async function pushChat(c) {
   if (!acct.signedIn || !c || !toRemote(c).length) return false;
   const updated = c.updated || (c.updated = Date.now());
-  try { await api("PUT", "/api/chats/" + c.id, { title: c.title, updated, messages: toRemote(c) }); c.synced = Math.max(c.synced || 0, updated); return true; }
+  try { await api("PUT", "/api/chats/" + c.id, { title: c.title, updated, messages: toRemote(c) }); c.synced = Math.max(c.synced || 0, updated); c.pushedAt = Date.now(); return true; }
   catch { return false; } // the local copy is kept and retried (flushChats)
 }
 export async function deleteRemoteChat(id) {
@@ -66,12 +67,13 @@ export async function mergeChats(local, makeId) {
   if (!acct.signedIn) return { chats: local, changed: false };
   await flushDeletes();
   let list;
+  const asked = Date.now(); // a chat uploaded after this moment can be missing from the list without having been deleted
   try { list = (await api("GET", "/api/chats")).chats; } catch { return { chats: local, changed: false }; }
   const gone = new Set(readPD());
   list = list.filter((r) => !gone.has(r.id));
   const remote = new Map(list.map((r) => [r.id, r]));
-  let changed = false;
-  local = local.filter((c) => { if (c.synced && !remote.has(c.id) && !gone.has(c.id)) { changed = true; return false; } return true; });
+  let changed = false, redraw = false; // redraw: what the user sees changed (a chat removed or downloaded), not just an upload
+  local = local.filter((c) => { if (c.synced && !remote.has(c.id) && !gone.has(c.id) && !((c.pushedAt || 0) >= asked)) { changed = redraw = true; return false; } return true; });
   const byId = new Map(local.map((c) => [c.id, c]));
   for (const r of list) {
     const mine = byId.get(r.id);
@@ -81,10 +83,10 @@ export async function mergeChats(local, makeId) {
       const msgs = full.messages.map((m) => ({ id: makeId(), role: m.role, content: m.content, finished: true, ts: r.updated }));
       if (mine) { mine.title = full.title || mine.title; mine.messages = msgs; mine.updated = r.updated; mine.synced = r.updated; }
       else { const c = { id: r.id, title: full.title || "Chat", created: r.updated, updated: r.updated, synced: r.updated, messages: msgs }; local.push(c); byId.set(c.id, c); }
-      changed = true;
+      changed = redraw = true;
     } catch { /* skip this one; it is retried next time */ }
   }
   for (const c of local) { const r = remote.get(c.id); if (!r || (c.updated || 0) > r.updated) { if (await pushChat(c)) changed = true; } }
   local.sort((a, b) => (b.updated || 0) - (a.updated || 0));
-  return { chats: local, changed };
+  return { chats: local, changed, redraw };
 }

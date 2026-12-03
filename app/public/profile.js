@@ -2,8 +2,10 @@
 // halal / vegetarian / allergens are SAFETY filters; lang, name, style, use_style, setup are personalisation and never loosen a safety rule.
 export const STYLE_KEYS = ["pace", "social", "nature", "adventure", "spend", "food", "plan"];
 const LANGS = ["en", "ms", "zh"];
+// Home state (for long weekends: holidays and weekends differ by state). Only the state code is kept, never a location.
+export const HOME_STATES = ["JHR", "KDH", "KTN", "KUL", "LBN", "MLK", "NSN", "PHG", "PJY", "PLS", "PNG", "PRK", "SBH", "SGR", "SWK", "TRG"];
 
-export const blankProfile = () => ({ halal: false, vegetarian: false, allergens: [], lang: null, name: "", style: null, use_style: true, setup: null });
+export const blankProfile = () => ({ halal: false, vegetarian: false, allergens: [], lang: null, name: "", style: null, use_style: true, setup: null, home: null });
 
 export function cleanName(v) {
   if (typeof v !== "string") return "";
@@ -34,11 +36,12 @@ export function normProfile(p, allergens) {
     style: normStyle(o.style),
     use_style: o.use_style !== false,
     setup: o.setup === "done" || o.setup === "skipped" ? o.setup : null,
+    home: HOME_STATES.includes(o.home) ? o.home : null,
   };
 }
 
 // "Blank" = nothing has ever been chosen (used to decide whether the server or this browser holds the real profile).
-export const profileIsBlank = (p) => !p.setup && !p.halal && !p.vegetarian && !p.allergens.length && !p.name && !p.lang && !p.style;
+export const profileIsBlank = (p) => !p.setup && !p.halal && !p.vegetarian && !p.allergens.length && !p.name && !p.lang && !p.style && !p.home;
 
 // What /api/chat receives: safety needs, language and (only when switched on) the style. NEVER the nickname.
 export function chatProfile(p) {

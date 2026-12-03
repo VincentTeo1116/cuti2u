@@ -8,6 +8,7 @@ import { ApiError, errorResponse, jsonResponse, secureHeaders, newId, shortHash 
 import { traceFor } from "./lib/trace.js";
 import { probesPrompt, leaksPrompt } from "./lib/leak.js";
 import { applyWeather } from "./lib/weatherctx.js";
+import { addHolidays } from "./lib/holidayctx.js";
 import { fetchForecast, clampRange, inMalaysia } from "./lib/weather.js";
 import { validISO, todayMYT } from "../public/when.js";
 import { clientIp, checkRate, memLimit, dailyCapReached, originOk, requireAdmin, faultsFrom } from "./lib/guard.js";
@@ -17,17 +18,18 @@ import { handleAuthRoute, getUser, csrfOk } from "./auth.js";
 import { handleTripRoute, handleTripShareGet, tripContext } from "./trips.js";
 import { handleVoiceRoute } from "./voice.js";
 import { enforcing, verifyToken, requireHuman, makePass, passCookie } from "./lib/turnstile.js";
-import { tr } from "./lib/i18n.js";
+import { tr, wrongLanguage } from "./lib/i18n.js";
 import { understand, understandPlan } from "./lib/nlu.js";
 import { findPlan, slimDays } from "./lib/planner.js";
 import { inferPlan } from "./lib/multistate.js";
 import { findFood, findTrip, hav } from "./lib/retrieve.js";
 import { chatStream, streamText, breaker, UpstreamError } from "./lib/ilmu.js";
-import { buildSystemPrompt, wrapUser, templateAnswer } from "./lib/answer.js";
+import { buildSystemPrompt, wrapUser, templateAnswer, forModel } from "./lib/answer.js";
 import { styleSummary } from "./lib/style.js";
+import { regionFromNames, namedIn } from "./lib/placeref.js";
 
 const PIPELINE_BUDGET_MS = 50000; // after this we stop calling the model and answer from the template
-const PROMPT_CLIP = 6000;          // test-mode only: clip for the trace (the full prompt is still what the model gets)
+const PROMPT_CLIP = 12000;         // test-mode only: clip for the trace (the full prompt is still what the model gets)
 const clip = (s, n) => (s.length > n ? s.slice(0, n) : s);
 
 async function readBody(request) {
@@ -84,7 +86,9 @@ async function runPipeline(env, req, rid, faults, send) {
   let q, nluDown, uTrace;
   if (req.plan) { // R36: the form is already structured, so no AI call is made to understand it
     await emit("understand", "start", { model: null });
-    q = understandPlan(req.message, req.profile); q.intent = "trip"; q.region = req.plan.states[0]; q.days = req.plan.days; q.categories = []; q.near_me = false;
+    q = understandPlan(req.message, req.profile); q.intent = "trip";
+    q.region = req.plan.states[0]; q.days = req.plan.days; q.categories = []; q.near_me = false;
+    if (["en", "ms", "zh"].includes(req.profile?.lang)) q.language = req.profile.lang; // the form text is always English; the reply follows the app language
     nluDown = false; uTrace = { method: "form", model: null, system: null, user: req.message, raw: null };
   } else {
     await emit("understand", "start", { model: env.CHAT_MODEL });
@@ -101,6 +105,21 @@ async function runPipeline(env, req, rid, faults, send) {
     note: req.plan ? "The trip planner form is already structured, so no AI call was needed to understand it. Your saved profile (halal, allergies) is still merged in as a safety constraint." : nluDown ? "The AI was unavailable, so deterministic rules extracted the constraints instead." : "Your saved profile (halal, allergies) is always merged in as a safety constraint.",
   });
   const t = tr(q.language);
+
+  // 2b. the question names one of our places. With no state ("Tell me about Zoo Negara"), take the state from the place if it is in only
+  // one state (also when the rules called it "chat": naming one of our places makes it a travel question). Either way, the named places
+  // are pinned first in the answer, so asking for a place by name always shows that place.
+  if (!req.plan) {
+    try {
+      const rows = (await env.DB.prepare("SELECT id, region, name_en, name_ms, name_zh FROM attractions").all()).results
+        .map((r) => ({ id: r.id, region: r.region, names: [r.name_en, r.name_ms, r.name_zh] }));
+      if (!q.region) {
+        const hit = regionFromNames(req.message, rows);
+        if (hit) { q.region = hit.region; if (q.intent === "chat") q.intent = "trip"; }
+      }
+      if (q.region && q.intent !== "food") q.pin_ids = namedIn(req.message, rows, q.region);
+    } catch { /* no database: fall through to asking for the state */ }
+  }
 
   // 3. off-topic chat or missing region: fixed guidance instead of guessing places
   const canLocate = q.intent === "food" && q.near_me && req.location;
@@ -122,6 +141,9 @@ async function runPipeline(env, req, rid, faults, send) {
       wx = r.weather;
     } catch { wx = null; }
   }
+  // 4c. public and school holidays on dated trip days (official lists; never blocks the answer)
+  let hol = null;
+  if (q.intent === "trip") { try { hol = addHolidays(data.days); } catch { hol = null; } }
   const wxCard = wx && (wx.state || wx.season.length) ? { state: wx.state, updated: wx.updated, season: wx.season, moved: wx.moved, single: wx.single || undefined } : undefined;
   const n = q.intent === "trip" ? data.days.reduce((s, d) => s + d.stops.length, 0) : data.items.length;
   const cards = q.intent === "trip" ? { days: data.days, ...(req.plan ? { plan: data.plan } : {}), ...(wxCard ? { weather: wxCard } : {}) } : { items: data.items, note: data.halalNote, ...(wxCard ? { weather: wxCard } : {}) };
@@ -135,7 +157,7 @@ async function runPipeline(env, req, rid, faults, send) {
 
   // 5. generate (AI stream, else template). A stream that breaks mid-way is NOT retried: that would repeat or garble text.
   const context = req.plan ? slimDays(data.days) : q.intent === "trip" ? data.days : data.items;
-  const system = buildSystemPrompt(q, context, req.tripCtx || null, req.plan ? data.plan : null, wx?.ctx || null);
+  const system = buildSystemPrompt(q, forModel(context, q.language), req.tripCtx || null, req.plan ? data.plan : null, wx?.ctx || null, hol);
   const gStart = Date.now();
   const gTrace = { model: env.CHAT_MODEL, prompt: clip(system, PROMPT_CLIP), prompt_chars: system.length, prompt_clipped: system.length > PROMPT_CLIP, history_turns: req.history.length, context_items: n };
   await emit("generate", "start", traceFor(env, gTrace));
@@ -150,7 +172,10 @@ async function runPipeline(env, req, rid, faults, send) {
   let upstream;
   try {
     const maxTokens = q.intent === "trip" ? Math.min(4500, 800 + 700 * (q.days || 2)) : 1200; // about 700 tokens per planned day (more in Malay and Chinese)
-    upstream = await chatStream(env, [
+    // test mode only (faults are empty in production): a model that answers in a fixed language, to test the language gate
+    const fake = faults.has("reply_en") ? "Hello! Here is a lovely plan for your trip with great food and sights to enjoy. Day 1 starts in the city centre with a walk, then lunch at a local favourite. " : faults.has("reply_zh") ? "你好！这是为您准备的行程，包含美食和景点。第一天从市中心开始散步，然后在当地人喜爱的餐厅吃午餐。下午参观博物馆，晚上去夜市品尝小吃。" : null;
+    if (fake) upstream = new Response([...fake.repeat(2)].reduce((a, ch, i) => { if (i % 20 === 0) a.push(""); a[a.length - 1] += ch; return a; }, []).map((p) => "data: " + JSON.stringify({ choices: [{ delta: { content: p } }] }) + "\n\n").join("") + "data: [DONE]\n\n");
+    else upstream = await chatStream(env, [
       { role: "system", content: system },
       ...req.history,
       { role: "user", content: wrapUser(req.message) },
@@ -161,6 +186,11 @@ async function runPipeline(env, req, rid, faults, send) {
   // mid-stream); any answer that contains markers of our instructions is replaced by a polite refusal.
   const probing = probesPrompt(req.message);
   let sent = 0, ttft = null, held = "", leaked = false;
+  // Language gate: the first ~160 characters are held and checked; a reply in the wrong language is dropped for the fixed answer.
+  let gate = "", gateOpen = false, wrongLang = false;
+  const GATE = 160;
+  const pass = async (text) => { if (gateOpen) return send("delta", { text }); gate += text; if (gate.length < GATE) return; if (wrongLanguage(gate, q.language)) { wrongLang = true; return; } gateOpen = true; await send("delta", { text: gate }); };
+  const flushGate = async () => { if (gateOpen || !gate || wrongLang) return; if (wrongLanguage(gate, q.language)) { wrongLang = true; return; } gateOpen = true; await send("delta", { text: gate }); };
   const info = {};
   try {
     for await (const piece of streamText(upstream, 20000, info)) {
@@ -169,13 +199,16 @@ async function runPipeline(env, req, rid, faults, send) {
       if (!leaked) {
         held += piece;
         if (leaksPrompt(held)) { leaked = true; held = ""; }
-        else if (!probing) { await send("delta", { text: piece }); held = held.slice(-80); }
+        else if (!probing) { await pass(piece); held = held.slice(-80); if (wrongLang) break; }
       }
       if (faults.has("stream_cut") && sent > 40) throw new UpstreamError("fault:stream_cut");
     }
     if (leaked) await send("delta", { text: t.no_prompt });
     else if (probing && held) await send("delta", { text: held });
+    else await flushGate();
   } catch {
+    if (!probing && !leaked) await flushGate().catch(() => {});
+    if (wrongLang) return fallback("wrong_language", "the reply was not in " + q.language);
     if (probing && !leaked && held) await send("delta", { text: held }).catch(() => {});
     if (sent === 0) return fallback("template_answer", "stream failed before the first token");
     await send("notice", { code: "interrupted", detail: t.interrupted });
@@ -183,6 +216,7 @@ async function runPipeline(env, req, rid, faults, send) {
     await emit("generate", "done", { ms: Date.now() - gStart, ttft_ms: ttft, chars: sent, method: "interrupted", model: env.CHAT_MODEL });
     return done(q, n, "interrupted");
   }
+  if (wrongLang) return fallback("wrong_language", "the reply was not in " + q.language);
   if (sent === 0) return fallback("template_answer", "empty answer");
   if (info.finish === "length") { await send("notice", { code: "truncated", detail: t.truncated }); st.degraded.add("truncated"); } // never leave a cut-off answer looking finished
   await emit("generate", "done", { ms: Date.now() - gStart, ttft_ms: ttft, chars: sent, method: "ai", model: env.CHAT_MODEL, finish: info.finish || null });

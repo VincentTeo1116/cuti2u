@@ -1,0 +1,2820 @@
+{
+ "_note": "Added 3 Dec 2026. Restaurants: OpenStreetMap (ODbL) via Nominatim, then web-checked (sources per row); allergens_unknown=true for all, so the app hides them from allergy filters. Attractions: Wikipedia/Wikidata/OpenStreetMap plus official sites (sources per row).",
+ "attractions": [
+  {
+   "id": "att-sgr-011",
+   "name": {
+    "en": "Zoo Negara (National Zoo)",
+    "ms": "Zoo Negara",
+    "zh": "马来西亚国家动物园"
+   },
+   "region": "SGR",
+   "city": "Ulu Klang, Ampang",
+   "categories": [
+    "wildlife"
+   ],
+   "description": {
+    "en": "Malaysia's national zoo, in the forested hills of Ulu Klang just outside Kuala Lumpur, with more than 300 animal species including a pair of giant pandas. Good for a half day with children, with a tram, animal shows and a children's area.",
+    "ms": "Zoo kebangsaan Malaysia di kawasan berbukit berhutan di Ulu Klang, di pinggir Kuala Lumpur, dengan lebih 300 spesies haiwan termasuk sepasang panda gergasi. Sesuai untuk setengah hari bersama kanak-kanak, dengan trem, pertunjukan haiwan dan kawasan kanak-kanak.",
+    "zh": "马来西亚国家动物园，位于吉隆坡近郊乌鲁巴生的山林间，有300多种动物，包括一对大熊猫。适合带孩子游玩半天，园内有游园车、动物表演和儿童区。"
+   },
+   "history_note": "The zoo was opened on 14 November 1963 by Tunku Abdul Rahman, Malaysia's first prime minister. Giant pandas Xing Xing and Liang Liang arrived on loan from China in 2014 and had three cubs in Malaysia before returning to China on 18 May 2025. A new pair, Chen Xing and Xiao Yue, arrived in November 2025 under a 2025-2035 loan.",
+   "lat": 3.20972,
+   "lng": 101.75778,
+   "entry_fee_myr": {
+    "min": 55,
+    "max": 93
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 9am-5pm; animal show 11am and 3pm (none on Fridays except holidays)",
+   "best_time": "Morning, before the midday heat",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Bring your passport or MyKad for the correct ticket rate; outside food is not allowed (baby food excepted). Giant pandas Chen Xing and Xiao Yue have been on show since January 2026.",
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "educational",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/National_Zoo_of_Malaysia",
+   "confidence": "high",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://www.zoonegara.my",
+    "https://www.zoonegara.my/visitor-guide/tickets",
+    "https://en.wikipedia.org/wiki/National_Zoo_of_Malaysia",
+    "https://www.thestar.com.my/news/nation/2025/05/18/goodbye-xing-xing-and-liang-liang-panda-fans-gather-at-zoo-negara-for-emotional-farewell",
+    "https://www.thestar.com.my/news/nation/2025/11/19/zoo-negara-welcomes-new-fluffy-ambassadors"
+   ]
+  },
+  {
+   "id": "att-sgr-012",
+   "name": {
+    "en": "FRIM Forest Skywalk (Forest Research Institute Malaysia)",
+    "ms": "Institut Penyelidikan Perhutanan Malaysia (FRIM)",
+    "zh": "马来西亚森林研究院（FRIM）"
+   },
+   "region": "SGR",
+   "city": "Kepong",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A 545-hectare research forest and UNESCO World Heritage Site in Kepong, on the edge of Kuala Lumpur, with jungle trails, waterfalls, picnic spots and the Forest Skywalk, a walkway high in the tree canopy. Entry to the grounds costs only a few ringgit.",
+    "ms": "Hutan penyelidikan seluas 545 hektar dan Tapak Warisan Dunia UNESCO di Kepong, di pinggir Kuala Lumpur, dengan denai hutan, air terjun, tempat berkelah dan Forest Skywalk, laluan tinggi di kanopi pokok. Bayaran masuk kawasan hanya beberapa ringgit.",
+    "zh": "位于吉隆坡边缘甲洞、占地545公顷的研究森林，也是联合国教科文组织世界遗产，有丛林步道、瀑布、野餐区和高架在树冠间的森林天空步道（Forest Skywalk）。入园费只需几令吉。"
+   },
+   "history_note": "FRIM dates from 1926, when chief conservator of forests G.E.S. Cubitt asked Frederick William Foxworthy to set up a forest research unit; Foxworthy chose the Kepong site and became its first chief research officer. The grounds were extended in 1962 and 1964. It was gazetted as National Heritage in January 2015 and inscribed on the UNESCO World Heritage List on 11 July 2025.",
+   "lat": 3.2369,
+   "lng": 101.6378,
+   "entry_fee_myr": {
+    "min": 1,
+    "max": 5
+   },
+   "price_tier": 1,
+   "opening_hours": "Grounds daily 6am-7pm; Forest Skywalk Sat-Thu 8:30am-12:30pm and 2:30-3:30pm, closed Fridays, weather permitting",
+   "best_time": "Early morning",
+   "duration_min": 150,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "The Forest Skywalk is an extra ticket (RM15 with MyKad, RM40 without) and children under 7 may not go on it; it closes in rain and on Fridays. The old canopy walkway is permanently closed.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "educational",
+    "photography",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Forest_Research_Institute_Malaysia",
+   "confidence": "high",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://www.frim.gov.my/attractions/visitors-guide/",
+    "https://www.frim.gov.my/attractions/information-for-visitors/admission-fees/",
+    "https://skywalk.frim.gov.my",
+    "https://skywalk.frim.gov.my/ticket.cfm",
+    "https://en.wikipedia.org/wiki/Forest_Research_Institute_Malaysia"
+   ]
+  },
+  {
+   "id": "att-kul-031",
+   "name": {
+    "en": "Royal Selangor Visitor Centre",
+    "ms": "Pusat Pelawat Royal Selangor",
+    "zh": "皇家雪兰莪锡器访客中心"
+   },
+   "region": "KUL",
+   "city": "Setapak Jaya, Kuala Lumpur",
+   "categories": [
+    "museum_art",
+    "shopping"
+   ],
+   "description": {
+    "en": "The home of Royal Selangor pewter in Setapak Jaya, Kuala Lumpur, with a free guided tour of the factory, live craft demonstrations and a shop. You can hammer your own pewter bowl in a short paid workshop.",
+    "ms": "Pusat Royal Selangor di Setapak Jaya, Kuala Lumpur, dengan lawatan berpandu percuma ke kilang, demonstrasi kraf secara langsung dan kedai. Anda boleh mengetuk mangkuk piuter sendiri dalam bengkel berbayar yang singkat.",
+    "zh": "位于吉隆坡斯达巴再也的皇家雪兰莪锡器总部，提供免费工厂导览、现场工艺示范和商店。也可参加付费短课，亲手敲制自己的锡碗。"
+   },
+   "history_note": "Royal Selangor was founded in 1885 by Yong Koon, who handcrafted ceremonial pewter in a small shop called Ngeok Foh. The company moved its headquarters to Setapak Jaya in 1977, received a royal warrant in 1979 and took the name Royal Selangor in 1992. The current visitor centre was inaugurated on 2 March 2004 by Sultan Sharafuddin Idris Shah.",
+   "lat": 3.19592,
+   "lng": 101.72462,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 9am-5pm, including public holidays",
+   "best_time": "Any time; book ahead for a workshop",
+   "duration_min": 90,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Entry and the guided tour are free; hands-on pewter workshops (School of Hard Knocks, The Foundry) are paid and best booked ahead.",
+   "nearest_transit": {
+    "name": "Wangsa Maju LRT",
+    "type": "LRT",
+    "distance_m": 1600
+   },
+   "tags": [
+    "educational",
+    "kids",
+    "elderly_friendly"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Royal_Selangor",
+   "confidence": "high",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://visitorcentre.royalselangor.com/",
+    "https://mrem.bernama.com/viewsm.php?idm=48152",
+    "https://www.visitselangor.com/?p=3272",
+    "https://en.wikipedia.org/wiki/Royal_Selangor",
+    "https://www.wikidata.org/wiki/Q6150863"
+   ]
+  },
+  {
+   "id": "att-sgr-013",
+   "name": {
+    "en": "Sky Mirror (Kuala Selangor)",
+    "ms": "Sky Mirror Kuala Selangor",
+    "zh": "瓜雪天空之镜"
+   },
+   "region": "SGR",
+   "city": "Kuala Selangor",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "A sandbar off the coast of Kuala Selangor that appears only at low tide on a few days each month. A thin layer of water reflects the sky like a mirror, making it a favourite spot for photos.",
+    "ms": "Beting pasir di luar pantai Kuala Selangor yang hanya muncul ketika air surut pada beberapa hari setiap bulan. Lapisan air yang nipis memantulkan langit seperti cermin, menjadikannya lokasi popular untuk bergambar.",
+    "zh": "瓜拉雪兰莪外海的沙洲，每月只有几天在退潮时露出水面。薄薄的海水像镜子一样倒映天空，是热门的拍照地点。"
+   },
+   "history_note": "According to a 2021 guide published by the operator, travellers learned of the sandbar from local fishermen in 2016, and it was introduced as an attraction that year with support from the local council and residents. An official jetty opened in 2017. Trips are run by Sky Mirror Tour & Travel Sdn Bhd.",
+   "lat": 3.20934,
+   "lng": 101.18689,
+   "entry_fee_myr": {
+    "min": 80,
+    "max": 100
+   },
+   "price_tier": 3,
+   "opening_hours": "Only on certain days around the 1st and 15th of each lunar month, at low tide; departure times follow the tide",
+   "best_time": "Low tide on the operator's listed days; mornings are common",
+   "duration_min": 150,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Only reachable by a booked boat tour, and only on the operator's tide dates; check the timetable before planning. You will wade in shallow water, so wear clothes and footwear that can get wet.",
+   "nearest_transit": null,
+   "tags": [
+    "instagrammable",
+    "photography",
+    "adventurous"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://www.skymirrortour.com",
+    "https://www.goodreads.com/author_blog_posts/21239676-a-guide-to-sky-mirror-kuala-selangor",
+    "https://www.holidify.com/places/kuala-selangor/sasaran-beach-sightseeing-1259985.html",
+    "https://www.myfunnow.com/en/products/3627556465886",
+    "https://www.headout.com/kuala-selangor-sky-mirror-adventures/sky-mirror-experience-in-kuala-selangor-e-17846"
+   ]
+  },
+  {
+   "id": "att-phg-011",
+   "name": {
+    "en": "Kuala Gandah Elephant Conservation Centre",
+    "ms": "Pusat Konservasi Gajah Kebangsaan Kuala Gandah",
+    "zh": "瓜拉甘达大象保育中心"
+   },
+   "region": "PHG",
+   "city": "Lanchang, Temerloh",
+   "categories": [
+    "wildlife",
+    "nature"
+   ],
+   "description": {
+    "en": "The national elephant conservation centre run by the Department of Wildlife and National Parks, in the Krau Wildlife Reserve near Lanchang. It cares for elephants rescued or relocated from conflict areas, with talks and a daily elephant programme for visitors.",
+    "ms": "Pusat konservasi gajah kebangsaan kendalian Jabatan PERHILITAN, di Rizab Hidupan Liar Krau berhampiran Lanchang. Ia menjaga gajah yang diselamatkan atau dipindahkan dari kawasan konflik, dengan ceramah dan program gajah harian untuk pelawat.",
+    "zh": "由野生动物及国家公园局管理的国家大象保育中心，位于蓝章附近的高乌野生动物保护区内。中心照顾从冲突地区救出或迁移的大象，每天为游客举办讲解和大象活动。"
+   },
+   "history_note": "The centre was founded in 1989 by PERHILITAN as the base of its Elephant Relocation Team, which has rescued problem Asian elephants since 1974 and moved them to habitats such as Taman Negara. Its existence became public in 1997, after which it became a popular tourist attraction. A 2025 report says the team has relocated more than 700 wild elephants.",
+   "lat": 3.5923,
+   "lng": 102.14282,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Daily 8am-1pm and 2:30-4:30pm (Friday break from 12:30pm); talk 2:15pm, elephant programme from 3:15pm",
+   "best_time": "Arrive early for the afternoon programme",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Entry is free but registration is compulsory and daily numbers are capped. Elephant riding is not allowed. Bathing with young elephants (when offered) needs early registration.",
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Kuala_Gandah_Elephant_Conservation_Centre",
+   "confidence": "medium",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://www.nres.gov.my/en-my/KetsaEcoPark/Pages/NationalElephantConservationCentre.aspx",
+    "https://en.wikipedia.org/wiki/Kuala_Gandah_Elephant_Conservation_Centre",
+    "https://www.malaysia-traveller.com/kuala-gandah.html",
+    "https://thesun.my/news/malaysia-news/love-for-elephants-led-ain-to-become-a-mahout-gb11896022/",
+    "https://www.freemalaysiatoday.com/category/nation/2025/07/11/kuala-gandah-elephant-shelter-or-jumbo-torment"
+   ]
+  },
+  {
+   "id": "att-phg-012",
+   "name": {
+    "en": "Cherating Beach",
+    "ms": "Pantai Cherating",
+    "zh": "遮拉汀海滩"
+   },
+   "region": "PHG",
+   "city": "Cherating",
+   "categories": [
+    "beach"
+   ],
+   "description": {
+    "en": "A laid-back beach village about 47 km north of Kuantan, known for surfing in the monsoon months, a turtle hatchery and firefly river cruises. A good stop on an east-coast road trip.",
+    "ms": "Perkampungan pantai yang santai kira-kira 47 km ke utara Kuantan, terkenal dengan luncur ombak pada musim monsun, pusat penetasan penyu dan pelayaran sungai melihat kelip-kelip. Persinggahan yang baik dalam perjalanan pantai timur.",
+    "zh": "关丹以北约47公里的悠闲海滨村庄，以季风季节冲浪、海龟孵化场和萤火虫游河闻名，是东海岸自驾游的好去处。"
+   },
+   "history_note": "Cherating was the site of Asia's first Club Med. A turtle hatchery was set up there in 1972 to protect turtles that come ashore in Pahang to lay eggs.",
+   "lat": 4.12928,
+   "lng": 103.38697,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Public beach, open all the time",
+   "best_time": "April to October for calm sea; November to December for surfing",
+   "duration_min": 180,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Big waves and rough seas in the north-east monsoon (November to March), when many places close. Visit the turtle hatchery at night.",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sporty",
+    "sunset",
+    "budget"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Cherating",
+   "confidence": "high",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cherating",
+    "https://www.wonderfulmalaysia.com/attractions/?p=1005",
+    "https://www.wikidata.org/wiki/Q5091844"
+   ]
+  },
+  {
+   "id": "att-phg-013",
+   "name": {
+    "en": "Bharat Tea Plantation (Cameron Valley Tea House)",
+    "ms": "Ladang Teh Bharat (Cameron Valley Tea House)",
+    "zh": "巴拉茶园（金马仑山谷茶屋）"
+   },
+   "region": "PHG",
+   "city": "Cameron Highlands (Tanah Rata-Ringlet road)",
+   "categories": [
+    "nature"
+   ],
+   "description": {
+    "en": "The second-largest tea estate in Cameron Highlands, with roadside tea houses overlooking terraced tea slopes on the way between Tanah Rata and Ringlet. Stop for tea and scones and a walk among the tea bushes.",
+    "ms": "Ladang teh kedua terbesar di Cameron Highlands, dengan rumah teh tepi jalan yang menghadap lereng teh bertingkat di antara Tanah Rata dan Ringlet. Singgah untuk teh dan scone serta berjalan di celah pokok teh.",
+    "zh": "金马仑高原第二大茶园，位于丹那拉打和冷力之间的路边，茶屋俯瞰梯田式茶坡。可在此喝茶配司康饼，并在茶树间散步。"
+   },
+   "history_note": "The estate belongs to Bharat Tea Plantations. Sources disagree on its early history, so we do not give a founding date.",
+   "lat": 4.45287,
+   "lng": 101.36696,
+   "entry_fee_myr": null,
+   "price_tier": null,
+   "opening_hours": "About 8am-7pm daily (listings differ)",
+   "best_time": "Weekday mornings, when it is quieter",
+   "duration_min": 60,
+   "setting": "mixed",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "The tea houses are on the main road between Tanah Rata and Ringlet; watch for the signboard. Some listings mention a small fee to walk into the plantation.",
+   "nearest_transit": null,
+   "tags": [
+    "instagrammable",
+    "relaxing",
+    "photography"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "low",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://penang-traveltips.com/malaysia/pahang/cameron-highlands/bharat-tea-plantation.htm",
+    "https://forevervacation.com/cameron-highlands/cameron-valley-tea-house",
+    "https://trustedmalaysia.com/guide-to-bharat-tea-plantations",
+    "https://penang-traveltips.com/malaysia/pahang/cameron-highlands/cameron-valley-tea-house-1.htm"
+   ]
+  },
+  {
+   "id": "att-phg-014",
+   "name": {
+    "en": "Skytropolis Indoor Theme Park",
+    "ms": "Taman Tema Dalaman Skytropolis",
+    "zh": "Skytropolis云顶室内主题乐园"
+   },
+   "region": "PHG",
+   "city": "Genting Highlands",
+   "categories": [
+    "theme_park"
+   ],
+   "description": {
+    "en": "An indoor theme park in First World Plaza at Resorts World Genting, with about two dozen family and thrill rides and an arcade. A good rainy-day option at the top of Genting.",
+    "ms": "Taman tema dalaman di First World Plaza, Resorts World Genting, dengan kira-kira dua dozen permainan keluarga dan mendebarkan serta arked. Pilihan baik ketika hujan di puncak Genting.",
+    "zh": "位于云顶世界第一世界广场的室内主题乐园，有约二十多项家庭和刺激游乐设施以及游戏厅，是云顶下雨天的好选择。"
+   },
+   "history_note": "First World Plaza and its indoor theme park opened in 2001. The space was revamped and relaunched as Skytropolis Funland in December 2018, with 13 rides at launch and more added later. It is now branded Skytropolis Indoor Theme Park.",
+   "lat": 3.4247,
+   "lng": 101.7952,
+   "entry_fee_myr": {
+    "min": 70,
+    "max": 110
+   },
+   "price_tier": 2,
+   "opening_hours": "Sun-Fri 11am-9pm, Sat 11am-10pm",
+   "best_time": "Any weather (indoors); weekdays are less crowded",
+   "duration_min": 180,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Height limits apply on many rides and pregnant visitors may not ride. Online tickets are cheaper than walk-in and valid on the chosen day only.",
+   "nearest_transit": {
+    "name": "Awana SkyWay cable car (SkyAvenue)",
+    "type": "None",
+    "distance_m": 300
+   },
+   "tags": [
+    "kids",
+    "lively"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://www.rwgenting.com/Theme_Parks/Skytropolis",
+    "https://rwgenting.com/en/blog/skytropolis-indoor-theme-parks-new-calendar-for-operating-hours.html",
+    "https://www.thestar.com.my/lifestyle/travel/2019/03/10/enjoy-thrilling-rides-at-skytropolis-funland",
+    "https://en.wikipedia.org/wiki/Genting_Highlands"
+   ]
+  },
+  {
+   "id": "att-kdh-011",
+   "name": {
+    "en": "Underwater World Langkawi",
+    "ms": "Underwater World Langkawi",
+    "zh": "兰卡威海底世界"
+   },
+   "region": "KDH",
+   "city": "Pantai Cenang, Langkawi",
+   "categories": [
+    "wildlife"
+   ],
+   "description": {
+    "en": "A large aquarium at the end of Pantai Cenang with a walk-through tunnel tank, penguins, seals and turtles. Air-conditioned, so it makes a good break from the heat or rain.",
+    "ms": "Akuarium besar di hujung Pantai Cenang dengan terowong tangki, penguin, anjing laut dan penyu. Berhawa dingin, jadi sesuai untuk berehat daripada panas atau hujan.",
+    "zh": "位于珍南海滩尽头的大型水族馆，有海底隧道、企鹅、海豹和海龟。馆内有冷气，适合避暑或避雨。"
+   },
+   "history_note": null,
+   "lat": 6.28784,
+   "lng": 99.72861,
+   "entry_fee_myr": {
+    "min": 50,
+    "max": 62
+   },
+   "price_tier": 2,
+   "opening_hours": "Daily 10am-6pm; holidays 9:30am-6:30pm",
+   "best_time": "A hot or rainy afternoon after the beach",
+   "duration_min": 60,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Feeding times for seals and penguins are posted at the entrance; the exit passes through a shop.",
+   "nearest_transit": null,
+   "tags": [
+    "kids",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://www.malaysia-traveller.com/underwater-world-langkawi.html",
+    "https://www.klook.com/activity/9259-underwater-world-langkawi/",
+    "https://www.aaa.com/tripcanvas/attraction/underwater-world-langkawi-VA2323"
+   ]
+  },
+  {
+   "id": "att-kdh-012",
+   "name": {
+    "en": "Tanjung Rhu Beach",
+    "ms": "Pantai Tanjung Rhu",
+    "zh": "丹绒鲁海滩"
+   },
+   "region": "KDH",
+   "city": "Tanjung Rhu, Langkawi",
+   "categories": [
+    "beach"
+   ],
+   "description": {
+    "en": "A quiet white-sand beach on Langkawi's north coast with calm, shallow water and small islands offshore. At low tide a sandbar lets you walk out towards the islets, and boats to the Kilim mangroves leave nearby.",
+    "ms": "Pantai pasir putih yang tenang di pantai utara Langkawi dengan air cetek yang tenang dan pulau-pulau kecil di luar pantai. Ketika air surut, beting pasir membolehkan anda berjalan ke arah pulau kecil, dan bot ke paya bakau Kilim bertolak berhampiran.",
+    "zh": "兰卡威北岸宁静的白沙海滩，海水平静清浅，外海有小岛。退潮时可沿沙洲走向小岛，附近也有前往基林红树林的船。"
+   },
+   "history_note": null,
+   "lat": 6.45647,
+   "lng": 99.82426,
+   "entry_fee_myr": {
+    "min": 0,
+    "max": 0
+   },
+   "price_tier": 0,
+   "opening_hours": "Public beach",
+   "best_time": "Low tide, to walk the sandbar to nearby islets (not in the monsoon)",
+   "duration_min": 150,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Jellyfish are reported at times: check with staff before swimming. The northern end is for resort guests only. Bring water shoes for the sandbar.",
+   "nearest_transit": null,
+   "tags": [
+    "relaxing",
+    "sunset",
+    "photography",
+    "couples"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": null,
+   "confidence": "medium",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://www.lonelyplanet.com/points-of-interest/tanjung-rhu/1213348",
+    "https://foreverbreak.com/travel/malaysia/langkawi/tanjung-rhu-beach/",
+    "https://www.expedia.com.my/Tanjung-Rhu-Beach-Langkawi.d6070003.Place-To-Visit",
+    "https://www.travelfish.org/sight_profile/malaysia/peninsular_malaysia/perlis/langkawi/1823"
+   ]
+  },
+  {
+   "id": "att-kdh-013",
+   "name": {
+    "en": "Pulau Payar Marine Park",
+    "ms": "Taman Laut Pulau Payar",
+    "zh": "芭雅岛海洋公园"
+   },
+   "region": "KDH",
+   "city": "off Langkawi",
+   "categories": [
+    "island",
+    "nature"
+   ],
+   "description": {
+    "en": "A marine park of four small islands about 35 km south of Langkawi, famous for its coral reefs and reef fish in clear, sheltered water. One of the best snorkelling day trips on the west coast.",
+    "ms": "Taman laut empat pulau kecil kira-kira 35 km ke selatan Langkawi, terkenal dengan terumbu karang dan ikan karang dalam air jernih yang terlindung. Antara lawatan snorkel sehari terbaik di pantai barat.",
+    "zh": "兰卡威以南约35公里、由四个小岛组成的海洋公园，以清澈避风海域中的珊瑚礁和礁鱼闻名，是西海岸最好的浮潜一日游之一。"
+   },
+   "history_note": "The park's islands lie in Kedah waters and are managed under Marine Parks Malaysia, with access limited to tour operators registered with the Kedah Fisheries Department. Coral bleaching hit the reefs in 2010 and more severely in 2016. The park now closes each year from March to May and weekly on Tuesdays and Wednesdays for conservation.",
+   "lat": 6.06253,
+   "lng": 100.04,
+   "entry_fee_myr": {
+    "min": 5,
+    "max": 30
+   },
+   "price_tier": 3,
+   "opening_hours": "Day trips about 8am-2:30pm; closed Tuesdays, Wednesdays and every March to May",
+   "best_time": "June to February",
+   "duration_min": 300,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Visits are only by registered tour boats from Langkawi (about 45-60 minutes each way); book at least two days ahead. The fee shown is the park charge; snorkelling packages cost about RM300.",
+   "nearest_transit": {
+    "name": "Langkawi jetties (Kuah)",
+    "type": "Ferry",
+    "distance_m": 30000
+   },
+   "tags": [
+    "adventurous",
+    "photography",
+    "sporty"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Payar_Island",
+   "confidence": "high",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://www.dof.gov.my/en/services/marine-park-resource-management/conservation-charge-fee-rates",
+    "https://www.langkawibook.my/attractions/pulau-payar-langkawi",
+    "https://en.wikipedia.org/wiki/Payar_Island",
+    "https://malaysia.travel/explore/pulau-payar-marine-park",
+    "https://www.wikidata.org/wiki/Q3274383"
+   ]
+  },
+  {
+   "id": "att-prk-011",
+   "name": {
+    "en": "Gua Tempurung",
+    "ms": "Gua Tempurung",
+    "zh": "椰壳洞"
+   },
+   "region": "PRK",
+   "city": "Gopeng",
+   "categories": [
+    "nature",
+    "adventure"
+   ],
+   "description": {
+    "en": "One of the longest limestone caves in Peninsular Malaysia, about 24 km south of Ipoh, with huge chambers, flowstone and an underground river. Choose an easy walkway tour or a wet adventure tour through the river passage.",
+    "ms": "Antara gua batu kapur terpanjang di Semenanjung Malaysia, kira-kira 24 km ke selatan Ipoh, dengan kebuk besar, batu alir dan sungai bawah tanah. Pilih lawatan laluan pejalan kaki yang mudah atau lawatan basah melalui sungai.",
+    "zh": "马来西亚半岛最长的石灰岩洞之一，位于怡保以南约24公里，有巨大洞室、流石和地下河。可选择轻松的步道游，或涉水穿越地下河的探险游。"
+   },
+   "history_note": "The cave formed in limestone of the Kinta Valley, once a seabed. Communist guerrillas used it as a hideout during the Malayan Emergency (around 1950-1960), and some of their graffiti remains. Small-scale tin mining took place there, and tourist development began in 1995, with the Perak state government adding lights, stairs and bridges.",
+   "lat": 4.41695,
+   "lng": 101.18794,
+   "entry_fee_myr": {
+    "min": 8,
+    "max": 50
+   },
+   "price_tier": 1,
+   "opening_hours": "Tours from 9am; last dry tour about 4pm, wet tours only in the morning",
+   "best_time": "Morning, when every tour is available",
+   "duration_min": 40,
+   "setting": "indoor",
+   "rain_friendly": true,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Dry tours (40 minutes to 2 hours) need no special gear; wet river tours need a ranger guide, a group of at least 8 and clothes that can get wet, and may be cancelled after heavy rain. Do not touch the formations.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "educational"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Tempurung_Cave",
+   "confidence": "medium",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://www.malaysia-traveller.com/gua-tempurung.html",
+    "https://en.wikipedia.org/wiki/Tempurung_Cave",
+    "https://www.freemalaysiatoday.com/category/top-lifestyle/2020/12/22/gua-tempurung-an-extraordinary-cave-complex",
+    "https://www.wikidata.org/wiki/Q2407453"
+   ]
+  },
+  {
+   "id": "att-prk-012",
+   "name": {
+    "en": "Gopeng White-Water Rafting (Sungai Kampar)",
+    "ms": "Arung Jeram Gopeng (Sungai Kampar)",
+    "zh": "务边激流泛舟（金宝河）"
+   },
+   "region": "PRK",
+   "city": "Gopeng",
+   "categories": [
+    "adventure",
+    "nature"
+   ],
+   "description": {
+    "en": "White-water rafting on the Sungai Kampar near Gopeng, rated Class I to III, about 90 minutes from Kuala Lumpur. Local outfitters also run family trips, and the area has eco-resorts and Gua Tempurung nearby.",
+    "ms": "Arung jeram di Sungai Kampar berhampiran Gopeng, gred I hingga III, kira-kira 90 minit dari Kuala Lumpur. Pengusaha tempatan juga menganjurkan trip keluarga, dan kawasan ini mempunyai resort eko serta Gua Tempurung berhampiran.",
+    "zh": "在务边附近的金宝河激流泛舟，等级为I至III级，距吉隆坡约90分钟。当地业者也有家庭行程，附近还有生态度假村和椰壳洞。"
+   },
+   "history_note": "Gopeng was the leading town of the Kinta Valley until about 1890, when Ipoh overtook it. European and Chinese miners worked the area intensively, with many Hakka miners under Kapitan Chung Keng Quee, who won Gopeng's street-lighting contracts in 1892. Today the former mining town draws visitors to its rivers.",
+   "lat": 4.46667,
+   "lng": 101.167,
+   "entry_fee_myr": null,
+   "price_tier": null,
+   "opening_hours": "By booking with local outfitters",
+   "best_time": "Morning; water levels change with rain",
+   "duration_min": 120,
+   "setting": "outdoor",
+   "rain_friendly": false,
+   "family_friendly": true,
+   "accessible": false,
+   "etiquette": "Book with an outfitter with a good safety record; gear and a safety briefing are included. Family trips take children from about 5, the white-water run from about 12.",
+   "nearest_transit": null,
+   "tags": [
+    "adventurous",
+    "sporty"
+   ],
+   "nearby_dishes": [],
+   "wiki_url": "https://en.wikipedia.org/wiki/Gopeng",
+   "confidence": "medium",
+   "data_source": "wikipedia+wikidata+osm+web_2026-12",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gopeng",
+    "https://www.thestar.com.my/lifestyle/travel/2025/05/20/thrown-into-the-flow",
+    "https://www.aaa.com/tripcanvas/thing-to-do/gopeng-whitewater-rafting-from-kuala-lumpur-11036P101",
+    "https://www.expedia.com/things-to-do/terengganu-country-side-tour.a1255507.activity-details",
+    "https://www.wikidata.org/wiki/Q5584261"
+   ]
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "res-phg-008",
+   "name": "Liana Restaurant",
+   "region": "PHG",
+   "city": "Kuala Tahan",
+   "lat": 4.38371,
+   "lng": 102.40101,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 08:00-23:00",
+   "description": {
+    "en": "A restaurant in Kuala Tahan, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Kuala Tahan, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Kuala Tahan的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/1909656580",
+   "sources": []
+  },
+  {
+   "id": "res-phg-009",
+   "name": "Kedai Makan Kak Jue",
+   "region": "PHG",
+   "city": "Kuala Tahan",
+   "lat": 4.38196,
+   "lng": 102.40166,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 07:00-12:00",
+   "description": {
+    "en": "A restaurant in Kuala Tahan, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Kuala Tahan, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Kuala Tahan的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4614005990",
+   "sources": []
+  },
+  {
+   "id": "res-phg-010",
+   "name": "Family Restaurant",
+   "region": "PHG",
+   "city": "Kuala Tahan",
+   "lat": 4.38362,
+   "lng": 102.40042,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A budget floating raft restaurant on the Kuala Tahan riverbank, opposite the Taman Negara park headquarters, with a simple Malaysian menu.",
+    "ms": "Restoran rakit terapung bajet di tebing sungai Kuala Tahan, bertentangan ibu pejabat Taman Negara, dengan menu ringkas masakan Malaysia.",
+    "zh": "瓜拉大汉河岸的平价浮筏餐厅，位于国家公园总部对岸，提供简单的马来西亚菜。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4726021589",
+   "sources": [
+    "https://laoujin.github.io/Atlas/research/2026-06-11-a-first-visit-guide-to-taman-negara/eat-taman-negara/",
+    "https://www.booked.ai/restaurants/family-restaurant"
+   ]
+  },
+  {
+   "id": "res-phg-011",
+   "name": "Mawar Restaurant",
+   "region": "PHG",
+   "city": "Kuala Tahan",
+   "lat": 4.38365,
+   "lng": 102.40145,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 07:30-22:00",
+   "description": {
+    "en": "A floating raft restaurant on the Kuala Tahan riverbank across from Taman Negara, serving fried rice, vegetables and some Indonesian dishes.",
+    "ms": "Restoran rakit terapung di tebing sungai Kuala Tahan bertentangan Taman Negara, menghidangkan nasi goreng, sayur-sayuran dan beberapa hidangan Indonesia.",
+    "zh": "瓜拉大汉河岸的浮筏餐厅，与国家公园隔河相望，供应炒饭、蔬菜和一些印尼菜。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/6602208211",
+   "sources": [
+    "https://spinach.guide/venues/mawar-floating-resturant-187303/",
+    "https://laoujin.github.io/Atlas/research/2026-06-11-a-first-visit-guide-to-taman-negara/eat-taman-negara/"
+   ]
+  },
+  {
+   "id": "res-phg-012",
+   "name": "Wan cafe",
+   "region": "PHG",
+   "city": "Kuala Tahan",
+   "lat": 4.38332,
+   "lng": 102.39998,
+   "cuisine": [
+    "malay",
+    "cafe"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A cafe in Kuala Tahan, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah kafe di Kuala Tahan, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Kuala Tahan的咖啡馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4588619989",
+   "sources": []
+  },
+  {
+   "id": "res-phg-013",
+   "name": "Jom Makan (Medan Selera Food Court)",
+   "region": "PHG",
+   "city": "Genting Highlands",
+   "lat": 3.4239,
+   "lng": 101.79563,
+   "cuisine": [
+    "malay",
+    "indian",
+    "middle_eastern"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "muslim_owned",
+   "halal_note": "Resorts World Genting's own page calls it the 'largest halal dining space'; RWG blog says Jom Makan SkyAvenue was one of two outlets behind JAIP's 'Halal Champions, State of Pahang' award. A 2026 blog",
+   "price_tier": 1,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 08:00-21:30 (last call 21:15)",
+   "description": {
+    "en": "A large halal food court on Level G of SkyAvenue at Resorts World Genting, with Malaysian, Indian and Middle Eastern hawker dishes.",
+    "ms": "Medan selera halal yang besar di Aras G SkyAvenue, Resorts World Genting, dengan hidangan gerai Malaysia, India dan Timur Tengah.",
+    "zh": "云顶世界SkyAvenue G层的大型清真美食广场，提供马来西亚、印度和中东小贩美食。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi Lemak",
+     "price_myr": null
+    },
+    {
+     "dish": "soto",
+     "local_name": "Soto Ayam",
+     "price_myr": null
+    },
+    {
+     "dish": "mee-rebus",
+     "local_name": "Lobster Broth Mee Rebus",
+     "price_myr": null
+    },
+    {
+     "dish": "laksa-johor",
+     "local_name": "Laksa Ala Johorean",
+     "price_myr": null
+    },
+    {
+     "dish": "curry-mee",
+     "local_name": "Mee Kari",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/12069732769",
+   "sources": [
+    "https://www.rwgenting.com/content/rw-genting/web/en/things-to-do/dining/jom-makan-skyavenue.html",
+    "https://rwgenting.com/en/blog/resorts-world-gentings-outlets-are-crowned-amongst-top-10-halal-champions-in-the-state-of-pahang.html",
+    "https://rollinggrace.com/2026/05/09/halal-restaurants-in-genting-highlands/",
+    "https://nz.trip.com/travel-guide/genting-highlands-561-restaurant/Jom Makan, SkyAvenue, Level G, Genting Highlands-77461655"
+   ]
+  },
+  {
+   "id": "res-phg-014",
+   "name": "Summer Park Restaurant",
+   "region": "PHG",
+   "city": "Bukit Tinggi, Bentong",
+   "lat": 3.3553,
+   "lng": 101.82911,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Reviews summarized on Wanderlog mention sweet sour pork, herbal pork bone soup and pork ribs.",
+   "price_tier": 2,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-We,Fr-Su 11:00-21:30; Th closed",
+   "description": {
+    "en": "A Chinese family-style restaurant in Bukit Tinggi near the Karak Highway exit, known for ginger chicken, kam heong dishes and generous portions.",
+    "ms": "Restoran Cina gaya keluarga di Bukit Tinggi berhampiran susur keluar Lebuhraya Karak, terkenal dengan ayam halia, hidangan kam heong dan hidangan yang banyak.",
+    "zh": "位于武吉丁宜、靠近加叻大道出口的中式家常餐馆（夏日农家饭店），以姜葱鸡、金香料理和分量足著称。"
+   },
+   "menu": [
+    {
+     "dish": "sweet-sour-pork",
+     "local_name": "Sweet sour pork in yam ring",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/1030873862",
+   "sources": [
+    "https://wanderlog.com/place/details/2534520",
+    "https://alwizeating.blogspot.com/2014/11/restoran-summer-park-bukit-tinggi.html"
+   ]
+  },
+  {
+   "id": "res-phg-015",
+   "name": "Moonlight Resonance Restaurant",
+   "region": "PHG",
+   "city": "Bukit Tinggi, Bentong",
+   "lat": 3.35388,
+   "lng": 101.8273,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Bangsar Babe review (June 2022) labels it non-halal; menu has crispy pork belly and pork-stuffed tofu puffs; claypot noodles use rice wine.",
+   "price_tier": 2,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "10:30-23:00, closed Tuesday",
+   "description": {
+    "en": "A Chinese restaurant in Taman Pesona Height, Bukit Tinggi, serving Bentong tofu puffs and claypot river prawn glass noodles.",
+    "ms": "Restoran Cina di Taman Pesona Height, Bukit Tinggi, menghidangkan tauhu pok Bentong dan suun udang galah dalam periuk tanah.",
+    "zh": "位于武吉丁宜Taman Pesona Height的中餐馆，供应文冬豆卜和瓦煲大头虾冬粉。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/9942208314",
+   "sources": [
+    "https://www.bangsarbabe.com/2022/06/moonlight-resonance-bukit-tinggi.html"
+   ]
+  },
+  {
+   "id": "res-phg-016",
+   "name": "Restoran Mei Weei",
+   "region": "PHG",
+   "city": "Bukit Tinggi, Bentong",
+   "lat": 3.35431,
+   "lng": 101.82748,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A small Chinese eatery on Jalan Pesona, Bukit Tinggi, with steamed fish and prawn glass noodles.",
+    "ms": "Kedai makan Cina kecil di Jalan Pesona, Bukit Tinggi, dengan ikan kukus dan suun udang.",
+    "zh": "武吉丁宜Jalan Pesona的小型中式食肆，有清蒸鱼和虾冬粉。"
+   },
+   "menu": [
+    {
+     "dish": "steamed-fish",
+     "local_name": "Steamed grouper",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/9943972549",
+   "sources": [
+    "https://burpple.com/f/cJ4GXCzI"
+   ]
+  },
+  {
+   "id": "res-phg-017",
+   "name": "Restoran Garden View",
+   "region": "PHG",
+   "city": "Bukit Tinggi, Bentong",
+   "lat": 3.3529,
+   "lng": 101.82699,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Dishes listed on Wanderlog include stir-fried and crispy pork belly.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 10:30-22:00",
+   "description": {
+    "en": "A Cantonese restaurant at Pesona Heights, Bukit Tinggi, with its own fish ponds and vegetable farm, serving river fish and pork belly dishes.",
+    "ms": "Restoran Kantonis di Pesona Heights, Bukit Tinggi, dengan kolam ikan dan kebun sayur sendiri, menghidangkan ikan sungai dan perut babi.",
+    "zh": "武吉丁宜Pesona Heights的粤菜馆（枫林品鲜馆），自设鱼塘和菜园，供应河鱼和五花肉菜式。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/1085048563",
+   "sources": [
+    "https://wanderlog.com/place/details/2351033",
+    "https://nz.trip.com/restaurant/malaysia/bentong/detail/Garden%20View%20Restaurant-35013504",
+    "https://alwizeating.blogspot.com/2012/01/garden-view-bukit-tinggi.html"
+   ]
+  },
+  {
+   "id": "res-phg-018",
+   "name": "Fantasy Valley Restaurant",
+   "region": "PHG",
+   "city": "Bukit Tinggi, Bentong",
+   "lat": 3.35401,
+   "lng": 101.83208,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "KL Foodie (Jan 2022) states 'Non-Halal'; signature is curry wild boar from boars the restaurant raises.",
+   "price_tier": 3,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "11:00-21:30, closed Tuesday",
+   "description": {
+    "en": "A riverside Chinese restaurant in Kampung Bukit Tinggi known for curry wild boar, scallion tofu and steamed chicken.",
+    "ms": "Restoran Cina di tepi sungai di Kampung Bukit Tinggi, terkenal dengan kari babi hutan, tauhu daun bawang dan ayam kukus.",
+    "zh": "武吉丁宜村的河畔中餐馆（桃源谷饭店），以咖喱山猪、葱油豆腐和蒸鸡闻名。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/1085238695",
+   "sources": [
+    "https://klfoodie.com/fantasy-valley-restaurant-bukit-tinggi-pahang",
+    "https://elinchow.blogspot.com/2022/01/bukit-tinggi-malaysia-fantasy-valley.html",
+    "https://chiefeater.com/single-location/bentong"
+   ]
+  },
+  {
+   "id": "res-phg-019",
+   "name": "Bushman",
+   "region": "PHG",
+   "city": "Juara, Pulau Tioman",
+   "lat": 2.79179,
+   "lng": 104.20271,
+   "cuisine": [
+    "western",
+    "cafe"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "PH,Mo-Su 07:00-14:00,19:00-21:00",
+   "description": {
+    "en": "A beachfront cafe at the southern end of Barok beach in Juara, on Tioman's east coast, known for pizza, banana pancakes and coffee.",
+    "ms": "Kafe tepi pantai di hujung selatan pantai Barok, Juara, di pantai timur Tioman, terkenal dengan piza, lempeng pisang dan kopi.",
+    "zh": "刁曼岛东岸珠拉村Barok海滩南端的海边咖啡馆，以披萨、香蕉煎饼和咖啡闻名。"
+   },
+   "menu": [
+    {
+     "dish": "pizza",
+     "local_name": "Pizza",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/2814846054",
+   "sources": [
+    "https://www-lonelyplanet-com-57e2.imagizer.com/pois/1153149",
+    "https://hotel.vliegwinkel.nl/hotel/my/bushman-tioman-pulau-tioman.en-gb.html"
+   ]
+  },
+  {
+   "id": "res-phg-020",
+   "name": "De Sanosa",
+   "region": "PHG",
+   "city": "Pulau Tioman",
+   "lat": 2.79311,
+   "lng": 104.20296,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "PH,Mo-Su 07:00-11:00,19:00-22:00",
+   "description": {
+    "en": "A restaurant in Pulau Tioman, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Pulau Tioman, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Pulau Tioman的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/8021861341",
+   "sources": []
+  },
+  {
+   "id": "res-phg-021",
+   "name": "Delima",
+   "region": "PHG",
+   "city": "Tekek, Pulau Tioman",
+   "lat": 2.81078,
+   "lng": 104.14654,
+   "cuisine": [
+    "malay",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "muslim_owned",
+   "halal_note": "2012 food blog describes the cooking as 'Halal, Zi Char style'.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 07:00-02:00 (BBQ seafood 18:30-02:00), per 2012 blog",
+   "description": {
+    "en": "A simple tom yam and seafood restaurant in Kampung Tekek, Tioman, near the Berjaya resort, with BBQ seafood in the evening.",
+    "ms": "Restoran tomyam dan makanan laut yang ringkas di Kampung Tekek, Tioman, berhampiran resort Berjaya, dengan makanan laut bakar pada waktu malam.",
+    "zh": "刁曼岛德克村的简朴冬炎和海鲜餐馆，靠近Berjaya度假村，晚上有烧烤海鲜。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4432259547",
+   "sources": [
+    "https://ivanteh-runningman.blogspot.com/2012/08/delima-restaurant-delima-tomyam-diana.html"
+   ]
+  },
+  {
+   "id": "res-phg-022",
+   "name": "Featherlight Restaurant",
+   "region": "PHG",
+   "city": "Pulau Tioman",
+   "lat": 2.81634,
+   "lng": 104.15527,
+   "cuisine": [
+    "malay",
+    "western",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Pulau Tioman, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Pulau Tioman, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Pulau Tioman的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/7235094085",
+   "sources": []
+  },
+  {
+   "id": "res-phg-023",
+   "name": "Riverside",
+   "region": "PHG",
+   "city": "Pulau Tioman",
+   "lat": 2.81846,
+   "lng": 104.15818,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Pulau Tioman, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Pulau Tioman, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Pulau Tioman的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/1477783228",
+   "sources": []
+  },
+  {
+   "id": "res-phg-024",
+   "name": "Esmilksso Café",
+   "region": "PHG",
+   "city": "Pulau Tioman",
+   "lat": 2.78526,
+   "lng": 104.11973,
+   "cuisine": [],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 09:00-23:00",
+   "description": {
+    "en": "A restaurant in Pulau Tioman, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Pulau Tioman, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Pulau Tioman的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4333521791",
+   "sources": []
+  },
+  {
+   "id": "res-phg-025",
+   "name": "Restoran Hill View",
+   "region": "PHG",
+   "city": "Fraser's Hill",
+   "lat": 3.71458,
+   "lng": 101.73372,
+   "cuisine": [
+    "chinese",
+    "malay"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo,Th-Su 10:30-15:00,18:00-20:00 (Tu-We not listed)",
+   "description": {
+    "en": "A casual cash-only stall in the Fraser's Hill town food court serving Chinese and Malaysian noodle, rice and vegetable dishes.",
+    "ms": "Gerai santai (tunai sahaja) di medan selera pekan Bukit Fraser yang menghidangkan mi, nasi dan sayur gaya Cina dan Malaysia.",
+    "zh": "福隆港镇上美食中心的小摊（只收现金），供应中式和马来西亚面食、饭和蔬菜。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4608765643",
+   "sources": [
+    "https://www.happycow.net/reviews/restoran-hill-view-pahang-324336",
+    "https://spinach.guide/venues/hill-view-restoran-187237/"
+   ]
+  },
+  {
+   "id": "res-phg-026",
+   "name": "Restoran Arzed",
+   "region": "PHG",
+   "city": "Fraser's Hill",
+   "lat": 3.71452,
+   "lng": 101.7338,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A family-run Malay stall in the Fraser's Hill town food court, cheap and popular with locals, serving rice dishes, tom yam and ayam masak merah.",
+    "ms": "Gerai Melayu milik keluarga di medan selera pekan Bukit Fraser, murah dan digemari penduduk tempatan, dengan nasi, tomyam dan ayam masak merah.",
+    "zh": "福隆港镇上美食中心的家庭式马来摊位，价格便宜、深受本地人喜爱，供应饭类、冬炎和红烧鸡。"
+   },
+   "menu": [
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi lemak",
+     "price_myr": null
+    },
+    {
+     "dish": "pisang-goreng",
+     "local_name": "Goreng pisang",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/6696930115",
+   "sources": [
+    "https://gtc.umt.edu.my/?p=160",
+    "https://uk.trip.com/restaurant/malaysia/bukit%20fraser/detail/Restoran%20Arzed-37631370",
+    "https://www.airbnb.com/things-to-do/places/8545614"
+   ]
+  },
+  {
+   "id": "res-phg-027",
+   "name": "The Gentry Restaurant",
+   "region": "PHG",
+   "city": "Fraser's Hill",
+   "lat": 3.71216,
+   "lng": 101.73644,
+   "cuisine": [
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Fraser's Hill, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Fraser's Hill, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Fraser's Hill的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/6694313127",
+   "sources": []
+  },
+  {
+   "id": "res-phg-028",
+   "name": "Kheng Yuen Lee Eating Shop",
+   "region": "PHG",
+   "city": "Fraser's Hill",
+   "lat": 3.71119,
+   "lng": 101.73624,
+   "cuisine": [
+    "chinese",
+    "cafe"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "10:00-18:00 (days not stated)",
+   "description": {
+    "en": "A Hainanese kopitiam in a stone shophouse on Jalan Gap, Fraser's Hill, with wok-fried rice and noodles, potato-leaf stir-fry, Hainan coffee and French toast.",
+    "ms": "Kopitiam Hailam dalam rumah kedai batu di Jalan Gap, Bukit Fraser, dengan nasi dan mi goreng, sayur daun ubi keledek, kopi Hailam dan roti Perancis.",
+    "zh": "福隆港Jalan Gap石屋里的海南咖啡店，有镬炒饭面、炒番薯叶、海南咖啡和法式吐司。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/711959589",
+   "sources": [
+    "https://rollinggrace.com/2026/04/10/restaurants-in-frasers-hill/",
+    "https://www.rollinggrace.com/2022/03/8-best-restaurants-in-frasers-hill-pahang.html"
+   ]
+  },
+  {
+   "id": "res-phg-029",
+   "name": "Soirée Cafe",
+   "region": "PHG",
+   "city": "Fraser's Hill",
+   "lat": 3.71179,
+   "lng": 101.73604,
+   "cuisine": [
+    "cafe"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A cafe in Fraser's Hill, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah kafe di Fraser's Hill, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Fraser's Hill的咖啡馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/6694313129",
+   "sources": []
+  },
+  {
+   "id": "res-phg-030",
+   "name": "Scott Restaurant & Bar",
+   "region": "PHG",
+   "city": "Fraser's Hill",
+   "lat": 3.71225,
+   "lng": 101.73593,
+   "cuisine": [
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Guide describes it as Scott's Pub and Restaurant with a long bar serving local and imported beers (pub, alcohol-centric). No pork statement found.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Wed-Mon 11:30-15:00, 17:30-21:30; closed Tuesday",
+   "description": {
+    "en": "An English-pub-style restaurant in a colonial bungalow in Fraser's Hill town, serving pasta, chicken chop and fish and chips with beer.",
+    "ms": "Restoran gaya pub Inggeris dalam banglo kolonial di pekan Bukit Fraser, menghidangkan pasta, chicken chop dan fish and chips bersama bir.",
+    "zh": "福隆港镇上殖民时期洋房里的英式酒吧餐厅，供应意面、鸡扒和炸鱼薯条，并有啤酒。"
+   },
+   "menu": [
+    {
+     "dish": "pasta",
+     "local_name": "Pasta",
+     "price_myr": null
+    },
+    {
+     "dish": "fish-and-chips",
+     "local_name": "Fish and chips",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/711959604",
+   "sources": [
+    "https://rollinggrace.com/2026/04/10/restaurants-in-frasers-hill/",
+    "https://my.jobstreet.com/companies/d-n-h-country-homes-168552779413675"
+   ]
+  },
+  {
+   "id": "res-prk-013",
+   "name": "Belum Cafeteria",
+   "region": "PRK",
+   "city": "Pulau Banding, Gerik",
+   "lat": 5.55151,
+   "lng": 101.34572,
+   "cuisine": [
+    "malay",
+    "cafe"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A cafe in Pulau Banding, Gerik, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah kafe di Pulau Banding, Gerik, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Pulau Banding, Gerik的咖啡馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4830038421",
+   "sources": []
+  },
+  {
+   "id": "res-prk-014",
+   "name": "Hentian Royal Belum",
+   "region": "PRK",
+   "city": "Pulau Banding, Gerik",
+   "lat": 5.55199,
+   "lng": 101.34709,
+   "cuisine": [],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Pulau Banding, Gerik, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Pulau Banding, Gerik, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Pulau Banding, Gerik的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/1178027505",
+   "sources": []
+  },
+  {
+   "id": "res-swk-031",
+   "name": "Family Cafe",
+   "region": "SWK",
+   "city": "Batu Niah",
+   "lat": 3.85754,
+   "lng": 113.71648,
+   "cuisine": [
+    "cafe"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "24/7",
+   "description": {
+    "en": "A cafe in Batu Niah, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah kafe di Batu Niah, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Batu Niah的咖啡馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/11532880869",
+   "sources": []
+  },
+  {
+   "id": "res-swk-032",
+   "name": "Batu Niah Food Court Centre",
+   "region": "SWK",
+   "city": "Batu Niah",
+   "lat": 3.73527,
+   "lng": 113.78083,
+   "cuisine": [],
+   "venue_type": "food_court",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "24/7",
+   "description": {
+    "en": "A food court in Batu Niah, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah medan selera di Batu Niah, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Batu Niah的美食中心，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [
+    "local_life"
+   ],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/5488345121",
+   "sources": []
+  },
+  {
+   "id": "res-swk-033",
+   "name": "Yang Ping Food Centre",
+   "region": "SWK",
+   "city": "Batu Niah",
+   "lat": 3.8629,
+   "lng": 113.71573,
+   "cuisine": [],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Batu Niah, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Batu Niah, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Batu Niah的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/11816335479",
+   "sources": []
+  },
+  {
+   "id": "res-swk-034",
+   "name": "Has Food Batu Niah",
+   "region": "SWK",
+   "city": "Batu Niah",
+   "lat": 3.86217,
+   "lng": 113.71504,
+   "cuisine": [],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Batu Niah, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Batu Niah, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Batu Niah的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4809468123",
+   "sources": []
+  },
+  {
+   "id": "res-kdh-013",
+   "name": "Iyengar Vegetarian Food Corner",
+   "region": "KDH",
+   "city": "Alor Setar",
+   "lat": 6.11691,
+   "lng": 100.36994,
+   "cuisine": [
+    "indian",
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Alor Setar, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Alor Setar, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Alor Setar的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/6377351387",
+   "sources": []
+  },
+  {
+   "id": "res-kdh-014",
+   "name": "Jufu Vegetarian",
+   "region": "KDH",
+   "city": "Alor Setar",
+   "lat": 6.12468,
+   "lng": 100.36374,
+   "cuisine": [
+    "chinese",
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mon-Fri & Sun 10:30-15:00, 18:00-21:00 per HappyCow (Saturday not listed; another listing shows 12:00-14:00, 17:30-21:00); longer hours on 1st and 15th of lunar month",
+   "description": {
+    "en": "A Chinese vegetarian restaurant on Jalan Tengah, Alor Setar, with a buffet table and a la carte mock-meat, tofu, noodle and curry dishes.",
+    "ms": "Restoran vegetarian Cina di Jalan Tengah, Alor Setar, dengan bufet serta hidangan daging tiruan, tauhu, mi dan kari.",
+    "zh": "亚罗士打Jalan Tengah的中式素食馆，有自助餐台，也可点素肉、豆腐、面食和咖喱。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/12354053847",
+   "sources": [
+    "https://www.happycow.net/asia/malaysia/alor_setar/print",
+    "https://www.happycow.net/reviews/jufu-vegetarian-restoran-makan-sayuran-alor-setar-19454",
+    "https://spinach.guide/venues/ju-fu-makanan-saturan-185424/"
+   ]
+  },
+  {
+   "id": "res-nsn-005",
+   "name": "Floracourt Vegetarian",
+   "region": "NSN",
+   "city": "Seremban",
+   "lat": 2.73435,
+   "lng": 101.94039,
+   "cuisine": [
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Seremban, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Seremban, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Seremban的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/1597599363",
+   "sources": []
+  },
+  {
+   "id": "res-prk-015",
+   "name": "Meng Kee Vegetarian",
+   "region": "PRK",
+   "city": "Ipoh",
+   "lat": 4.5965,
+   "lng": 101.08295,
+   "cuisine": [
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 09:00-18:00",
+   "description": {
+    "en": "A restaurant in Ipoh, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Ipoh, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Ipoh的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/6728928585",
+   "sources": []
+  },
+  {
+   "id": "res-prk-016",
+   "name": "Restoran Cuk Lam Vegetarian",
+   "region": "PRK",
+   "city": "Ipoh",
+   "lat": 4.5854,
+   "lng": 101.08652,
+   "cuisine": [
+    "chinese",
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mon-Sun 10:30-14:00, 17:30-20:30 (HappyCow review listing says until 21:00)",
+   "description": {
+    "en": "An inexpensive, no-frills Chinese Buddhist vegetarian restaurant on Jalan Chung Thye Phin, Ipoh, serving a buffet of vegetarian dishes.",
+    "ms": "Restoran vegetarian Buddha Cina yang murah dan ringkas di Jalan Chung Thye Phin, Ipoh, dengan bufet hidangan sayur-sayuran.",
+    "zh": "怡保Jalan Chung Thye Phin价格实惠的佛教素食馆，供应自选素菜。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/14166144108",
+   "sources": [
+    "https://www.happycow.net/asia/malaysia/ipoh/print",
+    "https://happycow.net/reviews/chuk-lum-ipoh-23338",
+    "https://spinach.guide/venues/chuk-lum-185606/"
+   ]
+  },
+  {
+   "id": "res-prk-017",
+   "name": "Yee Yi Vegetarian Restaurant",
+   "region": "PRK",
+   "city": "Ipoh",
+   "lat": 4.57805,
+   "lng": 101.08216,
+   "cuisine": [
+    "chinese",
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mon-Sun 06:00-14:00",
+   "description": {
+    "en": "A Chinese vegetarian eatery on Jalan Chung Ah Ming, Ipoh, serving rice, noodle and vegetable dishes from early morning to early afternoon.",
+    "ms": "Kedai makan vegetarian Cina di Jalan Chung Ah Ming, Ipoh, menghidangkan nasi, mi dan sayur dari awal pagi hingga awal petang.",
+    "zh": "怡保Jalan Chung Ah Ming的中式素食店（如意斋），从清晨到午后供应饭、面和蔬菜。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/1906508997",
+   "sources": [
+    "https://www.happycow.net/asia/malaysia/ipoh/print",
+    "https://spinach.guide/venues/yee-yi-185601/"
+   ]
+  },
+  {
+   "id": "res-prk-018",
+   "name": "Vegetarian Cafeteria",
+   "region": "PRK",
+   "city": "Kampar",
+   "lat": 4.33829,
+   "lng": 101.14405,
+   "cuisine": [
+    "chinese",
+    "vegetarian",
+    "cafe"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A cafe in Kampar, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah kafe di Kampar, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Kampar的咖啡馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/484333077",
+   "sources": []
+  },
+  {
+   "id": "res-prk-019",
+   "name": "Yun Ji Vegetarian",
+   "region": "PRK",
+   "city": "Ipoh",
+   "lat": 4.59988,
+   "lng": 101.08155,
+   "cuisine": [
+    "chinese",
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Tue-Sun 11:00-14:30, 17:00-21:00; closed Monday",
+   "description": {
+    "en": "A Chinese vegetarian restaurant in Kampung Jawa, Ipoh, serving fried rice, noodle and vegetable dishes at affordable prices.",
+    "ms": "Restoran vegetarian Cina di Kampung Jawa, Ipoh, menghidangkan nasi goreng, mi dan sayur pada harga berpatutan.",
+    "zh": "怡保甘榜爪哇的中式素食馆，以实惠价格供应炒饭、面和蔬菜。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/6726394785",
+   "sources": [
+    "https://www.happycow.net/asia/malaysia/ipoh/print",
+    "https://wanderlog.com/place/details/1423805/yun-ji-vegetarian-restaurant",
+    "https://spinach.guide/venues/yun-ji-vegetarian-186324/"
+   ]
+  },
+  {
+   "id": "res-prk-020",
+   "name": "6 12 Vegetarian Food",
+   "region": "PRK",
+   "city": "Manjung",
+   "lat": 4.21526,
+   "lng": 100.69646,
+   "cuisine": [
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Manjung, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Manjung, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Manjung的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/13070068502",
+   "sources": []
+  },
+  {
+   "id": "res-nsn-006",
+   "name": "Yacht by the Beach Seafood Restaurant",
+   "region": "NSN",
+   "city": "Port Dickson",
+   "lat": 2.45239,
+   "lng": 101.85726,
+   "cuisine": [
+    "chinese",
+    "seafood",
+    "thai"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 11:00-22:00",
+   "description": {
+    "en": "A restaurant in Port Dickson, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Port Dickson, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Port Dickson的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/13031240896",
+   "sources": []
+  },
+  {
+   "id": "res-nsn-007",
+   "name": "Restoran Chardin Sea View",
+   "region": "NSN",
+   "city": "Port Dickson",
+   "lat": 2.54276,
+   "lng": 101.79909,
+   "cuisine": [
+    "chinese",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "pork_free",
+   "halal_note": "Wanderlog reviewers: 'It is pork free but not certified halal' and 'They do not serve pork.'",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Su-Fr 11:45-15:00,18:00-22:30; Sa 11:45-15:00,18:00-23:00",
+   "description": {
+    "en": "A Chinese seafood restaurant with a sea view on Jalan Seremban, Port Dickson, known for crab, butter prawns and three-flavour snapper.",
+    "ms": "Restoran makanan laut Cina dengan pemandangan laut di Jalan Seremban, Port Dickson, terkenal dengan ketam, udang mentega dan ikan merah tiga rasa.",
+    "zh": "波德申Jalan Seremban的海景中式海鲜餐厅，以螃蟹、奶油虾和三味红鱼闻名。"
+   },
+   "menu": [
+    {
+     "dish": "chilli-crab",
+     "local_name": "Chilli crab",
+     "price_myr": null
+    },
+    {
+     "dish": "asam-pedas",
+     "local_name": "Assam pedas fish",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/494717467",
+   "sources": [
+    "https://wanderlog.com/place/details/3074262/restoran-chardin-seaview-sdn-bhd"
+   ]
+  },
+  {
+   "id": "res-nsn-008",
+   "name": "Best Curry House Port Dickson",
+   "region": "NSN",
+   "city": "Port Dickson",
+   "lat": 2.56039,
+   "lng": 101.81176,
+   "cuisine": [
+    "indian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 07:00-23:00",
+   "description": {
+    "en": "A restaurant in Port Dickson, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Port Dickson, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Port Dickson的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/7257942641",
+   "sources": []
+  },
+  {
+   "id": "res-nsn-009",
+   "name": "Pin Xiang Lou Restaurant",
+   "region": "NSN",
+   "city": "Seremban",
+   "lat": 2.73507,
+   "lng": 101.93876,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "kopitiam",
+   "halal_status": "non_halal",
+   "halal_note": "Says.com: 'Rasah Koay Teow Goreng (non-halal) is located at Restoran Pin Xiang Lou'; the dish is cooked with lard.",
+   "price_tier": 1,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 07:00-22:00",
+   "description": {
+    "en": "A Chinese coffee-shop food centre off Jalan Temiang, Seremban, home of the Rasah Koay Teow Goreng stall known for char koay teow with plenty of cockles.",
+    "ms": "Pusat makanan kedai kopi Cina berhampiran Jalan Temiang, Seremban, tempat gerai Rasah Koay Teow Goreng yang terkenal dengan kuey teow goreng berkerang.",
+    "zh": "芙蓉Jalan Temiang附近的中式咖啡店美食中心，拉沙炒粿条摊以多蚶的炒粿条闻名。"
+   },
+   "menu": [
+    {
+     "dish": "char-kway-teow",
+     "local_name": "Fried koay teow with egg, lard and cockles (Rasah Koay Teow Goreng stall)",
+     "price_myr": 5.5
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/7761522585",
+   "sources": [
+    "https://says.com/my/lifestyle/this-stall-in-seremban-serves-char-koay-teow-with-a-lot-of-siham-for-only-rm8-50-per-plate"
+   ]
+  },
+  {
+   "id": "res-nsn-010",
+   "name": "Nivash Curry House",
+   "region": "NSN",
+   "city": "Port Dickson",
+   "lat": 2.52579,
+   "lng": 101.80966,
+   "cuisine": [
+    "indian",
+    "vegetarian"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "06:00-18:30",
+   "description": {
+    "en": "A restaurant in Port Dickson, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Port Dickson, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Port Dickson的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": true,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4860108187",
+   "sources": []
+  },
+  {
+   "id": "res-nsn-011",
+   "name": "D' Oasis Restaurant",
+   "region": "NSN",
+   "city": "Port Dickson",
+   "lat": 2.52264,
+   "lng": 101.80266,
+   "cuisine": [
+    "middle_eastern"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "08:00-23:00",
+   "description": {
+    "en": "A restaurant in Port Dickson, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Port Dickson, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Port Dickson的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/4859539457",
+   "sources": []
+  },
+  {
+   "id": "res-nsn-012",
+   "name": "COWBOY PD RESTAURANT",
+   "region": "NSN",
+   "city": "Teluk Kemang, Port Dickson",
+   "lat": 2.46978,
+   "lng": 101.85671,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 12:00-00:00",
+   "description": {
+    "en": "A roadside eatery on Jalan Pantai, Teluk Kemang, known for nasi kukus with grilled chicken.",
+    "ms": "Kedai makan tepi jalan di Jalan Pantai, Teluk Kemang, terkenal dengan nasi kukus ayam panggang.",
+    "zh": "直落甘望Jalan Pantai的路边食肆，以蒸饭配烤鸡闻名。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/1065337043",
+   "sources": [
+    "https://wanderlog.com/place/details/1914639"
+   ]
+  },
+  {
+   "id": "res-nsn-013",
+   "name": "Toraichi Izakaya",
+   "region": "NSN",
+   "city": "Seremban 2",
+   "lat": 2.69497,
+   "lng": 101.9086,
+   "cuisine": [
+    "japanese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Malay Mail 2024 review describes tonkotsu (pork bone) broth ramen and pork tsukune.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Tu-Su 12:00-14:45,17:00-21:30; Mo off",
+   "description": {
+    "en": "A Japanese izakaya at Uptown Avenue, Seremban 2, known for Hakata-style tonkotsu ramen and grilled skewers.",
+    "ms": "Izakaya Jepun di Uptown Avenue, Seremban 2, terkenal dengan ramen tonkotsu gaya Hakata dan sate panggang.",
+    "zh": "芙蓉2 Uptown Avenue的日式居酒屋，以博多豚骨拉面和串烧闻名。"
+   },
+   "menu": [
+    {
+     "dish": "ramen",
+     "local_name": "Tonkotsu Hakata-style ramen",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/10905144202",
+   "sources": [
+    "https://www.malaymail.com/news/eat-drink/2024/08/24/have-you-ever-tried-cilantro-ramen-and-blueberry-chicken-head-over-to-serembanstoraichi-izakaya-for-a-taste/148028",
+    "https://en.footinder.app/places/65733aa1664d06b83a40c907"
+   ]
+  },
+  {
+   "id": "res-phg-031",
+   "name": "Nyonya Colors",
+   "region": "PHG",
+   "city": "Genting Highlands",
+   "lat": 3.42375,
+   "lng": 101.79364,
+   "cuisine": [
+    "nyonya",
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 08:00-22:00",
+   "description": {
+    "en": "A casual Nyonya and Malaysian eatery in SkyAvenue, Genting Highlands, serving nasi lemak, roti jala, mee siam and kuih.",
+    "ms": "Kedai makan Nyonya dan Malaysia yang santai di SkyAvenue, Genting Highlands, menghidangkan nasi lemak, roti jala, mee siam dan kuih.",
+    "zh": "云顶SkyAvenue的娘惹和马来西亚简餐店，供应椰浆饭、网饼、暹罗米粉和糕点。"
+   },
+   "menu": [
+    {
+     "dish": "roti-jala",
+     "local_name": "Roti Jala with chicken curry",
+     "price_myr": null
+    },
+    {
+     "dish": "mee-siam",
+     "local_name": "Mee siam",
+     "price_myr": null
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi lemak",
+     "price_myr": null
+    },
+    {
+     "dish": "roti-bakar-kaya",
+     "local_name": "Kaya toast",
+     "price_myr": null
+    },
+    {
+     "dish": "kuih-muih",
+     "local_name": "Nyonya kuih",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/12069187569",
+   "sources": [
+    "https://wanderlog.com/place/details/2626695"
+   ]
+  },
+  {
+   "id": "res-phg-032",
+   "name": "Moonlight Pavilion 聚兴楼点心",
+   "region": "PHG",
+   "city": "Kuantan",
+   "lat": 3.82659,
+   "lng": 103.33589,
+   "cuisine": [
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "We-Mo 08:00-15:00,17:00-22:00; Tu off",
+   "description": {
+    "en": "A two-storey Chinese dim sum restaurant on Jalan Air Putih, Kuantan, whose dim sum, including chicken xiao long bao, is made by hand on site.",
+    "ms": "Restoran dim sum Cina dua tingkat di Jalan Air Putih, Kuantan, yang membuat dim sum sendiri termasuk xiao long bao ayam.",
+    "zh": "关丹Jalan Air Putih的两层中式点心楼，点心现场手工制作，包括鸡肉小笼包。"
+   },
+   "menu": [
+    {
+     "dish": "dim-sum",
+     "local_name": "Handmade dim sum",
+     "price_myr": null
+    },
+    {
+     "dish": "xiao-long-bao",
+     "local_name": "Chicken xiao long bao",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/12590562220",
+   "sources": [
+    "https://johorkaki.blogspot.com/2024/08/halal-hand-made-dim-sum-in-kuantan.html"
+   ]
+  },
+  {
+   "id": "res-phg-033",
+   "name": "The Food Factory",
+   "region": "PHG",
+   "city": "Genting Highlands",
+   "lat": 3.42528,
+   "lng": 101.79464,
+   "cuisine": [
+    "malay",
+    "chinese"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": 3,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Lunch 12:00-14:30, dinner 17:30-22:00 (limited-time buffet 14-31 Aug 2026)",
+   "description": {
+    "en": "A buffet restaurant on Level 4 of First World Plaza, Resorts World Genting; check what is running before you go.",
+    "ms": "Restoran bufet di Aras 4 First World Plaza, Resorts World Genting; semak waktu operasi sebelum pergi.",
+    "zh": "云顶第一世界广场4楼的自助餐厅；前往前请先确认营业情况。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/11814784083",
+   "sources": [
+    "https://rwgenting.com/en/blog/2026/food-factory-is-back-enjoy-an-affordable-all-you-can-eat-food-and-fruit-buffet.html",
+    "https://www.johornow.com/english/3-absolutely-affordable-buffet-restaurants-genting/"
+   ]
+  },
+  {
+   "id": "res-phg-034",
+   "name": "Buck's Cafe",
+   "region": "PHG",
+   "city": "Genting Highlands",
+   "lat": 3.42188,
+   "lng": 101.7961,
+   "cuisine": [
+    "cafe"
+   ],
+   "venue_type": "cafe",
+   "halal_status": "pork_free",
+   "halal_note": "Chiefeater listing tags 'Bucks Cafe Genting SkyWorlds' as 'Pork-Free' (no halal certificate shown).",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "We-Mo 10:00-18:00",
+   "description": {
+    "en": "A cafe in the Ice Age zone of the Genting SkyWorlds theme park at Resorts World Genting.",
+    "ms": "Kafe di zon Ice Age taman tema Genting SkyWorlds, Resorts World Genting.",
+    "zh": "云顶SkyWorlds主题乐园冰河世纪区内的咖啡馆。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/12067535969",
+   "sources": [
+    "https://chiefeater.com/best-eats-in-genting-highlands/?view=list",
+    "https://rwgenting.com/content/rw-genting/web/en/blog/the-sweetest-way-to-spend-mother-s-day-at-resorts-world-genting.html"
+   ]
+  },
+  {
+   "id": "res-phg-035",
+   "name": "Dinella Western Foods Kuantan",
+   "region": "PHG",
+   "city": "Kuantan",
+   "lat": 3.80632,
+   "lng": 103.31822,
+   "cuisine": [
+    "western"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 16:00-23:30",
+   "description": {
+    "en": "A Western food restaurant in Seri Teruntum, Kuantan, known for chicken chops and pasta at moderate prices.",
+    "ms": "Restoran makanan Barat di Seri Teruntum, Kuantan, terkenal dengan chicken chop dan pasta pada harga sederhana.",
+    "zh": "关丹Seri Teruntum的西餐店，以价格适中的鸡扒和意面闻名。"
+   },
+   "menu": [
+    {
+     "dish": "spaghetti-bolognese",
+     "local_name": "Bolognese beef spaghetti",
+     "price_myr": null
+    },
+    {
+     "dish": "fish-and-chips",
+     "local_name": "Fish n chip crispy",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/8376101235",
+   "sources": [
+    "https://wanderlog.com/place/details/3689438"
+   ]
+  },
+  {
+   "id": "res-phg-036",
+   "name": "Lemon Button Cafe & Dining",
+   "region": "PHG",
+   "city": "Cameron Highlands",
+   "lat": 4.48109,
+   "lng": 101.377,
+   "cuisine": [
+    "western",
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 07:30-22:30",
+   "description": {
+    "en": "The cafe and restaurant of Hotel De' La Ferns between Brinchang and Tanah Rata, with a breakfast buffet plus Western and Malaysian dishes.",
+    "ms": "Kafe dan restoran Hotel De' La Ferns di antara Brinchang dan Tanah Rata, dengan bufet sarapan serta hidangan Barat dan Malaysia.",
+    "zh": "位于碧兰璋和丹那拉打之间的De' La Ferns酒店咖啡餐厅，有早餐自助及西式和马来西亚菜。"
+   },
+   "menu": [
+    {
+     "dish": "steak",
+     "local_name": "Sirloin steak",
+     "price_myr": null
+    },
+    {
+     "dish": "pasta",
+     "local_name": "Spaghetti carbonara",
+     "price_myr": null
+    },
+    {
+     "dish": "nasi-lemak",
+     "local_name": "Nasi lemak",
+     "price_myr": null
+    },
+    {
+     "dish": "roti-canai",
+     "local_name": "Roti canai",
+     "price_myr": null
+    },
+    {
+     "dish": "teh-tarik",
+     "local_name": "Teh tarik",
+     "price_myr": null
+    },
+    {
+     "dish": "steamboat",
+     "local_name": "Steamboat",
+     "price_myr": null
+    }
+   ],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/13439127401",
+   "sources": [
+    "https://wanderlog.com/pt/place/details/2907520/lemon-button-cafe--dining"
+   ]
+  },
+  {
+   "id": "res-phg-037",
+   "name": "Charkata Barbeque",
+   "region": "PHG",
+   "city": "Bentong",
+   "lat": 3.42526,
+   "lng": 101.7952,
+   "cuisine": [
+    "thai"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 10:00-00:00",
+   "description": {
+    "en": "A restaurant in Bentong, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Bentong, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Bentong的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/12069800469",
+   "sources": []
+  },
+  {
+   "id": "res-phg-038",
+   "name": "Hai Tian",
+   "region": "PHG",
+   "city": "Kuantan",
+   "lat": 3.81584,
+   "lng": 103.33352,
+   "cuisine": [
+    "chinese",
+    "seafood"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "non_halal",
+   "halal_note": "Wanderlog reviews name a 'minced pork tofu' dish.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": "Mo-Su 12:00-00:00",
+   "description": {
+    "en": "A Chinese restaurant in Taman Teluk Sisik, Kuantan, best known for coconut prawns and generous portions.",
+    "ms": "Restoran Cina di Taman Teluk Sisik, Kuantan, terkenal dengan udang kelapa dan hidangan yang banyak.",
+    "zh": "关丹Taman Teluk Sisik的中餐馆，以椰子虾和分量足最为出名。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "medium",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "node/5686300122",
+   "sources": [
+    "https://wanderlog.com/place/details/2989112/restaurant-hai-tian"
+   ]
+  },
+  {
+   "id": "res-phg-039",
+   "name": "Medan Ikan Bakar Sri Tanjung",
+   "region": "PHG",
+   "city": "Kuantan",
+   "lat": 3.80637,
+   "lng": 103.34101,
+   "cuisine": [
+    "malay"
+   ],
+   "venue_type": "restaurant",
+   "halal_status": "unknown",
+   "halal_note": "Halal status not verified.",
+   "price_tier": null,
+   "price_range_myr": null,
+   "rating": null,
+   "reservation": "none",
+   "opening_hours": null,
+   "description": {
+    "en": "A restaurant in Kuantan, listed on OpenStreetMap. We could not check its menu, so ask the staff about ingredients.",
+    "ms": "Sebuah restoran di Kuantan, tersenarai di OpenStreetMap. Kami tidak dapat menyemak menunya, jadi tanya kakitangan tentang bahan masakan.",
+    "zh": "位于Kuantan的餐馆，信息来自OpenStreetMap。我们无法核实其菜单，请向店员询问食材。"
+   },
+   "menu": [],
+   "allergens": [],
+   "allergens_unknown": true,
+   "vegetarian_options": false,
+   "tags": [],
+   "nearest_transit": null,
+   "confidence": "low",
+   "data_source": "openstreetmap+web_2026-12",
+   "osm": "way/929629824",
+   "sources": []
+  }
+ ]
+}

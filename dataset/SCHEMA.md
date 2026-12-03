@@ -8,7 +8,9 @@ Region codes: JHR KDH KTN MLK NSN PHG PRK PLS PNG SBH SWK SGR TRG KUL PJY LBN
 - Only include places you are confident really exist. No invented names.
 - Coordinates are best-knowledge approximations (4 decimals). Set `confidence` accordingly.
 - `confidence`: "high" (famous, well documented), "medium" (real but details approximate), "low" (unsure; avoid).
-- `data_source` is always "llm_knowledge_v1" for now. The OSM script will later overwrite `nearest_transit` and flag coordinate mismatches.
+- `data_source` is "llm_knowledge_v1" for the first places; the Dec 2026 additions use "wikipedia+wikidata+osm+web_2026-12" (attractions) and "openstreetmap+web_2026-12" (restaurants), with optional `osm` (OpenStreetMap type and id) and `sources` (list of URLs) fields.
+- `allergens_unknown: true` (restaurants): the allergens were not checked (no menu known). The menu may be empty, `allergens` must be empty, and the app hides the place from anyone with an allergy filter.
+- Earlier note: The OSM script will later overwrite `nearest_transit` and flag coordinate mismatches.
 - Never invent ratings. `rating` is always null (to be filled from Google Places or manual survey).
 - Never claim a restaurant is JAKIM halal-certified unless you are highly confident. Use `halal_status` values below.
 
