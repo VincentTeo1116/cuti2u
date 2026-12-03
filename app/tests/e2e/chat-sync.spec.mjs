@@ -1,7 +1,7 @@
 // Chat sync lifecycle on a shared computer: sign-out clears this browser, sign-in recovers everything, unsynced chats retry by themselves,
 // and one account's chats are never shown to (or merged into) another account. Real backend (APP_ENV=test login), mocked answers.
 import { test, expect } from "@playwright/test";
-import { prepare, sse, freshIp } from "./helpers.mjs";
+import { prepare, sse, freshIp, openProfile } from "./helpers.mjs";
 
 const H = () => ({ "x-test-ip": freshIp(), "x-requested-with": "cuti2u", "content-type": "application/json" });
 async function mockAnswer(page) {
@@ -29,6 +29,7 @@ test("guest chat joins the account at sign-in; sign-out clears this browser; sig
   await page.reload();
   await expect.poll(async () => (await remoteChats(page)).length).toBe(1); // the guest chat was adopted by the account
 
+  await openProfile(page);
   await page.getByTestId("sign-out").click();
   await expect(page.getByTestId("sign-in")).toBeVisible();
   const raw = await localRaw(page);
@@ -61,6 +62,7 @@ test("signing out with unsynced chats warns first; cancel keeps everything, conf
   await page.goto("/");
   await page.route("**/api/chats/*", (route) => route.abort());
   await ask(page, "unsaved question gamma");
+  await openProfile(page);
   await page.getByTestId("sign-out").click();
   await expect(page.locator("#confirm")).toBeVisible();
   await expect(page.locator("#confTitle")).toContainText("not saved yet");
@@ -131,7 +133,7 @@ test("deleting the account keeps this browser's chats as plain guest chats that 
   await page.goto("/");
   await ask(page, "survivor question eta");
   await expect.poll(async () => (await remoteChats(page)).length).toBe(1);
-  await page.locator("#profBtn").click();
+  await openProfile(page);
   await page.getByTestId("delete-account").click();
   await page.locator("#confOk").click();
   await expect(page.getByTestId("sign-in")).toBeVisible({ timeout: 10000 });

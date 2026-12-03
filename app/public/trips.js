@@ -1,5 +1,5 @@
 // Trips UI (R17-R25): "Save" on cards with a smart default, the trip chip in the composer, and the My trips dialog.
-import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus, label, placeMenu, skeleton } from "/ui.js";
+import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus, label, placeMenu, skeleton, googleSignInLink } from "/ui.js";
 import { renderPlanEditor } from "/tripedit.js";
 import { bookingUrl } from "/booking.js";
 import { loadPhotos, photosFor, openViewer } from "/photos.js";
@@ -80,7 +80,7 @@ async function openAddMenu(wrap, btn, item) {
   wrap.append(menu); placeMenu(menu, btn);
   if (!acct.signedIn) {
     menu.append(el("div", "menu-note", t("Sign in to save places into a trip and keep them on every device.")));
-    menu.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/") }));
+    menu.append(googleSignInLink(signInUrl("/")));
     return;
   }
   menu.append(el("div", "menu-note sr", t("Loading your trips…")), skeleton(3));
@@ -145,7 +145,7 @@ export function openSaveTripMenu(host, anchor, spec) {
   host.append(menu); placeMenu(menu, anchor);
   if (!acct.signedIn) {
     menu.append(el("div", "menu-note", t("Sign in to save this answer as a trip and keep it on every device.")));
-    menu.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/") }));
+    menu.append(googleSignInLink(signInUrl("/")));
     return;
   }
   const form = el("form", "savetrip-form");
@@ -437,6 +437,6 @@ export function initTrips() {
     else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
     else if (e.key === "Tab") closeTripMenu();
   });
-  $("#tripsBtn").onclick = () => openTripsDialog();
+  $("#tripsBtn").onclick = () => { $("#prof").close(); openTripsDialog(); };
   renderChip();
 }

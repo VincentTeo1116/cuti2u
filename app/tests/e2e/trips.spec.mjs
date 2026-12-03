@@ -1,6 +1,6 @@
 // Account + trips UI against the real backend (APP_ENV=test gives a test-only login). Chat answers are mocked so cards use real place ids.
 import { test, expect } from "@playwright/test";
-import { prepare, sse, freshIp } from "./helpers.mjs";
+import { prepare, sse, freshIp, openProfile, openTrips } from "./helpers.mjs";
 
 const KL1 = { type: "restaurant", id: "res-kul-001", name: "Wong Ah Wah Restaurant (Jalan Alor)", region: "KUL", city: "Kuala Lumpur", lat: 3.1459, lng: 101.7088, cuisine: ["chinese"], halal_status: "non_halal", price_myr: [20, 40], menu: [], allergens_present: [], confidence: "high" };
 const KL2 = { type: "attraction", id: "att-kul-002", name: "Petronas Twin Towers", region: "KUL", city: "Kuala Lumpur", lat: 3.1579, lng: 101.7116, categories: ["landmark"], fee_myr: [98, 98], confidence: "high" };
@@ -11,8 +11,8 @@ async function mockCards(page, captured) {
     await route.fulfill({ status: 200, headers: { "content-type": "text/event-stream" }, body: sse([["meta", { request_id: "abcdef012345", query: {}, cards: { items: [KL1, KL2] }, degraded: [] }], ["delta", { text: "Here are two ideas in KL." }], ["done", {}]]) });
   });
 }
-async function login(page, sub) {
-  const r = await page.request.post("/api/auth/test-login", { headers: { "x-test-ip": freshIp(), "x-requested-with": "cuti2u", "content-type": "application/json" }, data: { sub, name: "Tester " + sub } });
+async function login(page, sub, picture) {
+  const r = await page.request.post("/api/auth/test-login", { headers: { "x-test-ip": freshIp(), "x-requested-with": "cuti2u", "content-type": "application/json" }, data: { sub, name: "Tester " + sub, picture } });
   expect(r.status()).toBe(200);
 }
 const uniq = () => "e2e" + Date.now().toString(36) + Math.floor(Math.random() * 1000);
@@ -26,12 +26,49 @@ test("guest: sign-in button, no trips button, Save offers sign-in", async ({ pag
   await prepare(page); await mockCards(page);
   await page.goto("/");
   await expect(page.getByTestId("sign-in")).toBeVisible();
+  await expect(page.locator("#acct > a:visible")).toHaveCount(1);
+  await expect(page.getByTestId("sign-in").locator("svg")).toBeVisible();
+  await expect(page.locator("#profBtn")).toBeHidden();
   await expect(page.getByTestId("trips-open")).toBeHidden();
+  await expect(page.locator("#themeToggle")).toBeHidden();
+  await expect(page.locator("#waiterBtn")).toHaveCount(0);
+  await expect(page.locator("#lwBtn")).toBeVisible();
   await expect(page.getByTestId("trip-chip")).toBeHidden();
+  await page.getByTestId("settings-open").click();
+  await expect(page.locator("#prof")).toBeVisible();
+  await page.locator("#profClose").click();
   await ask(page);
   await page.getByTestId("save-place").first().click();
   await expect(page.getByTestId("add-menu")).toContainText("Sign in");
   await expect(page.getByTestId("add-menu").getByRole("link", { name: "Sign in with Google" })).toHaveAttribute("href", /\/api\/auth\/google\/start/);
+});
+
+test("profile consolidates account actions and shows the validated Google avatar", async ({ page }) => {
+  const picture = "https://lh3.googleusercontent.com/a/test-avatar=s96-c";
+  await prepare(page);
+  await page.goto("/");
+  await expect(page.getByTestId("sign-in")).toBeVisible();
+  await login(page, uniq(), "https://avatars.evil.example/avatar.png");
+  expect((await (await page.request.get("/api/me")).json()).user.picture).toBeNull();
+  await login(page, uniq(), picture);
+  await page.reload();
+  await expect(page.locator("#profBtn img")).toHaveAttribute("src", picture);
+  expect((await (await page.request.get("/api/me")).json()).user.picture).toBe(picture);
+
+  await openProfile(page);
+  await expect(page.locator("#prof")).toBeVisible();
+  await expect(page.locator("#profileAvatar")).toHaveAttribute("src", picture);
+  await expect(page.getByTestId("trips-open")).toBeVisible();
+  await expect(page.getByTestId("sign-out")).toBeVisible();
+  await expect(page.locator("#themeToggle")).toBeVisible();
+  await expect(page.getByTestId("p-waiter")).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#profClose").click();
+  await openProfile(page);
+  const box = await page.locator("#prof").boundingBox();
+  expect(box.width).toBe(390);
+  expect(box.height).toBe(844);
 });
 
 test("signed in: save into a trip with a smart default, trip chip, budget, route, share, delete", async ({ page, browser }) => {
@@ -40,7 +77,10 @@ test("signed in: save into a trip with a smart default, trip chip, budget, route
   const sub = uniq(); await login(page, sub);
   await page.goto("/");
   await expect(page.getByTestId("acct-name")).toContainText("Tester");
+  await expect(page.getByTestId("trips-open")).toBeHidden();
+  await openProfile(page);
   await expect(page.getByTestId("trips-open")).toBeVisible();
+  await page.locator("#profClose").click();
   await ask(page);
 
   // first save: no trips yet, so it proposes a new trip named after the region
@@ -62,7 +102,7 @@ test("signed in: save into a trip with a smart default, trip chip, budget, route
   expect(sent.at(-1).trip_id).toMatch(/^[a-f0-9]{12}$/);
 
   // the trip view
-  await page.getByTestId("trips-open").click();
+  await openTrips(page);
   await page.getByTestId("trip-row").first().click();
   await expect(page.getByTestId("place-row")).toHaveCount(2);
   await expect(page.getByTestId("budget")).toContainText("RM");
@@ -101,7 +141,7 @@ test("safety badges in a trip match the profile", async ({ page }) => {
   await page.getByTestId("save-place").first().click();
   await page.getByTestId("create-trip-add").click();
   await expect(page.locator("#toast")).toContainText("Added");
-  await page.getByTestId("trips-open").click();
+  await openTrips(page);
   await page.getByTestId("trip-row").first().click();
   await expect(page.getByTestId("safety-badge").first()).toContainText(/halal/i); // a non-halal place for a halal user is labelled in words
 });
@@ -121,11 +161,12 @@ test("sign out and delete account from the UI", async ({ page }) => {
   await prepare(page);
   const sub = uniq(); await login(page, sub);
   await page.goto("/");
+  await openProfile(page);
   await page.getByTestId("sign-out").click();
   await expect(page.getByTestId("sign-in")).toBeVisible();
   await login(page, sub);
   await page.reload();
-  await page.locator("#profBtn").click();
+  await openProfile(page);
   await page.getByTestId("delete-account").click();
   await page.locator("#confOk").click();
   await expect(page.getByTestId("sign-in")).toBeVisible({ timeout: 10000 });

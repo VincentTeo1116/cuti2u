@@ -1,7 +1,7 @@
 // "Show the waiter" allergy card: content from the profile, staff language switch, answers, empty profile, save as image, screen lock, privacy, a11y.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { prepare, mockChat, send } from "./helpers.mjs";
+import { prepare, mockChat, send, signedInUi, openProfile } from "./helpers.mjs";
 
 const PROFILE = { halal: true, vegetarian: false, allergens: ["peanut", "shellfish"], lang: null, name: "", style: null, use_style: true, setup: "skipped" };
 // Seeds the profile once per test (a reload keeps what the app saved since).
@@ -17,12 +17,13 @@ async function fakeWakeLock(page) {
 }
 async function openFromSidebar(page) {
   if ((page.viewportSize()?.width || 1280) <= 900) await page.locator("#menuBtn").click();
-  await page.getByTestId("waiter-open").click();
+  await page.getByTestId("account-open").click();
+  await page.getByTestId("p-waiter").click();
   await expect(page.getByTestId("waiter-card")).toBeVisible();
 }
 
 test("the card shows the profile's needs in English by default, switches to Malay and Chinese, and remembers the choice", async ({ page }) => {
-  await seed(page); await prepare(page); await page.goto("/");
+  await seed(page); await prepare(page); await signedInUi(page); await page.goto("/");
   await openFromSidebar(page);
   const card = page.getByTestId("wc-card");
   await expect(page.getByTestId("wc-lang-en")).toHaveAttribute("aria-checked", "true");
@@ -48,13 +49,13 @@ test("the card shows the profile's needs in English by default, switches to Mala
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("waiter-card")).toBeHidden();
-  await expect(page.getByTestId("waiter-open")).toBeFocused(); // focus goes back where it was
+  await expect(page.getByTestId("account-open")).toBeFocused(); // focus returns to the profile trigger
   await page.reload(); await openFromSidebar(page);
   await expect(page.getByTestId("wc-card")).toHaveAttribute("lang", "zh-Hans"); // the staff language is remembered
 });
 
 test("the waiter's answer is shown to the user in the user's language, and can be changed", async ({ page }) => {
-  await seed(page); await prepare(page); await page.goto("/");
+  await seed(page); await prepare(page); await signedInUi(page); await page.goto("/");
   await openFromSidebar(page);
   await expect(page.getByTestId("wc-result")).toBeHidden();
   await page.getByTestId("wc-ans-yes").click();
@@ -74,7 +75,7 @@ test("the waiter's answer is shown to the user in the user's language, and can b
 });
 
 test("in the Chinese UI the user's parts are Chinese while the staff part stays as chosen", async ({ page }) => {
-  await seed(page, { ...PROFILE, lang: "zh" }); await prepare(page); await page.goto("/");
+  await seed(page, { ...PROFILE, lang: "zh" }); await prepare(page); await signedInUi(page); await page.goto("/");
   await openFromSidebar(page);
   await expect(page.locator("#wcTitle")).toHaveText("把这个给服务员看");
   await expect(page.getByTestId("wc-card")).toHaveAttribute("lang", "en"); // staff default stays English; the tourist picks 中文 for Chinese-speaking staff
@@ -86,7 +87,7 @@ test("in the Chinese UI the user's parts are Chinese while the staff part stays 
 });
 
 test("with nothing saved, the card asks what you cannot eat and saves it to the profile", async ({ page }) => {
-  await prepare(page); await page.goto("/");
+  await prepare(page); await signedInUi(page); await page.goto("/");
   await openFromSidebar(page);
   await expect(page.getByTestId("wc-pick")).toBeVisible();
   await expect(page.getByTestId("wc-card")).toHaveCount(0);
@@ -101,8 +102,7 @@ test("with nothing saved, the card asks what you cannot eat and saves it to the 
   expect(saved.allergens).toEqual(["peanut"]); expect(saved.vegetarian).toBe(true);
   await page.keyboard.press("Escape");
   // the same needs now show in My profile
-  if ((page.viewportSize()?.width || 1280) <= 900) await page.locator("#menuBtn").click();
-  await page.locator("#profBtn").click();
+  await openProfile(page);
   await expect(page.locator("#pVeg")).toBeChecked();
   await expect(page.locator("#pAl input[value=peanut]")).toBeChecked();
 });
@@ -110,7 +110,7 @@ test("with nothing saved, the card asks what you cannot eat and saves it to the 
 test("restaurant cards offer 'Ask the waiter' only when needs are saved; My profile opens the card too", async ({ browser }) => {
   for (const [profile, want] of [[PROFILE, 1], [{ ...PROFILE, halal: false, allergens: [] }, 0]]) {
     const ctx = await browser.newContext(); const page = await ctx.newPage();
-    await seed(page, profile); await prepare(page); await mockChat(page); await page.goto("/");
+    await seed(page, profile); await prepare(page); await signedInUi(page); await mockChat(page); await page.goto("/");
     await send(page, "halal lunch in Melaka");
     await expect(page.getByTestId("bot-text")).toContainText("great places");
     await expect(page.locator(".card").first()).toBeVisible();
@@ -120,7 +120,7 @@ test("restaurant cards offer 'Ask the waiter' only when needs are saved; My prof
       await expect(page.getByTestId("wc-card")).toContainText("Peanuts");
       await page.getByTestId("wc-close").click();
       await expect(page.getByTestId("ask-waiter")).toBeFocused();
-      await page.locator("#profBtn").click();
+      await openProfile(page);
       await page.getByTestId("p-waiter").click();
       await expect(page.getByTestId("wc-card")).toBeVisible();
       await expect(page.locator("#prof")).not.toHaveAttribute("open", "");
@@ -130,7 +130,7 @@ test("restaurant cards offer 'Ask the waiter' only when needs are saved; My prof
 });
 
 test("saving a need from inside the card adds 'Ask the waiter' to restaurant cards already on screen", async ({ page }) => {
-  await prepare(page); await mockChat(page); await page.goto("/");
+  await prepare(page); await signedInUi(page); await mockChat(page); await page.goto("/");
   await send(page, "halal lunch in Melaka");
   await expect(page.locator(".card").first()).toBeVisible();
   await expect(page.getByTestId("ask-waiter")).toHaveCount(0);

@@ -9,6 +9,24 @@ export function el(tag, cls, text, attrs) {
   return e;
 }
 
+export function googleSignInLink(href, testId) {
+  const link = el("a", "btn primary google-signin", null, { href, ...(testId ? { "data-testid": testId } : {}) });
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 48 48"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+  const paths = [
+    ["#4285F4", "M43.6 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11c-.5 2.7-2 4.9-4.3 6.4v5.3h6.9c4-3.7 6-9.2 6-15.7z"],
+    ["#34A853", "M24 44c5.4 0 9.9-1.8 13.2-4.8l-6.9-5.3c-1.8 1.2-4.1 2-6.3 2-4.9 0-9.1-3.3-10.6-7.7H6.3v5.5C9.6 39.9 16.3 44 24 44z"],
+    ["#FBBC05", "M13.4 28.2c-.4-1.2-.7-2.7-.7-4.2s.3-3 .7-4.2v-5.5H6.3C4.8 17.2 4 20.5 4 24s.8 6.8 2.3 9.7l5.5-4.3 1.6-1.2z"],
+    ["#EA4335", "M24 10.1c3 0 5.7 1.1 7.8 3.1l5.8-5.8C34.1 4.2 29.4 2 24 2 16.3 2 9.6 6.1 6.3 12.3l7.1 5.5c1.5-4.4 5.7-7.7 10.6-7.7z"],
+  ];
+  for (const [fill, d] of paths) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("fill", fill); path.setAttribute("d", d); svg.append(path);
+  }
+  link.append(svg, el("span", null, t("Sign in with Google")));
+  return link;
+}
+
 const SVGNS = "http://www.w3.org/2000/svg";
 export const ICONS = {
   copy: "M9 9h11v11H9z|M5 15V4h11", share: "M12 15V3|M7 8l5-5 5 5|M5 13v7h14v-7",

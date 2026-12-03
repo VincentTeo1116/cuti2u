@@ -61,7 +61,11 @@ Non-secret settings (model names, `DAILY_CAP`, `TURNSTILE_SITEKEY`) live in `wra
 npx wrangler d1 execute cuti2u --local --file=schema.sql
 # 3b. accounts and trips tables
 npx wrangler d1 execute cuti2u --local --file=migrations/003_auth_trips.sql
-# 3c. the places: rebuild the seed files first, see seed/README.md, then load them in order
+# 3c. saved trip dates and ordering
+npx wrangler d1 execute cuti2u --local --file=migrations/004_trip_order_dates.sql
+# 3d. Google profile image storage
+npx wrangler d1 execute cuti2u --local --file=migrations/005_google_profile_picture.sql
+# 3e. the places: rebuild the seed files first, see seed/README.md, then load them in order
 for f in seed/*.sql; do npx wrangler d1 execute cuti2u --local --file="$f"; done
 ```
 
@@ -96,7 +100,7 @@ Known: one prompt-injection check in `test:integration` depends on free model te
 Do these in order. Nothing here is automatic.
 
 1. **Secrets** (once): `npx wrangler secret put ILMU_API_KEY`, then `ADMIN_TOKEN`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `TURNSTILE_SECRET`. List them with `npx wrangler secret list`.
-2. **Database** (once per migration, additive and safe on live data): `npx wrangler d1 execute cuti2u --remote --file=migrations/003_auth_trips.sql`
+2. **Database** (once per migration, additive and safe on live data): apply each un-applied migration in order. The account-avatar feature requires `migrations/005_google_profile_picture.sql` before deployment.
 3. **Deploy**: `npx wrangler deploy`
 4. **Smoke test**: open the live site in a private window; send a first message (the human check should appear briefly), then a second (no check); sign in with Google; save a place.
 5. Never set `APP_ENV` in production. Keep `REQUIRE_LOGIN` off until a Sign-in button is in the page and tested.

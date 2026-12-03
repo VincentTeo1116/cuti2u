@@ -1,7 +1,7 @@
 // Account/trips screens: gate, 401 message, then axe + overflow + touch targets with the trips dialog and menus open, 320 to 1440 px, light and dark.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { prepare, sse, freshIp } from "./helpers.mjs";
+import { prepare, sse, freshIp, openTrips } from "./helpers.mjs";
 
 const KL1 = { type: "restaurant", id: "res-kul-001", name: "Wong Ah Wah Restaurant (Jalan Alor)", region: "KUL", city: "Kuala Lumpur", lat: 3.1459, lng: 101.7088, cuisine: ["chinese"], halal_status: "non_halal", price_myr: [20, 40], menu: [], allergens_present: [], confidence: "high" };
 const KL2 = { type: "attraction", id: "att-kul-002", name: "Petronas Twin Towers", region: "KUL", city: "Kuala Lumpur", lat: 3.1579, lng: 101.7116, categories: ["landmark"], fee_myr: [98, 98], confidence: "high" };
@@ -58,7 +58,7 @@ for (const scheme of ["light", "dark"]) {
       await page.keyboard.press("Escape");
 
       if (w < 900) await page.getByRole("button", { name: "Open chat list" }).click();
-      await page.getByTestId("trips-open").click();
+      await openTrips(page);
       await page.getByTestId("trip-row").first().click();
       await expect(page.getByTestId("place-row")).toHaveCount(1);
       await page.getByTestId("plan-route").click();

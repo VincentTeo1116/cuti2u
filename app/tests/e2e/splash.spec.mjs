@@ -1,7 +1,7 @@
 // The opening splash: logo, then a brand-colour circle grows from the centre (joker design), then it fades; it never takes clicks,
 // and is not shown at all for reduced motion.
 import { test, expect } from "@playwright/test";
-import { prepare } from "./helpers.mjs";
+import { prepare, signedInUi, openProfile } from "./helpers.mjs";
 
 test("splash: centre zoom-out circle, then gone; never blocks clicks", async ({ page }) => {
   await prepare(page); await page.goto("/");
@@ -19,4 +19,39 @@ test("reduced motion: no splash", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await prepare(page); await page.goto("/");
   expect(await page.evaluate(() => getComputedStyle(document.getElementById("splash")).display)).toBe("none");
+});
+
+test("refreshing an open first-run preferences dialog replays the splash", async ({ page }) => {
+  await prepare(page, { fresh: true });
+  await page.goto("/");
+  await expect(page.locator("dialog.setup")).toBeVisible();
+  await page.reload();
+  await expect(page.locator(".splash-logo")).toBeVisible();
+  await expect(page.locator("dialog.setup")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.getElementById("splash")).visibility), { timeout: 4000 }).toBe("hidden");
+  await expect(page.locator("dialog.setup")).toBeVisible();
+  await expect(page.locator(".setup-theme")).toHaveCount(0);
+});
+
+test("light mode is the default and the selected theme persists", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await prepare(page);
+  await signedInUi(page);
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "light");
+  expect(await page.evaluate(() => {
+    const styles = getComputedStyle(document.documentElement);
+    return [styles.getPropertyValue("--brand-green").trim().toLowerCase(), styles.getPropertyValue("--brand-amber").trim().toLowerCase()];
+  })).toEqual(["#0b4f47", "#f2b63f"]);
+  await openProfile(page);
+  await page.locator("#themeToggle").click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("#themeToggle")).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await openProfile(page);
+  await page.locator("#themeToggle").click();
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "light");
 });

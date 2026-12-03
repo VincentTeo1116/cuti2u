@@ -138,6 +138,7 @@ export default {
   "New chat": "Sembang baharu",
   "My trips": "Perjalanan saya",
   "My profile": "Profil saya",
+  "Dark mode": "Mod gelap",
   "Open chat list": "Buka senarai sembang",
   "Conversation": "Perbualan",
   "Answer mode": "Mod jawapan",

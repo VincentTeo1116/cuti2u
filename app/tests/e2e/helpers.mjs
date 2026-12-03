@@ -19,6 +19,26 @@ export async function prepare(page, { fault, fresh } = {}) {
     return route.continue({ headers });
   });
 }
+export async function signedInUi(page, { name = "Test User", email = "test@example.test", picture = null, profile = null } = {}) {
+  await page.route("**/api/me", (route) => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      signed_in: true,
+      user: { id: "ui-test-user", name, email, picture },
+      profile,
+    }),
+  }));
+}
+export async function openProfile(page) {
+  const sidebarOpen = await page.locator("#sidebar").evaluate((sidebar) => sidebar.classList.contains("open"));
+  if ((page.viewportSize()?.width || 1280) <= 900 && !sidebarOpen) await page.locator("#menuBtn").click();
+  await page.getByTestId("account-open").click();
+}
+export async function openTrips(page) {
+  if (!await page.locator("#prof").evaluate((dialog) => dialog.open)) await openProfile(page);
+  await page.getByTestId("trips-open").click();
+}
 
 // A deterministic fake /api/chat stream (used to test UI behaviour without calling the AI).
 export function sse(events) {

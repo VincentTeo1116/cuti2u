@@ -1,7 +1,7 @@
 // Saved trips against the real backend: Save as trip from a chat answer, the editor (up/down, drag and drop across days), start date,
 // share page with Google Maps route buttons, route map on the Malaysia map.
 import { test, expect } from "@playwright/test";
-import { prepare, sse, freshIp } from "./helpers.mjs";
+import { prepare, sse, freshIp, openTrips } from "./helpers.mjs";
 
 test.use({ acceptDownloads: true });
 const uniq = () => "sv" + Date.now().toString(36) + Math.floor(Math.random() * 10000);
@@ -30,7 +30,7 @@ async function seedTrip(page, { start } = {}) {
     { type: "attraction", place_id: "att-mlk-003", day: 2 }, { type: "restaurant", place_id: "res-mlk-011", day: 2 }, { type: "attraction", place_id: "att-png-001" }] } })).json();
   return { id: r.trip.id, h };
 }
-const openTrip = async (page) => { await page.goto("/"); await page.getByTestId("trips-open").click(); await page.getByTestId("trip-row").first().click(); await expect(page.getByTestId("plan-list")).toBeVisible(); };
+const openTrip = async (page) => { await page.goto("/"); await openTrips(page); await page.getByTestId("trip-row").first().click(); await expect(page.getByTestId("plan-list")).toBeVisible(); };
 const rowNames = (page) => page.getByTestId("place-row").locator("b").allInnerTexts();
 
 test("Save as trip: the whole answer becomes one trip with order, days and a start date, and opens for editing", async ({ page }) => {
@@ -249,8 +249,8 @@ test("route map: drawn on the Malaysia map, zoomed to the trip's states, with a 
 test("phone 375: the editor, its buttons and the save menu fit the screen", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await seedTrip(page);
-  await page.goto("/"); await page.locator("#menuBtn").click();
-  await page.getByTestId("trips-open").click(); await page.getByTestId("trip-row").first().click(); await expect(page.getByTestId("plan-list")).toBeVisible();
+  await page.goto("/"); await openTrips(page);
+  await page.getByTestId("trip-row").first().click(); await expect(page.getByTestId("plan-list")).toBeVisible();
   const o = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth - innerWidth, dlg: (() => { const d = document.querySelector("#tripsDlg"); return d.scrollWidth - d.clientWidth; })() }));
   expect(o.doc).toBeLessThanOrEqual(1); expect(o.dlg).toBeLessThanOrEqual(1);
   for (const id of ["move-up", "move-down", "drag-handle"]) { const b = await page.getByTestId(id).first().boundingBox(); expect(b.height, id).toBeGreaterThanOrEqual(44); expect(b.width, id).toBeGreaterThanOrEqual(44); }
@@ -267,7 +267,7 @@ test("booking link: shown on a card and a trip row only where an official page i
   expect(await a.getAttribute("href")).toBe("https://sunwaylagoon.com/etickets/");
   expect(await a.getAttribute("target")).toBe("_blank"); expect(await a.getAttribute("rel")).toContain("noopener");
   const t = (await (await page.request.post("/api/trips", { headers: h, data: { name: "Tickets", places: [{ type: "attraction", place_id: "att-sgr-002", day: 1 }, { type: "attraction", place_id: "att-mlk-001", day: 1 }] } })).json()).trip;
-  await page.goto("/"); await page.getByTestId("trips-open").click(); await page.getByTestId("trip-row").first().click();
+  await page.goto("/"); await openTrips(page); await page.getByTestId("trip-row").first().click();
   await expect(page.getByTestId("place-row")).toHaveCount(2);
   await expect(page.locator("dialog").getByTestId("book-link")).toHaveCount(1);
   await expect(page.getByTestId("place-row").filter({ hasText: "Sunway Lagoon" }).getByTestId("book-link")).toHaveAttribute("aria-label", /Sunway Lagoon/);

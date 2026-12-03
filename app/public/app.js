@@ -1,6 +1,6 @@
 // cuti2u chat UI v2. Requirements R1-R13 (see docs/REQUIREMENTS.md). No framework, no build step.
 import { renderMd, toPlain } from "/md.js";
-import { $, el, icon, actBtn, toast, copyText, closeMenus, confirmBox, label, placeMenu } from "/ui.js";
+import { $, el, icon, actBtn, toast, copyText, closeMenus, confirmBox, label, placeMenu, googleSignInLink } from "/ui.js";
 import { t, N_, setLang, getLang, savedLang, onLangChange, LANGS } from "/i18n.js";
 import { blankProfile, normProfile, profileIsBlank, chatProfile } from "/profile.js";
 import { openSetup } from "/setup.js";
@@ -26,7 +26,7 @@ import { openLongWeekends, stateOptions, nextLongWeekend, breakDates, breakName 
 import { holidayName } from "/holidays.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
-const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
+const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner", theme: "cuti2u.theme.v1" };
 const mem = {};
 let storageBlocked = false;
 const store = {
@@ -34,6 +34,13 @@ const store = {
   set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch { storageBlocked = true; } },
   del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch { /* blocked */ } },
 };
+function setTheme(theme) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => button.setAttribute("aria-pressed", String(dark)));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0B4F47" : "#F7F5F0");
+}
+setTheme(store.get(LS.theme) === "dark" ? "dark" : "light");
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
 const session = store.get(LS.sid) || (() => { const s = uid(); store.set(LS.sid, s); return s; })();
 
@@ -139,9 +146,9 @@ function renderSidebar() {
     open.append(el("span", null, titleOf(c)), el("small", null, c.messages.length ? (c.messages.length > 2 ? t("{n} messages", { n }) : t("{n} message", { n })) : t("Empty")));
     open.onclick = () => { selectChat(c.id); closeDrawer(); };
     const ren = el("button", "mini", null, { type: "button", "aria-label": t("Rename chat {name}", { name: titleOf(c) }) });
-    ren.append(icon("pencil", 16)); ren.onclick = () => startRename(c, li);
+    ren.append(icon("pencil", 20)); ren.onclick = () => startRename(c, li);
     const del = el("button", "mini danger", null, { type: "button", "aria-label": t("Delete chat {name}", { name: titleOf(c) }) });
-    del.append(icon("trash", 16)); del.onclick = () => askDelete(c);
+    del.append(icon("trash", 20)); del.onclick = () => askDelete(c);
     li.append(open, ren, del);
     ul.append(li);
   }
@@ -515,7 +522,7 @@ function mountBot(m, streaming) {
     const box = el("div", "err-box", null, { role: "alert" });
     const e = m.error; // e.detail is an English key (or text that is already in the user's language): it is translated here so a language switch updates it
     box.append(el("span", null, t(e.detail, { status: e.status }) + (e.wait ? " " + t("Try again in {n}s.", { n: e.wait }) : "") + (e.ref ? "  " + t("(ref: {id})", { id: e.ref }) : "")));
-    if (e.signin) box.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "signin-error" }));
+    if (e.signin) box.append(googleSignInLink(signInUrl("/"), "signin-error"));
     else {
       const retry = el("button", "btn", t("Try again"), { type: "button", "data-testid": "retry" });
       retry.onclick = () => regenerate(m.id);
@@ -655,7 +662,7 @@ function renderChat() {
     const chips = el("div", "chips");
     SAMPLES.forEach((s) => { const b = el("button", "chip", null, { type: "button", "data-testid": "sample" }); b.append(el("span", null, s), icon("arrow", 16)); b.onclick = () => send(s); chips.append(b); });
     hero.append(chips);
-    if (gated) { hero.replaceChildren(el("h2", null, t("Sign in to start")), el("p", "mut", t("cuti2u asks you to sign in with Google before chatting. Your chats and saved trips then follow you across devices.")), el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "gate-signin" })); }
+    if (gated) { hero.replaceChildren(el("h2", null, t("Sign in to start")), el("p", "mut", t("cuti2u asks you to sign in with Google before chatting. Your chats and saved trips then follow you across devices.")), googleSignInLink(signInUrl("/"), "gate-signin")); }
     log.append(hero);
     return;
   }
@@ -914,56 +921,55 @@ function initModeMenu() {
 
 // ---------------------------------------------------------------- account (R26-R29)
 const AUTH_ERR = { denied: N_("Sign-in was cancelled."), expired: N_("That sign-in expired. Please try again."), exchange: N_("Google did not accept the sign-in. Please try again."), invalid: N_("Sign-in could not be verified. Please try again."), unavailable: N_("Sign-in is temporarily unavailable."), email_unverified: N_("Your Google email address is not verified.") };
-// Signed in: the name IS the "My profile" button (one control, not a name plus a separate button). Signed out: the plain
-// "My profile" button stays in its place in the list. The same #profBtn element is moved, so its click handler is kept.
-let profHome = null;
+// Signed in: show the account name and Google avatar. Guests get only the Google sign-in link.
+function avatarInitials(name) {
+  const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+  return words.length > 1 ? (words[0][0] + words[words.length - 1][0]).toUpperCase() : (words[0] || "?").slice(0, 1).toUpperCase();
+}
+function setAvatar(img, fallback, url, name) {
+  fallback.textContent = avatarInitials(name);
+  img.hidden = !url;
+  fallback.hidden = !!url;
+  if (!url) return;
+  img.onerror = () => { img.hidden = true; fallback.hidden = false; };
+  img.src = url;
+}
 function placeProfileButton(name) {
-  const b = profHome?.el || $("#profBtn");
-  if (!profHome) profHome = { el: b, next: b.nextElementSibling, label: [...b.childNodes].map((n) => n.cloneNode(true)) };
-  if (name) {
-    b.className = "btn acct-name";
-    b.replaceChildren(icon("user", 16), el("span", "acct-label", name, { "data-testid": "acct-name" }));
-    b.setAttribute("aria-label", t("My profile") + ": " + name);
-    b.title = t("My profile");
-    return b;
-  }
-  b.className = "btn"; b.removeAttribute("aria-label"); b.removeAttribute("title");
-  b.replaceChildren(...profHome.label.map((n) => n.cloneNode(true)));
-  const sp = b.querySelector("[data-t]"); if (sp) sp.textContent = t("My profile");
-  profHome.next.before(b);
+  const b = $("#profBtn");
+  b.className = "btn acct-name account-trigger";
+  const avatar = el("span", "acct-avatar", null, { "aria-hidden": "true" });
+  const img = el("img", null, null, { alt: "", referrerpolicy: "no-referrer" });
+  const fallback = el("span");
+  setAvatar(img, fallback, acct.user?.picture, name);
+  avatar.append(img, fallback);
+  b.replaceChildren(avatar, el("span", "acct-label", name, { "data-testid": "acct-name" }));
+  b.setAttribute("aria-label", t("My profile") + ": " + name);
+  b.title = t("My profile");
   return b;
 }
 function renderAccount() {
   const a = $("#acct");
-  if (profHome && a.contains(profHome.el)) profHome.next.before(profHome.el); // take the button out before the box is cleared
-  a.replaceChildren();
+  const button = $("#profBtn");
+  a.replaceChildren(button);
+  button.hidden = true;
   $("#tripsBtn").hidden = !acct.signedIn;
+  $("#signOutBtn").hidden = !acct.signedIn;
   $("#delAcct").hidden = !acct.signedIn;
-  $("#syncNote").textContent = acct.signedIn ? t("Chats, trips and your profile sync to your account.") : t("Chats are saved only in this browser.");
   $("#profNote").textContent = acct.signedIn ? t("Saved to your account and applied to every answer as a safety filter.") : t("Saved in this browser and applied to every answer as a safety filter.");
+  $("#accountIdentity").hidden = !acct.signedIn;
   if (!acct.ready) return;
   if (acct.signedIn) {
-    const row = el("div", "acct-row");
-    const who = placeProfileButton(profile.name || acct.user.name || acct.user.email || t("Signed in"));
-    const out = actBtn("logout", t("Sign out"), { type: "button", "data-testid": "sign-out" });
-    out.onclick = async () => {
-      out.disabled = true;
-      // 1. save anything the server does not have yet; 2. only then end the session and clear this browser
-      await flushDeletes(); const r = await flushChats(chats);
-      const left = r.failed + pendingDeletes();
-      const warn = left === 1 ? t("{n} change could not be saved to your account (are you offline?). If you sign out now, it will be lost from this browser.", { n: left }) : t("{n} changes could not be saved to your account (are you offline?). If you sign out now, they will be lost from this browser.", { n: left });
-      if (left && !(await confirmBox(t("Some chats are not saved yet"), warn, t("Sign out anyway")))) { out.disabled = false; return; }
-      try { await signOut(); } catch (e) { toast(e.message); out.disabled = false; return; }
-      wipeLocalAccountData();
-      location.reload();
-    };
-    row.append(who, out); a.append(row);
+    const name = profile.name || acct.user?.name || acct.user?.email || t("Signed in");
+    const who = placeProfileButton(name);
+    button.hidden = false;
+    a.append(who);
+    $("#profileName").textContent = name;
+    $("#profileEmail").textContent = acct.user?.email || "";
+    setAvatar($("#profileAvatar"), $("#profileAvatarFallback"), acct.user?.picture, name);
   } else {
-    if (profHome) placeProfileButton(null);
-    if (profile.name) a.append(el("p", "acct-hello", t("Hi, {name}", { name: profile.name }), { "data-testid": "acct-hello" }));
-    a.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "sign-in" }));
+    a.append(googleSignInLink(signInUrl("/"), "sign-in"));
   }
-  $("#setupBtn").hidden = profile.setup === "done";
+  $("#setupBtn").hidden = !acct.signedIn || profile.setup === "done";
 }
 async function accountSync() {
   const q = new URLSearchParams(location.search);
@@ -995,6 +1001,26 @@ async function accountSync() {
 
 // ---------------------------------------------------------------- first-time setup (R31, R32)
 let setupOpen = false;
+let setupPending = false;
+function waitForSplash() {
+  const splash = $("#splash");
+  if (!splash) return Promise.resolve();
+  const style = getComputedStyle(splash);
+  if (style.display === "none" || style.visibility === "hidden") return Promise.resolve();
+  return new Promise((resolve) => {
+    let timer;
+    const finish = () => {
+      window.clearTimeout(timer);
+      splash.removeEventListener("animationend", onAnimationEnd);
+      resolve();
+    };
+    const onAnimationEnd = (event) => {
+      if (event.target === splash && event.animationName === "splashOut") finish();
+    };
+    splash.addEventListener("animationend", onAnimationEnd);
+    timer = window.setTimeout(finish, 1800);
+  });
+}
 function persistProfile() {
   store.set(LS.profile, JSON.stringify(profile));
   if (acct.signedIn) pushProfile(profile).catch(() => toast(t("Saved here, but it could not sync to your account.")));
@@ -1039,7 +1065,12 @@ async function runSetup(startAt = "lang") {
   } finally { setupOpen = false; }
 }
 // Guests and signed-in users who have never finished or skipped the setup are offered it once; skipping is remembered.
-function maybeSetup() { if (!profile.setup && !gated && !setupOpen) runSetup("lang"); }
+async function maybeSetup() {
+  if (profile.setup || gated || setupOpen || setupPending) return;
+  setupPending = true;
+  try { await waitForSplash(); } finally { setupPending = false; }
+  if (!profile.setup && !gated && !setupOpen) runSetup("lang");
+}
 async function startAccount() { try { await accountSync(); } finally { maybeSetup(); } }
 
 // ---------------------------------------------------------------- composer + wiring
@@ -1156,6 +1187,12 @@ function init() {
   $("#stop").onclick = () => ctrl?.abort();
   $("#newChat").onclick = () => { cancelAllDictation(); newChat(); closeDrawer(); $("#q").focus(); };
   $("#menuBtn").onclick = () => (drawerOpen() ? closeDrawer() : openDrawer());
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-theme-toggle]")) return;
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    store.set(LS.theme, next);
+    setTheme(next);
+  });
   $("#scrim").onclick = closeDrawer;
   initModeMenu();
   // Location icon: off -> start; otherwise toggle the details popover.
@@ -1176,7 +1213,7 @@ function init() {
   });
   $("#locRefresh").onclick = () => locStart();
   $("#locOff").onclick = () => locOff();
-  $("#profBtn").onclick = () => {
+  const openProfile = () => {
     $("#pHalal").checked = profile.halal; $("#pVeg").checked = profile.vegetarian;
     $("#pName").value = profile.name; $("#pLang").value = profile.lang || getLang();
     $("#pHome").replaceChildren(el("option", null, t("Not set"), { value: "" }), ...stateOptions().map(([c, n]) => el("option", null, n, { value: c }))); // rebuilt each time: names follow the language
@@ -1185,6 +1222,22 @@ function init() {
     $("#pStyle").textContent = hasStyle(profile.style) ? headline(profile.style).map((x) => t(x)).join(" · ") : t("Not set yet");
     $("#pAl").querySelectorAll("input").forEach((i) => { i.checked = profile.allergens.includes(i.value); });
     $("#prof").returnValue = ""; $("#prof").showModal();
+  };
+  $("#profBtn").onclick = openProfile;
+  $("#settingsBtn").append(icon("sliders", 20));
+  $("#settingsBtn").onclick = openProfile;
+  $("#profClose").onclick = () => $("#prof").close();
+  $("#signOutBtn").onclick = async () => {
+    const out = $("#signOutBtn");
+    out.disabled = true;
+    // Save pending chat changes before ending the account session.
+    await flushDeletes(); const r = await flushChats(chats);
+    const left = r.failed + pendingDeletes();
+    const warn = left === 1 ? t("{n} change could not be saved to your account (are you offline?). If you sign out now, it will be lost from this browser.", { n: left }) : t("{n} changes could not be saved to your account (are you offline?). If you sign out now, they will be lost from this browser.", { n: left });
+    if (left && !(await confirmBox(t("Some chats are not saved yet"), warn, t("Sign out anyway")))) { out.disabled = false; return; }
+    try { await signOut(); } catch (e) { toast(e.message); out.disabled = false; return; }
+    wipeLocalAccountData();
+    location.reload();
   };
   $("#delAcct").onclick = async () => {
     $("#prof").close();
@@ -1199,10 +1252,9 @@ function init() {
   });
   $("#pLang").append(...LANGS.map((l) => el("option", null, l.label, { value: l.code })));
   $("#retake").onclick = () => { $("#prof").close(); runSetup("quiz"); };
-  $("#waiterBtn").onclick = showWaiter;
   $("#lwBtn").onclick = showLongWeekends;
-  $("#pWaiter").onclick = () => { $("#prof").close(); showWaiter(); }; // unsaved profile edits are dropped, as with Cancel
-  $("#setupBtn").onclick = () => runSetup("lang");
+  $("#pWaiter").onclick = () => { $("#prof").close(); $("#profBtn").focus(); showWaiter(); }; // unsaved profile edits are dropped, as with Cancel
+  $("#setupBtn").onclick = () => { $("#prof").close(); runSetup("lang"); };
   window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();
   onLangChange(relocalize);
   showLoc(() => setLocState("off")); // replaces the static English label from the HTML

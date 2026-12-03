@@ -1,7 +1,7 @@
 // Place photos: the strip on attraction cards (swipe/arrows/dots, credit, never moves by itself), the full-screen viewer
 // (prev/next, keyboard, zoom, 3-second slideshow that stops on touch, off for reduced motion), no photos on restaurants.
 import { test, expect } from "@playwright/test";
-import { prepare, sse } from "./helpers.mjs";
+import { prepare, sse, openTrips } from "./helpers.mjs";
 import AxeBuilder from "@axe-core/playwright";
 
 const stop = (id, name) => ({ type: "attraction", id, name, region: "KUL", city: "Kuala Lumpur", lat: 3.2, lng: 101.7, categories: ["culture"], fee_myr: [0, 0], confidence: "high" });
@@ -148,7 +148,7 @@ test("saved trip: sights with photos get a thumbnail that opens the viewer; rest
   expect((await page.request.post("/api/auth/test-login", { headers: h, data: { sub: "ph" + Date.now(), name: "Photo Tester" } })).status()).toBe(200);
   await page.request.post("/api/trips", { headers: h, data: { name: "Photos", places: [
     { type: "attraction", place_id: "att-mlk-001", day: 1 }, { type: "restaurant", place_id: "res-mlk-001", day: 1 }, { type: "attraction", place_id: "att-png-001", day: 1 }] } });
-  await page.goto("/"); await page.getByTestId("trips-open").click(); await page.getByTestId("trip-row").first().click();
+  await page.goto("/"); await openTrips(page); await page.getByTestId("trip-row").first().click();
   await expect(page.getByTestId("place-row")).toHaveCount(3);
   await expect(page.getByTestId("trip-photo")).toHaveCount(1); // A Famosa only (att-png-001's candidates were all rejected)
   await page.getByTestId("trip-photo").click();

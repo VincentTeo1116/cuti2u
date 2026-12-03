@@ -1,7 +1,7 @@
 // UI languages (R31): Malay and Chinese screens, no overflow at 320/1440 px, axe, runtime language switch, and the standalone pages.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { prepare, mockChat, send } from "./helpers.mjs";
+import { prepare, mockChat, send, signedInUi, openProfile } from "./helpers.mjs";
 
 const profile = (lang) => JSON.stringify({ halal: false, vegetarian: false, allergens: [], lang, setup: "skipped" });
 const T = {
@@ -15,6 +15,7 @@ async function open(browser, lang, [w, h]) {
   if (lang) await ctx.addInitScript(([k, v]) => localStorage.setItem(k, v), ["cuti2u.profile.v1", profile(lang)]);
   const page = await ctx.newPage();
   await prepare(page);
+  await signedInUi(page);
   await mockChat(page);
   await page.goto("/");
   return { ctx, page };
@@ -33,8 +34,9 @@ for (const lang of ["ms", "zh"]) {
       await expect(page.locator("html")).toHaveAttribute("lang", x.html);
       await expect(page.getByTestId("composer")).toHaveAttribute("placeholder", x.placeholder);
       if (size[0] > 600) { // the sidebar is a closed drawer on a phone
+        await expect(page.getByTestId("new-chat")).toHaveAttribute("aria-label", x.newChat);
         await expect(page.getByTestId("new-chat")).toContainText(x.newChat);
-        await expect(page.locator("#profBtn")).toContainText(x.profBtn);
+        await expect(page.locator("#profBtn")).toHaveAttribute("aria-label", new RegExp(x.profBtn));
       }
       expect((await overflow(page)).doc, "empty chat overflows").toBeLessThanOrEqual(0);
       await axe(page, lang + " empty chat");
@@ -50,7 +52,7 @@ for (const lang of ["ms", "zh"]) {
       expect(o.log, "log overflows").toBeLessThanOrEqual(0);
       await axe(page, lang + " chat with pipeline");
 
-      await page.evaluate(() => document.querySelector("#profBtn").click());
+      await openProfile(page);
       await expect(page.locator("#profTitle")).toHaveText(x.profTitle);
       await expect(page.locator("#prof")).toBeVisible();
       expect((await overflow(page)).doc, "profile dialog overflows").toBeLessThanOrEqual(0);
@@ -65,6 +67,7 @@ test("switching the language at runtime re-translates the sidebar, the cards and
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await send(page, "halal lunch in Melaka");
   await expect(page.getByTestId("bot-text")).toContainText("great places");
+  await expect(page.getByTestId("new-chat")).toHaveAttribute("aria-label", "New chat");
   await expect(page.getByTestId("new-chat")).toContainText("New chat");
   await expect(page.locator(".card a", { hasText: "Open in Maps" }).first()).toBeVisible();
   await expect(page.getByTestId("pipeline-toggle")).toContainText("Completed 4 steps");
@@ -72,6 +75,7 @@ test("switching the language at runtime re-translates the sidebar, the cards and
 
   await page.evaluate(() => import("/i18n.js").then((m) => m.setLang("zh")));
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-Hans");
+  await expect(page.getByTestId("new-chat")).toHaveAttribute("aria-label", "新对话");
   await expect(page.getByTestId("new-chat")).toContainText("新对话");
   await expect(page.getByTestId("composer")).toHaveAttribute("placeholder", T.zh.placeholder);
   await expect(page.getByTestId("mode")).toContainText("自动");
@@ -84,12 +88,14 @@ test("switching the language at runtime re-translates the sidebar, the cards and
   await expect(page).toHaveTitle("cuti2u · 马来西亚旅行与美食规划");
 
   await page.evaluate(() => import("/i18n.js").then((m) => m.setLang("ms")));
+  await expect(page.getByTestId("new-chat")).toHaveAttribute("aria-label", "Sembang baharu");
   await expect(page.getByTestId("new-chat")).toContainText("Sembang baharu");
   await expect(page.getByTestId("pipeline-toggle")).toContainText("4 langkah selesai");
   await page.getByTestId("mode").click();
   await expect(page.getByTestId("mode-food")).toContainText("Makanan");
 
   await page.evaluate(() => import("/i18n.js").then((m) => m.setLang("en")));
+  await expect(page.getByTestId("new-chat")).toHaveAttribute("aria-label", "New chat");
   await expect(page.getByTestId("new-chat")).toContainText("New chat");
   await expect(page.locator(".card a", { hasText: "Open in Maps" }).first()).toBeVisible();
   await ctx.close();

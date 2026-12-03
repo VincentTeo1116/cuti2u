@@ -5,8 +5,7 @@
 <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="cuti2u plans your Malaysia trip and finds food that fits your halal and allergy needs, in English, Bahasa Melayu and Chinese.">
-<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1413" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F5F0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="cuti2u">
 <meta property="og:title" content="cuti2u · Malaysia trip and food planner">
@@ -35,34 +34,24 @@
 <div class="app">
   <aside id="sidebar" class="sidebar" aria-label="Your chats" data-t-attr="aria-label">
     <div class="side-head">
-      <a class="logo" href="/"><img class="logo-img" src="/images/logo-96.webp" alt="" width="34" height="34"><span class="wordmark">Cuti<span class="wm-accent">2U</span></span>
-      </a>
-      <button id="newChat" class="btn primary" type="button" data-testid="new-chat">
+      <div class="side-brand-row">
+        <a class="logo" href="/"><img class="logo-img" src="/images/logo-96.webp" alt="" width="42" height="42"><span class="wordmark">Cuti<span class="wm-accent">2U</span></span></a>
+        <button id="settingsBtn" class="icon" type="button" aria-label="My profile" title="My profile" data-t-attr="aria-label title" data-testid="settings-open"></button>
+      </div>
+      <button id="newChat" class="btn primary" type="button" aria-label="New chat" title="New chat" data-t-attr="aria-label title" data-testid="new-chat">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span data-t>New chat</span>
       </button>
     </div>
     <nav aria-label="Chat history" data-t-attr="aria-label"><ul id="chatList"></ul></nav>
     <div class="side-foot">
-      <div id="acct" class="acct" data-testid="account"></div>
-      <button id="tripsBtn" class="btn" type="button" data-testid="trips-open" hidden>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
-        <span data-t>My trips</span>
-      </button>
-      <button id="setupBtn" class="btn" type="button" data-testid="setup-btn" hidden><span data-t>Finish your setup</span></button>
-      <button id="profBtn" class="btn" type="button">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/></svg>
-        <span data-t>My profile</span>
-      </button>
-      <button id="waiterBtn" class="btn" type="button" data-testid="waiter-open">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg>
-        <span data-t>Allergy card</span>
-      </button>
+      <div id="acct" class="acct" data-testid="account">
+        <button id="profBtn" class="btn acct-name account-trigger" type="button" aria-label="My profile" title="My profile" data-t-attr="aria-label title" data-testid="account-open" hidden></button>
+      </div>
       <button id="lwBtn" class="btn" type="button" data-testid="lw-open">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z"/><path d="M4 10h16"/><path d="M8 3v5"/><path d="M16 3v5"/></svg>
         <span data-t>Long weekends</span>
       </button>
-      <small id="syncNote" class="mut">Chats are saved only in this browser.</small>
     </div>
   </aside>
   <div id="scrim" class="scrim" hidden></div>
@@ -96,6 +85,7 @@
             <button id="locOff" class="act" type="button" data-t>Turn off</button>
           </div>
         </section>
+        <div class="chatbox-mascot" aria-hidden="true"><img src="/images/chatbox.png" alt=""></div>
         <textarea id="q" rows="1" maxlength="1000" aria-label="Your message" placeholder="Ask about a trip or food in Malaysia…" data-t-attr="aria-label placeholder" data-testid="composer"></textarea>
         <div class="ctools">
           <button id="modeBtn" class="mode-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="modeMenu" data-testid="mode">
@@ -133,8 +123,33 @@
 
 <dialog id="prof" aria-labelledby="profTitle">
   <form method="dialog">
-    <h2 id="profTitle" data-t>My profile</h2>
+    <div class="prof-top">
+      <h2 id="profTitle" data-t>My profile</h2>
+      <button id="profClose" class="icon" type="button" aria-label="Close" title="Close" data-t-attr="aria-label title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="accountIdentity" class="account-identity" hidden>
+      <div class="account-avatar"><img id="profileAvatar" alt="" referrerpolicy="no-referrer" hidden><span id="profileAvatarFallback" aria-hidden="true"></span></div>
+      <div class="account-details"><strong id="profileName"></strong><span id="profileEmail" class="mut"></span></div>
+    </div>
     <p id="profNote" class="mut">Saved in this browser and applied to every answer as a safety filter.</p>
+    <div class="account-tools">
+      <button id="tripsBtn" class="btn" type="button" data-testid="trips-open" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
+        <span data-t>My trips</span>
+      </button>
+      <button id="setupBtn" class="btn" type="button" data-testid="setup-btn" hidden><span data-t>Finish your setup</span></button>
+      <button id="themeToggle" class="btn theme-toggle" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false" data-theme-toggle data-t-attr="aria-label title">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4z"/></svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <span data-t>Dark mode</span>
+      </button>
+      <button id="signOutBtn" class="btn" type="button" data-testid="sign-out" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+        <span data-t>Sign out</span>
+      </button>
+    </div>
     <div class="prof-field"><label for="pName" data-t>Nickname</label><input type="text" id="pName" maxlength="30" autocomplete="nickname" data-testid="p-name"></div>
     <div class="prof-field"><label for="pLang" data-t>Language</label><select id="pLang" data-testid="p-lang"></select></div>
     <div class="prof-field"><label for="pHome" data-t>Home state</label><select id="pHome" data-testid="p-home"></select></div>

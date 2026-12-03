@@ -2,7 +2,7 @@
 // The forecast service is replaced by fixed forecasts (page.route), so these tests assert behaviour, never the real weather.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { prepare, sse, freshIp } from "./helpers.mjs";
+import { prepare, sse, freshIp, openTrips } from "./helpers.mjs";
 
 test.use({ acceptDownloads: true });
 const uniq = () => "wx" + Date.now().toString(36) + Math.floor(Math.random() * 10000);
@@ -82,7 +82,7 @@ const seed = async (page, { start, places }) => {
   const r = await (await page.request.post("/api/trips", { headers: h, data: { name: "Rainy plans", start_date: start, places } })).json();
   return { id: r.trip.id, h };
 };
-const openTrip = async (page) => { await page.goto("/"); if (await page.locator("#menuBtn").isVisible()) await page.locator("#menuBtn").click(); await page.getByTestId("trips-open").click(); await page.getByTestId("trip-row").first().click(); await expect(page.getByTestId("plan-list")).toBeVisible(); };
+const openTrip = async (page) => { await page.goto("/"); await openTrips(page); await page.getByTestId("trip-row").first().click(); await expect(page.getByTestId("plan-list")).toBeVisible(); };
 const P = [{ type: "attraction", place_id: "att-mlk-001", day: 1 }, { type: "attraction", place_id: "att-mlk-002", day: 1 }, { type: "attraction", place_id: "att-mlk-003", day: 2 }, { type: "restaurant", place_id: "res-mlk-001", day: 2 }];
 
 test("trips: day headers get forecast chips after load, a rain note names outdoor places, and it stays after a move", async ({ page }) => {

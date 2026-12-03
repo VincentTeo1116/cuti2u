@@ -1,6 +1,6 @@
 // Browser tests for the chat UI (R1-R13). The AI stream is mocked so results are deterministic.
 import { test, expect } from "@playwright/test";
-import { prepare, mockChat, send, sse, fakeAnswer } from "./helpers.mjs";
+import { prepare, mockChat, send, sse, fakeAnswer, signedInUi, openProfile } from "./helpers.mjs";
 
 test.beforeEach(async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -105,6 +105,8 @@ test("R8: multiple chats persist, switch, rename, delete", async ({ page }) => {
   await expect(page.getByTestId("chat-item")).toHaveCount(2);
   await page.getByTestId("chat-item").filter({ hasText: "first topic" }).click();
   await expect(page.locator(".msg.user .bubble")).toHaveText("first topic");
+  expect((await page.getByRole("button", { name: /Rename chat first topic/ }).boundingBox())?.width).toBeGreaterThanOrEqual(48);
+  expect((await page.getByRole("button", { name: /Delete chat first topic/ }).boundingBox())?.width).toBeGreaterThanOrEqual(48);
   await page.getByRole("button", { name: /Rename chat first topic/ }).click();
   await page.getByLabel("Chat name").fill("Melaka plan");
   await page.getByLabel("Chat name").press("Enter");
@@ -167,10 +169,11 @@ test("R11: simplified-mode notice when degraded", async ({ page }) => {
 });
 
 test("R12: profile is saved and sent with the request", async ({ page }) => {
+  await signedInUi(page);
   let body = null;
   await page.route("**/api/chat", (route) => { body = route.request().postDataJSON(); return route.fulfill({ status: 200, headers: { "content-type": "text/event-stream" }, body: sse([["delta", { text: "ok" }], ["done", {}]]) }); });
   await page.goto("/");
-  await page.getByRole("button", { name: /My profile/ }).click();
+  await openProfile(page);
   await page.getByLabel("Halal only").check();
   await page.getByLabel("peanut").check();
   await page.locator("#profSave").click();

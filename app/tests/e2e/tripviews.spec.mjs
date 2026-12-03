@@ -1,6 +1,6 @@
 // My trips views against the real backend: tabs (places, checklist, timeline, route map, chart), swap a stop, calendar export, print, skeletons.
 import { test, expect } from "@playwright/test";
-import { prepare, freshIp } from "./helpers.mjs";
+import { prepare, freshIp, openTrips } from "./helpers.mjs";
 
 test.use({ acceptDownloads: true });
 const uniq = () => "tv" + Date.now().toString(36) + Math.floor(Math.random() * 10000);
@@ -24,7 +24,7 @@ async function seed(page, { days = true } = {}) {
 }
 async function openTrip(page) {
   await page.goto("/");
-  await page.getByTestId("trips-open").click();
+  await openTrips(page);
   await page.getByTestId("trip-row").first().click();
   await expect(page.getByTestId("tab-places")).toBeVisible();
 }
@@ -199,7 +199,7 @@ test("skeletons: shown while the trip and the list load, gone afterwards, and st
   await page.route(`**/api/trips/${s.id}`, async (r) => { if (r.request().method() === "GET") await new Promise((x) => setTimeout(x, 700)); await r.continue(); });
   await page.route("**/api/trips", async (r) => { if (r.request().method() === "GET") await new Promise((x) => setTimeout(x, 500)); await r.continue(); });
   await page.goto("/");
-  await page.getByTestId("trips-open").click();
+  await openTrips(page);
   await expect(page.getByTestId("skeleton")).toBeVisible();
   expect(await page.locator(".skel").first().evaluate((e) => getComputedStyle(e).animationName)).toBe("none"); // reduced motion: static placeholders
   await expect(page.getByTestId("trip-row").first()).toBeVisible();
@@ -214,7 +214,7 @@ test("skeletons animate when motion is allowed", async ({ page }) => {
   const s = await seed(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.route(`**/api/trips/${s.id}`, async (r) => { if (r.request().method() === "GET") await new Promise((x) => setTimeout(x, 600)); await r.continue(); });
-  await page.goto("/"); await page.getByTestId("trips-open").click(); await page.getByTestId("trip-row").first().click();
+  await page.goto("/"); await openTrips(page); await page.getByTestId("trip-row").first().click();
   await expect(page.getByTestId("skeleton")).toBeVisible();
   expect(await page.locator(".skel").first().evaluate((e) => getComputedStyle(e).animationName)).toBe("skel");
 });
@@ -237,7 +237,7 @@ test("phone 375: tabs scroll inside their row, nothing overflows the screen, map
   await page.setViewportSize({ width: 375, height: 740 });
   await seed(page);
   await page.goto("/"); await page.locator("#menuBtn").click(); // the chat list drawer holds the My trips button on a phone
-  await page.getByTestId("trips-open").click(); await page.getByTestId("trip-row").first().click(); await expect(page.getByTestId("tab-places")).toBeVisible();
+  await openTrips(page); await page.getByTestId("trip-row").first().click(); await expect(page.getByTestId("tab-places")).toBeVisible();
   for (const t of tabs) {
     await page.getByTestId("tab-" + t).click();
     const o = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth - innerWidth, dlg: (() => { const d = document.querySelector("#tripsDlg"); return d.scrollWidth - d.clientWidth; })() }));

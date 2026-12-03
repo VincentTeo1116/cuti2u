@@ -6,14 +6,20 @@ SQL files that change an **existing** D1 database without deleting data. Every f
 |---|---|
 | `002_share_feedback.sql` | `shares` (30-day read-only chat links) and `feedback` (thumbs up/down). Already included in `../schema.sql`, kept for databases created earlier. |
 | `003_auth_trips.sql` | `users`, `sessions` (stores only a hash of the token), `oauth_tx` (sign-in state, single use), `user_chats`, `trips`, `trip_places`, `trip_shares`. |
+| `004_trip_order_dates.sql` | `trip_meta` and `trip_order` for saved trip dates and place order. |
+| `005_google_profile_picture.sql` | `user_profile_pictures` (one validated Google avatar URL per account; removed when the account is deleted). |
 
 ## Apply a migration
 
 ```bash
 # local database
 npx wrangler d1 execute cuti2u --local  --file=migrations/003_auth_trips.sql
-# live database (do this BEFORE deploying code that needs the tables)
-npx wrangler d1 execute cuti2u --remote --file=migrations/003_auth_trips.sql
+# saved trip dates and ordering
+npx wrangler d1 execute cuti2u --local  --file=migrations/004_trip_order_dates.sql
+# Google avatar storage (required before deploying the profile-image feature)
+npx wrangler d1 execute cuti2u --local  --file=migrations/005_google_profile_picture.sql
+# live database (apply each migration not yet applied, in order, before deploying code that needs it)
+npx wrangler d1 execute cuti2u --remote --file=migrations/005_google_profile_picture.sql
 ```
 
 Verify: `npx wrangler d1 execute cuti2u --remote --command "SELECT name FROM sqlite_master WHERE type='table'"`.

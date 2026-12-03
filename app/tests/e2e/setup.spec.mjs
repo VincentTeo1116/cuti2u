@@ -1,7 +1,7 @@
 // First-time setup wizard and travel style (R31, R32). Real backend for sign-in sync (APP_ENV=test login), mocked chat answers.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { prepare, sse, freshIp } from "./helpers.mjs";
+import { prepare, sse, freshIp, signedInUi, openProfile } from "./helpers.mjs";
 
 const PROFILE_KEY = "cuti2u.profile.v1";
 const fresh = (page) => prepare(page, { fresh: true }); // no pre-skipped setup: the wizard must appear
@@ -96,11 +96,12 @@ test("chat request carries language, style and safety needs but never the nickna
 
 test("turning the style off in My profile stops sending it", async ({ page }) => {
   await fresh(page);
+  await signedInUi(page);
   const sent = [];
   await page.route("**/api/chat", async (route) => { sent.push(route.request().postDataJSON()); await route.fulfill({ status: 200, headers: { "content-type": "text/event-stream" }, body: sse([["meta", { request_id: "abcdef012345", query: {}, cards: { items: [] }, degraded: [] }], ["delta", { text: "Here are two ideas." }], ["done", {}]]) }); });
   await page.goto("/");
   await throughToFood(page); await page.getByTestId("setup-next").click(); await runQuiz(page, 0); await page.getByTestId("setup-next").click();
-  await page.locator("#profBtn").click();
+  await openProfile(page);
   await page.getByTestId("p-use-style").uncheck();
   await page.locator("#profSave").click();
   await page.getByTestId("composer").fill("hello there");
@@ -110,7 +111,7 @@ test("turning the style off in My profile stops sending it", async ({ page }) =>
 });
 
 test("sliders adjust the result headline; retake from My profile runs only quiz and result", async ({ page }) => {
-  await fresh(page); await page.goto("/");
+  await fresh(page); await signedInUi(page); await page.goto("/");
   await throughToFood(page); await page.getByTestId("setup-next").click(); await runQuiz(page, 0);
   const before = await page.getByTestId("style-title").innerText();
   await page.getByTestId("axis-nature").fill("100");
@@ -118,7 +119,7 @@ test("sliders adjust the result headline; retake from My profile runs only quiz 
   await page.getByTestId("axis-nature").dispatchEvent("input");
   await expect(page.getByTestId("style-title")).not.toHaveText(before);
   await page.getByTestId("setup-next").click();
-  await page.locator("#profBtn").click();
+  await openProfile(page);
   await page.getByTestId("retake-quiz").click();
   await expect(wiz(page)).toBeVisible();
   await expect(page.locator(".setup-step")).toContainText("1");
@@ -155,7 +156,10 @@ for (const scheme of ["light", "dark"]) {
     test(`every wizard step passes axe and fits the screen (${scheme}, ${w}px)`, async ({ browser }) => {
       const ctx = await browser.newContext({ colorScheme: scheme, viewport: { width: w, height: 700 } });
       const page = await ctx.newPage();
-      await fresh(page); await page.goto("/");
+      await fresh(page);
+      await page.addInitScript((theme) => localStorage.setItem("cuti2u.theme.v1", theme), scheme);
+      await page.goto("/");
+      await expect(wiz(page)).toBeVisible();
       const check = async (label) => {
         const r = await new AxeBuilder({ page }).include("dialog.setup").withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
         expect(r.violations.map((v) => v.id + ": " + v.nodes.length), label).toEqual([]);
@@ -226,7 +230,7 @@ test("deeper round: skipping it still saves a profile with all 7 scores (guests)
 });
 
 test("home state step: optional, saved to the profile, and editable in My profile", async ({ page }) => {
-  await fresh(page); await page.goto("/");
+  await fresh(page); await signedInUi(page); await page.goto("/");
   await throughToFood(page); await page.getByTestId("setup-next").click(); // food -> home
   await expect(page.locator(".setup-step")).toContainText("4"); // step 4 of 6
   await expect(page.getByTestId("setup-home")).toHaveValue(""); // nothing chosen for you
@@ -234,8 +238,7 @@ test("home state step: optional, saved to the profile, and editable in My profil
   await runQuiz(page, 0);
   await page.getByTestId("setup-next").click(); // Finish
   expect((await getProfile(page)).home).toBe("PNG");
-  if (await page.locator("#menuBtn").isVisible()) await page.locator("#menuBtn").click();
-  await page.locator("#profBtn").click();
+  await openProfile(page);
   await expect(page.getByTestId("p-home")).toHaveValue("PNG");
   await page.getByTestId("p-home").selectOption("");
   await page.locator("#profSave").click();

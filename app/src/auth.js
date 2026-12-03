@@ -32,9 +32,9 @@ export async function getUser(request, env) {
   if (!tok || !/^[A-Za-z0-9_-]{20,80}$/.test(tok)) return null;
   try {
     const row = await env.DB.prepare(
-      "SELECT u.id, u.email, u.name, u.profile FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id_hash = ? AND s.expires_at > datetime('now')",
+      "SELECT u.id, u.email, u.name, u.profile, p.picture_url FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN user_profile_pictures p ON p.user_id = u.id WHERE s.id_hash = ? AND s.expires_at > datetime('now')",
     ).bind(await sha256hex(tok)).first();
-    return row ? { id: row.id, email: row.email, name: row.name, profile: parseProfile(row.profile) } : null;
+    return row ? { id: row.id, email: row.email, name: row.name, picture: row.picture_url || null, profile: parseProfile(row.profile) } : null;
   } catch { return null; } // database trouble means "not signed in", never "signed in"
 }
 
@@ -78,15 +78,31 @@ export function sanitizeProfile(p) {
   };
 }
 
-async function upsertUser(env, { sub, email, name }) {
+function cleanPicture(value) {
+  if (typeof value !== "string" || value.length > 2048) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password || !/^(?:[a-z0-9-]+\.)*googleusercontent\.com$/i.test(url.hostname)) return null;
+    return url.href;
+  } catch { return null; }
+}
+
+async function upsertUser(env, { sub, email, name, picture }) {
   const found = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(sub).first();
+  let id;
   if (found) {
     await env.DB.prepare("UPDATE users SET email = ?, name = ?, last_login = datetime('now') WHERE id = ?").bind(email, name, found.id).run();
-    return found.id;
+    id = found.id;
+  } else {
+    id = newId();
+    await env.DB.prepare("INSERT INTO users (id, google_sub, email, name, profile, last_login) VALUES (?,?,?,?,?,datetime('now'))")
+      .bind(id, sub, email, name, JSON.stringify(sanitizeProfile({}))).run();
   }
-  const id = newId();
-  await env.DB.prepare("INSERT INTO users (id, google_sub, email, name, profile, last_login) VALUES (?,?,?,?,?,datetime('now'))")
-    .bind(id, sub, email, name, JSON.stringify(sanitizeProfile({})), ).run();
+  const safePicture = cleanPicture(picture);
+  if (safePicture) {
+    await env.DB.prepare("INSERT INTO user_profile_pictures (user_id, picture_url) VALUES (?, ?) ON CONFLICT(user_id) DO UPDATE SET picture_url = excluded.picture_url")
+      .bind(id, safePicture).run();
+  }
   return id;
 }
 
@@ -142,7 +158,7 @@ async function googleCallback(request, env) {
   const okIss = claims.iss === "https://accounts.google.com" || claims.iss === "accounts.google.com";
   if (!okIss || claims.aud !== env.GOOGLE_CLIENT_ID || claims.nonce !== tx.nonce || !(claims.exp * 1000 > Date.now()) || !claims.sub) return fail("invalid");
   if (claims.email && claims.email_verified === false) return fail("email_unverified");
-  const userId = await upsertUser(env, { sub: String(claims.sub), email: String(claims.email || "").slice(0, 200), name: String(claims.name || "").slice(0, 100) });
+  const userId = await upsertUser(env, { sub: String(claims.sub), email: String(claims.email || "").slice(0, 200), name: String(claims.name || "").slice(0, 100), picture: claims.picture });
   return redirect(safeReturn(tx.return_to), [await createSession(request, env, userId)]);
 }
 
@@ -152,7 +168,7 @@ async function testLogin(request, env, readBody) {
   const b = await readBody(request);
   const sub = String(b?.sub || "").slice(0, 64);
   if (!sub) throw new ApiError(422, "invalid_request", "sub is required.");
-  const userId = await upsertUser(env, { sub: "test:" + sub, email: String(b.email || sub + "@example.test").slice(0, 200), name: String(b.name || sub).slice(0, 100) });
+  const userId = await upsertUser(env, { sub: "test:" + sub, email: String(b.email || sub + "@example.test").slice(0, 200), name: String(b.name || sub).slice(0, 100), picture: b.picture });
   const h = secureHeaders(new Headers({ "content-type": "application/json", "cache-control": "no-store" }));
   h.append("Set-Cookie", await createSession(request, env, userId));
   return new Response(JSON.stringify({ ok: true, user_id: userId }), { status: 200, headers: h });
@@ -204,6 +220,7 @@ export async function handleAuthRoute(request, env, path, readBody) {
         env.DB.prepare("DELETE FROM trip_shares WHERE user_id = ?").bind(u.id),
         env.DB.prepare("DELETE FROM user_chats WHERE user_id = ?").bind(u.id),
         env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(u.id),
+        env.DB.prepare("DELETE FROM user_profile_pictures WHERE user_id = ?").bind(u.id),
         env.DB.prepare("DELETE FROM users WHERE id = ?").bind(u.id),
       ]);
       const h = secureHeaders(new Headers({ "content-type": "application/json", "cache-control": "no-store" }));
@@ -212,7 +229,7 @@ export async function handleAuthRoute(request, env, path, readBody) {
     }
     need("GET");
     const u = await getUser(request, env);
-    return jsonResponse(u ? { signed_in: true, user: { id: u.id, name: u.name, email: u.email }, profile: u.profile, login_required: env.REQUIRE_LOGIN === "1" } : { signed_in: false, login_required: env.REQUIRE_LOGIN === "1", human_required: enforcing(request, env), turnstile_sitekey: enforcing(request, env) ? env.TURNSTILE_SITEKEY : undefined });
+    return jsonResponse(u ? { signed_in: true, user: { id: u.id, name: u.name, email: u.email, picture: u.picture }, profile: u.profile, login_required: env.REQUIRE_LOGIN === "1" } : { signed_in: false, login_required: env.REQUIRE_LOGIN === "1", human_required: enforcing(request, env), turnstile_sitekey: enforcing(request, env) ? env.TURNSTILE_SITEKEY : undefined });
   }
 
   if (path === "/api/me/profile") {
