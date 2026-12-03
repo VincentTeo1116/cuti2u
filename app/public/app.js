@@ -18,7 +18,7 @@ import { ensureHuman, resetHuman } from "/human.js";
 import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, openSaveTripMenu } from "/trips.js";
 import { openWaiterCard, relocalizeWaiter } from "/waiter.js";
 import { cardNeeds, hasNeeds } from "/waiter-text.js";
-import { loadPhotos, photoStrip, relocalizeViewer } from "/photos.js";
+import { loadPhotos, photosFor, photoStrip, relocalizeViewer } from "/photos.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
 const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
@@ -230,6 +230,7 @@ function attCard(s) {
 }
 function renderCards(host, cards) {
   host.replaceChildren();
+  shownWaiter = hasNeeds(cardNeeds(profile)); // what the cards now show, so a profile sync that changes nothing does not redraw them
   if (!cards) return;
   if (cards.note === "few_verified_halal") host.append(el("div", "notice", t("Few verified-halal places matched, so unverified ones are included and clearly labelled.")));
   if (cards.plan) host.append(planSummary(cards.plan));
@@ -928,9 +929,13 @@ async function accountSync() {
   const sp = normProfile(acct.profile, ALLERGENS);
   if (profileIsBlank(sp)) { if (!profileIsBlank(profile)) pushProfile(profile).catch(() => {}); }
   else { profile = sp; store.set(LS.profile, JSON.stringify(profile)); if (profile.lang && profile.lang !== getLang()) setLang(profile.lang); renderAccount(); }
+  const before = new Set(chats);
   const r = await mergeChats(chats, uid);
-  chats = r.chats;
-  if (r.changed) { if (!chats.length) newChat(); save(); if (!busy) { if (!activeChat()) activeId = chats[0]?.id; renderChat(); } }
+  const startedMeanwhile = chats.filter((c) => !before.has(c)); // a chat begun while the sync was running is kept
+  chats = [...startedMeanwhile, ...r.chats.filter((c) => !startedMeanwhile.includes(c))];
+  if (startedMeanwhile.length) r.changed = true;
+  // redraw only when the sync changed what is shown: a redraw after a mere upload would close an open menu
+  if (r.changed) { if (!chats.length) newChat(); save(); if (!busy && (r.redraw || !activeChat())) { if (!activeChat()) activeId = chats[0]?.id; renderChat(); } }
   renderSidebar();
   await refreshTrips();
 }
@@ -946,8 +951,11 @@ function profileChanged() {
   if (profile.lang && profile.lang !== getLang()) setLang(profile.lang);
   renderAccount();
   const c = activeChat(); if (c && !c.messages.length && !live) renderChat();
-  for (const r of mounted) r.setCards(); // the "Ask the waiter" button depends on the saved needs
+  // the "Ask the waiter" button depends on the saved needs: redraw cards only when that changes (a redraw would close an open menu)
+  const waiter = hasNeeds(cardNeeds(profile));
+  if (waiter !== shownWaiter) { shownWaiter = waiter; for (const r of mounted) r.setCards(); }
 }
+let shownWaiter = null;
 // "Show the waiter" card: built here from the profile; needs picked inside the card are saved to the profile (they filter answers too).
 function showWaiter() {
   closeDrawer();
@@ -997,7 +1005,8 @@ function netBanner() { const off = !navigator.onLine; showBanner(off ? t("You're
 function init() {
   setLang(savedLang()); // before the first render, so nothing flashes in English
   loadState();
-  loadPhotos().then((any) => { if (any) for (const r of mounted) r.setCards(); }); // cards drawn before the photo list arrived get their photos
+  // cards drawn before the photo list arrived get their photos; only those answers are redrawn (a redraw would close an open menu)
+  loadPhotos().then((any) => { if (any) for (const r of mounted) if (r.m.cards?.days?.some((d) => d.stops?.some((x) => photosFor(x.id).length)) && !r.cardsHost.querySelector(".ph")) r.setCards(); });
   if (!chats.length) newChat(); else { activeId = chats[0].id; renderSidebar(); renderChat(); }
   if (storageBlocked) showBanner(t("Your browser blocks saving, so chats will be lost when you close this tab."));
 
