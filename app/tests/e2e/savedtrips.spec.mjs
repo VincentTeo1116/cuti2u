@@ -88,7 +88,7 @@ test("editor: up and down buttons reorder within a day, step across days, and th
   const before = await rowNames(page);
   await page.getByTestId("place-row").nth(0).getByTestId("move-down").click();
   await expect.poll(async () => (await rowNames(page))[0]).toBe(before[1]);
-  expect((await getTrip(page, s.id)).places.map((p) => p.place.name).slice(0, 2)).toEqual([before[1], before[0]]);
+  await expect.poll(async () => (await getTrip(page, s.id)).places.map((p) => p.place.name).slice(0, 2)).toEqual([before[1], before[0]]); // the screen moves first; the save follows
   // the last place of day 1 steps down into day 2 (first there)
   await expect(page.getByTestId("place-row")).toHaveCount(6);
   const mid = await rowNames(page);

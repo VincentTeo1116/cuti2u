@@ -124,6 +124,16 @@ console.log("== prompt-injection through the date text ==");
   ok(r.status === 200 && /WEATHER: <weather> holds/.test(r.prompt) && (r.meta.cards.days || []).every((d) => !d.weather || Number.isFinite(d.weather.pop)), "the forecast shown comes from the service, not from the message");
 }
 
+console.log("== trip planner: reply language follows the app ==");
+for (const lang of ["zh", "ms", "en"]) {
+  const r = await chat({ message: "Plan a 2-day trip through Penang, arriving at Penang International Airport and leaving from the same place.", plan: PLAN, profile: { lang }, mode: "trip" }, FIX);
+  ok(r.status === 200 && r.meta.query.language === lang, "plan sent as an English sentence, app in " + lang + " -> replies in " + lang, r.meta?.query?.language);
+}
+{
+  const r = await chat({ message: "Plan a trip.", plan: PLAN, profile: { lang: "xx" }, mode: "trip" }, FIX);
+  ok(r.status === 200 && r.meta.query.language === "en", "an unknown language falls back to the text language");
+}
+
 console.log("== real provider (shape only) ==");
 {
   const r = await wx(`lat=3.139&lng=101.687&start=${addDays(today, 1)}&end=${addDays(today, 2)}`);

@@ -698,7 +698,7 @@ async function run(chat, user, bot) {
   let raf = 0;
   const paint = () => { raf = 0; refs.setText(); if (nearBottom(log)) log.scrollTop = log.scrollHeight; };
   try {
-    const payload = JSON.stringify({ message: user.wire || user.content, history: historyFor(chat, idx - 1), profile: user.plan ? { ...chatProfile(profile), lang: profile.lang || getLang() } : chatProfile(profile), mode, location: loc, session, trip_id: activeTripId() || undefined, ...(user.plan ? { plan: user.plan } : {}) });
+    const payload = JSON.stringify({ message: user.wire || user.content, history: historyFor(chat, idx - 1), profile: user.plan ? { ...chatProfile(profile), lang: getLang() } : chatProfile(profile) /* a plan is sent as a fixed English sentence: reply in the language on screen */, mode, location: loc, session, trip_id: activeTripId() || undefined, ...(user.plan ? { plan: user.plan } : {}) });
     const post = () => fetch("/api/chat", { method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json" }, body: payload });
     const human = () => ensureHuman().catch((e) => { throw Object.assign(e, { human: true }); }); // Turnstile for guests (R30)
     await human();

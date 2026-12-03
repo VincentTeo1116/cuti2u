@@ -239,5 +239,5 @@ test("home state step: optional, saved to the profile, and editable in My profil
   await expect(page.getByTestId("p-home")).toHaveValue("PNG");
   await page.getByTestId("p-home").selectOption("");
   await page.locator("#profSave").click();
-  expect((await getProfile(page)).home).toBe(null);
+  await expect.poll(async () => (await getProfile(page)).home).toBe(null); // saved when the dialog has closed
 });

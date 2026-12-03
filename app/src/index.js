@@ -83,7 +83,9 @@ async function runPipeline(env, req, rid, faults, send) {
   let q, nluDown, uTrace;
   if (req.plan) { // R36: the form is already structured, so no AI call is made to understand it
     await emit("understand", "start", { model: null });
-    q = understandPlan(req.message, req.profile); q.intent = "trip"; q.region = req.plan.states[0]; q.days = req.plan.days; q.categories = []; q.near_me = false;
+    q = understandPlan(req.message, req.profile); q.intent = "trip";
+    q.region = req.plan.states[0]; q.days = req.plan.days; q.categories = []; q.near_me = false;
+    if (["en", "ms", "zh"].includes(req.profile?.lang)) q.language = req.profile.lang; // the form text is always English; the reply follows the app language
     nluDown = false; uTrace = { method: "form", model: null, system: null, user: req.message, raw: null };
   } else {
     await emit("understand", "start", { model: env.CHAT_MODEL });
