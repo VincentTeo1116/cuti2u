@@ -53,3 +53,6 @@ A full-screen card the user holds out to restaurant staff: their allergies (with
 
 ### Place photos (`photos.js`, `photos.json`, `images/places/`)
 Attraction cards show a swipeable photo strip; tapping a photo opens a full-screen viewer (prev/next, zoom, 3-second slideshow that stops on touch and is off for reduced motion). Saved trips show a small thumbnail. `photos.json` maps an attraction id to its photos with author, licence and source; it is built and checked with `scripts/photos.mjs` (see `docs/PHOTOS_REVIEW.md`). Restaurants have no photos.
+
+### Long weekends (`longweekend.js`, `holidays.js`)
+Sidebar "Long weekends": upcoming breaks for the user's home state from the official 2027 public holiday list, with leave-day ideas and a button that opens the trip planner on those dates. `holidays.js` is pure data and logic (no DOM) and names its source; Islamic and replacement days are labelled "expected". The home state is part of the profile (My profile and an optional setup step).

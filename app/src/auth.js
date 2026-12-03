@@ -62,6 +62,7 @@ async function createSession(request, env, userId) {
 export function parseProfile(raw) {
   try { return sanitizeProfile(JSON.parse(raw || "{}")); } catch { return sanitizeProfile({}); }
 }
+const HOME_STATES = ["JHR", "KDH", "KTN", "KUL", "LBN", "MLK", "NSN", "PHG", "PJY", "PLS", "PNG", "PRK", "SBH", "SGR", "SWK", "TRG"];
 export function sanitizeProfile(p) {
   const o = p && typeof p === "object" ? p : {};
   return {
@@ -73,6 +74,7 @@ export function sanitizeProfile(p) {
     style: sanitizeStyle(o.style),
     use_style: o.use_style !== false,
     setup: o.setup === "done" || o.setup === "skipped" ? o.setup : null,
+    home: HOME_STATES.includes(o.home) ? o.home : null, // home state code only (long weekends); never a location
   };
 }
 

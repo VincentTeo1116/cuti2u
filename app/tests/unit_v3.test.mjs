@@ -55,7 +55,7 @@ test("maps link: single stop, multi-stop, waypoint cap reported", () => {
 });
 
 // v5 added setup/travel-style fields to the profile contract (R31); old shapes get these defaults
-const NEW_DEFAULTS = { lang: null, name: "", style: null, use_style: true, setup: null };
+const NEW_DEFAULTS = { lang: null, name: "", style: null, use_style: true, setup: null, home: null };
 test("profile sanitiser drops unknown allergens and non-boolean flags", () => {
   assert.deepEqual(sanitizeProfile({ halal: "yes", vegetarian: true, allergens: ["egg", "egg", "lava", 5] }), { halal: false, vegetarian: true, allergens: ["egg"], ...NEW_DEFAULTS });
   assert.deepEqual(sanitizeProfile(null), { halal: false, vegetarian: false, allergens: [], ...NEW_DEFAULTS });

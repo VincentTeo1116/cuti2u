@@ -1,9 +1,10 @@
-// First-time setup wizard (R31, R32): language -> nickname -> food needs -> travel-style quiz -> result. Skippable at every step.
+// First-time setup wizard (R31, R32): language -> nickname -> food needs -> home state (optional) -> travel-style quiz -> result. Skippable at every step.
 // Food needs are asked in a FIXED step and are never inferred from the quiz: halal/vegetarian/allergens are safety filters, the quiz only nudges ranking.
 // Returns a promise: { profile: {lang,name,halal,vegetarian,allergens,style,use_style}, status: "done" | "skipped" }. The caller saves it.
 import { el } from "/ui.js";
 import { t, setLang, LANGS, detectBrowserLang } from "/i18n.js";
 import { BANK } from "/quiz-bank.js";
+import { stateOptions } from "/longweekend.js";
 import { AXES, AXIS_KEYS, pickQuestions, pickDeeper, scoreAnswers, headline, hasStyle } from "/quizcore.js";
 
 const QUIZ_LEN = 8;
@@ -13,14 +14,14 @@ const NAME_MAX = 30;
 export function openSetup({ profile = {}, signedInName = "", allergens = [], labelAllergen = (a) => a, startAt = "lang", rng = Math.random } = {}) {
   return new Promise((resolve) => {
     const only = startAt === "quiz"; // "Retake" from the profile: just the quiz and the result
-    const steps = only ? ["quiz", "result"] : ["lang", "name", "food", "quiz", "result"];
+    const steps = only ? ["quiz", "result"] : ["lang", "name", "food", "home", "quiz", "result"];
     const s = {
       step: steps.indexOf(startAt) >= 0 ? steps.indexOf(startAt) : 0,
       lang: profile.lang || detectBrowserLang(),
       name: profile.name || String(signedInName || "").trim().split(/\s+/)[0] || "",
       halal: !!profile.halal, vegetarian: !!profile.vegetarian, allergens: [...(profile.allergens || [])],
       qs: pickQuestions(BANK, QUIZ_LEN, rng), qi: -1, answers: {}, order: {}, round: 1, deepDone: false,
-      style: profile.style || null, useStyle: profile.use_style !== false, err: "",
+      style: profile.style || null, useStyle: profile.use_style !== false, err: "", home: profile.home || null,
     };
     s.qs1 = s.qs; // the first round, restored when the extra round ends
     setLang(s.lang);
@@ -30,7 +31,7 @@ export function openSetup({ profile = {}, signedInName = "", allergens = [], lab
     document.body.append(d);
     let finished = false;
     const out = (status) => ({
-      profile: { lang: s.lang, name: s.name, halal: s.halal, vegetarian: s.vegetarian, allergens: s.allergens, style: status === "done" && hasStyle(s.style) ? s.style : (profile.style || null), use_style: s.useStyle },
+      profile: { lang: s.lang, name: s.name, halal: s.halal, vegetarian: s.vegetarian, allergens: s.allergens, style: status === "done" && hasStyle(s.style) ? s.style : (profile.style || null), use_style: s.useStyle, home: s.home },
       status,
     });
     const end = (status) => { if (finished) return; finished = true; const r = out(status); d.close(); d.remove(); resolve(r); };
@@ -90,6 +91,18 @@ export function openSetup({ profile = {}, signedInName = "", allergens = [], lab
         el("p", "mut small", t("Halal and allergen details may be unverified. Always confirm with the restaurant.")), foot()];
     }
 
+    // Optional: only the state name, used for long weekends (holidays and weekends differ by state). No location is asked or kept.
+    function viewHome() {
+      const lab = el("label", "setup-home");
+      lab.append(el("span", null, t("Home state")));
+      const sel = el("select", null, null, { "data-testid": "setup-home" });
+      sel.append(el("option", null, t("Prefer not to say"), { value: "" }), ...stateOptions().map(([c, n]) => el("option", null, n, { value: c })));
+      sel.value = s.home || "";
+      sel.onchange = () => { s.home = sel.value || null; };
+      lab.append(sel);
+      return [head(t("Where do you live?")), el("p", "mut", t("Optional. We use only your state to show your long weekends, because public holidays and weekends differ between states.")), lab, foot()];
+    }
+
     function viewQuiz() {
       if (s.qi < 0) {
         const start = () => { s.qi = 0; render(); };
@@ -137,7 +150,7 @@ export function openSetup({ profile = {}, signedInName = "", allergens = [], lab
         foot({ nextLabel: t("Finish"), onNext: () => end("done") })];
     }
 
-    const VIEWS = { lang: viewLang, name: viewName, food: viewFood, quiz: viewQuiz, result: viewResult };
+    const VIEWS = { lang: viewLang, name: viewName, food: viewFood, home: viewHome, quiz: viewQuiz, result: viewResult };
     function render(keep) {
       d.replaceChildren(...VIEWS[stepName()]());
       const target = keep && d.contains(keep) ? keep : d.querySelector("[data-testid=setup-name], .choice-btn, #setupTitle");

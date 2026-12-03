@@ -10,6 +10,7 @@ const wiz = (page) => page.locator("dialog.setup");
 const H = () => ({ "x-test-ip": freshIp(), "x-requested-with": "cuti2u", "content-type": "application/json" });
 
 async function runQuiz(page, pick = 0) {
+  if (await page.getByTestId("setup-home").isVisible()) await page.getByTestId("setup-next").click(); // the optional home-state step
   await page.getByTestId("setup-next").click(); // "Start"
   for (let i = 0; i < 8; i++) {
     await expect(page.locator("progress.setup-bar")).toHaveJSProperty("value", i + 1);
@@ -166,6 +167,7 @@ for (const scheme of ["light", "dark"]) {
       await check("language");
       await page.getByTestId("setup-next").click(); await check("name");
       await page.getByTestId("setup-name").fill("Mei"); await page.getByTestId("setup-next").click(); await check("food");
+      await page.getByTestId("setup-next").click(); await check("home state");
       await page.getByTestId("setup-next").click(); await check("quiz intro");
       await page.getByTestId("setup-next").click(); await check("question");
       for (let i = 0; i < 8; i++) await page.getByTestId("quiz-opt").first().click();
@@ -221,4 +223,21 @@ test("deeper round: skipping it still saves a profile with all 7 scores (guests)
   await runQuiz(page, 0);
   await page.getByTestId("setup-next").click(); // Finish without the extra round
   const p = await getProfile(page); expect(Object.keys(p.style)).toHaveLength(7);
+});
+
+test("home state step: optional, saved to the profile, and editable in My profile", async ({ page }) => {
+  await fresh(page); await page.goto("/");
+  await throughToFood(page); await page.getByTestId("setup-next").click(); // food -> home
+  await expect(page.locator(".setup-step")).toContainText("4"); // step 4 of 6
+  await expect(page.getByTestId("setup-home")).toHaveValue(""); // nothing chosen for you
+  await page.getByTestId("setup-home").selectOption("PNG");
+  await runQuiz(page, 0);
+  await page.getByTestId("setup-next").click(); // Finish
+  expect((await getProfile(page)).home).toBe("PNG");
+  if (await page.locator("#menuBtn").isVisible()) await page.locator("#menuBtn").click();
+  await page.locator("#profBtn").click();
+  await expect(page.getByTestId("p-home")).toHaveValue("PNG");
+  await page.getByTestId("p-home").selectOption("");
+  await page.locator("#profSave").click();
+  expect((await getProfile(page)).home).toBe(null);
 });

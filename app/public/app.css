@@ -704,3 +704,21 @@ dialog.viewer::backdrop{background:#000}
 .prow-ph{flex:none;align-self:center;width:72px;height:41px;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:zoom-in;background:var(--surface2)}
 .prow-ph img{display:block;width:100%;height:100%;object-fit:cover}
 .prow-top:has(.prow-ph){align-items:center}
+
+/* ---- long weekends (public/longweekend.js) and home state ---- */
+.setup-home{display:flex;flex-direction:column;align-items:stretch;gap:var(--s1);margin:var(--s3) 0}
+.setup-home select,.lw-state select,#pHome{min-height:44px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0 var(--s2);font:inherit}
+.lw-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.lw-head h2{margin:0}
+.lw-ctl{display:flex;flex-wrap:wrap;align-items:end;gap:var(--s2) var(--s4);margin:var(--s3) 0}
+dialog .lw-state,dialog .setup-home{display:flex;flex-direction:column;align-items:stretch;gap:var(--s1);min-height:0}
+.lw-leave{min-height:44px}
+.lw-week{margin:0 0 var(--s2)}
+.lw-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.lw-item{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1)}
+.lw-item.bridge{border-style:dashed}
+.lw-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.lw-dates{font-weight:700}
+.lw-hols,.lw-leave-days{margin:0;font-size:.9rem}
+.lw-item .act{align-self:flex-start}
+.lw-src{margin-top:var(--s3);font-size:.8rem}

@@ -19,6 +19,7 @@ import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, ope
 import { openWaiterCard, relocalizeWaiter } from "/waiter.js";
 import { cardNeeds, hasNeeds } from "/waiter-text.js";
 import { loadPhotos, photosFor, photoStrip, relocalizeViewer } from "/photos.js";
+import { openLongWeekends, stateOptions } from "/longweekend.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
 const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
@@ -303,9 +304,10 @@ function planText(plan) {
   return parts.join(" · ");
 }
 let lastPlan = null;
-async function startPlan() {
+// initial: dates from the long-weekend list ({start, end, days}); otherwise the last plan is offered again
+async function startPlan(initial) {
   if (busy) return;
-  const plan = await openPlanner({ initial: lastPlan || {} });
+  const plan = await openPlanner({ initial: initial ? { ...(lastPlan || {}), ...initial } : lastPlan || {} });
   if (!plan) return;
   lastPlan = plan;
   const { order } = orderStates(plan);
@@ -957,6 +959,15 @@ function profileChanged() {
 }
 let shownWaiter = null;
 // "Show the waiter" card: built here from the profile; needs picked inside the card are saved to the profile (they filter answers too).
+// Long weekends for the home state; choosing a state there saves it to the profile; "Plan a trip" opens the planner on those dates.
+function showLongWeekends() {
+  closeDrawer();
+  openLongWeekends({
+    home: profile.home,
+    onHome: (code) => { profile = normProfile({ ...profile, home: code || null }, ALLERGENS); persistProfile(); },
+    onPlan: ({ start, end, days }) => startPlan({ start, end, days }),
+  });
+}
 function showWaiter() {
   closeDrawer();
   openWaiterCard({
@@ -1045,6 +1056,8 @@ function init() {
   $("#profBtn").onclick = () => {
     $("#pHalal").checked = profile.halal; $("#pVeg").checked = profile.vegetarian;
     $("#pName").value = profile.name; $("#pLang").value = profile.lang || getLang();
+    $("#pHome").replaceChildren(el("option", null, t("Not set"), { value: "" }), ...stateOptions().map(([c, n]) => el("option", null, n, { value: c }))); // rebuilt each time: names follow the language
+    $("#pHome").value = profile.home || "";
     $("#pUseStyle").checked = profile.use_style;
     $("#pStyle").textContent = hasStyle(profile.style) ? headline(profile.style).map((x) => t(x)).join(" · ") : t("Not set yet");
     $("#pAl").querySelectorAll("input").forEach((i) => { i.checked = profile.allergens.includes(i.value); });
@@ -1057,13 +1070,14 @@ function init() {
   };
   $("#prof").addEventListener("close", () => {
     if ($("#prof").returnValue !== "save") return;
-    profile = normProfile({ ...profile, halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value), name: $("#pName").value, lang: $("#pLang").value, use_style: $("#pUseStyle").checked }, ALLERGENS);
+    profile = normProfile({ ...profile, halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value), name: $("#pName").value, lang: $("#pLang").value, home: $("#pHome").value || null, use_style: $("#pUseStyle").checked }, ALLERGENS);
     store.set(LS.profile, JSON.stringify(profile)); profileChanged();
     if (acct.signedIn) pushProfile(profile).then(() => toast(t("Profile saved to your account")), () => toast(t("Saved here, but it could not sync to your account."))); else toast(t("Profile saved"));
   });
   $("#pLang").append(...LANGS.map((l) => el("option", null, l.label, { value: l.code })));
   $("#retake").onclick = () => { $("#prof").close(); runSetup("quiz"); };
   $("#waiterBtn").onclick = showWaiter;
+  $("#lwBtn").onclick = showLongWeekends;
   $("#pWaiter").onclick = () => { $("#prof").close(); showWaiter(); }; // unsaved profile edits are dropped, as with Cancel
   $("#setupBtn").onclick = () => runSetup("lang");
   window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();

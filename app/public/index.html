@@ -57,6 +57,10 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg>
         <span data-t>Allergy card</span>
       </button>
+      <button id="lwBtn" class="btn" type="button" data-testid="lw-open">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z"/><path d="M4 10h16"/><path d="M8 3v5"/><path d="M16 3v5"/></svg>
+        <span data-t>Long weekends</span>
+      </button>
       <small id="syncNote" class="mut">Chats are saved only in this browser.</small>
     </div>
   </aside>
@@ -124,6 +128,7 @@
     <p id="profNote" class="mut">Saved in this browser and applied to every answer as a safety filter.</p>
     <div class="prof-field"><label for="pName" data-t>Nickname</label><input type="text" id="pName" maxlength="30" autocomplete="nickname" data-testid="p-name"></div>
     <div class="prof-field"><label for="pLang" data-t>Language</label><select id="pLang" data-testid="p-lang"></select></div>
+    <div class="prof-field"><label for="pHome" data-t>Home state</label><select id="pHome" data-testid="p-home"></select></div>
     <label><input type="checkbox" id="pHalal"> <span data-t>Halal only</span></label>
     <label><input type="checkbox" id="pVeg"> <span data-t>Vegetarian</span></label>
     <fieldset><legend data-t>Allergies</legend><div id="pAl" class="al-grid"></div></fieldset>
