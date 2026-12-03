@@ -41,7 +41,8 @@ export async function dailyCapReached(env) {
   const cap = Number(env.DAILY_CAP || 5000);
   if (Date.now() - capCache.at > 30000) {
     try {
-      const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM usage_log WHERE ts >= date('now')").first();
+      // voice rows (quota reservations, R41) have their own D1 quotas and must not use up the chat's cap
+      const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM usage_log WHERE ts >= date('now') AND (intent IS NULL OR intent NOT IN ('voice_asr', 'voice_llm', 'voice_tts'))").first();
       capCache = { at: Date.now(), n: r?.n || 0 };
     } catch { return false; } // if we cannot count, do not block users
   }

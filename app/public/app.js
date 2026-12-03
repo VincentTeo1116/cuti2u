@@ -16,6 +16,9 @@ import { errKey, errText } from "/api.js";
 import { acct, loadMe, signInUrl, signOut, deleteAccount, pushProfile, pushChat, deleteRemoteChat, mergeChats, flushChats, flushDeletes, pendingDeletes, clearPendingDeletes } from "/account.js";
 import { ensureHuman, resetHuman } from "/human.js";
 import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, openSaveTripMenu } from "/trips.js";
+import { initVoice } from "/voice.js";
+import { createDictation, cancelAllDictation, fmtClock } from "/voiceinput.js";
+import { transcribeForm } from "/voiceapi.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
 const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
@@ -171,7 +174,7 @@ function newChat() {
   save(); renderSidebar(); renderChat();
   return c;
 }
-function selectChat(id) { activeId = id; renderSidebar(); renderChat(); }
+function selectChat(id) { cancelAllDictation(); activeId = id; renderSidebar(); renderChat(); }
 
 const drawerOpen = () => $("#sidebar").classList.contains("open");
 function openDrawer() { $("#sidebar").classList.add("open"); $("#scrim").hidden = false; $("#menuBtn").setAttribute("aria-expanded", "true"); $("#newChat").focus(); }
@@ -957,6 +960,78 @@ async function startAccount() { try { await accountSync(); } finally { maybeSetu
 function autosize() { const q = $("#q"); q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 160) + "px"; }
 function updateCount() { const n = $("#q").value.length; $("#count").textContent = n > 800 ? `${n}/1000` : ""; refreshSend(); }
 
+// ---------------------------------------------------------------- voice input in the composer (R42)
+// Speak instead of typing: one recording -> one speech-to-text call -> the text is ADDED to the message box. It is never sent:
+// the user reads/edits it and presses Send, so send(), run(), history and sessions are exactly the same as for typed text.
+const DICT_MAX_MS = 30000;
+let dict = null, dictAsking = false;
+const VOICE_CONSENT = "cuti2u.voice.consent.v1"; // the same consent key as the voice helper
+function dictAnnounce(msg) { const a = $("#dictAnnounce"); if (a) a.textContent = msg || ""; }
+function renderDict(st) {
+  const b = $("#dictateBtn"); if (!b) return;
+  const p = st.phase, rec = p === "recording", busyNow = p === "starting" || p === "stopping" || p === "uploading";
+  b.dataset.state = rec ? "rec" : busyNow ? "loading" : p === "error" ? "error" : "off";
+  b.setAttribute("aria-pressed", String(rec));
+  b.setAttribute("aria-label", rec ? t("Stop recording") : p === "uploading" ? t("Transcribing…") : p === "stopping" ? t("Checking the recording…") : t("Speak your message"));
+  b.disabled = busyNow || (!navigator.onLine && !rec);
+  const s = $("#dictStatus");
+  if (s) s.textContent = rec ? `${fmtClock(st.ms)} / ${fmtClock(DICT_MAX_MS)}` : p === "starting" ? t("Waiting for the microphone…") : p === "stopping" ? t("Checking the recording…") : p === "uploading" ? t("Transcribing…") : "";
+  dictAnnounce(rec ? t("Recording… press the button again when you finish.") : p === "uploading" ? t("Transcribing…") : "");
+  if (p === "confirm" && !dictAsking) askDictConfirm(st.confirm);
+  if (p === "error" && !dictAsking) showDictError(st);
+}
+async function askDictConfirm(kind) {
+  dictAsking = true;
+  const title = kind === "silent" ? t("We didn't hear any speech in this recording.") : t("Your microphone cut out for a moment during this recording, so some words may be missing. Please record again.");
+  const ok = await confirmBox(title, t("Send it anyway, or record again?"), t("Send anyway"));
+  dictAsking = false;
+  if (ok) dict.send(); else dict.discard(); // Send anyway = exactly one upload; Cancel = discarded, nothing uploaded
+}
+async function showDictError(st) {
+  if (st.retry) { // connection or temporary service trouble: the SAME recording can be re-sent, but only with an explicit tap
+    dictAsking = true;
+    const again = await confirmBox(st.message, t("Try sending the same recording again?"), t("Try again"));
+    dictAsking = false;
+    if (again) dict.send(); else dict.discard();
+    return;
+  }
+  toast(st.message);
+  dict.discard();
+}
+function insertDictation(text) {
+  const q = $("#q");
+  const cur = q.value;
+  q.value = cur && !/\s$/.test(cur) ? cur + " " + text : cur + text; // added after anything already typed, never replacing it
+  autosize(); updateCount();
+  q.focus(); q.setSelectionRange(q.value.length, q.value.length);
+  if (q.value.length > 1000) toast(t("Your message is over 1000 characters. Please shorten it before sending."));
+}
+async function onDictateClick() {
+  const p = dict.state.phase;
+  if (p === "recording") { dict.stop(); return; }
+  if (p !== "idle") return;
+  if (store.get(VOICE_CONSENT) !== "1") { // first use: say where the audio goes
+    const ok = await confirmBox(t("Speak instead of typing"), t("Your speech is sent to ILMU, an AI service by YTL AI Labs that processes data in Malaysia, to turn it into text. cuti2u does not save the recording. ILMU may keep request data for up to 30 days."), t("I understand"));
+    if (!ok) return;
+    store.set(VOICE_CONSENT, "1");
+  }
+  dict.start();
+}
+function initDictation() {
+  dict = createDictation({
+    maxMs: DICT_MAX_MS, transport: transcribeForm, lang: getLang,
+    onChange: renderDict,
+    onTick: (ms) => { const s = $("#dictStatus"); if (s && dict.state.phase === "recording") s.textContent = `${fmtClock(ms)} / ${fmtClock(DICT_MAX_MS)}`; },
+    onText: insertDictation,
+  });
+  $("#dictateBtn").onclick = onDictateClick;
+  const refresh = () => renderDict(dict.state);
+  window.addEventListener("online", refresh);
+  window.addEventListener("offline", () => { cancelAllDictation(); refresh(); });
+  onLangChange(refresh);
+  refresh();
+}
+
 // Everything that is drawn from JS (not marked with data-t in the HTML) is redrawn when the language changes. Chat message text is never touched.
 const allergenTexts = [];
 function relocalize() {
@@ -990,7 +1065,7 @@ function init() {
   });
   $("#q").addEventListener("input", () => { autosize(); updateCount(); });
   $("#stop").onclick = () => ctrl?.abort();
-  $("#newChat").onclick = () => { newChat(); closeDrawer(); $("#q").focus(); };
+  $("#newChat").onclick = () => { cancelAllDictation(); newChat(); closeDrawer(); $("#q").focus(); };
   $("#menuBtn").onclick = () => (drawerOpen() ? closeDrawer() : openDrawer());
   $("#scrim").onclick = closeDrawer;
   initModeMenu();
@@ -1039,6 +1114,8 @@ function init() {
   showLoc(() => setLocState("off")); // replaces the static English label from the HTML
   autosize();
   initTrips();
+  initDictation();
+  initVoice({ prefill: (text) => { const q = $("#q"); q.value = text.slice(0, 1000); autosize(); updateCount(); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }); // R37-R40 voice helper
   startAccount();
   window.addEventListener("online", syncAll);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncAll(); });
