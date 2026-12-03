@@ -360,7 +360,9 @@ function placeRow(tripId, e, reload) {
   const pics = p && p.type !== "restaurant" ? photosFor(p.id) : [];
   if (pics.length) { // a small photo of a sight; opens the full-screen viewer
     const th = el("button", "prow-ph", null, { type: "button", "aria-label": t("Open photo {n} of {total} full screen", { n: 1, total: pics.length }) + ": " + p.name, "data-testid": "trip-photo" });
-    th.append(el("img", null, null, { src: pics[0].sm, width: "400", height: "225", alt: "", loading: "lazy", decoding: "async" }));
+    const im = el("img", null, null, { src: pics[0].sm, width: "400", height: "225", alt: "", loading: "lazy", decoding: "async" });
+    im.addEventListener("error", () => th.remove(), { once: true }); // a photo that fails to load is dropped, not shown broken
+    th.append(im);
     th.onclick = () => openViewer(p.id, p.name, 0);
     top.append(th);
   }
