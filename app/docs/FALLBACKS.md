@@ -20,3 +20,6 @@ Rule: a failure never makes an answer more permissive. Halal, allergen and regio
 | Page closed mid-answer | Reloaded message marked interrupted | "This answer was interrupted" | Coded, not tested |
 | JavaScript disabled | `<noscript>` notice | Message | Not tested |
 | Model returns HTML/script | Escaped before render | Plain text | browser + unit + mutation check |
+| A place photo fails to load | The photo strip (card) or thumbnail (saved trip) is removed | The card without a photo, never a broken image | browser (`photos.spec`, all images blocked) |
+| Restaurant allergens not known (OpenStreetMap listings) | Hidden whenever the user has an allergy filter | Others see "Allergens not checked: ask the staff" | integration v10 |
+| Question names a place but no state | State taken from the place name if it is in only one state; otherwise ask | The place first in the answer, or "which state?" | unit v17 + integration v10 |

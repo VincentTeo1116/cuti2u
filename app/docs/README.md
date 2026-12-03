@@ -9,7 +9,6 @@ The written record of what cuti2u must do, how it is built, and what has actuall
 | `FALLBACKS.md` | Every external dependency (ILMU, Turnstile, Google, D1, the browser) and what happens when it fails. |
 | `TRACEABILITY.md` | Requirement to code to test mapping. |
 | `VERIFICATION.md` | The honest test report: what was verified and how, bugs found and fixed, **and what was not verified**. Newest section is at the bottom. |
-| `TRIPS_DRAFT.md` | Requirements and design for sign-in and trips (R17 to R29), including the owner's decisions. |
 | `screenshots/` | Evidence images written by the browser tests (layout, trips, popovers). Safe to delete and regenerate with `npm run test:e2e`. |
 
 ## Rules

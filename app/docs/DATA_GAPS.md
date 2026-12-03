@@ -1,19 +1,19 @@
 # Data gap report
 
-Generated 2026-12-03 by `scripts/gap_report.mjs` from the local database (read-only). 268 sights, 270 restaurants.
+Generated 2026-12-03 by `scripts/gap_report.mjs` from the local database (read-only). 280 sights, 325 restaurants.
 
 ## Summary
 
-- **Sights with no restaurant at all within 60 km** (the planner's meal radius): 9.
-- Sights with no **halal** restaurant within 60 km: 9.
-- Sights with no **vegetarian** restaurant within 60 km: 54.
-- Sights with no **halal + vegetarian** restaurant within 60 km: 61.
-- **States where a filter leaves fewer than 3 restaurants:** Kedah, Kelantan, Labuan, Negeri Sembilan, Perlis, Perak, Terengganu.
-- **Coordinates outside the place's own state:** 15.
+- **Sights with no restaurant at all within 60 km** (the planner's meal radius): 3.
+- Sights with no **halal** restaurant within 60 km: 3.
+- Sights with no **vegetarian** restaurant within 60 km: 46.
+- Sights with no **halal + vegetarian** restaurant within 60 km: 53.
+- **States where a filter leaves fewer than 3 restaurants:** Kelantan, Labuan, Perlis, Terengganu.
+- **Coordinates outside the place's own state:** 22.
 - **Places more than 25 km from the rest of their city:** 6.
-- **Possible duplicates:** 2.
-- **Sights without transit info:** 142 of 268.
-- **Restaurants with halal status unknown:** 143 of 270 (JAKIM-certified: 7).
+- **Possible duplicates:** 1.
+- **Sights without transit info:** 152 of 280.
+- **Restaurants with halal status unknown:** 186 of 325 (JAKIM-certified: 7).
 
 ## A. Sights with a meal gap (no restaurant within 60 km)
 
@@ -28,10 +28,6 @@ Counts are restaurants in the same state within 60 km: any / halal / vegetarian 
 | Johor | Sultan Abu Bakar Building, Muar | Muar | 7 | 7 | 0 | 0 | Mee Bandung Muar Stalls (0 km) |
 | Johor | Tanjung Emas Muar Esplanade | Muar | 7 | 7 | 0 | 0 | Medan Selera Tanjung Emas (0 km) |
 | Johor | Sultan Ibrahim Jamek Mosque, Muar | Muar | 7 | 7 | 0 | 0 | Muar Satay Stalls (0 km) |
-| Kedah | Zahir Mosque | Alor Setar | 5 | 5 | 0 | 0 | Pekan Rabu Food Stalls (0 km) |
-| Kedah | Menara Alor Setar (Alor Setar Tower) | Alor Setar | 5 | 5 | 0 | 0 | Alor Setar Night Market (1 km) |
-| Kedah | Bujang Valley Archaeological Museum | Merbok | 5 | 5 | 0 | 0 | Sungai Petani Night Market (15 km) |
-| Kedah | Gunung Jerai (Kedah Peak) | Merbok | 5 | 5 | 0 | 0 | Sungai Petani Night Market (18 km) |
 | Kelantan | Gunung Stong State Park and Jelawang Waterfall | Dabong | 1 | 1 | 0 | 0 | Medan Selera Gua Musang (56 km) |
 | Kelantan | Gua Musang Limestone Hills and Caves | Gua Musang | 1 | 1 | 0 | 0 | Medan Selera Gua Musang (0 km) |
 | Kelantan | Pasar Besar Siti Khadijah | Kota Bharu | 11 | 11 | 0 | 0 | Medan Selera Pasar Siti Khadijah (0 km) |
@@ -42,19 +38,15 @@ Counts are restaurants in the same state within 60 km: any / halal / vegetarian 
 | Kelantan | Pantai Cahaya Bulan (PCB) | Kota Bharu | 11 | 11 | 0 | 0 | Gerai Makanan Pantai Cahaya Bulan (0 km) |
 | Kelantan | Kraftangan Kelantan (Craft Centre: Batik, Songket and Wau) | Kota Bharu | 11 | 11 | 0 | 0 | Nasi Kerabu Mek Yah (0 km) |
 | Kelantan | Istana Batu (Royal Museum) | Kota Bharu | 11 | 11 | 0 | 0 | Gerai Makanan Bazaar Buluh Kubu (0 km) |
-| Pahang | Taman Negara | Kuala Tahan | 0 | 0 | 0 | 0 | Temerloh Ikan Patin Restaurants (104 km) |
-| Pahang | Genting Highlands | Genting Highlands | 0 | 0 | 0 | 0 | Temerloh Ikan Patin Restaurants (69 km) |
-| Pahang | Pulau Tioman | Rompin | 0 | 0 | 0 | 0 | Teluk Cempedak Seafood Stalls (142 km) |
-| Pahang | Fraser's Hill | Raub | 0 | 0 | 0 | 0 | Temerloh Ikan Patin Restaurants (81 km) |
 | Pahang | Tasik Chini | Pekan | 1 | 1 | 0 | 0 | Temerloh Ikan Patin Restaurants (56 km) |
+| Pahang | Pulau Tioman | Rompin | 6 | 6 | 0 | 0 | Delima (1 km) |
 | Perlis | Gua Kelam (Kelam Cave) | Kaki Bukit | 8 | 8 | 0 | 0 | Wang Kelian Sunday Market Stalls (8 km) |
 | Perlis | Perlis State Park (Wang Kelian) | Wang Kelian | 8 | 8 | 0 | 0 | Wang Kelian Sunday Market Stalls (0 km) |
 | Perlis | Kota Kayang Museum | Kangar | 8 | 8 | 0 | 0 | Medan Selera Kangar (1 km) |
 | Perlis | Masjid Alwi (Perlis State Mosque) | Kangar | 8 | 8 | 0 | 0 | Pasar Besar Kangar Food Stalls (0 km) |
 | Perlis | Perlis Snake and Reptile Farm | Kangar | 8 | 8 | 0 | 0 | Arau Roadside Stalls (3 km) |
 | Perlis | Kuala Perlis Jetty and Waterfront | Kuala Perlis | 8 | 8 | 0 | 0 | Kuala Perlis Laksa Stall (0 km) |
-| Perak | Belum-Temengor Rainforest | Gerik | 0 | 0 | 0 | 0 | Kuala Kangsar Laksa Stalls (90 km) |
-| Perak | Pangkor Island (Teluk Nipah) | Pangkor | 1 | 1 | 0 | 0 | Pangkor Island Seafood Stalls (1 km) |
+| Perak | Belum-Temengor Rainforest | Gerik | 2 | 2 | 0 | 0 | Belum Cafeteria (8 km) |
 | Sabah | Danum Valley Conservation Area | Lahad Datu | 0 | 0 | 0 | 0 | Tawau Town Market stalls (80 km) |
 | Sabah | Tabin Wildlife Reserve | Lahad Datu | 0 | 0 | 0 | 0 | Semporna Night Market (93 km) |
 | Sabah | Sipadan Island | Semporna | 1 | 1 | 0 | 0 | Semporna Night Market (41 km) |
@@ -69,9 +61,9 @@ Counts are restaurants in the same state within 60 km: any / halal / vegetarian 
 | Sabah | Sandakan Memorial Park | Sandakan | 4 | 3 | 1 | 0 | Sim-Sim Water Village seafood (1 km) |
 | Sabah | Puu Jih Shih Buddhist Temple | Sandakan | 4 | 3 | 1 | 0 | Sim-Sim Water Village seafood (2 km) |
 | Selangor | Sekinchan Paddy Fields | Sekinchan | 4 | 1 | 0 | 0 | Sekinchan Seafood Restaurants (1 km) |
-| Sarawak | Niah National Park (Niah Caves) | Miri | 0 | 0 | 0 | 0 | Miri Waterfront Night Market (68 km) |
 | Sarawak | Batang Ai National Park | Lubok Antu | 0 | 0 | 0 | 0 | Sri Aman Night Market (65 km) |
 | Sarawak | Tua Pek Kong Temple, Sibu | Sibu | 3 | 3 | 0 | 0 | Sibu Night Market (0 km) |
+| Sarawak | Niah National Park (Niah Caves) | Miri | 4 | 4 | 0 | 0 | Family Cafe (7 km) |
 | Terengganu | Pulau Perhentian | Besut | 3 | 3 | 0 | 0 | Gerai Makanan Kuala Besut Jetty (23 km) |
 | Terengganu | Tasik Kenyir (Kenyir Lake) | Hulu Terengganu | 8 | 8 | 0 | 0 | Gerai Makanan Kuala Berang (Kenyir) (33 km) |
 | Terengganu | Taman Tamadun Islam (Islamic Civilisation Park) and Masjid Kristal | Kuala Terengganu | 10 | 10 | 0 | 0 | Medan Selera Batu Buruk (2 km) |
@@ -88,20 +80,20 @@ Counts are restaurants in the same state within 60 km: any / halal / vegetarian 
 | State | Sights | Restaurants | Halal-filter | Vegetarian | Halal + veg | JAKIM | Halal unknown | Sights with transit |
 |---|---|---|---|---|---|---|---|---|
 | Johor | 30 | 30 | 23 | 7 | 7 | 0 | 13 | 0 |
-| Kedah | 10 | 12 | 12 | **2** | **2** | 0 | 10 | 1 |
+| Kedah | 13 | 14 | 14 | 6 | 6 | 0 | 12 | 2 |
 | Kelantan | 10 | 12 | 12 | **0** | **0** | 0 | 0 | 10 |
 | Kuala Lumpur | 30 | 30 | 19 | 14 | 11 | 1 | 11 | 29 |
-| Labuan | 6 | 8 | 8 | **1** | **1** | 0 | 8 | 0 |
+| Labuan | 6 | 8 | 8 | **2** | **2** | 0 | 8 | 0 |
 | Melaka | 30 | 25 | 17 | 12 | 9 | 0 | 14 | 26 |
-| Negeri Sembilan | 10 | 4 | 3 | **1** | **1** | 0 | 2 | 2 |
-| Pahang | 10 | 7 | 6 | 4 | 4 | 0 | 5 | 1 |
+| Negeri Sembilan | 10 | 13 | 10 | 3 | 3 | 0 | 8 | 2 |
+| Pahang | 14 | 39 | 32 | 8 | 7 | 0 | 28 | 2 |
 | Putrajaya | 6 | 8 | 8 | 3 | 3 | 6 | 1 | 0 |
 | Perlis | 6 | 8 | 8 | **0** | **0** | 0 | 7 | 1 |
-| Penang | 30 | 30 | 19 | 6 | 5 | 0 | 9 | 30 |
-| Perak | 10 | 12 | 9 | **1** | **1** | 0 | 6 | 4 |
-| Sabah | 30 | 30 | 23 | 6 | 4 | 0 | 23 | 5 |
-| Selangor | 10 | 12 | 7 | 5 | 5 | 0 | 4 | 4 |
-| Sarawak | 30 | 30 | 30 | 14 | 14 | 0 | 29 | 3 |
+| Penang | 30 | 30 | 19 | 9 | 8 | 0 | 9 | 30 |
+| Perak | 12 | 20 | 17 | 7 | 7 | 0 | 14 | 4 |
+| Sabah | 30 | 30 | 23 | 9 | 7 | 0 | 23 | 5 |
+| Selangor | 13 | 12 | 7 | 5 | 5 | 0 | 4 | 4 |
+| Sarawak | 30 | 34 | 34 | 14 | 14 | 0 | 33 | 3 |
 | Terengganu | 10 | 12 | 12 | **0** | **0** | 0 | 1 | 10 |
 
 Bold: fewer than 3, so a user with that need gets almost nothing in that state.
@@ -112,7 +104,6 @@ Checked against the simplified Natural Earth state shapes; coastal places up to 
 
 | Kind | Name | State | City | Lat, lng | Problem |
 |---|---|---|---|---|---|
-| sight | Batu Caves | Kuala Lumpur | Gombak (Kuala Lumpur border) | 3.2379, 101.684 | inside Selangor, 1 km from Kuala Lumpur |
 | sight | Pulau Tioman | Pahang | Rompin | 2.8, 104.15 | inside Johor, 58 km from Pahang |
 | sight | Pulau Besar | Johor | Mersing | 2.46, 103.987 | 12 km outside Johor (sea or another country) |
 | sight | Pulau Ketam | Selangor | Klang | 3.026, 101.26 | 11 km outside Selangor (sea or another country) |
@@ -122,11 +113,19 @@ Checked against the simplified Natural Earth state shapes; coastal places up to 
 | sight | Similajau National Park | Sarawak | Bintulu | 3.5333, 113.2 | 10 km outside Sarawak (sea or another country) |
 | sight | Pulau Redang | Terengganu | Redang | 5.78, 103.01 | 27 km outside Terengganu (sea or another country) |
 | sight | Pulau Perhentian | Terengganu | Besut | 5.9, 102.75 | 18 km outside Terengganu (sea or another country) |
+| sight | Sky Mirror (Kuala Selangor) | Selangor | Kuala Selangor | 3.20934, 101.18689 | 13 km outside Selangor (sea or another country) |
+| sight | Pulau Payar Marine Park | Kedah | off Langkawi | 6.06253, 100.04 | 28 km outside Kedah (sea or another country) |
 | restaurant | Alamanda Food Court | Putrajaya | Putrajaya | 2.93, 101.67 | inside Selangor, 0 km from Putrajaya |
 | restaurant | Kenny Rogers Roasters (Alamanda) | Putrajaya | Putrajaya | 2.9299, 101.6699 | inside Selangor, 0 km from Putrajaya |
 | restaurant | The Chicken Rice Shop (Alamanda) | Putrajaya | Putrajaya | 2.9302, 101.6698 | inside Selangor, 0 km from Putrajaya |
 | restaurant | Marrybrown (Alamanda) | Putrajaya | Putrajaya | 2.9296, 101.6697 | inside Selangor, 0 km from Putrajaya |
 | restaurant | Pulau Ketam Seafood Restaurants | Selangor | Klang | 3.026, 101.262 | 11 km outside Selangor (sea or another country) |
+| restaurant | Bushman | Pahang | Juara, Pulau Tioman | 2.79179, 104.20271 | inside Johor, 64 km from Pahang |
+| restaurant | De Sanosa | Pahang | Pulau Tioman | 2.79311, 104.20296 | inside Johor, 64 km from Pahang |
+| restaurant | Delima | Pahang | Tekek, Pulau Tioman | 2.81078, 104.14654 | 58 km outside Pahang (sea or another country) |
+| restaurant | Featherlight Restaurant | Pahang | Pulau Tioman | 2.81634, 104.15527 | 59 km outside Pahang (sea or another country) |
+| restaurant | Riverside | Pahang | Pulau Tioman | 2.81846, 104.15818 | 60 km outside Pahang (sea or another country) |
+| restaurant | Esmilksso Café | Pahang | Pulau Tioman | 2.78526, 104.11973 | 55 km outside Pahang (sea or another country) |
 
 ## D. Far from the rest of their city (more than 25 km from the city's median point)
 
@@ -147,5 +146,4 @@ The same place twice can appear twice in one plan. Two different places can shar
 
 | Kind | First | Second | Why |
 |---|---|---|---|
-| sight | Batu Caves (att-kul-005, Kuala Lumpur) | Batu Caves (att-sgr-001, Selangor) | same name, 0.0 km apart |
 | sight | Pulau Besar (att-mlk-022, Melaka) | Pulau Besar (att-jhr-014, Johor) | same name, 191.8 km apart |

@@ -1247,7 +1247,7 @@
    "rain_friendly": false,
    "family_friendly": true,
    "accessible": false,
-   "etiquette": null,
+   "etiquette": "Reached by boat across the lake. There are no restaurants nearby: meals are usually provided by your resort or longhouse stay, so check when booking.",
    "nearest_transit": null,
    "tags": [
     "adventurous",
