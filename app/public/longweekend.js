@@ -4,17 +4,25 @@
 import { el, icon } from "/ui.js";
 import { t, getLang } from "/i18n.js";
 import { REGIONS } from "/regions.js";
-import { longWeekends, STATES, HOLIDAY_SOURCE, COVERED, addDays, weekendOf } from "/holidays.js";
+import { longWeekends, STATES, HOLIDAY_SOURCES, SCHOOL_SOURCES, COVERED, addDays, weekendOf, schoolHolidaysFor, holidayName } from "/holidays.js";
 
 const LOCALE = { en: "en-MY", ms: "ms-MY", zh: "zh-CN" };
 const fmt = (iso, opts) => new Intl.DateTimeFormat(LOCALE[getLang()] || "en-MY", { timeZone: "UTC", ...opts }).format(new Date(iso + "T00:00:00Z"));
 const dayDate = (iso) => fmt(iso, { weekday: "short", day: "numeric", month: "short" });
-const hName = (h) => (getLang() === "ms" ? h.ms : h.en); // the official list is in Malay; English names are our translation
+const hName = (h) => holidayName(h, getLang()); // the official list is in Malay; English and Chinese names are our translation
 export const stateOptions = () => STATES.map((c) => [c, t(REGIONS[c].name)]).sort((a, b) => a[1].localeCompare(b[1]));
 // today in Malaysia (UTC+8), as YYYY-MM-DD
 const todayMY = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 
 let D = null;
+// The next real long weekend (no leave needed) for a home state, from today; null when none is listed or no state is set.
+export function nextLongWeekend(home, today = todayMY()) {
+  if (!STATES.includes(home)) return null;
+  return longWeekends(home, today, COVERED.to).find((w) => w.start >= today && !w.leave.length) || null;
+}
+export const breakDates = (w) => `${dayDate(w.start)} – ${dayDate(w.end)}`;
+export const breakName = (w) => hName(w.holidays.find((h) => !h.replacement) || w.holidays[0]);
+
 // opts: { home, onHome(code), onPlan({start, end, days}), today }
 export function openLongWeekends(opts) {
   if (!D) { D = el("dialog", "wide lw", null, { "data-testid": "lw", "aria-labelledby": "lwTitle" }); document.body.append(D); D.addEventListener("click", (e) => { if (e.target === D) D.close(); }); }
@@ -51,6 +59,7 @@ export function openLongWeekends(opts) {
         const top = el("div", "lw-top");
         top.append(el("b", "lw-dates", `${dayDate(w.start)} – ${dayDate(w.end)}`), el("span", "badge", t("{n} days", { n: w.days })));
         if (w.leave.length) top.append(el("span", "badge warn", w.leave.length === 1 ? t("1 day of leave") : t("{n} days of leave", { n: w.leave.length }), { "data-testid": "lw-leave-badge" }));
+        if (schoolHolidaysFor(s.home).some((p) => p.start <= w.end && w.start <= p.end)) top.append(el("span", "badge", t("School holidays: busier"), { "data-testid": "lw-school", title: t("Schools are on holiday on some of these days, so places are often busier and prices higher.") }));
         if (w.expected) top.append(el("span", "badge", t("Expected date"), { title: t("Islamic holidays and replacement days can change.") }));
         li.append(top);
         const seen = new Set();
@@ -69,8 +78,9 @@ export function openLongWeekends(opts) {
       body.append(ul);
     }
     const src = el("p", "mut lw-src");
-    src.append(document.createTextNode(t("Dates from the official {year} public holiday list (Prime Minister's Department). Islamic holidays and replacement days are expected and can change: check the official list before booking.", { year: HOLIDAY_SOURCE.year }) + " "));
-    src.append(el("a", null, t("Official list"), { href: HOLIDAY_SOURCE.url, target: "_blank", rel: "noopener noreferrer", "data-testid": "lw-source" }));
+    src.append(document.createTextNode(t("Public holidays from the official lists of the Prime Minister's Department; school holidays from the Ministry of Education calendar. Islamic holidays and replacement days are expected and can change: check the official list before booking.") + " "));
+    const links = (list, label, id) => list.forEach((x, i) => { if (i) src.append(", "); src.append(el("a", null, t(label, { year: x.year }), { href: x.url, target: "_blank", rel: "noopener noreferrer", "data-testid": id })); });
+    links(HOLIDAY_SOURCES, "Public holidays {year}", "lw-source"); src.append(" · "); links(SCHOOL_SOURCES, "School calendar {year}", "lw-school-source");
     D.replaceChildren(head, ctl, body, src);
   };
   render();

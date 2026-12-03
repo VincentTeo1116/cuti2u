@@ -8,6 +8,7 @@ import { ApiError, errorResponse, jsonResponse, secureHeaders, newId, shortHash 
 import { traceFor } from "./lib/trace.js";
 import { probesPrompt, leaksPrompt } from "./lib/leak.js";
 import { applyWeather } from "./lib/weatherctx.js";
+import { addHolidays } from "./lib/holidayctx.js";
 import { fetchForecast, clampRange, inMalaysia } from "./lib/weather.js";
 import { validISO, todayMYT } from "../public/when.js";
 import { clientIp, checkRate, memLimit, dailyCapReached, originOk, requireAdmin, faultsFrom } from "./lib/guard.js";
@@ -16,7 +17,7 @@ import { smallTalk } from "./lib/smalltalk.js";
 import { handleAuthRoute, getUser, csrfOk } from "./auth.js";
 import { handleTripRoute, handleTripShareGet, tripContext } from "./trips.js";
 import { enforcing, verifyToken, requireHuman, makePass, passCookie } from "./lib/turnstile.js";
-import { tr } from "./lib/i18n.js";
+import { tr, wrongLanguage } from "./lib/i18n.js";
 import { understand, understandPlan } from "./lib/nlu.js";
 import { findPlan, slimDays } from "./lib/planner.js";
 import { inferPlan } from "./lib/multistate.js";
@@ -123,6 +124,9 @@ async function runPipeline(env, req, rid, faults, send) {
       wx = r.weather;
     } catch { wx = null; }
   }
+  // 4c. public and school holidays on dated trip days (official lists; never blocks the answer)
+  let hol = null;
+  if (q.intent === "trip") { try { hol = addHolidays(data.days); } catch { hol = null; } }
   const wxCard = wx && (wx.state || wx.season.length) ? { state: wx.state, updated: wx.updated, season: wx.season, moved: wx.moved, single: wx.single || undefined } : undefined;
   const n = q.intent === "trip" ? data.days.reduce((s, d) => s + d.stops.length, 0) : data.items.length;
   const cards = q.intent === "trip" ? { days: data.days, ...(req.plan ? { plan: data.plan } : {}), ...(wxCard ? { weather: wxCard } : {}) } : { items: data.items, note: data.halalNote, ...(wxCard ? { weather: wxCard } : {}) };
@@ -136,7 +140,7 @@ async function runPipeline(env, req, rid, faults, send) {
 
   // 5. generate (AI stream, else template). A stream that breaks mid-way is NOT retried: that would repeat or garble text.
   const context = req.plan ? slimDays(data.days) : q.intent === "trip" ? data.days : data.items;
-  const system = buildSystemPrompt(q, forModel(context, q.language), req.tripCtx || null, req.plan ? data.plan : null, wx?.ctx || null);
+  const system = buildSystemPrompt(q, forModel(context, q.language), req.tripCtx || null, req.plan ? data.plan : null, wx?.ctx || null, hol);
   const gStart = Date.now();
   const gTrace = { model: env.CHAT_MODEL, prompt: clip(system, PROMPT_CLIP), prompt_chars: system.length, prompt_clipped: system.length > PROMPT_CLIP, history_turns: req.history.length, context_items: n };
   await emit("generate", "start", traceFor(env, gTrace));
@@ -151,7 +155,10 @@ async function runPipeline(env, req, rid, faults, send) {
   let upstream;
   try {
     const maxTokens = q.intent === "trip" ? Math.min(4500, 800 + 700 * (q.days || 2)) : 1200; // about 700 tokens per planned day (more in Malay and Chinese)
-    upstream = await chatStream(env, [
+    // test mode only (faults are empty in production): a model that answers in a fixed language, to test the language gate
+    const fake = faults.has("reply_en") ? "Hello! Here is a lovely plan for your trip with great food and sights to enjoy. Day 1 starts in the city centre with a walk, then lunch at a local favourite. " : faults.has("reply_zh") ? "你好！这是为您准备的行程，包含美食和景点。第一天从市中心开始散步，然后在当地人喜爱的餐厅吃午餐。下午参观博物馆，晚上去夜市品尝小吃。" : null;
+    if (fake) upstream = new Response([...fake.repeat(2)].reduce((a, ch, i) => { if (i % 20 === 0) a.push(""); a[a.length - 1] += ch; return a; }, []).map((p) => "data: " + JSON.stringify({ choices: [{ delta: { content: p } }] }) + "\n\n").join("") + "data: [DONE]\n\n");
+    else upstream = await chatStream(env, [
       { role: "system", content: system },
       ...req.history,
       { role: "user", content: wrapUser(req.message) },
@@ -162,6 +169,11 @@ async function runPipeline(env, req, rid, faults, send) {
   // mid-stream); any answer that contains markers of our instructions is replaced by a polite refusal.
   const probing = probesPrompt(req.message);
   let sent = 0, ttft = null, held = "", leaked = false;
+  // Language gate: the first ~160 characters are held and checked; a reply in the wrong language is dropped for the fixed answer.
+  let gate = "", gateOpen = false, wrongLang = false;
+  const GATE = 160;
+  const pass = async (text) => { if (gateOpen) return send("delta", { text }); gate += text; if (gate.length < GATE) return; if (wrongLanguage(gate, q.language)) { wrongLang = true; return; } gateOpen = true; await send("delta", { text: gate }); };
+  const flushGate = async () => { if (gateOpen || !gate || wrongLang) return; if (wrongLanguage(gate, q.language)) { wrongLang = true; return; } gateOpen = true; await send("delta", { text: gate }); };
   const info = {};
   try {
     for await (const piece of streamText(upstream, 20000, info)) {
@@ -170,13 +182,16 @@ async function runPipeline(env, req, rid, faults, send) {
       if (!leaked) {
         held += piece;
         if (leaksPrompt(held)) { leaked = true; held = ""; }
-        else if (!probing) { await send("delta", { text: piece }); held = held.slice(-80); }
+        else if (!probing) { await pass(piece); held = held.slice(-80); if (wrongLang) break; }
       }
       if (faults.has("stream_cut") && sent > 40) throw new UpstreamError("fault:stream_cut");
     }
     if (leaked) await send("delta", { text: t.no_prompt });
     else if (probing && held) await send("delta", { text: held });
+    else await flushGate();
   } catch {
+    if (!probing && !leaked) await flushGate().catch(() => {});
+    if (wrongLang) return fallback("wrong_language", "the reply was not in " + q.language);
     if (probing && !leaked && held) await send("delta", { text: held }).catch(() => {});
     if (sent === 0) return fallback("template_answer", "stream failed before the first token");
     await send("notice", { code: "interrupted", detail: t.interrupted });
@@ -184,6 +199,7 @@ async function runPipeline(env, req, rid, faults, send) {
     await emit("generate", "done", { ms: Date.now() - gStart, ttft_ms: ttft, chars: sent, method: "interrupted", model: env.CHAT_MODEL });
     return done(q, n, "interrupted");
   }
+  if (wrongLang) return fallback("wrong_language", "the reply was not in " + q.language);
   if (sent === 0) return fallback("template_answer", "empty answer");
   if (info.finish === "length") { await send("notice", { code: "truncated", detail: t.truncated }); st.degraded.add("truncated"); } // never leave a cut-off answer looking finished
   await emit("generate", "done", { ms: Date.now() - gStart, ttft_ms: ttft, chars: sent, method: "ai", model: env.CHAT_MODEL, finish: info.finish || null });

@@ -30,7 +30,9 @@ test("no home state yet: asks for it; choosing one lists breaks and saves it to 
   const cny = page.locator('[data-testid=lw-item][data-start="2027-02-06"]').first();
   await expect(cny).toContainText("Chinese New Year");
   await expect(cny).toContainText("3 days");
-  await expect(page.getByTestId("lw-source")).toHaveAttribute("href", /kabinet\.gov\.my\/.+HKA_2027\.pdf$/);
+  await expect(page.getByTestId("lw-source").first()).toHaveAttribute("href", /kabinet\.gov\.my\/.+HKA-2026\.pdf$/);
+  await expect(page.getByTestId("lw-source").last()).toHaveAttribute("href", /kabinet\.gov\.my\/.+HKA_2027\.pdf$/);
+  await expect(page.getByTestId("lw-school-source")).toHaveCount(2);
   const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(o).toBeLessThanOrEqual(0);
   await page.getByTestId("lw").screenshot({ path: (process.env.TEMP || ".") + "/shots/lw-375.png" });
@@ -74,4 +76,30 @@ test("Malay: labels and holiday names in Malay; axe passes", async ({ page }) =>
   expect(r.violations.map((v) => v.id)).toEqual([]);
   await page.getByTestId("lw-close").click();
   await expect(page.getByTestId("lw")).toBeHidden();
+});
+
+test("home screen: the next long weekend where you live, with Plan it and All long weekends", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript((k) => localStorage.setItem(k, JSON.stringify({ halal: false, vegetarian: false, allergens: [], setup: "skipped", home: "KUL" })), KEY);
+  await prepare(page);
+  await page.clock.setFixedTime(new Date("2026-12-03T04:00:00Z"));
+  await page.goto("/");
+  const box = page.getByTestId("next-lw");
+  await expect(box).toContainText("Next long weekend in Kuala Lumpur");
+  await expect(box).toContainText("25 Dec");
+  await expect(box).toContainText("Christmas Day");
+  await page.getByTestId("next-lw-plan").click();
+  await expect(page.getByTestId("planner")).toBeVisible();
+  await expect(page.locator('[data-testid=cal-day][data-date="2026-12-25"]')).toHaveClass(/\bsel\b/);
+  await page.keyboard.press("Escape");
+  await page.getByTestId("next-lw-all").click();
+  await expect(page.getByTestId("lw")).toBeVisible();
+  await expect(page.getByTestId("lw-school").first()).toBeVisible(); // Christmas falls in the year-end school holidays
+});
+
+test("home screen: no chip without a home state; choosing one in the dialog adds it", async ({ page }) => {
+  await open(page, { w: 1280, h: 860 });
+  await page.getByTestId("lw-state").selectOption("PNG");
+  await page.getByTestId("lw-close").click();
+  await expect(page.getByTestId("next-lw")).toContainText("Penang");
 });

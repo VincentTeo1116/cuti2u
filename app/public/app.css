@@ -412,6 +412,7 @@ dialog.planner::backdrop{background:rgba(0,0,0,.45)}
 .cal-day:disabled{color:var(--mut);opacity:.45;cursor:not-allowed}
 .cal-day.mid{background:var(--pri-soft);border-radius:0}
 .cal-day.sel{background:var(--pri);color:var(--pri-ink);font-weight:700;text-decoration:underline}
+.cal-day.sel:hover:not(:disabled){background:var(--pri)}
 .cal-day:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .hero-plan{align-self:flex-start;gap:var(--s2);min-height:52px;padding:0 var(--s5);font-size:1.05rem}
 .plan-sum{border:1px solid var(--line);border-left:3px solid var(--pri);background:var(--surface);border-radius:var(--r);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s3)}
@@ -722,3 +723,22 @@ dialog .lw-state,dialog .setup-home{display:flex;flex-direction:column;align-ite
 .lw-hols,.lw-leave-days{margin:0;font-size:.9rem}
 .lw-item .act{align-self:flex-start}
 .lw-src{margin-top:var(--s3);font-size:.8rem}
+
+/* ---- calendar: public holidays (dot) and school holidays (bar) ---- */
+.cal-day{position:relative}
+.cal-dot{position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent)}
+.cal-bar{position:absolute;left:22%;right:22%;bottom:2px;height:2px;border-radius:1px;background:var(--mut);opacity:.7}
+.cal-day.hol{font-weight:700}
+.cal-day.sel .cal-dot{background:var(--pri-ink)}
+.cal-day.sel .cal-bar{background:var(--pri-ink)}
+.cal-note{min-height:1.4em;margin:var(--s2) 0 0;font-size:.85rem}
+.cal-legend{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:var(--s1) 0 0;font-size:.78rem}
+.cal-key{display:inline-flex;align-items:center;gap:6px}
+.cal-key .cal-dot,.cal-key .cal-bar{position:static;margin:0;display:inline-block}
+.cal-key .cal-bar{width:12px}
+.cal-hols{margin:var(--s1) 0 0;font-size:.85rem;font-weight:600}
+.cal-hols:empty,.cal-note:empty{display:none}
+.hol-badge{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.next-lw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3);margin:var(--s3) 0;padding:var(--s3);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-align:left}
+.next-lw-text{margin:0;display:flex;flex-direction:column;gap:2px}
+.next-lw-acts{display:flex;flex-wrap:wrap;gap:var(--s2)}

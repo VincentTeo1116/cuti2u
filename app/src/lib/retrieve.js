@@ -148,7 +148,7 @@ export async function findFood(env, q, loc, st, limit = 6, exclude = []) {
     items: picked.map((r) => ({
       type: "restaurant", id: r.id, name: r.name, region: r.region, city: r.city, lat: r.lat, lng: r.lng,
       cuisine: r.cuisine.split("|").filter(Boolean), venue_type: r.venue_type,
-      halal_status: r.halal_status, halal_note: r.halal_note, price_tier: r.price_tier,
+      halal_status: r.halal_status, halal_note: r.halal_note, price_tier: r.price_tier, vegetarian_options: !!r.vegetarian_options,
       price_myr: [r.price_min, r.price_max], hours: r.opening_hours, description: r.desc_en,
       dist_km: r.dist_km != null ? Math.round(r.dist_km * 10) / 10 : null,
       transit: r.transit_name ? `${r.transit_name} (${r.transit_type}, ${r.transit_m} m)` : null,
@@ -211,7 +211,9 @@ export async function findTrip(env, q, loc, st) {
     try {
       const f = await findFood(env, { ...q, region: q.region || stops[0].region, near_me: true, radius_km: 60, query_text: "local lunch dinner" }, c, quiet, 2, usedMeals);
       meals = f.items;
-      usedMeals.push(...meals.map((m) => m.id));
+      // nothing within 60 km (e.g. a national park): offer the nearest ones within 150 km, marked as far
+      if (!meals.length) meals = (await findFood(env, { ...q, region: q.region || stops[0].region, near_me: true, radius_km: 150, query_text: "local lunch dinner" }, c, quiet, 2, usedMeals)).items.map((m) => ({ ...m, far: true }));
+      usedMeals.push(...meals.filter((m) => !m.far).map((m) => m.id)); // a far fallback may still be the nearby choice of a later day
     } catch { /* a day without meal suggestions is better than a failed plan */ }
     plan.push({
       day: d + 1,

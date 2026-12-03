@@ -14,6 +14,16 @@ export function looksEnglish(text) {
   return seen.size >= 2;
 }
 
+// Is the start of a model reply in the wrong language? Checked on the first ~160 characters (place names are often English, so a
+// Chinese reply only needs a few Chinese characters; a Malay reply must not read as English).
+export function wrongLanguage(text, lang) {
+  const s = String(text || "");
+  const cjk = (s.match(/[\u3400-\u9fff]/g) || []).length;
+  if (lang === "zh") return cjk < 4;
+  if (lang === "ms") return cjk >= 8 || (detectLang(s) !== "ms" && looksEnglish(s));
+  return cjk >= 8;
+}
+
 // Reply language: follow what they type; only when the text is ambiguous fall back to the saved choice.
 export function pickLanguage(message, modelLang, profileLang, ruleLang = "en") {
   if (/[㐀-鿿]/.test(message)) return "zh";

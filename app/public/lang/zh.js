@@ -474,10 +474,29 @@ export default {
   "expected": "预计",
   "Take leave on: {days}": "请假日期：{days}",
   "Plan a trip for these dates": "按这些日期规划行程",
-  "Dates from the official {year} public holiday list (Prime Minister's Department). Islamic holidays and replacement days are expected and can change: check the official list before booking.": "日期来自{year}年官方公共假期列表（首相署）。伊斯兰节日和补假日期为预计日期，可能会变动：预订前请查看官方列表。",
-  "Official list": "官方列表",
   "Home state": "居住州",
   "Prefer not to say": "不愿透露",
   "Where do you live?": "您住在哪里？",
   "Optional. We use only your state to show your long weekends, because public holidays and weekends differ between states.": "可选。我们只用您所在的州来显示长周末，因为各州的公共假期和周末不同。",
+  // holiday sources and school holidays
+  "School holidays: busier": "学校假期：较拥挤",
+  "Schools are on holiday on some of these days, so places are often busier and prices higher.": "其中部分日子是学校假期，景点通常更拥挤，价格也更高。",
+  "Public holidays from the official lists of the Prime Minister's Department; school holidays from the Ministry of Education calendar. Islamic holidays and replacement days are expected and can change: check the official list before booking.": "公共假期来自首相署的官方列表；学校假期来自教育部校历。伊斯兰节日和补假日期为预计日期，可能会变动：预订前请查看官方列表。",
+  "Public holidays {year}": "{year}年公共假期",
+  "School calendar {year}": "{year}年校历",
+  // calendar holiday marks
+  "Holidays on your dates: {list}": "您日期内的假期：{list}",
+  "Public holiday": "公共假期",
+  "School holidays": "学校假期",
+  // holiday badges on plan days
+  "Public holiday: expect crowds; some places may close or change hours.": "公共假期：预计人多；部分地点可能关闭或调整营业时间。",
+  "Schools are on holiday, so places may be busier.": "学校放假，景点可能较拥挤。",
+  // home screen next long weekend
+  "Next long weekend in {state}": "{state}的下一个长周末",
+  "Plan it": "规划行程",
+  "All long weekends": "所有长周末",
+  // restaurant badges: vegetarian options, far meals
+  "Vegetarian options": "有素食选择",
+  "Has some vegetarian dishes; not a vegetarian restaurant. Ask the staff.": "有部分素食菜肴，但不是素食餐厅。请向店员确认。",
+  "Far from this day's stops": "离当天景点较远",
 };

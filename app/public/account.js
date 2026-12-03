@@ -12,6 +12,7 @@ export async function loadMe() {
     acct.signedIn = !!d.signed_in; acct.user = d.user || null; acct.profile = d.profile || null; acct.loginRequired = !!d.login_required; acct.humanRequired = !!d.human_required; acct.sitekey = d.turnstile_sitekey || null;
   } catch { acct.signedIn = false; acct.user = null; acct.offline = true; } // offline = we do NOT know, so never treat it as signed out
   acct.ready = true;
+  if (typeof document !== "undefined") document.documentElement.dataset.acct = "ready"; // a marker for tests: the account status has loaded
   return acct;
 }
 export async function signOut() { await api("POST", "/api/auth/logout", {}); acct.signedIn = false; acct.user = null; }

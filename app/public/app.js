@@ -19,7 +19,8 @@ import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, ope
 import { openWaiterCard, relocalizeWaiter } from "/waiter.js";
 import { cardNeeds, hasNeeds } from "/waiter-text.js";
 import { loadPhotos, photosFor, photoStrip, relocalizeViewer } from "/photos.js";
-import { openLongWeekends, stateOptions } from "/longweekend.js";
+import { openLongWeekends, stateOptions, nextLongWeekend, breakDates, breakName } from "/longweekend.js";
+import { holidayName } from "/holidays.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
 const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
@@ -204,6 +205,8 @@ function restCard(r) {
   const h = HALAL_LABEL[r.halal_status] || HALAL_LABEL.unknown;
   row.append(el("span", "badge " + h[1], t(h[0])));
   if (r.confidence !== "high") row.append(el("span", "badge warn", t("Details unverified")));
+  if (r.vegetarian_options) row.append(el("span", "badge", t("Vegetarian options"), { "data-testid": "veg-options", title: t("Has some vegetarian dishes; not a vegetarian restaurant. Ask the staff.") }));
+  if (r.far) row.append(el("span", "badge warn", t("Far from this day's stops"), { "data-testid": "meal-far" }));
   c.append(row);
   c.append(el("div", "mut", [r.city, (r.cuisine || []).map((x) => label("cuisine", x)).join(", "), r.price_myr?.[0] != null ? `RM${r.price_myr[0]}–${r.price_myr[1]}` : ""].filter(Boolean).join(" · ")));
   if (r.dist_km != null) c.append(el("div", "mut", t("{km} km away", { km: r.dist_km })));
@@ -245,6 +248,9 @@ function renderCards(host, cards) {
       prev = d.region;
       const dl = el("div", "daylabel", null, { "data-testid": "day-label", "data-jump-day": String(d.day) });
       dl.append(el("span", null, [t("Day {n}", { n: d.day }), d.date ? shortDate(d.date) : "", cards.plan && REGIONS[d.region] ? t(REGIONS[d.region].name) : ""].filter(Boolean).join(" · ")));
+      // public / school holidays on this day (official lists, added by the server)
+      if (d.holidays?.length) dl.append(el("span", "badge hol-badge", d.holidays.map((h) => holidayName(h, getLang()) + (h.expected ? " · " + t("expected") : "")).join(", "), { "data-testid": "day-holiday", title: t("Public holiday: expect crowds; some places may close or change hours.") }));
+      if (d.school) dl.append(el("span", "badge", t("School holidays"), { "data-testid": "day-school", title: t("Schools are on holiday, so places may be busier.") }));
       const chip = weatherChip(d.weather); if (chip) { dl.append(chip); const wn = windowNote(d.weather); if (wn) dl.append(el("span", "mut wx-note", wn)); }
       if (d.reordered) dl.append(el("span", "badge", t("Moved for the weather"), { "data-testid": "wx-moved" }));
       host.append(dl);
@@ -626,6 +632,22 @@ function renderChat() {
     go.append(icon("trip", 18), el("span", null, t("Plan a trip")));
     go.onclick = () => startPlan();
     hero.append(go, el("p", "mut", t("Pick states, airports, dates and budget on a map. Or just ask your question below.")));
+    // the next long weekend where the user lives (only when a home state is set)
+    const lw = profile.home ? nextLongWeekend(profile.home) : null;
+    if (lw) {
+      const box = el("div", "next-lw", null, { "data-testid": "next-lw" });
+      const txt = el("p", "next-lw-text");
+      txt.append(el("b", null, t("Next long weekend in {state}", { state: t(REGIONS[profile.home].name) })), el("span", null, `${breakDates(lw)} · ${t("{n} days", { n: lw.days })} · ${breakName(lw)}`));
+      const plan = el("button", "act", null, { type: "button", "data-testid": "next-lw-plan" });
+      plan.append(icon("trip", 16), document.createTextNode(t("Plan it")));
+      plan.onclick = () => startPlan({ start: lw.start, end: lw.end, days: Math.min(lw.days, 14) });
+      const all = el("button", "act", null, { type: "button", "data-testid": "next-lw-all" });
+      all.append(icon("calendar", 16), document.createTextNode(t("All long weekends")));
+      all.onclick = showLongWeekends;
+      const acts = el("div", "next-lw-acts"); acts.append(plan, all);
+      box.append(txt, acts);
+      hero.append(box);
+    }
     const chips = el("div", "chips");
     SAMPLES.forEach((s) => { const b = el("button", "chip", null, { type: "button", "data-testid": "sample" }); b.append(el("span", null, s), icon("arrow", 16)); b.onclick = () => send(s); chips.append(b); });
     hero.append(chips);
@@ -705,7 +727,11 @@ async function run(chat, user, bot) {
     let res = await post();
     if (res.status === 403) { // the pass may have expired server-side: check once more and retry once
       const j = await res.clone().json().catch(() => ({}));
-      if (j.code === "human_check_required") { resetHuman(); await human(); res = await post(); }
+      if (j.code === "human_check_required") { // also when the question was sent before the account status had loaded
+        acct.humanRequired = true; resetHuman();
+        if (!acct.sitekey) await loadMe().catch(() => {});
+        await human(); res = await post();
+      }
     }
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
@@ -964,7 +990,7 @@ function showLongWeekends() {
   closeDrawer();
   openLongWeekends({
     home: profile.home,
-    onHome: (code) => { profile = normProfile({ ...profile, home: code || null }, ALLERGENS); persistProfile(); },
+    onHome: (code) => { profile = normProfile({ ...profile, home: code || null }, ALLERGENS); persistProfile(); profileChanged(); }, // profileChanged: the home screen shows the next long weekend
     onPlan: ({ start, end, days }) => startPlan({ start, end, days }),
   });
 }

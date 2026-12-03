@@ -474,10 +474,29 @@ export default {
   "expected": "jangkaan",
   "Take leave on: {days}": "Ambil cuti pada: {days}",
   "Plan a trip for these dates": "Rancang percutian untuk tarikh ini",
-  "Dates from the official {year} public holiday list (Prime Minister's Department). Islamic holidays and replacement days are expected and can change: check the official list before booking.": "Tarikh daripada senarai rasmi cuti umum {year} (Jabatan Perdana Menteri). Cuti Islam dan cuti ganti ialah jangkaan dan boleh berubah: semak senarai rasmi sebelum menempah.",
-  "Official list": "Senarai rasmi",
   "Home state": "Negeri tempat tinggal",
   "Prefer not to say": "Tidak mahu nyatakan",
   "Where do you live?": "Di manakah anda tinggal?",
   "Optional. We use only your state to show your long weekends, because public holidays and weekends differ between states.": "Pilihan. Kami hanya menggunakan negeri anda untuk menunjukkan cuti hujung minggu panjang, kerana cuti umum dan hujung minggu berbeza mengikut negeri.",
+  // holiday sources and school holidays
+  "School holidays: busier": "Cuti sekolah: lebih sesak",
+  "Schools are on holiday on some of these days, so places are often busier and prices higher.": "Sekolah bercuti pada sebahagian hari ini, jadi tempat sering lebih sesak dan harga lebih tinggi.",
+  "Public holidays from the official lists of the Prime Minister's Department; school holidays from the Ministry of Education calendar. Islamic holidays and replacement days are expected and can change: check the official list before booking.": "Cuti umum daripada senarai rasmi Jabatan Perdana Menteri; cuti sekolah daripada kalendar Kementerian Pendidikan. Cuti Islam dan cuti ganti ialah jangkaan dan boleh berubah: semak senarai rasmi sebelum menempah.",
+  "Public holidays {year}": "Cuti umum {year}",
+  "School calendar {year}": "Kalendar sekolah {year}",
+  // calendar holiday marks
+  "Holidays on your dates: {list}": "Cuti pada tarikh anda: {list}",
+  "Public holiday": "Cuti umum",
+  "School holidays": "Cuti sekolah",
+  // holiday badges on plan days
+  "Public holiday: expect crowds; some places may close or change hours.": "Cuti umum: jangkakan orang ramai; sesetengah tempat mungkin tutup atau menukar waktu.",
+  "Schools are on holiday, so places may be busier.": "Sekolah bercuti, jadi tempat mungkin lebih sesak.",
+  // home screen next long weekend
+  "Next long weekend in {state}": "Cuti hujung minggu panjang seterusnya di {state}",
+  "Plan it": "Rancang",
+  "All long weekends": "Semua cuti hujung minggu panjang",
+  // restaurant badges: vegetarian options, far meals
+  "Vegetarian options": "Ada pilihan vegetarian",
+  "Has some vegetarian dishes; not a vegetarian restaurant. Ask the staff.": "Ada beberapa hidangan vegetarian; bukan restoran vegetarian. Tanya kakitangan.",
+  "Far from this day's stops": "Jauh dari tempat menarik hari ini",
 };
