@@ -285,3 +285,17 @@ test("mode picker: dropdown beside the input changes the mode sent to the server
   await expect(page.locator("#modeMenu")).toBeHidden();
   await expect(page.getByTestId("mode")).toBeFocused();
 });
+
+// A greeting is answered instantly by the real server (no AI); its one note must show once in the details, not twice.
+for (const [lang, note] of [["en", "Greeting recognised"], ["zh", "识别为问候语"]]) {
+  test(`instant reply (${lang}): the step note is shown once`, async ({ page }) => {
+    if (lang !== "en") await page.addInitScript((l) => { try { localStorage.setItem("cuti2u.profile.v1", JSON.stringify({ halal: false, vegetarian: false, allergens: [], lang: l, setup: "skipped" })); } catch { /* blocked */ } }, lang);
+    await prepare(page); await page.goto("/");
+    await send(page, "Hi");
+    await expect(page.getByTestId("bot-text").last()).not.toBeEmpty();
+    await page.getByTestId("pipeline-toggle").last().click();
+    const steps = page.locator("[data-step=shortcut]").last();
+    await expect(steps).toBeVisible();
+    await expect(steps.getByText(note)).toHaveCount(1);
+  });
+}

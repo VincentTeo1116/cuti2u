@@ -16,6 +16,8 @@ import { errKey, errText } from "/api.js";
 import { acct, loadMe, signInUrl, signOut, deleteAccount, pushProfile, pushChat, deleteRemoteChat, mergeChats, flushChats, flushDeletes, pendingDeletes, clearPendingDeletes } from "/account.js";
 import { ensureHuman, resetHuman } from "/human.js";
 import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, openSaveTripMenu } from "/trips.js";
+import { openWaiterCard, relocalizeWaiter } from "/waiter.js";
+import { cardNeeds, hasNeeds } from "/waiter-text.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
 const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
@@ -182,6 +184,9 @@ const HALAL_LABEL = {
   jakim_certified: [N_("JAKIM certified"), ""], muslim_owned: [N_("Muslim-owned"), ""],
   pork_free: [N_("Pork-free, not certified"), "warn"], non_halal: [N_("Non-halal"), "bad"], unknown: [N_("Halal unverified"), "warn"],
 };
+// Safety net: the prompt forbids printing halal codes; if the model still does, the user sees the words (screen, copy, share).
+const HALAL_CODES = /\b(jakim_certified|muslim_owned|pork_free|non_halal)\b/g;
+const readable = (text) => String(text || "").replace(HALAL_CODES, (c) => t(HALAL_LABEL[c][0]));
 const pinUrl = (x) => `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`; // the user's own position: a pin is right here
 // "Book / buy tickets": only for places with a checked official page. It opens the venue's own site; cuti2u takes no booking or payment.
 function bookLink(x) {
@@ -203,7 +208,9 @@ function restCard(r) {
   if (r.menu?.length) c.append(el("div", null, r.menu.slice(0, 3).join(", ")));
   if (r.transit) c.append(el("div", "mut", t("Transit: {text}", { text: r.transit })));
   if (r.allergens_present?.length) c.append(el("div", "mut", t("Contains: {list}", { list: r.allergens_present.map((x) => label("allergen", x)).join(", ") })));
-  const acts = el("div", "card-acts"); acts.append(mapLink(r), saveButton(r)); c.append(acts);
+  const acts = el("div", "card-acts"); acts.append(mapLink(r), saveButton(r));
+  if (hasNeeds(cardNeeds(profile))) { const w = actBtn("food", t("Ask the waiter"), { type: "button", "data-testid": "ask-waiter" }); w.onclick = () => showWaiter(); acts.append(w); }
+  c.append(acts);
   return c;
 }
 function attCard(s) {
@@ -360,7 +367,7 @@ function stepBody(key, s, trace) {
     }
   } else if (key === "generate") {
     frag.append(kv([[t("method"), s.method === "ai" ? t("AI ({model})", { model: s.model || "" }) : s.method === "template" ? t("template (AI unavailable)") : s.method], [t("first word"), s.ttft_ms != null ? fmtMs(s.ttft_ms) : null], [t("characters"), s.chars], [t("places in prompt"), s.context_items]]));
-    if (s.note) frag.append(el("div", "step-sum", t(s.note)));
+    if (s.note && (s.method === "template" || s.chars)) frag.append(el("div", "step-sum", t(s.note))); // otherwise the summary line already is this note
     if (s.reason) frag.append(el("div", "notice", t("Why: {reason}", { reason: s.reason })));
   }
   return frag;
@@ -395,7 +402,7 @@ function renderPipeline(m, ol, finished) {
     body.append(h);
     const sum = stepSummary(def.key, s && { ...s, status });
     if (sum) body.append(el("div", "step-sum", sum));
-    if (s && s.status !== "start") body.append(def.key === "shortcut" ? el("div", "step-sum", t(s.note || "")) : stepBody(def.key, s, m.trace));
+    if (s && s.status !== "start" && def.key !== "shortcut") body.append(stepBody(def.key, s, m.trace)); // an instant reply's only detail is its note, already the summary line
     if (status === "skipped" && steps.clarify && def.key === "search") body.append(el("div", "step-sum", t(steps.clarify.note || "")));
     li.append(dot, body);
     ol.append(li);
@@ -479,7 +486,7 @@ function mountBot(m, streaming) {
 
   const refs = { row, bubble, errHost, cardsHost, notes, actions, pipe, ol, details, strip, m };
   mounted.push(refs);
-  refs.setText = () => { bubble.innerHTML = renderMd(m.content); bubble.classList.toggle("typing", !m.finished && !!streaming); };
+  refs.setText = () => { bubble.innerHTML = renderMd(readable(m.content)); bubble.classList.toggle("typing", !m.finished && !!streaming); };
   refs.setPipe = () => { renderStrip(m, strip, !!m.finished, !details.hidden); renderPipeline(m, ol, !!m.finished); };
   refs.setCards = () => renderCards(cardsHost, m.cards);
   refs.setNotes = () => {
@@ -529,7 +536,7 @@ function buildActions(refs) {
   actions.replaceChildren();
   if (!m.finished || (!m.content && !m.cards)) return;
   const copy = actBtn("copy", t("Copy"), { type: "button", "data-testid": "copy" });
-  copy.onclick = async () => { const ok = await copyText(toPlain(m.content)); toast(ok ? t("Answer copied") : t("Couldn't copy. Select the text and copy it manually.")); };
+  copy.onclick = async () => { const ok = await copyText(toPlain(readable(m.content))); toast(ok ? t("Answer copied") : t("Couldn't copy. Select the text and copy it manually.")); };
   const share = actBtn("share", t("Share"), { type: "button", "aria-haspopup": "menu", "data-share": "1", "data-testid": "share" });
   share.onclick = (e) => { e.stopPropagation(); const had = actions.querySelector(".menu"); closeMenus(); if (!had) openShareMenu(refs, share); };
   const up = actBtn("up", "", { type: "button", "aria-label": t("Good answer"), "aria-pressed": String(m.feedback === "up"), "data-testid": "thumb-up" });
@@ -559,13 +566,13 @@ function buildActions(refs) {
 // ---------------------------------------------------------------- share (R7)
 function conversationUpTo(m) {
   const c = activeChat(); const out = [];
-  for (const x of c.messages) { out.push({ role: x.role, content: x.role === "assistant" ? toPlain(x.content) : x.content }); if (x.id === m.id) break; }
+  for (const x of c.messages) { out.push({ role: x.role, content: x.role === "assistant" ? toPlain(readable(x.content)) : x.content }); if (x.id === m.id) break; }
   return out.filter((x) => x.content).slice(-20); // the server accepts at most 20 messages
 }
 function shareTextFor(m) {
   const c = activeChat(); const i = c.messages.findIndex((x) => x.id === m.id);
   const q = i > 0 ? c.messages[i - 1].content : "";
-  return `${q ? q + "\n\n" : ""}${toPlain(m.content)}\n\n— cuti2u ${location.origin}`;
+  return `${q ? q + "\n\n" : ""}${toPlain(readable(m.content))}\n\n— cuti2u ${location.origin}`;
 }
 function openShareMenu(refs, anchor) {
   const { m, actions } = refs;
@@ -937,6 +944,16 @@ function profileChanged() {
   if (profile.lang && profile.lang !== getLang()) setLang(profile.lang);
   renderAccount();
   const c = activeChat(); if (c && !c.messages.length && !live) renderChat();
+  for (const r of mounted) r.setCards(); // the "Ask the waiter" button depends on the saved needs
+}
+// "Show the waiter" card: built here from the profile; needs picked inside the card are saved to the profile (they filter answers too).
+function showWaiter() {
+  closeDrawer();
+  openWaiterCard({
+    profile, allergens: ALLERGENS,
+    onSaveNeeds: (n) => { profile = normProfile({ ...profile, ...n }, ALLERGENS); persistProfile(); profileChanged(); toast(t("Saved to My profile")); },
+    onEdit: () => $("#profBtn").click(),
+  });
 }
 async function runSetup(startAt = "lang") {
   if (setupOpen) return;
@@ -968,6 +985,7 @@ function relocalize() {
   renderAccount();
   buildModeMenu();
   relocalizeTrips();
+  relocalizeWaiter();
   locView?.();
   for (const [a, node] of allergenTexts) node.textContent = " " + label("allergen", a);
   netBanner();
@@ -1033,6 +1051,8 @@ function init() {
   });
   $("#pLang").append(...LANGS.map((l) => el("option", null, l.label, { value: l.code })));
   $("#retake").onclick = () => { $("#prof").close(); runSetup("quiz"); };
+  $("#waiterBtn").onclick = showWaiter;
+  $("#pWaiter").onclick = () => { $("#prof").close(); showWaiter(); }; // unsaved profile edits are dropped, as with Cancel
   $("#setupBtn").onclick = () => runSetup("lang");
   window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();
   onLangChange(relocalize);

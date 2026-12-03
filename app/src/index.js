@@ -22,11 +22,11 @@ import { findPlan, slimDays } from "./lib/planner.js";
 import { inferPlan } from "./lib/multistate.js";
 import { findFood, findTrip, hav } from "./lib/retrieve.js";
 import { chatStream, streamText, breaker, UpstreamError } from "./lib/ilmu.js";
-import { buildSystemPrompt, wrapUser, templateAnswer } from "./lib/answer.js";
+import { buildSystemPrompt, wrapUser, templateAnswer, forModel } from "./lib/answer.js";
 import { styleSummary } from "./lib/style.js";
 
 const PIPELINE_BUDGET_MS = 50000; // after this we stop calling the model and answer from the template
-const PROMPT_CLIP = 6000;          // test-mode only: clip for the trace (the full prompt is still what the model gets)
+const PROMPT_CLIP = 12000;         // test-mode only: clip for the trace (the full prompt is still what the model gets)
 const clip = (s, n) => (s.length > n ? s.slice(0, n) : s);
 
 async function readBody(request) {
@@ -134,7 +134,7 @@ async function runPipeline(env, req, rid, faults, send) {
 
   // 5. generate (AI stream, else template). A stream that breaks mid-way is NOT retried: that would repeat or garble text.
   const context = req.plan ? slimDays(data.days) : q.intent === "trip" ? data.days : data.items;
-  const system = buildSystemPrompt(q, context, req.tripCtx || null, req.plan ? data.plan : null, wx?.ctx || null);
+  const system = buildSystemPrompt(q, forModel(context, q.language), req.tripCtx || null, req.plan ? data.plan : null, wx?.ctx || null);
   const gStart = Date.now();
   const gTrace = { model: env.CHAT_MODEL, prompt: clip(system, PROMPT_CLIP), prompt_chars: system.length, prompt_clipped: system.length > PROMPT_CLIP, history_turns: req.history.length, context_items: n };
   await emit("generate", "start", traceFor(env, gTrace));

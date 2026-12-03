@@ -53,6 +53,10 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/></svg>
         <span data-t>My profile</span>
       </button>
+      <button id="waiterBtn" class="btn" type="button" data-testid="waiter-open">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg>
+        <span data-t>Allergy card</span>
+      </button>
       <small id="syncNote" class="mut">Chats are saved only in this browser.</small>
     </div>
   </aside>
@@ -123,6 +127,7 @@
     <label><input type="checkbox" id="pHalal"> <span data-t>Halal only</span></label>
     <label><input type="checkbox" id="pVeg"> <span data-t>Vegetarian</span></label>
     <fieldset><legend data-t>Allergies</legend><div id="pAl" class="al-grid"></div></fieldset>
+    <p class="prof-waiter"><button class="btn" type="button" id="pWaiter" data-testid="p-waiter" data-t>Show my allergy card</button></p>
     <section class="prof-sec" aria-labelledby="pStyleH">
       <h3 id="pStyleH" data-t>Travel style</h3>
       <p id="pStyle" class="prof-style" data-testid="p-style"></p>
@@ -133,6 +138,8 @@
     <p class="del-acct"><button class="btn danger" type="button" id="delAcct" data-testid="delete-account" hidden data-t>Delete my account and data</button></p>
   </form>
 </dialog>
+
+<dialog id="waiter" class="waiter" aria-labelledby="wcTitle" data-testid="waiter-card"><div id="waiterBody"></div></dialog>
 
 <dialog id="tripsDlg" class="wide" aria-labelledby="tripsTitle"><div id="tripsBody"></div></dialog>
 

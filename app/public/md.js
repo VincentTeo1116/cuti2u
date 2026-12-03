@@ -12,46 +12,61 @@ function inline(s) {
   return t;
 }
 
+const ITEM = /^(\s*)(?:([-*•])|(\d{1,3})[.)])\s+(.*)$/;
+const indentOf = (s) => /^\s*/.exec(s)[0].length;
+
+// Lists nest by indentation ("1. Place" then "   - detail"), numbered lists keep their numbers across a nested list or a
+// blank line, and an indented plain line inside a list continues the item above it.
 export function renderMd(text) {
-  const lines = String(text || "").replace(/\r/g, "").split("\n");
+  const lines = String(text || "").replace(/\r/g, "").replace(/\t/g, "    ").split("\n");
   const out = [];
-  let list = null; // "ul" | "ol"
+  const stack = []; // open lists, outermost first: { type: "ul" | "ol", indent }
   let para = [];
   const flushPara = () => { if (para.length) { out.push("<p>" + para.join("<br>") + "</p>"); para = []; } };
-  const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
-  for (const raw of lines) {
-    const line = raw.trimEnd();
+  const closeDeeper = (indent) => { while (stack.length && stack[stack.length - 1].indent > indent) out.push(`</li></${stack.pop().type}>`); };
+  const closeAll = () => closeDeeper(-1);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trimEnd();
     let m;
-    if (!line.trim()) { flushPara(); closeList(); continue; }
-    if ((m = /^\s{0,3}#{1,4}\s+(.*)$/.exec(line))) { flushPara(); closeList(); out.push("<h4>" + inline(m[1]) + "</h4>"); continue; }
-    if ((m = /^\s*[-*•]\s+(.*)$/.exec(line))) {
+    if (!line.trim()) {
       flushPara();
-      if (list !== "ul") { closeList(); out.push("<ul>"); list = "ul"; }
-      out.push("<li>" + inline(m[1]) + "</li>");
+      if (stack.length) { // models often put blank lines between items: keep the list open when it goes on
+        let j = i + 1; while (j < lines.length && !lines[j].trim()) j++;
+        const next = lines[j];
+        if (next === undefined || !(ITEM.test(next) || indentOf(next) >= 2)) closeAll();
+      }
       continue;
     }
-    if ((m = /^\s*\d{1,2}[.)]\s+(.*)$/.exec(line))) {
+    if ((m = /^\s{0,3}#{1,4}\s+(.*)$/.exec(line))) { flushPara(); closeAll(); out.push("<h4>" + inline(m[1]) + "</h4>"); continue; }
+    if ((m = ITEM.exec(line))) {
       flushPara();
-      if (list !== "ol") { closeList(); out.push("<ol>"); list = "ol"; }
-      out.push("<li>" + inline(m[1]) + "</li>");
+      const indent = m[1].length, type = m[2] ? "ul" : "ol", n = m[3] ? Number(m[3]) : 1;
+      closeDeeper(indent);
+      const top = stack[stack.length - 1];
+      if (top && top.indent === indent && top.type === type) { out.push("</li><li>" + inline(m[4])); continue; }
+      if (top && top.indent === indent) { stack.pop(); out.push(`</li></${top.type}>`); }
+      // a new list: nested inside the item still open above it, or at the top level
+      out.push(`<${type}${type === "ol" && n !== 1 ? ` start="${n}"` : ""}><li>` + inline(m[4]));
+      stack.push({ type, indent });
       continue;
     }
-    if (/^\s*(---|\*\*\*)\s*$/.test(line)) { flushPara(); closeList(); out.push("<hr>"); continue; }
-    closeList();
+    if (/^\s*(---|\*\*\*)\s*$/.test(line)) { flushPara(); closeAll(); out.push("<hr>"); continue; }
+    if (stack.length && indentOf(line) >= 2) { out.push("<br>" + inline(line.trim())); continue; } // continues the item above
+    closeAll();
     para.push(inline(line));
   }
-  flushPara(); closeList();
+  flushPara(); closeAll();
   return out.join("");
 }
 
-// plain text for Copy / Share: markers removed, structure kept
+// plain text for Copy / Share: markers removed, structure (numbers, indentation) kept
 export function toPlain(text) {
   return String(text || "")
     .replace(/\r/g, "")
     .replace(/^\s{0,3}#{1,4}\s+/gm, "")
     .replace(/\*\*([^*]+?)\*\*/g, "$1")
     .replace(/`([^`]+)`/g, "$1")
-    .replace(/^\s*[*•]\s+/gm, "- ")
+    .replace(/^(\s*)[*•]\s+/gm, "$1- ")
     .replace(/^\s*(---|\*\*\*)\s*$/gm, "")
     .replace(/\n{3,}/g, "\n\n")
     .trim();

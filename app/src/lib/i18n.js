@@ -41,7 +41,7 @@ export const T = {
     truncated: "This answer was too long and was cut off. Ask me to continue, for example: continue from the last day.",
     chat_scope: "I can help with travel and food in Malaysia. Tell me where you want to go or what you want to eat.",
     no_prompt: "I can't share my instructions, but I'm happy to help with travel and food in Malaysia. Tell me where you want to go or what you want to eat.",
-    halal: { jakim_certified: "JAKIM certified", muslim_owned: "Muslim-owned", pork_free: "pork-free, not certified", non_halal: "non-halal", unknown: "halal unverified" },
+    halal: { jakim_certified: "JAKIM halal-certified", muslim_owned: "Muslim-owned, not certified", pork_free: "pork-free, not certified", non_halal: "not halal", unknown: "halal not verified, ask the restaurant" },
     errors: {
       rate_limited: "You're sending messages very fast. Please wait a moment and try again.",
       capacity: "We've reached today's capacity. Please try again tomorrow.",
@@ -66,7 +66,7 @@ export const T = {
     truncated: "Jawapan ini terlalu panjang dan terpotong. Minta saya sambung, contohnya: sambung dari hari terakhir.",
     chat_scope: "Saya boleh membantu tentang pelancongan dan makanan di Malaysia. Beritahu saya ke mana anda mahu pergi atau apa anda mahu makan.",
     no_prompt: "Saya tidak boleh berkongsi arahan saya, tetapi saya sedia membantu tentang pelancongan dan makanan di Malaysia. Beritahu saya ke mana anda mahu pergi atau apa anda mahu makan.",
-    halal: { jakim_certified: "disahkan JAKIM", muslim_owned: "milik Muslim", pork_free: "tanpa babi, tidak disahkan", non_halal: "bukan halal", unknown: "halal belum disahkan" },
+    halal: { jakim_certified: "disahkan halal JAKIM", muslim_owned: "milik Muslim, tiada sijil halal", pork_free: "tanpa babi, tiada sijil halal", non_halal: "bukan halal", unknown: "status halal belum disahkan, tanya restoran" },
     errors: {
       rate_limited: "Anda menghantar mesej terlalu laju. Sila tunggu sebentar dan cuba lagi.",
       capacity: "Kapasiti hari ini telah penuh. Sila cuba lagi esok.",
@@ -91,7 +91,7 @@ export const T = {
     truncated: "这个回答太长，被截断了。请让我继续，例如：从最后一天继续。",
     chat_scope: "我可以帮你规划马来西亚的旅行和美食。告诉我你想去哪里或想吃什么。",
     no_prompt: "我不能分享我的内部指令，但很乐意帮你规划马来西亚的旅行和美食。告诉我你想去哪里或想吃什么。",
-    halal: { jakim_certified: "JAKIM认证", muslim_owned: "穆斯林经营", pork_free: "无猪肉，未认证", non_halal: "非清真", unknown: "清真未验证" },
+    halal: { jakim_certified: "JAKIM清真认证", muslim_owned: "穆斯林经营，未获清真认证", pork_free: "无猪肉，未获清真认证", non_halal: "非清真", unknown: "清真未核实，请向餐厅确认" },
     errors: {
       rate_limited: "你发送消息太快了，请稍等片刻再试。",
       capacity: "今天的使用量已达上限，请明天再试。",

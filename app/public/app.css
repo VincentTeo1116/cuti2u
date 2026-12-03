@@ -609,3 +609,50 @@ dialog.setup{--pri-hover:#f8c86a}
 /* selected text follows the theme instead of the browser's default blue */
 ::selection{background:var(--sel);color:var(--ink)}
 dialog.setup{--sel:rgba(245,185,73,.5)}
+
+/* ---------------------------------------------------------------- "Show the waiter" allergy card */
+dialog.waiter{max-width:none;width:min(640px,calc(100vw - 2 * var(--s4)));max-height:calc(100dvh - 2 * var(--s4));padding:var(--s4) var(--s5) var(--s5);overflow:auto}
+.wc-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
+.wc-top h2{margin:0;font-size:1.2rem}
+.wc-top h2:focus-visible{outline:none} /* focused only so screen readers announce the card; not interactive */
+.wc-close{flex:none}
+.wc-langrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-bottom:var(--s3)}
+.wc-langs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface2)}
+.wc-lang{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;padding:8px 18px;min-height:44px;border-radius:999px;cursor:pointer}
+.wc-lang[aria-checked="true"]{background:var(--pri);color:var(--pri-ink)}
+.wc-lang:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* the part held out to the staff: always light paper and large text, whatever the theme */
+.wc-card{background:#fffdf8;color:#111c1a;border:2px solid #145243;border-radius:var(--r-lg);padding:var(--s5);box-shadow:var(--shadow-1)}
+.wc-card h3{margin:0 0 var(--s3);font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.2;color:#111c1a}
+.wc-card p{margin:0 0 var(--s3);font-size:clamp(1.1rem,4.2vw,1.3rem);line-height:1.45}
+.wc-card .wc-lead{font-weight:700}
+.wc-card .wc-severe,.wc-card .wc-diet{font-weight:600;border-left:4px solid #b42318;padding-left:var(--s3)}
+.wc-card .wc-ask{font-size:clamp(1.25rem,5vw,1.55rem);font-weight:700;margin-top:var(--s4)}
+.wc-al{list-style:none;margin:0 0 var(--s3);padding:0;display:grid;gap:var(--s3)}
+.wc-al li{display:grid;gap:2px}
+.wc-al strong{font-size:clamp(1.3rem,5.2vw,1.6rem);line-height:1.25}
+.wc-al span{color:#3f4f4c;font-size:1rem;line-height:1.4}
+.wc-answers{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.wc-ans{min-height:64px;font:inherit;font-size:clamp(1.15rem,4.6vw,1.45rem);font-weight:700;color:#111c1a;background:#ffffff;border:2px solid #145243;border-radius:var(--r);cursor:pointer;padding:6px}
+.wc-ans:hover{background:#e3f3ef}
+.wc-ans[aria-pressed="true"]{background:#145243;color:#ffffff}
+.wc-ans:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+.wc-card .wc-thanks{margin:var(--s3) 0 0;font-weight:700;min-height:1.45em;font-size:1.2rem}
+.wc-result{margin:var(--s3) 0 0;padding:var(--s3);border-radius:var(--r);font-weight:600}
+.wc-result:empty{display:none}
+.wc-result.bad{background:var(--bad-soft);color:var(--bad)}
+.wc-result.ok{background:var(--pri-soft);color:var(--ok)}
+.wc-result.warn{background:var(--warn-soft);color:var(--warn)}
+.wc-foot{margin-top:var(--s4);display:grid;gap:var(--s3)}
+.wc-foot p{margin:0}
+.wc-acts{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.wc-emergency{font-weight:600;color:var(--bad)}
+.wc-pick{display:grid;gap:var(--s3)}
+.wc-pick p{margin:0}
+.wc-pick-diet{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+.prof-waiter{margin:var(--s2) 0 0}
+@media (max-width:600px){
+  dialog.waiter{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:var(--s3) var(--s3) var(--s5)}
+  .wc-card{padding:var(--s4)}
+}
+@media print{dialog.waiter{display:none}}
