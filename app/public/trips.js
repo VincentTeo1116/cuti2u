@@ -242,7 +242,7 @@ async function showTrip(id) {
   const ren = actBtn("pencil", t("Rename"), { type: "button" });
   ren.onclick = () => renameTrip(v.trip, reload);
   const sh = actBtn("share", t("Share link"), { type: "button", "data-testid": "share-trip" });
-  const del = actBtn("trash", t("Delete"), { type: "button", "data-testid": "delete-trip" });
+  const del = actBtn("trash", t("Delete"), { type: "button", "data-testid": "delete-trip" }); del.classList.add("danger");
   del.onclick = async () => {
     if (!(await confirmBox(t("Delete this trip?"), t('"{name}" and its saved places will be removed.', { name: v.trip.name })))) return;
     try { await api("DELETE", "/api/trips/" + id); if (activeId === id) setActive(null); toast(t("Trip deleted")); await showList(); } catch (e) { toast(e.message); }
@@ -368,7 +368,7 @@ function placeRow(tripId, e, reload) {
   for (let i = 1; i <= 14; i++) day.append(new Option(t("Day {n}", { n: i }), String(i)));
   day.value = e.day ? String(e.day) : "";
   const vis = el("label", "chk"); const vc = el("input", null, null, { type: "checkbox", "data-testid": "visited" }); vc.checked = e.visited; vis.append(vc, document.createTextNode(" " + t("Visited")));
-  const rem = el("button", "act", null, { type: "button", "aria-label": t("Remove {name}", { name: p ? p.name : t("place") }) }); rem.append(icon("trash", 16));
+  const rem = el("button", "act danger", null, { type: "button", "aria-label": t("Remove {name}", { name: p ? p.name : t("place") }) }); rem.append(icon("trash", 16));
   const patch = async (b) => { try { await api("PATCH", `/api/trips/${tripId}/places/${e.id}`, b); await reload(); } catch (err) { toast(err.message); } };
   tier.onchange = () => patch({ tier: tier.value });
   day.onchange = () => patch({ day: day.value ? Number(day.value) : null });

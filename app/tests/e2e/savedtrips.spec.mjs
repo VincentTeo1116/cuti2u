@@ -116,10 +116,12 @@ test("editor: keyboard users reach the move buttons and use Enter", async ({ pag
 });
 
 test("editor: drag a place below another and into the next day with the pointer", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1100 }); // every row in view and clear of the auto-scroll edges
   const s = await seedTrip(page); await openTrip(page);
   const rows = page.getByTestId("place-row");
   const before = await rowNames(page);
   const grip = rows.nth(0).getByTestId("drag-handle");
+  await grip.evaluate((e) => e.scrollIntoView({ block: "center" })); // taller rows: bring the row into view first, as a person would
   const g = await grip.boundingBox(); const target = await rows.nth(1).boundingBox();
   await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2);
   await page.mouse.down();
@@ -133,6 +135,7 @@ test("editor: drag a place below another and into the next day with the pointer"
   expect(names(await getTrip(page, s.id)).slice(0, 2)).toEqual([before[1], before[0]]);
   // drag the last day-1 place onto the first place of day 2: it joins day 2
   const rows2 = page.getByTestId("place-row");
+  await rows2.nth(2).getByTestId("drag-handle").evaluate((e) => e.scrollIntoView({ block: "center" }));
   const g2 = await rows2.nth(2).getByTestId("drag-handle").boundingBox(); const t2 = await rows2.nth(4).boundingBox();
   await page.mouse.move(g2.x + g2.width / 2, g2.y + g2.height / 2); await page.mouse.down();
   await page.mouse.move(g2.x + g2.width / 2, g2.y + 30, { steps: 4 });
@@ -269,4 +272,23 @@ test("booking link: shown on a card and a trip row only where an official page i
   await expect(page.locator("dialog").getByTestId("book-link")).toHaveCount(1);
   await expect(page.getByTestId("place-row").filter({ hasText: "Sunway Lagoon" }).getByTestId("book-link")).toHaveAttribute("aria-label", /Sunway Lagoon/);
   const box = await page.locator("dialog").getByTestId("book-link").boundingBox(); expect(box.height).toBeGreaterThanOrEqual(36);
+});
+
+test("editor: holding a dragged place at the bottom edge scrolls the list; Escape puts it back", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 560 });
+  const s = await seedTrip(page); await openTrip(page);
+  const before = (await getTrip(page, s.id)).places.map((p) => p.place_id || p.id).join();
+  const grip = page.getByTestId("place-row").nth(0).getByTestId("drag-handle");
+  await grip.evaluate((e) => e.scrollIntoView({ block: "center" }));
+  const scroller = () => page.evaluate(() => { const d = document.querySelector("dialog[open]"); let n = document.querySelector("[data-testid=place-row]").parentElement; while (n && n !== d.parentElement) { const o = getComputedStyle(n).overflowY; if ((o === "auto" || o === "scroll") && n.scrollHeight > n.clientHeight) return n.scrollTop; n = n.parentElement; } return -1; });
+  const top0 = await scroller();
+  const g = await grip.boundingBox(); const box = await page.evaluate(() => document.querySelector("dialog[open]").getBoundingClientRect().bottom);
+  await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2); await page.mouse.down();
+  await page.mouse.move(g.x + g.width / 2, g.y + 40, { steps: 4 });
+  await page.mouse.move(g.x + g.width / 2, Math.min(box, 560) - 10, { steps: 6 });
+  await expect.poll(scroller, { timeout: 3000 }).toBeGreaterThan(top0 + 40); // it scrolls while held at the edge
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(page.getByTestId("drop-line")).toHaveCount(0);
+  expect((await getTrip(page, s.id)).places.map((p) => p.place_id || p.id).join()).toBe(before); // nothing moved
 });

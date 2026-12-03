@@ -132,7 +132,7 @@ function renderSidebar() {
     open.onclick = () => { selectChat(c.id); closeDrawer(); };
     const ren = el("button", "mini", null, { type: "button", "aria-label": t("Rename chat {name}", { name: titleOf(c) }) });
     ren.append(icon("pencil", 16)); ren.onclick = () => startRename(c, li);
-    const del = el("button", "mini", null, { type: "button", "aria-label": t("Delete chat {name}", { name: titleOf(c) }) });
+    const del = el("button", "mini danger", null, { type: "button", "aria-label": t("Delete chat {name}", { name: titleOf(c) }) });
     del.append(icon("trash", 16)); del.onclick = () => askDelete(c);
     li.append(open, ren, del);
     ul.append(li);

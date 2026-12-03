@@ -54,15 +54,26 @@ export function renderPlanEditor(entries, { start, makeRow, save }) {
     const mids = others.map((c) => { const r = c.getBoundingClientRect(); return r.top + r.height / 2; });
     const startY = ev.clientY;
     const line = el("li", "drop-line", null, { "aria-hidden": "true", "data-testid": "drop-line" });
+    // the list scrolls while a place is held near its top or bottom edge, so a place can travel past what fits on screen
+    const sc = (() => { for (let n = ul.parentElement; n && n !== document.body; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if ((o === "auto" || o === "scroll") && n.scrollHeight > n.clientHeight) return n; } return document.scrollingElement; })();
+    const s0 = sc.scrollTop, shift = () => sc.scrollTop - s0; // positions were measured before any scrolling
     let idx = insertIndexFor(mids, ev.clientY);
-    const place = () => { idx = Math.max(1, insertIndexFor(mids, lastY)); ul.insertBefore(line, others[idx] || null); };
-    let lastY = ev.clientY;
+    const place = () => { idx = Math.max(1, insertIndexFor(mids, lastY + shift())); ul.insertBefore(line, others[idx] || null); };
+    const follow = () => { row.style.transform = `translateY(${lastY - startY + shift()}px)`; };
+    let lastY = ev.clientY, raf = 0;
+    const tick = () => {
+      const box = sc === document.scrollingElement ? { top: 0, bottom: innerHeight } : sc.getBoundingClientRect();
+      const top = Math.max(box.top, 0), bottom = Math.min(box.bottom, innerHeight), edge = 56;
+      const v = Math.abs(lastY - startY) < 12 ? 0 : lastY > bottom - edge ? Math.min(18, (lastY - (bottom - edge)) / 3 + 4) : lastY < top + edge ? -Math.min(18, (top + edge - lastY) / 3 + 4) : 0;
+      if (v) { const before = sc.scrollTop; sc.scrollTop += v; if (sc.scrollTop !== before) { follow(); place(); } }
+      raf = requestAnimationFrame(tick);
+    };
     row.classList.add("dragging");
-    place();
-    const move = (e) => { lastY = e.clientY; row.style.transform = `translateY(${e.clientY - startY}px)`; place(); };
+    place(); raf = requestAnimationFrame(tick);
+    const move = (e) => { lastY = e.clientY; follow(); place(); };
     const end = (e, cancel) => {
       grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", cancelled); document.removeEventListener("keydown", esc);
-      row.classList.remove("dragging"); row.style.transform = ""; line.remove();
+      cancelAnimationFrame(raf); row.classList.remove("dragging"); row.style.transform = ""; line.remove();
       if (!cancel) { const next = moveTo(flat, id, idx); if (next.map((x) => x.t === "e" ? x.e.id : x.day).join() !== flat.map((x) => x.t === "e" ? x.e.id : x.day).join()) commit(next); }
     };
     const up = (e) => end(e, false), cancelled = (e) => end(e, true);

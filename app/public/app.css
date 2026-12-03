@@ -1,19 +1,30 @@
 /* cuti2u UI v4: restrained editorial look. Paper + ink, one muted accent, hairline rules, small radii.
    Tokens first, mobile-first, light/dark follows the OS setting. No inline styles (CSP blocks them). */
+/* Brand font (self-hosted, SIL OFL, see /fonts/OFL.txt): Plus Jakarta Sans, from the "Malaysian Modern Atlas" design. */
+@font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/plus-jakarta-sans-latin-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/plus-jakarta-sans-latin-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/plus-jakarta-sans-latin-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/plus-jakarta-sans-latin-700.woff2") format("woff2");font-weight:700;font-display:swap}
+/* "Sunlit limestone and emerald" palette. Dark mode still follows the OS setting. */
 :root{
-  --bg:#f6f3ec; --surface:#fdfbf6; --surface2:#ece7db; --ink:#1d2321; --mut:#5a615e; --line:#d6cfbf;
-  --pri:#a3411d; --pri-ink:#ffffff; --pri-soft:#f1e1d6; --hov:#efd9c8;
-  --warn:#7a4a00; --warn-soft:#f6ead0; --bad:#a3231a; --bad-soft:#f8e4e1; --ok:#1f6a3d;
-  --r:6px; --r-lg:8px; --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px;
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#f1eee7; --ink:#111c1a; --mut:#556562; --line:#e4dfd3;
+  --sel:#b9e3d9; --bad-ink:#ffffff; --pri:#0b5d51; --pri-hover:#094c42; --pri-ink:#ffffff; --pri-soft:#e3f3ef; --hov:#e3f3ef;
+  --accent:#b45309; --brand-green:#145243; --brand-amber:#f5b949;
+  --warn:#7a4a00; --warn-soft:#fbf0d6; --bad:#b42318; --bad-soft:#fdecea; --ok:#1f6a3d;
+  --r:10px; --r-lg:16px; --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px;
+  --shadow-1:0 1px 2px rgba(17,28,26,.05),0 1px 3px rgba(17,28,26,.07);
+  --shadow-2:0 8px 24px rgba(17,28,26,.08),0 2px 6px rgba(17,28,26,.04);
   --col:760px; --side:272px;
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC",sans-serif;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif","Noto Serif SC",serif;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC",sans-serif;
+  --serif:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans SC",sans-serif; /* headings use the brand font too */
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#141716; --surface:#1a1e1c; --surface2:#242927; --ink:#ebe8df; --mut:#a5aba6; --line:#303733;
-  --pri:#e48b60; --pri-ink:#1c0f08; --pri-soft:#2e2019; --hov:#40291d;
+  --bg:#0c1413; --surface:#13201e; --surface2:#192927; --ink:#eef5f3; --mut:#9fb8b2; --line:#2a403b;
+  --sel:#1f5e55; --bad-ink:#2a0d0a; --pri:#2dd4bf; --pri-hover:#5eead4; --pri-ink:#06211d; --pri-soft:#10332e; --hov:#17403a;
+  --accent:#fbbf24;
   --warn:#efb760; --warn-soft:#32260f; --bad:#ff8f84; --bad-soft:#3a1d1a; --ok:#79d39d;
+  --shadow-1:0 1px 3px rgba(0,0,0,.3); --shadow-2:0 8px 24px rgba(0,0,0,.35);
 }}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -408,8 +419,8 @@ dialog.planner::backdrop{background:rgba(0,0,0,.45)}
 .plan-budget .bad{color:var(--bad)}
 
 /* ---------- trip views: tabs, timeline, route map, chart, checklist, skeletons, print ---------- */
-:root{--c0:#a3411d;--c1:#2f6f6a;--c2:#9a6414;--c3:#5a4b8a;--c4:#3f6b2c;--c5:#8a4a76;--c6:#5b6370;--c-on:#fff}
-@media (prefers-color-scheme:dark){:root{--c0:#e48b60;--c1:#5fb3aa;--c2:#e0b04a;--c3:#a899e0;--c4:#8fc276;--c5:#d291bf;--c6:#a0a6ae;--c-on:#141716}}
+:root{--c0:#0b5d51;--c1:#a3411d;--c2:#9a6414;--c3:#5a4b8a;--c4:#3f6b2c;--c5:#8a4a76;--c6:#5b6370;--c-on:#fff}
+@media (prefers-color-scheme:dark){:root{--c0:#2dd4bf;--c1:#e48b60;--c2:#e0b04a;--c3:#a899e0;--c4:#8fc276;--c5:#d291bf;--c6:#a0a6ae;--c-on:#141716}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skel-wrap{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s2) 0}
 .skel{border-radius:8px;background:linear-gradient(90deg,var(--surface2) 25%,var(--line) 50%,var(--surface2) 75%);background-size:200% 100%;animation:skel 1.3s linear infinite}
@@ -537,3 +548,64 @@ dialog::-webkit-scrollbar,dialog *::-webkit-scrollbar,.menu::-webkit-scrollbar,.
 .wxs-card.wx-wet{border-color:#2b6cb0;background:rgba(43,108,176,.12)}
 .wxs-card.wx-storm{border-color:#6b46c1;background:rgba(107,70,193,.14)}
 @media (prefers-color-scheme:dark){.wxs-card.wx-wet{background:rgba(99,160,230,.2)}.wxs-card.wx-storm{background:rgba(167,139,250,.22)}}
+
+/* =====================================================================================================
+   Design port: "Malaysian Modern Atlas" look (sun-bear brand, emerald + limestone, rounded cards).
+   Visual only: every class, test id and behaviour above stays the same.
+   ===================================================================================================== */
+/* brand lockup: bear badge + "Cuti2U" */
+.logo{font:700 1.2rem/1 var(--font);letter-spacing:-.03em;gap:10px}
+.logo-img{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none}
+.wm-accent{color:var(--accent)}
+
+/* splash: decorative only. It fades out by itself with CSS (no script, so it can never get stuck) and never takes clicks. */
+.splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);background:var(--bg);pointer-events:none;animation:splashOut .4s ease-out .7s forwards}
+.splash-logo{width:clamp(104px,26vw,132px);height:auto;border-radius:24px;box-shadow:var(--shadow-2);animation:splashIn .5s cubic-bezier(.16,1,.3,1) both}
+
+@keyframes splashIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.splash{display:none}} /* the global reduced-motion rule stops animations, so hide it instead */
+@media print{.splash{display:none}}
+
+/* buttons and surfaces */
+.btn{font-weight:600}
+.btn.primary:hover{filter:none;background:var(--pri-hover);border-color:var(--pri-hover)}
+#newChat{min-height:48px;border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+.card{border-radius:var(--r-lg);box-shadow:var(--shadow-1);transition:box-shadow .15s}
+.card:hover{box-shadow:var(--shadow-2)}
+.badge{border-radius:999px;padding:1px 8px}
+dialog{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 20px 50px rgba(17,28,26,.18)}
+.msg.user .bubble{background:var(--pri-soft);border-color:transparent;border-radius:var(--r-lg) var(--r-lg) 6px var(--r-lg)}
+.cbox{border-radius:var(--r-lg);box-shadow:var(--shadow-2)}
+.cbox:focus-within{border-color:var(--pri);outline:1px solid var(--pri)}
+.hero h2{font-weight:700;letter-spacing:-.025em}
+.hero::before{content:"";display:block;width:64px;height:64px;border-radius:18px;background:url("/images/logo-96.webp") center/cover;box-shadow:var(--shadow-2)}
+
+/* first-time setup wizard: the onboarding look. Tokens are redefined inside the dialog only, so every step (language, nickname,
+   food needs, quiz, result) turns light-on-emerald together and stays readable; the bear sits below the content. */
+dialog.setup{
+  --ink:#ffffff; --mut:#d2e6df; --line:rgba(255,255,255,.32); --surface:rgba(255,255,255,.08); --surface2:rgba(255,255,255,.14);
+  --pri:#f5b949; --pri-ink:#17352f; --pri-soft:rgba(245,185,73,.2); --hov:rgba(255,255,255,.14);
+  --bad:#ffb4a8; --warn:#ffd88a; --ok:#b7e4c7;
+  color:var(--ink); border:0; width:min(560px,96vw); max-width:560px;
+  background:var(--brand-green) url("/images/onboarding.webp") center bottom/min(100%,420px) auto no-repeat local;
+  padding:var(--s5) var(--s5) min(280px,64vw);
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+dialog.setup::backdrop{background:rgba(4,36,31,.72)}
+@media (max-width:600px){dialog.setup{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding-left:var(--s4);padding-right:var(--s4)}}
+dialog.setup .setup-head::before{content:"";display:block;width:44px;height:44px;margin-bottom:var(--s3);border-radius:12px;background:url("/images/logo-96.webp") center/cover}
+dialog.setup .field input::placeholder{color:var(--mut)}
+dialog.setup .choice{background:var(--surface)}
+dialog.setup .btn.primary{color:var(--pri-ink)}
+dialog.setup a{color:var(--pri)}
+dialog.setup h2:focus-visible{outline:none} /* the heading only takes focus so screen readers announce the step; it is not interactive */
+dialog.setup{--pri-hover:#f8c86a}
+
+/* delete and remove buttons: red on hover and press (a danger action never takes the green hover) */
+.btn.danger:hover,.act.danger:hover,.mini.danger:hover{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.btn.danger:active,.act.danger:active,.mini.danger:active{background:var(--bad);border-color:var(--bad);color:var(--bad-ink)}
+.btn.danger:focus-visible,.act.danger:focus-visible,.mini.danger:focus-visible{outline-color:var(--bad)}
+/* selected text follows the theme instead of the browser's default blue */
+::selection{background:var(--sel);color:var(--ink)}
+dialog.setup{--sel:rgba(245,185,73,.5)}

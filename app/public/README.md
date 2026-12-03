@@ -44,3 +44,6 @@ Static files served by the Worker. Plain HTML, CSS and ES modules: **no framewor
 
 ### Weather files
 `when.js` (reads dates from free text, MYT), `weather.js` (risk rules, driest part of the day, reordering, seasonal notes; shared with the Worker), `weatherui.js` (chips, notes, loader). Forecasts come only from our own `/api/weather`. `booking.js` holds the verified official booking links (add an entry only after opening the page).
+
+### Design (ported from the `joker` branch design, Dec 2026)
+Visual only: palette (emerald + limestone, dark mode follows the OS), Plus Jakarta Sans (self-hosted in `/fonts`, SIL OFL, see `fonts/OFL.txt`), rounded cards and dialogs, the sun-bear brand (`images/logo-96.webp`, `images/logo-192.png` favicon) and the onboarding look for the setup wizard (`images/onboarding.webp`; tokens are redefined inside `dialog.setup`). The splash is CSS-only (fades by itself, never takes clicks, hidden for reduced motion). Delete/remove buttons carry `.danger` (red on hover and press). Text selection uses `--sel`. No service worker, no third-party scripts or fonts.
