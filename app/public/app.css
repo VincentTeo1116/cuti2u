@@ -619,6 +619,10 @@ dialog.setup .btn.primary{color:var(--pri-ink)}
 dialog.setup a{color:var(--pri)}
 dialog.setup h2:focus-visible{outline:none} /* the heading only takes focus so screen readers announce the step; it is not interactive */
 dialog.setup{--pri-hover:#f8c86a}
+/* the wizard is always light text on emerald, in light and dark mode alike: its native controls (the open home-state list, checkboxes)
+   are drawn dark, and list entries get a solid emerald background, never the see-through --surface that left white text on white */
+dialog.setup{color-scheme:dark}
+dialog.setup option,dialog.setup optgroup{background:var(--brand-green);color:#ffffff}
 
 /* delete and remove buttons: red on hover and press (a danger action never takes the green hover) */
 .btn.danger:hover,.act.danger:hover,.mini.danger:hover{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
