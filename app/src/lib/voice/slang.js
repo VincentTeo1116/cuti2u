@@ -2,6 +2,7 @@
 // `auto: true` entries are shown even when the model leaves them out (unambiguous slang); the others appear only when the model lists them,
 // because they are also ordinary words ("makan", "uncle", "boleh"). Malay and Chinese texts are drafts awaiting a native-speaker review.
 // Matching: Latin forms must stand alone as words (so "lah" is not found inside "masalah"); CJK forms are matched as substrings.
+import { ROJAK } from "./slang_rojak.js";
 export const GLOSSARY = [
   { id: "lah", auto: true, forms: ["lah"],
     lit: { en: "(a particle, no literal meaning)", ms: "(partikel, tiada makna harfiah)", zh: "（语气词，没有字面意思）" },
@@ -163,6 +164,7 @@ export const GLOSSARY = [
     lit: { en: "walk walk", ms: "jalan-jalan", zh: "走走" },
     mean: { en: "To go out for a stroll or sightseeing.", ms: "Bersiar-siar atau melancong.", zh: "出去走走、逛逛或观光。" },
     use: { en: "\"Jalan-jalan cari makan\" means going around looking for good food.", ms: "\"Jalan-jalan cari makan\" bermaksud bersiar sambil mencari makanan sedap.", zh: "\"Jalan-jalan cari makan\" 意为四处逛逛找好吃的。" } },
+  ...ROJAK, // second round: Manglish, Hokkien/Cantonese loans, Malay street slang, Tamil/mamak words (slang_rojak.js)
 ];
 
 const CJK = /[㐀-鿿]/;
@@ -185,7 +187,7 @@ export function findGlossary(text) {
 
 // The entry a model-listed term refers to, if the term is (or contains) one of the checked forms.
 export function lookupTerm(term) {
-  const hits = findGlossary(String(term));
+  const hits = findGlossary(String(term).replace(/_/g, " ")); // the model sometimes copies an id ("also_can") as the term
   if (!hits.length) return null;
   return hits.sort((a, b) => b.term.length - a.term.length)[0].entry;
 }

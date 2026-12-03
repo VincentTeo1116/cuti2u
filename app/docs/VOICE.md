@@ -134,3 +134,19 @@ Stress re-run with the real model (16 complicated orders): the 9 orders of the f
 the 7 new dictionary orders (云吞面干捞走青, 咖啡乌冰少甜, 叉烧饭, roti telur / tosai / limau ais, nasi kandar kuah banjir,
 猪肠粉 / 酿豆腐 / 炒粿条, 红绿灯掉头) all passed with the local words. The run also found and fixed checker false alarms:
 半公斤 is a quantity, "tak pedas" means not spicy, 猪肠粉 is not pork, and a quantity of 1 the tourist never said is not demanded.
+
+## Bahasa rojak, second round (3 Dec 2026)
+
+The checked slang list grew from 40 to 121 expressions (`src/lib/voice/slang_rojak.js`, added to `slang.js`): Manglish particles
+and patterns (ah, wor, hor, liao, one, what, can or not, got or not, also can, on/off the light, send you), exclamations (aiyo,
+walao, adoi, fuyoh), Hokkien and Cantonese loans (kiasu, sien, ngam, jialat, huat, yam cha, leng zai / leng lui, tauke, chop seat),
+Malay street slang (takpe, takde, kot, weh, betul ke, kesian, sempoi, cabut, kantoi, saman, habis, tutup, makan angin, gila) and
+Tamil/mamak words (tambi, anneh, macha). Rude words are left out on purpose. Words that are also ordinary English or Malay
+(one, what, got, best, member, dah, ke) are only shown when the model lists them. The most common ones were added to the
+speech-to-text hint. Test with the real model: 8 rojak sentences, 33 of 43 listed terms came from the checked list (most of the rest were dish names or plain words such as "change"); the gaps
+found ("send" alone, "also can", "gila" meaning "very") were added.
+
+## Sidebar and profile (3 Dec 2026)
+
+Signed in, the account name is the "My profile" button (no separate button). The sidebar fits the screen: only the chat history
+scrolls, with no visible scrollbar; on a very short screen the whole sidebar scrolls so no button is cut off.

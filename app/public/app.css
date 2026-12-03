@@ -64,12 +64,20 @@ button:disabled{cursor:not-allowed}
 @media (min-width:900px){.app{grid-template-columns:var(--side) 1fr}}
 .sidebar{position:fixed;inset:0 auto 0 0;width:min(86vw,var(--side));background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .18s ease;z-index:40}
 .sidebar.open{transform:none}
-@media (min-width:900px){.sidebar{position:static;transform:none;width:auto}}
+@media (min-width:900px){.sidebar{position:static;transform:none;width:auto;height:100dvh}}
+/* The sidebar always fits the screen: the top (logo, New chat) and the bottom buttons stay put and only the chat history scrolls,
+   with no visible scrollbar (wheel, touch and keyboard still scroll it). On a very short screen the history keeps a usable
+   minimum height and the whole sidebar scrolls instead, so no button is ever cut off. */
+.sidebar{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+.sidebar::-webkit-scrollbar{display:none;width:0;height:0}
+.side-head,.side-foot{flex:none}
+.sidebar>nav{flex:1 1 auto;min-height:min(160px,30dvh);display:flex;flex-direction:column}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
 .side-head{display:flex;flex-direction:column;gap:var(--s4);padding:var(--s4);border-bottom:1px solid var(--line)}
 .logo{display:inline-flex;align-items:center;gap:var(--s2);font:700 1.3rem/1 var(--serif);letter-spacing:.01em;text-decoration:none;color:var(--ink)}
 .logo svg{color:var(--pri)}
-#chatList{list-style:none;margin:0;padding:var(--s2) 0;overflow:auto;flex:1}
+#chatList{list-style:none;margin:0;padding:var(--s2) 0;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0;scrollbar-width:none;-ms-overflow-style:none}
+#chatList::-webkit-scrollbar{display:none;width:0;height:0}
 .chat-item{display:flex;align-items:center;border-left:3px solid transparent}
 .chat-item[aria-current=true]{border-left-color:var(--pri);background:var(--surface2)}
 .chat-open{flex:1;min-width:0;text-align:left;background:none;border:0;cursor:pointer;padding:8px var(--s3);min-height:48px}
@@ -255,7 +263,9 @@ dialog fieldset{border:1px solid var(--line);border-radius:var(--r);margin:var(-
 .acct{display:flex;flex-direction:column;gap:var(--s2)}
 .acct .btn{justify-content:center;text-decoration:none}
 .acct-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap}
-.acct-name{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.acct-name{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;min-width:0;overflow-wrap:anywhere;flex:1 1 auto;justify-content:flex-start;text-align:start}
+.acct-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-row:has(#profBtn){flex-wrap:nowrap}.acct .acct-name{justify-content:flex-start;flex:1 1 0;min-width:0}.acct-row:has(#profBtn) .act{flex:none}
 .del-acct{margin:var(--s4) 0 0;padding-top:var(--s3);border-top:1px solid var(--line)}
 .trip-chip{max-width:44vw}
 .trip-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:16ch}

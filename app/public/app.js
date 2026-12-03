@@ -914,8 +914,29 @@ function initModeMenu() {
 
 // ---------------------------------------------------------------- account (R26-R29)
 const AUTH_ERR = { denied: N_("Sign-in was cancelled."), expired: N_("That sign-in expired. Please try again."), exchange: N_("Google did not accept the sign-in. Please try again."), invalid: N_("Sign-in could not be verified. Please try again."), unavailable: N_("Sign-in is temporarily unavailable."), email_unverified: N_("Your Google email address is not verified.") };
+// Signed in: the name IS the "My profile" button (one control, not a name plus a separate button). Signed out: the plain
+// "My profile" button stays in its place in the list. The same #profBtn element is moved, so its click handler is kept.
+let profHome = null;
+function placeProfileButton(name) {
+  const b = profHome?.el || $("#profBtn");
+  if (!profHome) profHome = { el: b, next: b.nextElementSibling, label: [...b.childNodes].map((n) => n.cloneNode(true)) };
+  if (name) {
+    b.className = "btn acct-name";
+    b.replaceChildren(icon("user", 16), el("span", "acct-label", name, { "data-testid": "acct-name" }));
+    b.setAttribute("aria-label", t("My profile") + ": " + name);
+    b.title = t("My profile");
+    return b;
+  }
+  b.className = "btn"; b.removeAttribute("aria-label"); b.removeAttribute("title");
+  b.replaceChildren(...profHome.label.map((n) => n.cloneNode(true)));
+  const sp = b.querySelector("[data-t]"); if (sp) sp.textContent = t("My profile");
+  profHome.next.before(b);
+  return b;
+}
 function renderAccount() {
-  const a = $("#acct"); a.replaceChildren();
+  const a = $("#acct");
+  if (profHome && a.contains(profHome.el)) profHome.next.before(profHome.el); // take the button out before the box is cleared
+  a.replaceChildren();
   $("#tripsBtn").hidden = !acct.signedIn;
   $("#delAcct").hidden = !acct.signedIn;
   $("#syncNote").textContent = acct.signedIn ? t("Chats, trips and your profile sync to your account.") : t("Chats are saved only in this browser.");
@@ -923,8 +944,7 @@ function renderAccount() {
   if (!acct.ready) return;
   if (acct.signedIn) {
     const row = el("div", "acct-row");
-    const who = el("span", "acct-name", profile.name || acct.user.name || acct.user.email || t("Signed in"), { "data-testid": "acct-name" });
-    who.prepend(icon("user", 16));
+    const who = placeProfileButton(profile.name || acct.user.name || acct.user.email || t("Signed in"));
     const out = actBtn("logout", t("Sign out"), { type: "button", "data-testid": "sign-out" });
     out.onclick = async () => {
       out.disabled = true;
@@ -939,6 +959,7 @@ function renderAccount() {
     };
     row.append(who, out); a.append(row);
   } else {
+    if (profHome) placeProfileButton(null);
     if (profile.name) a.append(el("p", "acct-hello", t("Hi, {name}", { name: profile.name }), { "data-testid": "acct-hello" }));
     a.append(el("a", "btn primary", t("Sign in with Google"), { href: signInUrl("/"), "data-testid": "sign-in" }));
   }
