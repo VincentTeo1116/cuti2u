@@ -244,3 +244,9 @@ User-approved format: every day is `### Day N: title`, a theme line, **Stops** a
 - `public/app.js`: safety net shows a stray halal code (e.g. muslim_owned) as words on screen, in Copy and in Share.
 - Checked with the real model (EN 3D2N KL with a peanut profile; ZH 2 days KL): layout followed, no codes, no duplicate titles, no weather sentence.
 - Tests: `tests/unit_v15.test.mjs` (12), `tests/e2e/answer-layout.spec.mjs` (3); two template tests updated for the new halal words.
+
+## Place photos (branch `photos`, 3 Dec 2026)
+Approved design: photo strip on top of attraction cards (no flip), swipe or arrows with dots, never moves by itself; full-screen viewer with prev/next, keyboard arrows, zoom (button or double-click), Play = 3-second slideshow that stops on any touch and is hidden for reduced motion. Attractions only. Every photo credits its author and licence, linked to the Commons page.
+- Data: `scripts/photos.mjs` collected 301 free-licence candidates (CC0 / public domain / CC BY / CC BY-SA) from each attraction's Wikipedia page; every one was checked by eye and 212 photos for 116 attractions were kept (list, reasons and how to remove one: `docs/PHOTOS_REVIEW.md`). Self-hosted WebP 960x540 + 400x225 (about 25 MB); the CSP (`img-src 'self'`) is unchanged, users never contact Wikimedia.
+- `public/photos.js` (strip + viewer), cards in `public/app.js`, a thumbnail in saved trips (`public/trips.js`), styles in `public/app.css`, MS/ZH labels.
+- Tests: `tests/e2e/photos.spec.mjs` (8: strip, swipe, viewer, slideshow with a fake clock, reduced motion, Chinese labels, every entry credited with an allowed licence and its files served, saved-trip thumbnail; axe on the viewer).

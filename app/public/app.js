@@ -18,6 +18,7 @@ import { ensureHuman, resetHuman } from "/human.js";
 import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, openSaveTripMenu } from "/trips.js";
 import { openWaiterCard, relocalizeWaiter } from "/waiter.js";
 import { cardNeeds, hasNeeds } from "/waiter-text.js";
+import { loadPhotos, photoStrip, relocalizeViewer } from "/photos.js";
 
 // ---------------------------------------------------------------- storage (R8): browser only, in-memory if blocked
 const LS = { chats: "cuti2u.chats.v2", profile: "cuti2u.profile.v1", sid: "cuti2u.sid", owner: "cuti2u.owner" };
@@ -215,6 +216,7 @@ function restCard(r) {
 }
 function attCard(s) {
   const c = el("article", "card");
+  const ph = photoStrip(s.id, s.name); if (ph) { c.classList.add("has-ph"); c.append(ph); }
   c.append(el("h3", null, s.name));
   const row = el("div");
   (s.categories || []).slice(0, 3).forEach((cat) => row.append(el("span", "badge", label("category", cat))));
@@ -985,7 +987,7 @@ function relocalize() {
   renderAccount();
   buildModeMenu();
   relocalizeTrips();
-  relocalizeWaiter();
+  relocalizeWaiter(); relocalizeViewer();
   locView?.();
   for (const [a, node] of allergenTexts) node.textContent = " " + label("allergen", a);
   netBanner();
@@ -995,6 +997,7 @@ function netBanner() { const off = !navigator.onLine; showBanner(off ? t("You're
 function init() {
   setLang(savedLang()); // before the first render, so nothing flashes in English
   loadState();
+  loadPhotos().then((any) => { if (any) for (const r of mounted) r.setCards(); }); // cards drawn before the photo list arrived get their photos
   if (!chats.length) newChat(); else { activeId = chats[0].id; renderSidebar(); renderChat(); }
   if (storageBlocked) showBanner(t("Your browser blocks saving, so chats will be lost when you close this tab."));
 

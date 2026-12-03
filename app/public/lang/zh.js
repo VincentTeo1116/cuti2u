@@ -443,4 +443,18 @@ export default {
   "Card saved as an image.": "卡片已保存为图片。",
   "Could not save the image. Take a screenshot instead.": "无法保存图片，请改为截图。",
   "Saved to My profile": "已保存到我的资料",
+  // place photos (photos.js)
+  "Photo: {credit}": "照片：{credit}",
+  "photos": "照片",
+  "Photos of {name}": "{name}的照片",
+  "Open photo {n} of {total} full screen": "全屏查看第{n}张照片（共{total}张）",
+  "{name}, photo {n} of {total}": "{name}，第{n}张照片（共{total}张）",
+  "Previous photo": "上一张",
+  "Next photo": "下一张",
+  "Photo viewer": "照片查看器",
+  "Pause slideshow": "暂停幻灯片",
+  "Play slideshow": "播放幻灯片",
+  "Zoom out": "缩小",
+  "Zoom in": "放大",
+  "{n} of {total}": "第{n}张，共{total}张",
 };

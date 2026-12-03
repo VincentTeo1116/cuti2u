@@ -443,4 +443,18 @@ export default {
   "Card saved as an image.": "Kad disimpan sebagai gambar.",
   "Could not save the image. Take a screenshot instead.": "Gambar tidak dapat disimpan. Sila ambil tangkapan skrin.",
   "Saved to My profile": "Disimpan dalam Profil saya",
+  // place photos (photos.js)
+  "Photo: {credit}": "Foto: {credit}",
+  "photos": "foto",
+  "Photos of {name}": "Foto {name}",
+  "Open photo {n} of {total} full screen": "Buka foto {n} daripada {total} dalam skrin penuh",
+  "{name}, photo {n} of {total}": "{name}, foto {n} daripada {total}",
+  "Previous photo": "Foto sebelumnya",
+  "Next photo": "Foto seterusnya",
+  "Photo viewer": "Paparan foto",
+  "Pause slideshow": "Jeda tayangan slaid",
+  "Play slideshow": "Main tayangan slaid",
+  "Zoom out": "Zum keluar",
+  "Zoom in": "Zum masuk",
+  "{n} of {total}": "{n} daripada {total}",
 };
