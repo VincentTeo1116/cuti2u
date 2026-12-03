@@ -27,6 +27,7 @@ export function photoStrip(id, name) {
   list.forEach((p, i) => {
     const b = el("button", "ph-slide", null, { type: "button", "aria-label": t("Open photo {n} of {total} full screen", { n: i + 1, total: list.length }), "data-testid": "photo-open" });
     const img = el("img", null, null, { src: p.sm, srcset: `${p.sm} 400w, ${p.src} 960w`, sizes: "(max-width: 600px) 92vw, 320px", width: "400", height: "225", loading: "lazy", decoding: "async", alt: t("{name}, photo {n} of {total}", { name, n: i + 1, total: list.length }) });
+    img.addEventListener("error", () => { fig.hidden = true; }, { once: true }); // a photo that fails to load hides the strip; the card stays whole
     b.append(img);
     b.onclick = () => openViewer(id, name, i);
     track.append(b);

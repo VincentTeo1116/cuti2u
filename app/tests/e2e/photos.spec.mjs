@@ -157,3 +157,16 @@ test("saved trip: sights with photos get a thumbnail that opens the viewer; rest
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("photo-viewer")).toBeHidden();
 });
+
+test("fallback: photos that fail to load are hidden, never shown as broken images; the cards stay whole", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await prepare(page);
+  await page.route("**/images/places/**", (r) => r.fulfill({ status: 404, body: "" }));
+  await page.route("**/api/chat", (r) => r.fulfill({ status: 200, headers: { "content-type": "text/event-stream" }, body }));
+  await page.goto("/");
+  await page.getByTestId("composer").fill("1 day in KL");
+  await page.getByTestId("send").click();
+  await expect(page.getByText("Test Kopitiam").first()).toBeVisible();
+  await expect(page.getByTestId("photo-strip").locator("visible=true")).toHaveCount(0);
+  await expect(page.getByText("Batu Caves").first()).toBeVisible();
+});

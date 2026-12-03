@@ -26,3 +26,6 @@ Thumbs.db
 
 # Nominatim lookup cache (rebuilt by dataset/tools/osm_candidates.py)
 dataset/out/osm_cache/
+# one-off review lists written by dataset/tools/osm_candidates.py
+dataset/out/osm_candidates.json
+app/docs/OSM_CANDIDATES.md
