@@ -141,6 +141,7 @@ export default {
   "Settings": "设置",
   "Personalization": "个性化设置",
   "Mascot tips": "小熊贴士",
+  "Go to bottom": "回到底部",
   "Next long weekend in {place}: {days} days away ({name}).": "{place}下一个长周末还有 {days} 天（{name}）。",
   "Long weekend in {place} is happening now ({name})!": "{place}现在正是长周末假期（{name}）！",
   "{place} today: rain likely ({pct}%), remember an umbrella.": "{place}今天容易下雨（{pct}%），记得带伞。",

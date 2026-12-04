@@ -188,7 +188,8 @@ export function relocalizeTrips() {
 function head(title, onBack) {
   const h = el("header", "dlg-head trips-page-head");
   if (onBack) {
-    const b = actBtn("back", t("Back"), { type: "button", "data-testid": "trips-back" });
+    const b = el("button", "icon", null, { type: "button", "aria-label": t("Back"), title: t("Back"), "data-testid": "trips-back" });
+    b.append(icon("back", 18));
     b.onclick = onBack;
     h.append(b);
   }
@@ -208,15 +209,26 @@ async function showList() {
   const form = el("form", "inline-form");
   const input = el("input", null, null, { type: "text", maxlength: "60", placeholder: t("New trip name, e.g. Penang long weekend"), "aria-label": t("New trip name"), "data-testid": "trip-name-input" });
   const add = el("button", "btn primary", t("Create trip"), { type: "submit" });
+  const formErr = el("p", "pl-err", null, { role: "alert", "aria-live": "polite" });
   form.append(input, add);
   form.onsubmit = async (e) => {
     e.preventDefault();
-    const name = input.value.trim(); if (!name) return;
+    formErr.textContent = "";
+    const name = input.value.trim();
+    if (!name) { formErr.textContent = t("Please give the trip a name."); input.focus(); return; }
     add.disabled = true;
-    try { const d = await api("POST", "/api/trips", { name }); await refreshTrips(); await showTrip(d.trip.id); }
-    catch (err) { add.disabled = false; toast(err.message); }
+    try {
+      const d = await api("POST", "/api/trips", { name });
+      document.dispatchEvent(new CustomEvent("cuti2u:mascot-happy"));
+      await refreshTrips();
+      await showTrip(d.trip.id);
+    } catch (err) {
+      add.disabled = false;
+      formErr.textContent = err.message || t("Could not create trip.");
+      toast(err.message);
+    }
   };
-  b.append(form);
+  b.append(form, formErr);
   if (!trips.length) { b.append(el("p", "mut", t("No trips yet. Press Save on any place in an answer to start one."))); return; }
   const ul = el("ul", "tlist");
   for (const tr of trips) {
@@ -291,7 +303,6 @@ async function showTrip(id) {
 
   // budget (R23): a range, with unknowns stated instead of counted as zero
   b.append(el("p", "budget", budgetText(v.budget), { "data-testid": "budget" }));
-  if (v.warnings) b.append(el("div", "notice", v.warnings === 1 ? t("{n} place may not suit your halal/allergy profile. Look for the labels below.", { n: v.warnings }) : t("{n} places may not suit your halal/allergy profile. Look for the labels below.", { n: v.warnings }), { role: "status" }));
 
   if (!v.places.length) { b.append(el("p", "mut", t("This trip is empty. Press Save on places in an answer."))); return; }
 

@@ -122,7 +122,6 @@ export function paintWeather(root, wx, byDay = {}) {
 export function fillWeatherBox(box, wx, trip, places) {
   box.replaceChildren();
   if (wx.state === "ok" && trip.start_date) { const s = forecastStrip(Object.keys(wx.byDay || {}).map(Number).sort((a, b) => a - b).map((n) => ({ day: n, date: addDaysISO(trip.start_date, n - 1), w: wx.byDay[n] })), box.parentElement); if (s) box.append(s); }
-  if (wx.state === "ok" && wx.updated) box.append(el("span", "mut small", t("Forecast from Open-Meteo, updated {time}. Forecasts change, so check again the day before.", { time: fmtTime(wx.updated) }), { "data-testid": "wx-source" }));
   if (wx.state === "unavailable") box.append(el("div", "notice", t("The weather forecast is not available right now. Please check the forecast before you go."), { "data-testid": "wx-unavailable" }));
   if (wx.state === "beyond") box.append(el("div", "notice", t("These dates are more than 16 days away, so there is no forecast yet. Check again closer to the trip."), { "data-testid": "wx-beyond" }));
   const regions = [...new Set([trip.region, ...(places || []).map((p) => p.region)].filter(Boolean))];

@@ -147,6 +147,11 @@ const fmtMs = (ms) => (ms == null ? "" : ms >= 1000 ? (ms / 1000).toFixed(1) + "
 // A new chat is stored with the English title "New chat" (sync and tests rely on it); only the display is translated.
 const titleOf = (c) => (c && c.title !== "New chat" ? c.title : t("New chat"));
 const nearBottom = (n) => n.scrollHeight - n.scrollTop - n.clientHeight < 140;
+function updateToBottom() {
+  const b = $("#toBottomBtn"), l = $("#log");
+  if (!b || !l) return;
+  b.hidden = l.scrollHeight <= l.clientHeight + 40 || nearBottom(l);
+}
 
 // ---------------------------------------------------------------- sidebar (R8)
 function renderSidebar() {
@@ -304,7 +309,6 @@ function weatherNotices(host, wx, cards) {
   if (wx.state === "beyond") host.append(el("div", "notice", t("These dates are more than 16 days away, so there is no forecast yet. Check again closer to the trip."), { "data-testid": "wx-beyond" }));
   if (wx.moved?.length) host.append(el("div", "notice", t("To keep outdoor places for the driest days, we moved some plans between days: {days}.", { days: wx.moved.map((n) => t("Day {n}", { n })).join(", ") }), { "data-testid": "wx-rearranged" }));
   if (wx.state === "ok" && wx.single) { const row = el("div", "daylabel", null, { "data-testid": "wx-single" }); row.append(el("span", null, shortDate(wx.single.date)), weatherChip(wx.single) || ""); const wn = windowNote(wx.single); if (wn) row.append(el("span", "mut wx-note", wn)); host.append(row); }
-  if (wx.state === "ok" && wx.updated) host.append(el("div", "mut small", t("Forecast from Open-Meteo, updated {time}. Forecasts change, so check again the day before.", { time: fmtTime(wx.updated) }), { "data-testid": "wx-source" }));
   for (const s of wx.season || []) host.append(el("div", "notice", t(s), { "data-testid": "wx-season" }));
 }
 
@@ -694,6 +698,7 @@ function renderChat() {
   }
   for (const m of c.messages) { if (m.role === "user") mountUser(m); else mountBot(m, false); }
   log.scrollTop = log.scrollHeight;
+  updateToBottom();
 }
 
 // ---------------------------------------------------------------- sending (R1)
@@ -982,7 +987,6 @@ function renderAccount() {
   $("#tripsBtn").hidden = !acct.signedIn;
   $("#signOutBtn").hidden = !acct.signedIn;
   $("#delAcct").hidden = !acct.signedIn;
-  $("#profNote").textContent = acct.signedIn ? t("Saved to your account and applied to every answer as a safety filter.") : t("Saved in this browser and applied to every answer as a safety filter.");
   $("#accountIdentity").hidden = !acct.signedIn;
   if (!acct.ready) return;
   if (acct.signedIn) {
@@ -996,7 +1000,6 @@ function renderAccount() {
   } else {
     a.append(googleSignInLink(signInUrl("/"), "sign-in"));
   }
-  $("#setupBtn").hidden = !acct.signedIn || profile.setup === "done";
 }
 async function accountSync() {
   const q = new URLSearchParams(location.search);
@@ -1077,7 +1080,7 @@ function showWaiter() {
   openWaiterCard({
     profile, allergens: ALLERGENS,
     onSaveNeeds: (n) => { profile = normProfile({ ...profile, ...n }, ALLERGENS); persistProfile(); profileChanged(); toast(t("Saved to My profile")); },
-    onEdit: () => ($("#profBtn").hidden ? $("#persOpen") : $("#profBtn")).click(), // guests have no sidebar account button
+    onEdit: () => $("#profBtn").click(),
   });
 }
 async function runSetup(startAt = "lang") {
@@ -1259,10 +1262,14 @@ function init() {
     $("#pers").returnValue = ""; $("#pers").showModal();
   };
   $("#profBtn").onclick = () => openPersonalization(false);
-  $("#persOpen").prepend(icon("gear", 18));
-  $("#persOpen").onclick = () => { $("#prof").close(); openPersonalization(true); }; // everyone, guests included, can reach halal / allergy settings from Settings
-  $("#persBack").append(icon("back", 20));
-  $("#persBack").onclick = () => { $("#pers").close(); openProfile(); $("#persOpen").focus(); }; // unsaved edits are dropped, as with Cancel
+  if ($("#persOpen")) {
+    $("#persOpen").prepend(icon("gear", 18));
+    $("#persOpen").onclick = () => { $("#prof").close(); openPersonalization(true); };
+  }
+  if ($("#persBack")) {
+    $("#persBack").append(icon("back", 20));
+    $("#persBack").onclick = () => { $("#pers").close(); openProfile(); };
+  }
   $("#settingsBtn").append(icon("sliders", 20));
   $("#settingsBtn").onclick = openProfile;
   $("#profClose").onclick = () => $("#prof").close();
@@ -1299,7 +1306,6 @@ function init() {
   $("#retake").onclick = () => { $("#pers").close(); runSetup("quiz"); };
   $("#lwBtn").onclick = showLongWeekends;
   $("#pWaiter").onclick = () => { $("#pers").close(); ($("#profBtn").hidden ? $("#settingsBtn") : $("#profBtn")).focus(); showWaiter(); }; // unsaved personalization edits are dropped, as with Cancel
-  $("#setupBtn").onclick = () => { $("#prof").close(); runSetup("lang"); };
   window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();
   onLangChange(relocalize);
   showLoc(() => setLocState("off")); // replaces the static English label from the HTML
@@ -1309,6 +1315,9 @@ function init() {
   initTour({ attCard, ask: (text) => send(text), getLoc: () => loc, startLoc: () => locStart() }); // R43 virtual tour guide
   initVoice({ prefill: (text) => { const q = $("#q"); q.value = text.slice(0, 1000); autosize(); updateCount(); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }); // R37-R40 voice helper
   initMascot({ getHome: () => profile.home, getLocation: () => loc });
+  $("#log").addEventListener("scroll", updateToBottom, { passive: true });
+  $("#toBottomBtn").onclick = () => { const l = $("#log"); l.scrollTo({ top: l.scrollHeight, behavior: "smooth" }); };
+  updateToBottom();
   startAccount();
   window.addEventListener("online", syncAll);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncAll(); });

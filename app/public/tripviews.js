@@ -9,6 +9,27 @@ import { REGIONS } from "/regions.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const S = (tag, attrs = {}, cls) => { const n = document.createElementNS(NS, tag); if (cls) n.setAttribute("class", cls); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v)); return n; };
+
+let leafletPromise = null;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (!leafletPromise) {
+    leafletPromise = new Promise((resolve, reject) => {
+      if (!document.querySelector('link[href="/vendor/leaflet/leaflet.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "/vendor/leaflet/leaflet.css";
+        document.head.append(link);
+      }
+      const s = document.createElement("script");
+      s.src = "/vendor/leaflet/leaflet.js";
+      s.onload = () => (window.L ? resolve(window.L) : reject(new Error("Leaflet unavailable")));
+      s.onerror = () => reject(new Error("Leaflet load failed"));
+      document.head.append(s);
+    });
+  }
+  return leafletPromise;
+}
 const rm = (n) => "RM" + (Math.round(n * 100) / 100).toString();
 const priceText = (p) => (p ? (p.max > 0 ? `${rm(p.min)}–${rm(p.max)}` : t("Free")) : "");
 const typeText = (p) => (p.type === "restaurant" ? t("Food") : t("Sight"));
@@ -51,68 +72,103 @@ export function renderRouteMap(entries) {
   if (pts.length < 2) { root.append(el("p", "mut", t("Add at least two places with a map position to see the route."))); return root; }
   const legs = routeLegs(pts);
   const view = { zoomed: true };
-  const svg = S("svg", { viewBox: VIEWBOX.join(" "), role: "img", "aria-label": t("Route map: {n} stops in trip order.", { n: pts.length }) }, "rmap-svg");
-  const defs = S("defs"), mk = S("marker", { id: "tvArrow", viewBox: "0 0 10 10", refX: "9", refY: "5", markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" });
-  mk.append(S("path", { d: "M0 0L10 5L0 10z" }, "rmap-arrow")); defs.append(mk); svg.append(defs);
-  const gStates = S("g"), gLabels = S("g"), gLegs = S("g"), gPts = S("g");
-  for (const c of DRAW_ORDER) {
-    const p = S("path", { d: PATHS[c].d }, "rmap-st" + (codes.includes(c) ? " used" : "")); p.dataset.testid = "route-state"; p.dataset.code = c;
-    const ti = S("title"); ti.textContent = t(REGIONS[c].name); p.append(ti); gStates.append(p);
-  }
-  svg.append(gStates, gLabels, gLegs, gPts);
-  const toggle = el("button", "act", null, { type: "button", "data-testid": "route-zoom" });
+  const mapBox = el("div", "rmap-leaflet", null, { "data-testid": "route-leaflet", role: "region", "aria-label": t("Route map: {n} stops in trip order.", { n: pts.length }) });
   const bar = el("div", "rmap-bar");
   const statesWrap = el("div", "rmap-states");
   for (const c of codes) statesWrap.append(el("span", "badge", t(REGIONS[c].name).split(/ *[(（]/)[0]));
+  const toggle = el("button", "act", null, { type: "button", "data-testid": "route-zoom" });
+  const updateToggle = () => toggle.replaceChildren(icon("route", 16), el("span", null, view.zoomed ? t("Show all Malaysia") : t("Zoom to this trip")));
+  updateToggle();
   bar.append(statesWrap, toggle);
-  const draw = () => {
-    const v = viewFor(codes, pts, { zoomed: view.zoomed });
-    svg.setAttribute("viewBox", v.join(" "));
-    const k = v[2] / Math.max(svg.clientWidth || 640, 240); // map units per screen pixel: markers keep their on-screen size at any zoom
-    const r = 11 * k;
-    mk.setAttribute("markerWidth", String(8 * k)); mk.setAttribute("markerHeight", String(8 * k));
-    const P = declutter(pts, { min: 3.6 * r, x0: v[0] + r * 1.4, x1: v[0] + v[2] - r * 1.4, y0: v[1] + r * 1.4, y1: v[1] + v[3] - r * 1.4 });
-    gLabels.replaceChildren(); gLegs.replaceChildren(); gPts.replaceChildren();
-    for (const c of codes) { const lb = S("text", { x: PATHS[c].x, y: PATHS[c].y, "text-anchor": "middle", "font-size": 10 * k }, "rmap-frame"); lb.textContent = t(REGIONS[c].name).split(/ *[(（]/)[0]; gLabels.append(lb); }
-    legs.forEach((l, i) => {
-      const a = P[i], b = P[i + 1], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-      const ln = S("line", { x1: a.x + (dx / len) * r, y1: a.y + (dy / len) * r, x2: b.x - (dx / len) * (r + 1.5 * k), y2: b.y - (dy / len) * (r + 1.5 * k), "marker-end": "url(#tvArrow)" }, "rmap-leg" + (l.flight ? " flight" : ""));
-      ln.dataset.testid = "route-leg"; gLegs.append(ln);
-    });
-    for (const p of P) {
-      const grp = S("g", {}, "rmap-pt c" + (p.day ? (p.day - 1) % 6 : 6)); grp.dataset.testid = "route-point"; grp.dataset.n = String(p.n);
-      const ti = S("title"); ti.textContent = `${p.n}. ${p.name}`; grp.append(ti);
-      grp.append(S("circle", { cx: p.x, cy: p.y, r }));
-      const tx = S("text", { x: p.x, y: p.y + 4 * k, "text-anchor": "middle", "font-size": 11 * k }); tx.textContent = String(p.n); grp.append(tx);
-      gPts.append(grp);
-    }
-    toggle.replaceChildren(icon("route", 16), el("span", null, view.zoomed ? t("Show all Malaysia") : t("Zoom to this trip")));
-  };
-  toggle.onclick = () => { view.zoomed = !view.zoomed; draw(); };
-  let lastW = 0;
-  const ro = new ResizeObserver(() => { const w = Math.round(svg.clientWidth); if (w && w !== lastW) { lastW = w; draw(); } });
-  root.append(bar, svg);
-  draw();
-  requestAnimationFrame(() => { if (svg.isConnected) ro.observe(svg); });
+  root.append(bar, mapBox);
   if (legs.some((l) => l.flight)) root.append(el("div", "notice", legs.filter((l) => l.flight).length === 1 ? t("Dashed line: a flight between Peninsular Malaysia and Borneo.") : t("Dashed lines: flights between Peninsular Malaysia and Borneo.")));
+
   const ol = el("ol", "rmap-list");
-  const focusStop = (n) => {
-    gPts.querySelectorAll(".rmap-pt").forEach((g) => g.classList.toggle("active", g.dataset.n === String(n)));
+  let lMap = null;
+  const markers = new Map();
+  const focusStop = (n, pan = false) => {
     ol.querySelectorAll("li").forEach((li) => li.classList.toggle("active", li.dataset.n === String(n)));
+    markers.forEach((m, key) => {
+      const elPin = m.getElement()?.querySelector(".rmap-pin");
+      if (elPin) elPin.classList.toggle("active", key === String(n));
+    });
+    if (pan && lMap && markers.has(String(n))) {
+      const m = markers.get(String(n));
+      lMap.panTo(m.getLatLng(), { animate: true });
+      m.openPopup();
+    }
   };
-  svg.addEventListener("mouseover", (e) => { const pt = e.target.closest?.(".rmap-pt"); if (pt) focusStop(pt.dataset.n); });
-  svg.addEventListener("mouseout", (e) => { if (e.target.closest?.(".rmap-pt")) focusStop(null); });
+
   pts.forEach((p) => {
     const li = el("li", "rmap-stop", null, { "data-testid": "route-stop", "data-n": String(p.n) });
     const num = el("span", "rmap-num c" + (p.day ? (p.day - 1) % 6 : 6), String(p.n));
     const name = el("span", "rmap-stop-name", p.name);
     li.append(num, name);
     if (p.day) li.append(el("span", "rmap-stop-day mut", t("Day {n}", { n: p.day })));
-    li.onmouseenter = () => focusStop(p.n);
-    li.onmouseleave = () => focusStop(null);
+    li.onmouseenter = () => focusStop(p.n, false);
+    li.onmouseleave = () => focusStop(null, false);
+    li.onclick = () => focusStop(p.n, true);
     ol.append(li);
   });
-  root.append(ol, el("p", "mut", t("The map is schematic: states are drawn in their real shapes but not to scale. Straight lines show the order of your stops, not driving directions. Use Plan a route for Google Maps.")));
+  root.append(ol);
+
+  const fitMap = () => {
+    if (!lMap || !window.L) return;
+    if (view.zoomed) {
+      const bounds = window.L.latLngBounds(pts.map((p) => [p.lat, p.lng]));
+      lMap.fitBounds(bounds, { padding: [44, 44], maxZoom: 15 });
+    } else {
+      lMap.fitBounds([[0.8, 99.6], [7.4, 119.3]], { padding: [20, 20] });
+    }
+  };
+  toggle.onclick = () => { view.zoomed = !view.zoomed; updateToggle(); fitMap(); };
+
+  loadLeaflet().then((L) => {
+    if (!mapBox.isConnected) return;
+    lMap = L.map(mapBox, { zoomControl: true, scrollWheelZoom: true });
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      subdomains: "abcd",
+      maxZoom: 19,
+    }).addTo(lMap);
+
+    legs.forEach((l, i) => {
+      const a = pts[i], b = pts[i + 1];
+      L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {
+        color: "#0B4F47",
+        weight: 3,
+        opacity: 0.85,
+        dashArray: l.flight ? "7 7" : null,
+      }).addTo(lMap);
+    });
+
+    pts.forEach((p) => {
+      const cls = "rmap-pin c" + (p.day ? (p.day - 1) % 6 : 6);
+      const pinIcon = L.divIcon({
+        className: "rmap-pin-wrap",
+        html: `<span class="${cls}">${p.n}</span>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14],
+      });
+      const marker = L.marker([p.lat, p.lng], { icon: pinIcon, title: `${p.n}. ${p.name}` }).addTo(lMap);
+      const pop = el("div", "rmap-pop");
+      pop.append(el("strong", null, `${p.n}. ${p.name}`));
+      if (p.day) pop.append(el("span", "mut", " · " + t("Day {n}", { n: p.day })));
+      marker.bindPopup(pop);
+      marker.on("mouseover", () => focusStop(p.n, false));
+      marker.on("mouseout", () => focusStop(null, false));
+      marker.on("click", () => focusStop(p.n, false));
+      markers.set(String(p.n), marker);
+    });
+
+    fitMap();
+    requestAnimationFrame(() => lMap?.invalidateSize());
+    setTimeout(() => lMap?.invalidateSize(), 120);
+  }).catch(() => {
+    mapBox.replaceChildren(el("p", "mut", t("Map could not load right now. Use Plan a route for Google Maps.")));
+  });
+
   return root;
 }
 

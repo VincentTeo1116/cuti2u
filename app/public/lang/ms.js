@@ -141,6 +141,7 @@ export default {
   "Settings": "Tetapan",
   "Personalization": "Pemperibadian",
   "Mascot tips": "Tip maskot",
+  "Go to bottom": "Ke bahagian bawah",
   "Next long weekend in {place}: {days} days away ({name}).": "Hujung minggu panjang seterusnya di {place}: {days} hari lagi ({name}).",
   "Long weekend in {place} is happening now ({name})!": "Hujung minggu panjang di {place} sedang berlangsung ({name})!",
   "{place} today: rain likely ({pct}%), remember an umbrella.": "{place} hari ini: berkemungkinan hujan ({pct}%), bawa payung.",
