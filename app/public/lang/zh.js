@@ -769,4 +769,5 @@ export default {
   "Visit Malaysia mascots Wira and Manja for {name}": "大马旅游年吉祥物 Wira 和 Manja（{name}）",
   "Visit Malaysia mascots Wira and Manja": "大马旅游年吉祥物 Wira 和 Manja",
   "Malaysia": "马来西亚",
+  "Back to Settings": "返回设置",
 };

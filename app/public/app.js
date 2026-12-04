@@ -1246,7 +1246,9 @@ function init() {
     $("#pLang").value = profile.lang || getLang();
     $("#prof").returnValue = ""; $("#prof").showModal();
   };
-  const openPersonalization = () => {
+  // fromSettings: opened from the Personalization button in Settings, so the top-left arrow goes back there instead of a close button
+  const openPersonalization = (fromSettings = false) => {
+    $("#persBack").hidden = !fromSettings; $("#persClose").hidden = fromSettings;
     $("#pHalal").checked = profile.halal; $("#pVeg").checked = profile.vegetarian;
     $("#pName").value = profile.name;
     $("#pHome").replaceChildren(el("option", null, t("Not set"), { value: "" }), ...stateOptions().map(([c, n]) => el("option", null, n, { value: c }))); // rebuilt each time: names follow the language
@@ -1256,8 +1258,11 @@ function init() {
     $("#pAl").querySelectorAll("input").forEach((i) => { i.checked = profile.allergens.includes(i.value); });
     $("#pers").returnValue = ""; $("#pers").showModal();
   };
-  $("#profBtn").onclick = openPersonalization;
-  $("#persOpen").onclick = () => { $("#prof").close(); openPersonalization(); }; // everyone, guests included, can reach halal / allergy settings from Settings
+  $("#profBtn").onclick = () => openPersonalization(false);
+  $("#persOpen").prepend(icon("gear", 18));
+  $("#persOpen").onclick = () => { $("#prof").close(); openPersonalization(true); }; // everyone, guests included, can reach halal / allergy settings from Settings
+  $("#persBack").append(icon("back", 20));
+  $("#persBack").onclick = () => { $("#pers").close(); openProfile(); $("#persOpen").focus(); }; // unsaved edits are dropped, as with Cancel
   $("#settingsBtn").append(icon("sliders", 20));
   $("#settingsBtn").onclick = openProfile;
   $("#profClose").onclick = () => $("#prof").close();

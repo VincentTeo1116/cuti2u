@@ -769,4 +769,5 @@ export default {
   "Visit Malaysia mascots Wira and Manja for {name}": "Maskot Tahun Melawat Malaysia Wira dan Manja untuk {name}",
   "Visit Malaysia mascots Wira and Manja": "Maskot Tahun Melawat Malaysia Wira dan Manja",
   "Malaysia": "Malaysia",
+  "Back to Settings": "Kembali ke Tetapan",
 };

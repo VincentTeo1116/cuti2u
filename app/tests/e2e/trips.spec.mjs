@@ -40,7 +40,9 @@ test("guest: sign-in button, no trips button, Save offers sign-in", async ({ pag
   await expect(page.locator("#prof")).toBeHidden();
   await expect(page.locator("#pers")).toBeVisible();
   await expect(page.getByLabel("Halal only")).toBeVisible();
-  await page.locator("#persClose").click();
+  await page.getByTestId("pers-back").click(); // opened from Settings: back returns there
+  await expect(page.locator("#prof")).toBeVisible();
+  await page.locator("#profClose").click();
   await ask(page);
   await page.getByTestId("save-place").first().click();
   await expect(page.getByTestId("add-menu")).toContainText("Sign in");

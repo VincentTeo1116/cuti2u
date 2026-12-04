@@ -950,3 +950,6 @@ dialog .lw-state,dialog .setup-home{display:flex;flex-direction:column;align-ite
 .tour-listen{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2) var(--s3);margin:0 0 var(--s3)}
 .tour-listen .err-text{color:var(--bad)}
 .tour-near-btn .mut{white-space:nowrap;flex:none}
+
+/* Personalization opened from Settings: back arrow on the left, title next to it */
+#pers .prof-top h2{flex:1}
