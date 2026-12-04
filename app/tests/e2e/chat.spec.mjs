@@ -1,6 +1,6 @@
 // Browser tests for the chat UI (R1-R13). The AI stream is mocked so results are deterministic.
 import { test, expect } from "@playwright/test";
-import { prepare, mockChat, send, sse, fakeAnswer, signedInUi, openProfile } from "./helpers.mjs";
+import { prepare, mockChat, send, sse, fakeAnswer, signedInUi, openProfile, openPersonalization } from "./helpers.mjs";
 
 test.beforeEach(async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -38,7 +38,7 @@ test("R3: model output cannot inject HTML", async ({ page }) => {
   await send(page, "hi");
   await expect(page.getByTestId("bot-text").first()).toContainText("ok");
   expect(await page.evaluate(() => [window.__x, window.__y])).toEqual([undefined, undefined]);
-  await expect(page.locator("#log img, #log script")).toHaveCount(0);
+  await expect(page.locator("#log [data-testid=bot-text] img, #log script, #log img[src=x]")).toHaveCount(0);
 });
 
 test("R4/R5: pipeline shows 4 steps with durations and no visible prompts", async ({ page }) => {
@@ -173,10 +173,10 @@ test("R12: profile is saved and sent with the request", async ({ page }) => {
   let body = null;
   await page.route("**/api/chat", (route) => { body = route.request().postDataJSON(); return route.fulfill({ status: 200, headers: { "content-type": "text/event-stream" }, body: sse([["delta", { text: "ok" }], ["done", {}]]) }); });
   await page.goto("/");
-  await openProfile(page);
+  await openPersonalization(page);
   await page.getByLabel("Halal only").check();
   await page.getByLabel("peanut").check();
-  await page.locator("#profSave").click();
+  await page.locator("#persSave").click();
   await send(page, "lunch");
   await expect(page.getByTestId("bot-text")).toContainText("ok");
   expect(body.profile.halal).toBe(true);

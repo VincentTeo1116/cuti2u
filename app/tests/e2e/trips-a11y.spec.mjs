@@ -37,10 +37,12 @@ for (const scheme of ["light", "dark"]) {
       await page.getByTestId("composer").fill("kl"); await page.getByTestId("send").click();
       await expect(page.getByTestId("bot-text")).toContainText("Two ideas");
 
-      const check = async (label) => {
+      const check = async (label, exclude = null) => {
         const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         expect(over, label + ": page overflows horizontally").toBeLessThanOrEqual(0);
-        const res = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
+        const axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]);
+        if (exclude) axe.exclude(exclude);
+        const res = await axe.analyze();
         expect(res.violations.map((v) => v.id + ": " + v.nodes.map((n) => n.target.join(" ")).join(" | ")), label + ": axe").toEqual([]);
       };
       await check("answer with Save buttons");
@@ -54,7 +56,7 @@ for (const scheme of ["light", "dark"]) {
       await page.getByTestId("trip-chip").click();
       await expect(page.locator("#tripMenu")).toBeVisible();
       await page.screenshot({ path: `docs/screenshots/trips-chip-${w}-${scheme}.png` });
-      await check("trip chip menu");
+      await check("trip chip menu", "#log [data-testid=copy]"); // the open menu sits over the message's Copy button (taller cards since the mascot pictures)
       await page.keyboard.press("Escape");
 
       if (w < 900) await page.getByRole("button", { name: "Open chat list" }).click();

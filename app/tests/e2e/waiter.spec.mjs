@@ -1,7 +1,7 @@
 // "Show the waiter" allergy card: content from the profile, staff language switch, answers, empty profile, save as image, screen lock, privacy, a11y.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { prepare, mockChat, send, signedInUi, openProfile } from "./helpers.mjs";
+import { prepare, mockChat, send, signedInUi, openPersonalization } from "./helpers.mjs";
 
 const PROFILE = { halal: true, vegetarian: false, allergens: ["peanut", "shellfish"], lang: null, name: "", style: null, use_style: true, setup: "skipped" };
 // Seeds the profile once per test (a reload keeps what the app saved since).
@@ -16,7 +16,7 @@ async function fakeWakeLock(page) {
   });
 }
 async function openFromSidebar(page) {
-  await openProfile(page);
+  await openPersonalization(page);
   await page.getByTestId("p-waiter").click();
   await expect(page.getByTestId("waiter-card")).toBeVisible();
 }
@@ -48,7 +48,7 @@ test("the card shows the profile's needs in English by default, switches to Mala
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("waiter-card")).toBeHidden();
-  await expect(page.getByTestId("account-open")).toBeFocused(); // focus returns to the profile trigger
+  await expect(page.getByTestId("settings-open")).toBeFocused(); // focus returns to the Personalization button it was opened from
   await page.reload(); await openFromSidebar(page);
   await expect(page.getByTestId("wc-card")).toHaveAttribute("lang", "zh-Hans"); // the staff language is remembered
 });
@@ -101,7 +101,7 @@ test("with nothing saved, the card asks what you cannot eat and saves it to the 
   expect(saved.allergens).toEqual(["peanut"]); expect(saved.vegetarian).toBe(true);
   await page.keyboard.press("Escape");
   // the same needs now show in My profile
-  await openProfile(page);
+  await openPersonalization(page);
   await expect(page.locator("#pVeg")).toBeChecked();
   await expect(page.locator("#pAl input[value=peanut]")).toBeChecked();
 });
@@ -119,10 +119,10 @@ test("restaurant cards offer 'Ask the waiter' only when needs are saved; My prof
       await expect(page.getByTestId("wc-card")).toContainText("Peanuts");
       await page.getByTestId("wc-close").click();
       await expect(page.getByTestId("ask-waiter")).toBeFocused();
-      await openProfile(page);
+      await openPersonalization(page);
       await page.getByTestId("p-waiter").click();
       await expect(page.getByTestId("wc-card")).toBeVisible();
-      await expect(page.locator("#prof")).not.toHaveAttribute("open", "");
+      await expect(page.locator("#pers")).not.toHaveAttribute("open", "");
     }
     await ctx.close();
   }

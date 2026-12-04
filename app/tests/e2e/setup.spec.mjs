@@ -1,7 +1,7 @@
 // First-time setup wizard and travel style (R31, R32). Real backend for sign-in sync (APP_ENV=test login), mocked chat answers.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { prepare, sse, freshIp, signedInUi, openProfile } from "./helpers.mjs";
+import { prepare, sse, freshIp, signedInUi, openProfile, openPersonalization } from "./helpers.mjs";
 
 const PROFILE_KEY = "cuti2u.profile.v1";
 const fresh = (page) => prepare(page, { fresh: true }); // no pre-skipped setup: the wizard must appear
@@ -104,9 +104,9 @@ test("turning the style off in My profile stops sending it", async ({ page }) =>
   await page.route("**/api/chat", async (route) => { sent.push(route.request().postDataJSON()); await route.fulfill({ status: 200, headers: { "content-type": "text/event-stream" }, body: sse([["meta", { request_id: "abcdef012345", query: {}, cards: { items: [] }, degraded: [] }], ["delta", { text: "Here are two ideas." }], ["done", {}]]) }); });
   await page.goto("/");
   await throughToFood(page); await page.getByTestId("setup-next").click(); await runQuiz(page, 0); await page.getByTestId("setup-next").click();
-  await openProfile(page);
+  await openPersonalization(page);
   await page.getByTestId("p-use-style").uncheck();
-  await page.locator("#profSave").click();
+  await page.locator("#persSave").click();
   await page.getByTestId("composer").fill("hello there");
   await page.getByTestId("send").click();
   await expect(page.getByTestId("bot-text").last()).toContainText("two ideas");
@@ -122,7 +122,7 @@ test("sliders adjust the result headline; retake from My profile runs only quiz 
   await page.getByTestId("axis-nature").dispatchEvent("input");
   await expect(page.getByTestId("style-title")).not.toHaveText(before);
   await page.getByTestId("setup-next").click();
-  await openProfile(page);
+  await openPersonalization(page);
   await page.getByTestId("retake-quiz").click();
   await expect(wiz(page)).toBeVisible();
   await expect(page.locator(".setup-step")).toContainText("1");
@@ -241,9 +241,9 @@ test("home state step: optional, saved to the profile, and editable in My profil
   await runQuiz(page, 0);
   await page.getByTestId("setup-next").click(); // Finish
   expect((await getProfile(page)).home).toBe("PNG");
-  await openProfile(page);
+  await openPersonalization(page);
   await expect(page.getByTestId("p-home")).toHaveValue("PNG");
   await page.getByTestId("p-home").selectOption("");
-  await page.locator("#profSave").click();
+  await page.locator("#persSave").click();
   await expect.poll(async () => (await getProfile(page)).home).toBe(null); // saved when the dialog has closed
 });

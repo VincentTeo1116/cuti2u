@@ -34,9 +34,9 @@ test("guest: sign-in button, no trips button, Save offers sign-in", async ({ pag
   await expect(page.locator("#waiterBtn")).toHaveCount(0);
   await expect(page.locator("#lwBtn")).toBeVisible();
   await expect(page.getByTestId("trip-chip")).toBeHidden();
-  await page.getByTestId("settings-open").click();
-  await expect(page.locator("#prof")).toBeVisible();
-  await page.locator("#profClose").click();
+  await page.getByTestId("settings-open").click(); // guests still have Personalization
+  await expect(page.locator("#pers")).toBeVisible();
+  await page.locator("#persClose").click();
   await ask(page);
   await page.getByTestId("save-place").first().click();
   await expect(page.getByTestId("add-menu")).toContainText("Sign in");
@@ -61,11 +61,13 @@ test("profile consolidates account actions and shows the validated Google avatar
   await expect(page.getByTestId("trips-open")).toBeVisible();
   await expect(page.getByTestId("sign-out")).toBeVisible();
   await expect(page.locator("#themeToggle")).toBeVisible();
+  await page.locator("#profClose").click();
+  await page.getByTestId("settings-open").click(); // the allergy card moved to Personalization
   await expect(page.getByTestId("p-waiter")).toBeVisible();
+  await page.locator("#persClose").click();
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator("#profClose").click();
-  await openProfile(page);
+  await openProfile(page); // (closed above, before Personalization)
   const box = await page.locator("#prof").boundingBox();
   expect(box.width).toBe(390);
   expect(box.height).toBe(844);
@@ -108,6 +110,7 @@ test("signed in: save into a trip with a smart default, trip chip, budget, route
   await expect(page.getByTestId("budget")).toContainText("RM");
   await page.getByTestId("visited").first().check();
   await expect(page.getByTestId("visited").first()).toBeChecked(); // survives the reload that follows the change
+  await page.waitForLoadState("networkidle");
   await page.getByTestId("route-days").selectOption("2");
   await page.getByTestId("plan-route").click();
   await expect(page.getByTestId("route-day").first()).toContainText("Day 1");

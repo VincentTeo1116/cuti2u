@@ -49,6 +49,11 @@ function variants(r) {
 }
 // words that describe a kind of place, not which one
 const GENERIC = new Set(["temple", "mosque", "masjid", "church", "museum", "muzium", "park", "taman", "market", "pasar", "chinese", "old", "national", "tower", "menara", "building", "beach", "pantai", "hill", "bukit", "garden", "gardens", "street", "jalan", "square", "palace", "istana", "fort", "island", "pulau", "lake", "tasik", "bridge", "station", "centre", "center", "city", "house", "mansion", "gallery", "waterfall", "cave", "caves", "clock"]);
+// for the looser AGREEMENT check only: more words that say what kind of place it is, or are shared by many names ("negara", "besar")
+const AGREE_GENERIC = new Set([...GENERIC, "mount", "gunung", "tea", "plantation", "estate", "farm", "resort", "theme", "war", "memorial", "cemetery",
+  "monument", "heritage", "cultural", "art", "arts", "village", "kampung", "bay", "teluk", "falls", "hot", "spring", "springs", "night", "river",
+  "sungai", "waterfront", "complex", "negara", "nasional", "seni", "balai", "besar", "lighthouse", "cruise", "zoo", "world", "water", "sea", "life",
+  "putra", "seri", "sri", "royal", "diraja", "sultan", "tunku", "central", "little", "india", "china", "town", "kota", "bandar", "lama", "baru"]);
 const tokens = (s) => s.split(" ").filter((w) => w && !STOP.has(w));
 export function nameScore(guess, name) {
   const g = norm(guess), n = name;
@@ -79,10 +84,26 @@ export function matchName(guess, rows) {
 }
 
 // Combine the two readings. pick = 1-based choice in the shortlist (0 or null = none of them).
+// Does a free-form guess name this row, if written differently? ("SkyBridge" ~ "Langkawi SkyCab and Sky Bridge", "Mount Kinabalu" ~ "Kinabalu
+// Park", "Boh Tea Plantation" ~ "BOH Sungei Palas Tea Centre".) Only DISTINCTIVE words count: "tea", "park" or "mosque" alone never agree.
+// Used only to confirm a place the PICK reading already chose from the GPS list, or the single list place the guess fits.
+const distinct = (s) => tokens(norm(s)).filter((w) => w.length >= 3 && !AGREE_GENERIC.has(w));
+export function agrees(guess, r) {
+  const g = distinct(guess);
+  if (!g.length) return false;
+  const words = new Set(variants(r).flatMap(distinct));
+  const compact = variants(r).map((v) => v.replace(/ /g, ""));
+  const gc = g.join("");
+  if (gc.length >= 6 && compact.some((c) => c.includes(gc))) return true;
+  const hit = g.filter((w) => words.has(w) || (w.length >= 6 && compact.some((c) => c.includes(w)))).length;
+  return hit >= 1 && hit * 2 >= g.length;
+}
 export function decide({ blindPlace, pickChoice, list, all }) {
   const pickRow = Number.isInteger(pickChoice) && pickChoice >= 1 && pickChoice <= list.length ? list[pickChoice - 1] : null;
   const blindRow = matchName(blindPlace, list.length ? list : all);
   if (pickRow && blindRow) return pickRow.id === blindRow.id ? { status: "match", ids: [pickRow.id] } : { status: "choose", ids: [pickRow.id, blindRow.id] };
+  // the guess names the picked place in other words: both readings agree
+  if (pickRow && blindPlace && agrees(blindPlace, pickRow)) return { status: "match", ids: [pickRow.id] };
   if (pickRow || blindRow) return { status: "confirm", ids: [(pickRow || blindRow).id] };
   return { status: "unknown", ids: [] };
 }

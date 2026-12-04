@@ -766,4 +766,6 @@ export default {
   "Retake": "Ambil semula",
   "Looking at your photo…": "Sedang melihat foto anda…",
   "Virtual tour guide: snap a building to learn about it": "Pemandu pelancong maya: ambil foto bangunan untuk mengetahuinya",
+  "Visit Malaysia mascots Wira and Manja for {name}": "Maskot Tahun Melawat Malaysia Wira dan Manja untuk {name}",
+  "Visit Malaysia mascots Wira and Manja": "Maskot Tahun Melawat Malaysia Wira dan Manja",
 };

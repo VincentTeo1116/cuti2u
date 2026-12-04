@@ -98,3 +98,19 @@ test("read aloud: only our text, in the user's language, split at sentence ends 
   assert.ok(run.length === 3 && run.every((p) => p.length <= 300)); // one endless "sentence" is still cut
   assert.deepEqual(narrationParts(""), []);
 });
+
+test("agreement in other words: the guess names the picked place differently -> match; shared kind-of-place words never agree", async () => {
+  const { agrees, decide } = await import("../src/lib/vision.js");
+  const row = (id, name_en, name_ms = null) => ({ id, name_en, name_ms, name_zh: null, lat: 6.38, lng: 99.67 });
+  const sky = row("sky", "Langkawi SkyCab and Sky Bridge"), boh = row("boh", "BOH Sungei Palas Tea Centre"), kristal = row("kr", "Taman Tamadun Islam (Islamic Civilisation Park) and Masjid Kristal");
+  assert.ok(agrees("SkyBridge", sky));
+  assert.ok(agrees("Boh Tea Plantation", boh));
+  assert.ok(agrees("Masjid Kristal", kristal));
+  assert.ok(!agrees("Masjid Negara", row("bsn", "National Art Gallery (Balai Seni Negara)")));
+  assert.ok(!agrees("Fort Cornwallis Lighthouse", row("cr", "Cape Rachado (Tanjung Tuan) Lighthouse")));
+  assert.ok(!agrees("Mosque", row("m", "Putra Mosque (Masjid Putra)")));
+  assert.ok(!agrees(null, sky) && !agrees("", sky));
+  const list = [sky, boh];
+  assert.deepEqual(decide({ blindPlace: "SkyBridge", pickChoice: 1, list, all: list }), { status: "match", ids: ["sky"] });
+  assert.deepEqual(decide({ blindPlace: "Tea plantation", pickChoice: 2, list, all: list }), { status: "confirm", ids: ["boh"] }); // only generic words: still ask
+});

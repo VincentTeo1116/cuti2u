@@ -37,6 +37,13 @@ export async function openProfile(page) {
   if (await account.isVisible()) await account.click();
   else await page.getByTestId("settings-open").click(); // guests: the profile button is shown only when signed in
 }
+// Preferences (halal, allergens, home state, style, allergy card, retake quiz) live in the Personalization dialog since f91eddc
+export async function openPersonalization(page) {
+  const sidebarOpen = await page.locator("#sidebar").evaluate((sidebar) => sidebar.classList.contains("open"));
+  if ((page.viewportSize()?.width || 1280) <= 900 && !sidebarOpen) await page.locator("#menuBtn").click();
+  await page.getByTestId("settings-open").click();
+  await page.locator("#pers").waitFor();
+}
 export async function openTrips(page) {
   if (!await page.locator("#prof").evaluate((dialog) => dialog.open)) await openProfile(page);
   await page.getByTestId("trips-open").click();

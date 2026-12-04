@@ -766,4 +766,6 @@ export default {
   "Retake": "重拍",
   "Looking at your photo…": "正在查看你的照片…",
   "Virtual tour guide: snap a building to learn about it": "虚拟导游：拍下建筑，了解它的故事",
+  "Visit Malaysia mascots Wira and Manja for {name}": "大马旅游年吉祥物 Wira 和 Manja（{name}）",
+  "Visit Malaysia mascots Wira and Manja": "大马旅游年吉祥物 Wira 和 Manja",
 };
