@@ -139,6 +139,7 @@ export default {
   "My trips": "Perjalanan saya",
   "My profile": "Profil saya",
   "Dark mode": "Mod gelap",
+  "Light mode": "Mod cerah",
   "Open chat list": "Buka senarai sembang",
   "Conversation": "Perbualan",
   "Answer mode": "Mod jawapan",

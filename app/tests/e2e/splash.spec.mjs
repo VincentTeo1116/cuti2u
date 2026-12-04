@@ -49,12 +49,18 @@ test("the theme follows the device until Dark mode is pressed; the choice then p
     return [styles.getPropertyValue("--brand-green").trim().toLowerCase(), styles.getPropertyValue("--brand-amber").trim().toLowerCase()];
   })).toEqual(["#0b4f47", "#f2b63f"]);
   await openProfile(page);
-  await page.locator("#themeToggle").click();
+  const toggle = page.locator("#themeToggle");
+  await expect(toggle).toContainText("Dark mode"); // the label says what pressing does, like the moon icon
+  await expect(toggle).toHaveAttribute("aria-label", "Dark mode");
+  await toggle.click();
   await expect(html).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("#themeToggle")).toHaveAttribute("aria-pressed", "true");
+  await expect(toggle).toContainText("Light mode"); // sun icon, "Light mode"
+  await expect(toggle).toHaveAttribute("aria-label", "Light mode");
+  await expect(toggle).not.toHaveAttribute("aria-pressed", /.*/);
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "dark");
   await openProfile(page);
+  await expect(toggle).toContainText("Light mode");
   await page.locator("#themeToggle").click();
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "light");

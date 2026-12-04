@@ -37,7 +37,16 @@ const store = {
 function setTheme(theme) {
   const dark = theme === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  document.querySelectorAll("[data-theme-toggle]").forEach((button) => button.setAttribute("aria-pressed", String(dark)));
+  // The label says what pressing does, like the icon (moon -> "Dark mode", sun -> "Light mode"). A label that changes replaces
+  // aria-pressed (a pressed "Light mode" would read as the opposite). The keys go into tSrc so a language switch keeps the right words.
+  const key = dark ? "Light mode" : "Dark mode";
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.removeAttribute("aria-pressed");
+    button.dataset.tSrcAriaLabel = key; button.dataset.tSrcTitle = key;
+    button.setAttribute("aria-label", t(key)); button.title = t(key);
+    const span = button.querySelector("[data-t]");
+    if (span) { span.dataset.tSrc = key; span.textContent = t(key); }
+  });
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0B4F47" : "#F7F5F0");
 }
 // No choice saved yet: follow the phone or computer (and keep following it). Once Dark mode is pressed, that choice wins.
