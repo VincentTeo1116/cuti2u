@@ -126,8 +126,9 @@ async function runPipeline(env, req, rid, faults, send) {
   if (q.intent === "food" && !q.region && req.location && !q.near_me) { q.near_me = true; q.near_me_inferred = true; }
   const canLocate = q.intent === "food" && q.near_me && req.location;
   if (canLocate) q.located = true; // tells the answer prompt that the places were picked around the user
-  // "places near me" read as sightseeing: take the state from the listed attraction nearest to the shared location, instead of asking for it
-  if (q.intent === "trip" && q.near_me && !q.region && req.location && !req.plan) {
+  // sightseeing with location shared and no place named ("places near me", "where should I go?"): take the state from the listed attraction
+  // nearest to the user instead of asking for it. A trip with a length but no place ("3 days trip") may be planned from home: still asked.
+  if (q.intent === "trip" && (q.near_me || !q.days) && !q.region && req.location && !req.plan) {
     try {
       const near = await env.DB.prepare("SELECT region FROM attractions WHERE lat IS NOT NULL ORDER BY (lat - ?) * (lat - ?) + (lng - ?) * (lng - ?) LIMIT 1")
         .bind(req.location.lat, req.location.lat, req.location.lng, req.location.lng).first();

@@ -31,6 +31,10 @@ console.log("== sights near me ==");
   ok(t.meta?.query?.region === "KUL" && t.meta.query.located === true && !ASK.test(t.answer), "places near me: the state comes from the shared location", JSON.stringify(t.meta?.query?.region));
   const off = await chat({ message: "what to visit nearby" });
   ok(ASK.test(off.answer), "places near me with location off: asks which state or city");
+  const go = await chat({ message: "Where should I go visit? then i want lunch", location: { lat: 3.1478, lng: 101.6953 } });
+  ok(go.meta?.query?.located === true && !ASK.test(go.answer), "\"where should I go\" (no 'near me' words): the shared location is used", JSON.stringify(go.meta?.query));
+  const len = await chat({ message: "Plan a 3 days trip for me", location: { lat: 3.1478, lng: 101.6953 } });
+  ok(ASK.test(len.answer), "a trip with a length but no place may be planned from home: still asks where");
 }
 
 console.log("== the answer prompt knows the places are near the user ==");
