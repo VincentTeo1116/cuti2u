@@ -16,8 +16,7 @@ async function fakeWakeLock(page) {
   });
 }
 async function openFromSidebar(page) {
-  if ((page.viewportSize()?.width || 1280) <= 900) await page.locator("#menuBtn").click();
-  await page.getByTestId("account-open").click();
+  await openProfile(page);
   await page.getByTestId("p-waiter").click();
   await expect(page.getByTestId("waiter-card")).toBeVisible();
 }

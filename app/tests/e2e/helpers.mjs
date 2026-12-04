@@ -33,7 +33,9 @@ export async function signedInUi(page, { name = "Test User", email = "test@examp
 export async function openProfile(page) {
   const sidebarOpen = await page.locator("#sidebar").evaluate((sidebar) => sidebar.classList.contains("open"));
   if ((page.viewportSize()?.width || 1280) <= 900 && !sidebarOpen) await page.locator("#menuBtn").click();
-  await page.getByTestId("account-open").click();
+  const account = page.getByTestId("account-open");
+  if (await account.isVisible()) await account.click();
+  else await page.getByTestId("settings-open").click(); // guests: the profile button is shown only when signed in
 }
 export async function openTrips(page) {
   if (!await page.locator("#prof").evaluate((dialog) => dialog.open)) await openProfile(page);

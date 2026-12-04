@@ -25,7 +25,7 @@ test("refreshing an open first-run preferences dialog replays the splash", async
   await prepare(page, { fresh: true });
   await page.goto("/");
   await expect(page.locator("dialog.setup")).toBeVisible();
-  await page.reload();
+  await page.reload({ waitUntil: "commit" }); // the splash lasts about 1.4 s: waiting for every image to load would miss it
   await expect(page.locator(".splash-logo")).toBeVisible();
   await expect(page.locator("dialog.setup")).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.getElementById("splash")).visibility), { timeout: 4000 }).toBe("hidden");
@@ -33,12 +33,16 @@ test("refreshing an open first-run preferences dialog replays the splash", async
   await expect(page.locator(".setup-theme")).toHaveCount(0);
 });
 
-test("light mode is the default and the selected theme persists", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
+test("the theme follows the device until Dark mode is pressed; the choice then persists", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
   await prepare(page);
   await signedInUi(page);
   await page.goto("/");
   const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "dark" }); // nothing chosen yet: follows the device as it changes
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.emulateMedia({ colorScheme: "light" });
   await expect(html).toHaveAttribute("data-theme", "light");
   expect(await page.evaluate(() => {
     const styles = getComputedStyle(document.documentElement);
@@ -52,6 +56,9 @@ test("light mode is the default and the selected theme persists", async ({ page 
   await expect(html).toHaveAttribute("data-theme", "dark");
   await openProfile(page);
   await page.locator("#themeToggle").click();
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "dark" }); // a saved choice beats the device
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "light");
 });

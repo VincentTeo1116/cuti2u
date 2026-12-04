@@ -40,7 +40,11 @@ function setTheme(theme) {
   document.querySelectorAll("[data-theme-toggle]").forEach((button) => button.setAttribute("aria-pressed", String(dark)));
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0B4F47" : "#F7F5F0");
 }
-setTheme(store.get(LS.theme) === "dark" ? "dark" : "light");
+// No choice saved yet: follow the phone or computer (and keep following it). Once Dark mode is pressed, that choice wins.
+const osDark = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+const savedTheme = () => { const s = store.get(LS.theme); return s === "dark" || s === "light" ? s : null; };
+setTheme(savedTheme() || (osDark?.matches ? "dark" : "light"));
+osDark?.addEventListener?.("change", (e) => { if (!savedTheme()) setTheme(e.matches ? "dark" : "light"); });
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
 const session = store.get(LS.sid) || (() => { const s = uid(); store.set(LS.sid, s); return s; })();
 

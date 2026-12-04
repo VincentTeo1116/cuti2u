@@ -589,7 +589,8 @@ dialog::-webkit-scrollbar,dialog *::-webkit-scrollbar,.menu::-webkit-scrollbar,.
 /* brand lockup: bear badge + "Cuti2U" */
 .logo{font:700 1.3rem/1 var(--font);letter-spacing:-.03em;gap:10px}
 .logo-img{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none}
-.wm-accent{color:var(--brand-amber)}
+.wm-accent{color:var(--brand-green)} /* light: brand green (the gold is 1.7:1 on light backgrounds, unreadable) */
+:root[data-theme="dark"] .wm-accent{color:var(--brand-amber)}
 .theme-toggle{flex:none}
 .theme-icon{display:none;width:20px;height:20px}
 :root[data-theme="light"] .theme-icon-moon,:root:not([data-theme="dark"]) .theme-icon-moon{display:block}
