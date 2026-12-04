@@ -74,6 +74,7 @@ function markSaved(btn, name) {
   btn.setAttribute("aria-pressed", "true");
   btn.replaceChildren(icon("check", 16), document.createTextNode(t("Saved")));
   btn.title = t("Saved to {name}", { name });
+  document.dispatchEvent(new CustomEvent("cuti2u:mascot-happy"));
 }
 async function openAddMenu(wrap, btn, item) {
   const menu = el("div", "menu", null, { role: "group", "aria-label": t("Save to a trip"), "data-testid": "add-menu" });
@@ -185,10 +186,15 @@ export function relocalizeTrips() {
   if (dlg()?.open && view) (view.id ? showTrip(view.id) : showList());
 }
 function head(title, onBack) {
-  const h = el("header", "dlg-head");
-  if (onBack) { const b = actBtn("back", t("Back"), { type: "button", "data-testid": "trips-back" }); b.onclick = onBack; h.append(b); }
+  const h = el("header", "dlg-head trips-page-head");
+  if (onBack) {
+    const b = actBtn("back", t("Back"), { type: "button", "data-testid": "trips-back" });
+    b.onclick = onBack;
+    h.append(b);
+  }
   h.append(el("h2", null, title, { id: "tripsTitle" }));
-  const x = el("button", "icon", null, { type: "button", "aria-label": t("Close trips"), "data-testid": "trips-close" }); x.append(icon("close", 20));
+  const x = el("button", "btn trips-page-close", null, { type: "button", "aria-label": t("Close trips"), "data-testid": "trips-close" });
+  x.append(icon("close", 16), el("span", null, t("Back to chat")));
   x.onclick = () => dlg().close();
   h.append(x);
   return h;
@@ -216,7 +222,10 @@ async function showList() {
   for (const tr of trips) {
     const li = el("li");
     const o = el("button", "trow", null, { type: "button", "data-testid": "trip-row" });
-    o.append(el("span", null, tr.name), el("small", "mut", places(tr.places) + (tr.id === activeId ? " · " + t("active in chat") : "")));
+    const meta = el("span", "trow-meta", places(tr.places) + (tr.id === activeId ? " · " + t("active in chat") : ""));
+    const right = el("span", "trow-right");
+    right.append(meta, icon("right", 16));
+    o.append(el("strong", "trow-name", tr.name), right);
     o.onclick = () => showTrip(tr.id);
     li.append(o); ul.append(li);
   }
@@ -442,6 +451,6 @@ export function initTrips() {
     else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
     else if (e.key === "Tab") closeTripMenu();
   });
-  $("#tripsBtn").onclick = () => { $("#prof").close(); openTripsDialog(); };
+  $("#tripsBtn").onclick = () => { if ($("#prof")?.open) $("#prof").close(); openTripsDialog(); };
   renderChip();
 }

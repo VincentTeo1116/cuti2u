@@ -61,25 +61,29 @@ export function renderRouteMap(entries) {
   }
   svg.append(gStates, gLabels, gLegs, gPts);
   const toggle = el("button", "act", null, { type: "button", "data-testid": "route-zoom" });
+  const bar = el("div", "rmap-bar");
+  const statesWrap = el("div", "rmap-states");
+  for (const c of codes) statesWrap.append(el("span", "badge", t(REGIONS[c].name).split(/ *[(（]/)[0]));
+  bar.append(statesWrap, toggle);
   const draw = () => {
     const v = viewFor(codes, pts, { zoomed: view.zoomed });
     svg.setAttribute("viewBox", v.join(" "));
     const k = v[2] / Math.max(svg.clientWidth || 640, 240); // map units per screen pixel: markers keep their on-screen size at any zoom
-    const r = 13 * k;
-    mk.setAttribute("markerWidth", String(9 * k)); mk.setAttribute("markerHeight", String(9 * k));
-    const P = declutter(pts, { min: 2.3 * r, x0: v[0] + r, x1: v[0] + v[2] - r, y0: v[1] + r, y1: v[1] + v[3] - r });
+    const r = 11 * k;
+    mk.setAttribute("markerWidth", String(8 * k)); mk.setAttribute("markerHeight", String(8 * k));
+    const P = declutter(pts, { min: 3.6 * r, x0: v[0] + r * 1.4, x1: v[0] + v[2] - r * 1.4, y0: v[1] + r * 1.4, y1: v[1] + v[3] - r * 1.4 });
     gLabels.replaceChildren(); gLegs.replaceChildren(); gPts.replaceChildren();
-    for (const c of codes) { const lb = S("text", { x: PATHS[c].x, y: PATHS[c].y, "text-anchor": "middle", "font-size": 11 * k }, "rmap-frame"); lb.textContent = t(REGIONS[c].name).split(/ *[(（]/)[0]; gLabels.append(lb); }
+    for (const c of codes) { const lb = S("text", { x: PATHS[c].x, y: PATHS[c].y, "text-anchor": "middle", "font-size": 10 * k }, "rmap-frame"); lb.textContent = t(REGIONS[c].name).split(/ *[(（]/)[0]; gLabels.append(lb); }
     legs.forEach((l, i) => {
       const a = P[i], b = P[i + 1], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
       const ln = S("line", { x1: a.x + (dx / len) * r, y1: a.y + (dy / len) * r, x2: b.x - (dx / len) * (r + 1.5 * k), y2: b.y - (dy / len) * (r + 1.5 * k), "marker-end": "url(#tvArrow)" }, "rmap-leg" + (l.flight ? " flight" : ""));
       ln.dataset.testid = "route-leg"; gLegs.append(ln);
     });
     for (const p of P) {
-      const grp = S("g", {}, "rmap-pt c" + (p.day ? (p.day - 1) % 6 : 6)); grp.dataset.testid = "route-point";
+      const grp = S("g", {}, "rmap-pt c" + (p.day ? (p.day - 1) % 6 : 6)); grp.dataset.testid = "route-point"; grp.dataset.n = String(p.n);
       const ti = S("title"); ti.textContent = `${p.n}. ${p.name}`; grp.append(ti);
       grp.append(S("circle", { cx: p.x, cy: p.y, r }));
-      const tx = S("text", { x: p.x, y: p.y + 4.5 * k, "text-anchor": "middle", "font-size": 12 * k }); tx.textContent = String(p.n); grp.append(tx);
+      const tx = S("text", { x: p.x, y: p.y + 4 * k, "text-anchor": "middle", "font-size": 11 * k }); tx.textContent = String(p.n); grp.append(tx);
       gPts.append(grp);
     }
     toggle.replaceChildren(icon("route", 16), el("span", null, view.zoomed ? t("Show all Malaysia") : t("Zoom to this trip")));
@@ -87,13 +91,27 @@ export function renderRouteMap(entries) {
   toggle.onclick = () => { view.zoomed = !view.zoomed; draw(); };
   let lastW = 0;
   const ro = new ResizeObserver(() => { const w = Math.round(svg.clientWidth); if (w && w !== lastW) { lastW = w; draw(); } });
-  draw();
-  const bar = el("div", "rmap-bar"); bar.append(toggle);
   root.append(bar, svg);
+  draw();
   requestAnimationFrame(() => { if (svg.isConnected) ro.observe(svg); });
   if (legs.some((l) => l.flight)) root.append(el("div", "notice", legs.filter((l) => l.flight).length === 1 ? t("Dashed line: a flight between Peninsular Malaysia and Borneo.") : t("Dashed lines: flights between Peninsular Malaysia and Borneo.")));
   const ol = el("ol", "rmap-list");
-  pts.forEach((p) => ol.append(el("li", null, `${p.name}${p.day ? " · " + t("Day {n}", { n: p.day }) : ""}`, { "data-testid": "route-stop" })));
+  const focusStop = (n) => {
+    gPts.querySelectorAll(".rmap-pt").forEach((g) => g.classList.toggle("active", g.dataset.n === String(n)));
+    ol.querySelectorAll("li").forEach((li) => li.classList.toggle("active", li.dataset.n === String(n)));
+  };
+  svg.addEventListener("mouseover", (e) => { const pt = e.target.closest?.(".rmap-pt"); if (pt) focusStop(pt.dataset.n); });
+  svg.addEventListener("mouseout", (e) => { if (e.target.closest?.(".rmap-pt")) focusStop(null); });
+  pts.forEach((p) => {
+    const li = el("li", "rmap-stop", null, { "data-testid": "route-stop", "data-n": String(p.n) });
+    const num = el("span", "rmap-num c" + (p.day ? (p.day - 1) % 6 : 6), String(p.n));
+    const name = el("span", "rmap-stop-name", p.name);
+    li.append(num, name);
+    if (p.day) li.append(el("span", "rmap-stop-day mut", t("Day {n}", { n: p.day })));
+    li.onmouseenter = () => focusStop(p.n);
+    li.onmouseleave = () => focusStop(null);
+    ol.append(li);
+  });
   root.append(ol, el("p", "mut", t("The map is schematic: states are drawn in their real shapes but not to scale. Straight lines show the order of your stops, not driving directions. Use Plan a route for Google Maps.")));
   return root;
 }

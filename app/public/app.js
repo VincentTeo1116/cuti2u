@@ -1,5 +1,5 @@
 // cuti2u chat UI v2. Requirements R1-R13 (see docs/REQUIREMENTS.md). No framework, no build step.
-import { renderMd, toPlain } from "/md.js";
+import { renderMd, toPlain, enhanceStopsFlow } from "/md.js";
 import { $, el, icon, actBtn, toast, copyText, closeMenus, confirmBox, label, placeMenu, googleSignInLink } from "/ui.js";
 import { t, N_, setLang, getLang, savedLang, onLangChange, LANGS } from "/i18n.js";
 import { blankProfile, normProfile, profileIsBlank, chatProfile } from "/profile.js";
@@ -18,6 +18,7 @@ import { ensureHuman, resetHuman } from "/human.js";
 import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, openSaveTripMenu } from "/trips.js";
 import { initVoice } from "/voice.js";
 import { initTour } from "/tour.js";
+import { initMascot, setMascot } from "/mascot.js";
 import { createDictation, cancelAllDictation, fmtClock } from "/voiceinput.js";
 import { transcribeForm } from "/voiceapi.js";
 import { openWaiterCard, relocalizeWaiter } from "/waiter.js";
@@ -292,6 +293,9 @@ function renderCards(host, cards) {
     cards.items.forEach((r) => g.append(restCard(r)));
     host.append(g);
   }
+  const hasAlert = (cards.days || []).some((d) => (d.meals || []).some((m) => m.allergens_present?.length || (profile.halal && m.halal_status === "non_halal")))
+    || (cards.items || []).some((r) => r.allergens_present?.length || (profile.halal && r.halal_status === "non_halal"));
+  if (hasAlert) setMascot("alert", 4500);
 }
 
 // Notices above an answer that has dates: what the forecast covers, what was rearranged, why there is none. Wording is plain and hedged.
@@ -525,7 +529,12 @@ function mountBot(m, streaming) {
 
   const refs = { row, bubble, errHost, cardsHost, notes, actions, pipe, ol, details, strip, m };
   mounted.push(refs);
-  refs.setText = () => { bubble.innerHTML = renderMd(readable(m.content)); bubble.classList.toggle("typing", !m.finished && !!streaming); };
+  refs.setText = () => {
+    bubble.innerHTML = renderMd(readable(m.content));
+    enhanceStopsFlow(bubble);
+    bubble.classList.toggle("typing", !m.finished && !!streaming);
+    if (m.finished && bubble.querySelector(".stop-tag.bad")) setMascot("alert", 4500);
+  };
   refs.setPipe = () => { renderStrip(m, strip, !!m.finished, !details.hidden); renderPipeline(m, ol, !!m.finished); };
   refs.setCards = () => renderCards(cardsHost, m.cards);
   refs.setNotes = () => {
@@ -712,13 +721,7 @@ function refreshSend() { $("#send").disabled = busy || !navigator.onLine || !$("
 function setBusy(v) {
   busy = v;
   $("#send").hidden = v; $("#stop").hidden = !v;
-  const mascot = $("#chatMascot");
-  if (mascot) {
-    mascot.classList.toggle("thinking", v);
-    const idle = mascot.querySelector(".mascot-idle"), think = mascot.querySelector(".mascot-think");
-    if (idle) idle.hidden = v;
-    if (think) think.hidden = !v;
-  }
+  setMascot(v ? "thinking" : "idle");
   document.querySelectorAll(".chip").forEach((b) => { b.disabled = v; }); // sample chips too; typing stays enabled to draft the next question
   refreshSend();
 }
@@ -967,8 +970,8 @@ function placeProfileButton(name) {
   setAvatar(img, fallback, acct.user?.picture, name);
   avatar.append(img, fallback);
   b.replaceChildren(avatar, el("span", "acct-label", name, { "data-testid": "acct-name" }));
-  b.setAttribute("aria-label", t("My profile") + ": " + name);
-  b.title = t("My profile");
+  b.setAttribute("aria-label", t("Personalization") + ": " + name);
+  b.title = t("Personalization");
   return b;
 }
 function renderAccount() {
@@ -1074,7 +1077,7 @@ function showWaiter() {
   openWaiterCard({
     profile, allergens: ALLERGENS,
     onSaveNeeds: (n) => { profile = normProfile({ ...profile, ...n }, ALLERGENS); persistProfile(); profileChanged(); toast(t("Saved to My profile")); },
-    onEdit: () => $("#settingsBtn").click(),
+    onEdit: () => $("#profBtn").click(),
   });
 }
 async function runSetup(startAt = "lang") {
@@ -1085,7 +1088,7 @@ async function runSetup(startAt = "lang") {
     const keepDone = profile.setup === "done";
     profile = normProfile({ ...profile, ...r.profile, setup: r.status === "done" || keepDone ? "done" : "skipped" }, ALLERGENS);
     persistProfile(); profileChanged();
-    if (r.status === "done") toast(t("Setup saved"));
+    if (r.status === "done") { toast(t("Setup saved")); setMascot("happy", 3200); }
   } finally { setupOpen = false; }
 }
 // Guests and signed-in users who have never finished or skipped the setup are offered it once; skipping is remembered.
@@ -1115,6 +1118,8 @@ function renderDict(st) {
   b.setAttribute("aria-pressed", String(rec));
   b.setAttribute("aria-label", rec ? t("Stop recording") : p === "uploading" ? t("Transcribing…") : p === "stopping" ? t("Checking the recording…") : t("Speak your message"));
   b.disabled = busyNow || (!navigator.onLine && !rec);
+  if (rec || busyNow) setMascot("listening");
+  else if (!busy) setMascot("idle");
   const s = $("#dictStatus");
   if (s) s.textContent = rec ? `${fmtClock(st.ms)} / ${fmtClock(DICT_MAX_MS)}` : p === "starting" ? t("Waiting for the microphone…") : p === "stopping" ? t("Checking the recording…") : p === "uploading" ? t("Transcribing…") : "";
   dictAnnounce(rec ? t("Recording… press the button again when you finish.") : p === "uploading" ? t("Transcribing…") : "");
@@ -1238,11 +1243,12 @@ function init() {
   $("#locRefresh").onclick = () => locStart();
   $("#locOff").onclick = () => locOff();
   const openProfile = () => {
+    $("#pLang").value = profile.lang || getLang();
     $("#prof").returnValue = ""; $("#prof").showModal();
   };
   const openPersonalization = () => {
     $("#pHalal").checked = profile.halal; $("#pVeg").checked = profile.vegetarian;
-    $("#pName").value = profile.name; $("#pLang").value = profile.lang || getLang();
+    $("#pName").value = profile.name;
     $("#pHome").replaceChildren(el("option", null, t("Not set"), { value: "" }), ...stateOptions().map(([c, n]) => el("option", null, n, { value: c }))); // rebuilt each time: names follow the language
     $("#pHome").value = profile.home || "";
     $("#pUseStyle").checked = profile.use_style;
@@ -1250,9 +1256,9 @@ function init() {
     $("#pAl").querySelectorAll("input").forEach((i) => { i.checked = profile.allergens.includes(i.value); });
     $("#pers").returnValue = ""; $("#pers").showModal();
   };
-  $("#profBtn").onclick = openProfile;
+  $("#profBtn").onclick = openPersonalization;
   $("#settingsBtn").append(icon("sliders", 20));
-  $("#settingsBtn").onclick = openPersonalization;
+  $("#settingsBtn").onclick = openProfile;
   $("#profClose").onclick = () => $("#prof").close();
   $("#persClose").onclick = () => $("#pers").close();
   $("#signOutBtn").onclick = async () => {
@@ -1274,14 +1280,19 @@ function init() {
   };
   $("#pers").addEventListener("close", () => {
     if ($("#pers").returnValue !== "save") return;
-    profile = normProfile({ ...profile, halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value), name: $("#pName").value, lang: $("#pLang").value, home: $("#pHome").value || null, use_style: $("#pUseStyle").checked }, ALLERGENS);
+    profile = normProfile({ ...profile, halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value), name: $("#pName").value, home: $("#pHome").value || null, use_style: $("#pUseStyle").checked }, ALLERGENS);
     store.set(LS.profile, JSON.stringify(profile)); profileChanged();
-    if (acct.signedIn) pushProfile(profile).then(() => toast(t("Profile saved to your account")), () => toast(t("Saved here, but it could not sync to your account."))); else toast(t("Profile saved"));
+    if (acct.signedIn) pushProfile(profile).then(() => { toast(t("Profile saved to your account")); setMascot("happy", 3200); }, () => toast(t("Saved here, but it could not sync to your account."))); else { toast(t("Profile saved")); setMascot("happy", 3200); }
   });
   $("#pLang").append(...LANGS.map((l) => el("option", null, l.label, { value: l.code })));
+  $("#pLang").onchange = () => {
+    profile = normProfile({ ...profile, lang: $("#pLang").value }, ALLERGENS);
+    store.set(LS.profile, JSON.stringify(profile)); profileChanged();
+    if (acct.signedIn) pushProfile(profile).catch(() => {});
+  };
   $("#retake").onclick = () => { $("#pers").close(); runSetup("quiz"); };
   $("#lwBtn").onclick = showLongWeekends;
-  $("#pWaiter").onclick = () => { $("#pers").close(); $("#settingsBtn").focus(); showWaiter(); }; // unsaved personalization edits are dropped, as with Cancel
+  $("#pWaiter").onclick = () => { $("#pers").close(); ($("#profBtn").hidden ? $("#settingsBtn") : $("#profBtn")).focus(); showWaiter(); }; // unsaved personalization edits are dropped, as with Cancel
   $("#setupBtn").onclick = () => { $("#prof").close(); runSetup("lang"); };
   window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();
   onLangChange(relocalize);
@@ -1291,6 +1302,7 @@ function init() {
   initDictation();
   initTour({ attCard, ask: (text) => send(text), getLoc: () => loc, startLoc: () => locStart() }); // R43 virtual tour guide
   initVoice({ prefill: (text) => { const q = $("#q"); q.value = text.slice(0, 1000); autosize(); updateCount(); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }); // R37-R40 voice helper
+  initMascot({ getHome: () => profile.home, getLocation: () => loc });
   startAccount();
   window.addEventListener("online", syncAll);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncAll(); });

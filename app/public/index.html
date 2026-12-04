@@ -36,7 +36,7 @@
     <div class="side-head">
       <div class="side-brand-row">
         <a class="logo" href="/"><img class="logo-img" src="/images/logo-96.webp" alt="" width="42" height="42"><span class="wordmark">Cuti<span class="wm-accent">2U</span></span></a>
-        <button id="settingsBtn" class="icon" type="button" aria-label="Personalization" title="Personalization" data-t-attr="aria-label title" data-testid="settings-open"></button>
+        <button id="settingsBtn" class="icon" type="button" aria-label="Settings" title="Settings" data-t-attr="aria-label title" data-testid="settings-open"></button>
       </div>
       <button id="newChat" class="btn primary" type="button" aria-label="New chat" title="New chat" data-t-attr="aria-label title" data-testid="new-chat">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -46,8 +46,12 @@
     <nav aria-label="Chat history" data-t-attr="aria-label"><ul id="chatList"></ul></nav>
     <div class="side-foot">
       <div id="acct" class="acct" data-testid="account">
-        <button id="profBtn" class="btn acct-name account-trigger" type="button" aria-label="My profile" title="My profile" data-t-attr="aria-label title" data-testid="account-open" hidden></button>
+        <button id="profBtn" class="btn acct-name account-trigger" type="button" aria-label="Personalization" title="Personalization" data-t-attr="aria-label title" data-testid="account-open" hidden></button>
       </div>
+      <button id="tripsBtn" class="btn" type="button" data-testid="trips-open" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
+        <span data-t>My trips</span>
+      </button>
       <button id="lwBtn" class="btn" type="button" data-testid="lw-open">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z"/><path d="M4 10h16"/><path d="M8 3v5"/><path d="M16 3v5"/></svg>
         <span data-t>Long weekends</span>
@@ -85,7 +89,8 @@
             <button id="locOff" class="act" type="button" data-t>Turn off</button>
           </div>
         </section>
-        <div class="chatbox-mascot" id="chatMascot" aria-hidden="true"><img class="mascot-idle" src="/images/chatbox.png" alt=""><img class="mascot-think" src="/images/chatbox-thinking.png" alt="" hidden></div>
+        <div id="mascotTip" class="mascot-tip" role="status" hidden></div>
+        <button class="chatbox-mascot" id="chatMascot" type="button" aria-label="Mascot tips" title="Mascot tips" aria-expanded="false" data-t-attr="aria-label title"><img data-pose="idle" src="/images/chatbox.png" alt=""><img data-pose="thinking" src="/images/chatbox-thinking.png" alt="" hidden><img data-pose="listening" src="/images/chatbox-listening.png" alt="" hidden><img data-pose="camera" src="/images/chatbox-camera.png" alt="" hidden><img data-pose="happy" src="/images/chatbox-happy.png" alt="" hidden><img data-pose="alert" src="/images/chatbox-alert.png" alt="" hidden></button>
         <textarea id="q" rows="1" maxlength="1000" aria-label="Your message" placeholder="Ask about a trip or food in Malaysia…" data-t-attr="aria-label placeholder" data-testid="composer"></textarea>
         <div class="ctools">
           <button id="modeBtn" class="mode-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="modeMenu" data-testid="mode">
@@ -119,7 +124,6 @@
           </button>
         </div>
       </div>
-      <div class="hint"><span data-t>Halal and allergen details may be unverified. Always confirm with the restaurant.</span></div>
     </form>
   </main>
 </div>
@@ -127,7 +131,7 @@
 <dialog id="prof" aria-labelledby="profTitle">
   <form method="dialog">
     <div class="prof-top">
-      <h2 id="profTitle" data-t>My profile</h2>
+      <h2 id="profTitle" data-t>Settings</h2>
       <button id="profClose" class="icon" type="button" aria-label="Close" title="Close" data-t-attr="aria-label title">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
@@ -138,10 +142,6 @@
     </div>
     <p id="profNote" class="mut">Saved in this browser and applied to every answer as a safety filter.</p>
     <div class="account-tools">
-      <button id="tripsBtn" class="btn" type="button" data-testid="trips-open" hidden>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>
-        <span data-t>My trips</span>
-      </button>
       <button id="setupBtn" class="btn" type="button" data-testid="setup-btn" hidden><span data-t>Finish your setup</span></button>
       <button id="themeToggle" class="btn theme-toggle" type="button" aria-label="Dark mode" title="Dark mode" data-theme-toggle data-t-attr="aria-label title">
         <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4z"/></svg>
@@ -149,6 +149,7 @@
         <span data-t>Dark mode</span>
       </button>
     </div>
+    <div class="prof-field"><label for="pLang" data-t>Language</label><select id="pLang" data-testid="p-lang"></select></div>
     <div class="del-acct">
       <button id="signOutBtn" class="btn" type="button" data-testid="sign-out" hidden>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
@@ -168,7 +169,6 @@
       </button>
     </div>
     <div class="prof-field"><label for="pName" data-t>Nickname</label><input type="text" id="pName" maxlength="30" autocomplete="nickname" data-testid="p-name"></div>
-    <div class="prof-field"><label for="pLang" data-t>Language</label><select id="pLang" data-testid="p-lang"></select></div>
     <div class="prof-field"><label for="pHome" data-t>Home state</label><select id="pHome" data-testid="p-home"></select></div>
     <label><input type="checkbox" id="pHalal"> <span data-t>Halal only</span></label>
     <label><input type="checkbox" id="pVeg"> <span data-t>Vegetarian</span></label>
@@ -186,7 +186,7 @@
 
 <dialog id="waiter" class="waiter" aria-labelledby="wcTitle" data-testid="waiter-card"><div id="waiterBody"></div></dialog>
 
-<dialog id="tripsDlg" class="wide" aria-labelledby="tripsTitle"><div id="tripsBody"></div></dialog>
+<dialog id="tripsDlg" class="trips-page" aria-labelledby="tripsTitle"><div id="tripsBody" class="trips-page-inner"></div></dialog>
 <dialog id="voiceDlg" class="wide voice-dlg" aria-labelledby="voiceTitle" data-testid="voice-dialog"></dialog>
 <dialog id="tourDlg" class="wide voice-dlg tour-dlg" aria-labelledby="tourTitle" data-testid="tour-dialog"></dialog>
 

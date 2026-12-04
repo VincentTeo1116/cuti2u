@@ -1,5 +1,5 @@
 // Read-only shared conversation viewer (R7, R15). Text is rendered through the escaping markdown renderer.
-import { renderMd } from "/md.js";
+import { renderMd, enhanceStopsFlow } from "/md.js";
 import { t } from "/i18n.js";
 
 const id = location.pathname.split("/").pop();
@@ -26,7 +26,7 @@ try {
     row.className = "msg " + (m.role === "assistant" ? "bot" : "user");
     const b = document.createElement("div");
     b.className = "bubble";
-    if (m.role === "assistant") b.innerHTML = renderMd(m.content); // escaped by renderMd
+    if (m.role === "assistant") { b.innerHTML = renderMd(m.content); enhanceStopsFlow(b); } // escaped by renderMd
     else b.textContent = m.content;
     row.append(b);
     thread.append(row);
