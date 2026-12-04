@@ -5,8 +5,8 @@ import { prepare, mockChat, send, signedInUi, openProfile } from "./helpers.mjs"
 
 const profile = (lang) => JSON.stringify({ halal: false, vegetarian: false, allergens: [], lang, setup: "skipped" });
 const T = {
-  ms: { html: "ms", newChat: "Sembang baharu", profBtn: "Profil saya", placeholder: "Tanya tentang percutian atau makanan di Malaysia…", profTitle: "Profil saya", maps: "Buka dalam Maps", halal: "Milik Muslim", strip: /langkah selesai/ },
-  zh: { html: "zh-Hans", newChat: "新对话", profBtn: "我的资料", placeholder: "询问马来西亚的行程或美食…", profTitle: "我的资料", maps: "在 Maps 中打开", halal: "穆斯林经营", strip: /个步骤/ },
+  ms: { html: "ms", newChat: "Sembang baharu", profBtn: "Pemperibadian", placeholder: "Tanya tentang percutian atau makanan di Malaysia…", profTitle: "Tetapan", maps: "Buka dalam Maps", halal: "Milik Muslim", strip: /langkah selesai/ },
+  zh: { html: "zh-Hans", newChat: "新对话", profBtn: "个性化设置", placeholder: "询问马来西亚的行程或美食…", profTitle: "设置", maps: "在 Maps 中打开", halal: "穆斯林经营", strip: /个步骤/ },
 };
 const WIDE = [[320, 640], [1440, 900]];
 

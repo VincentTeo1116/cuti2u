@@ -48,7 +48,7 @@ test("the card shows the profile's needs in English by default, switches to Mala
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("waiter-card")).toBeHidden();
-  await expect(page.getByTestId("settings-open")).toBeFocused(); // focus returns to the Personalization button it was opened from
+  await expect(page.getByTestId("account-open")).toBeFocused(); // focus returns to the account button that opened Personalization
   await page.reload(); await openFromSidebar(page);
   await expect(page.getByTestId("wc-card")).toHaveAttribute("lang", "zh-Hans"); // the staff language is remembered
 });

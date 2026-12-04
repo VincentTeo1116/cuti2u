@@ -15,7 +15,7 @@ const ALLOW_UNUSED = [];
 
 test("the scanner finds the UI keys (sanity)", () => {
   assert.ok(KEYS.length > 300, "only " + KEYS.length + " keys found: the scanner is probably broken");
-  for (const k of ["New chat", "My profile", "Where to in Malaysia?", "Plan your own trip", "cuti2u · Malaysia trip and food planner"]) assert.ok(KEYS.includes(k), k);
+  for (const k of ["New chat", "Settings", "Where to in Malaysia?", "Plan your own trip", "cuti2u · Malaysia trip and food planner"]) assert.ok(KEYS.includes(k), k);
   for (const k of ["Skip for now", "Retake the quiz", "Finish your setup"]) assert.ok(KEYS.includes(k), "wizard/profile key not scanned: " + k);
 });
 
@@ -41,7 +41,7 @@ for (const code of ["ms", "zh"]) {
     const same = Object.entries(DICTS[code]).filter(([k, v]) => k === v && /[a-z]{4}/.test(k)).map(([k]) => k);
     // short loanwords that are written the same on purpose
     // proper nouns: Malay state names are the same as the English ones
-    const OK = new Set(["Johor", "Kelantan", "Melaka", "Negeri Sembilan", "Pahang", "Perak", "Perlis", "Sabah", "Sarawak", "Selangor", "Terengganu", "Kuala Lumpur", "Putrajaya", "Labuan","Auto", "Transit: {text}", "Halal", "mamak", "fusion", "gluten", "Vegetarian", "peranakan", "Nyonya", "Peranakan", "halal", "AI ({model})", "AI ({model})", "Place", "Score", "region", "method", "input", "Chat", "vegetarian"]);
+    const OK = new Set(["Johor", "Kelantan", "Melaka", "Negeri Sembilan", "Pahang", "Perak", "Perlis", "Sabah", "Sarawak", "Selangor", "Terengganu", "Kuala Lumpur", "Putrajaya", "Labuan", "Malaysia","Auto", "Transit: {text}", "Halal", "mamak", "fusion", "gluten", "Vegetarian", "peranakan", "Nyonya", "Peranakan", "halal", "AI ({model})", "AI ({model})", "Place", "Score", "region", "method", "input", "Chat", "vegetarian"]);
     assert.deepEqual(same.filter((k) => !OK.has(k)), []);
   });
 }

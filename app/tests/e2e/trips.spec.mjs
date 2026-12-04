@@ -34,8 +34,12 @@ test("guest: sign-in button, no trips button, Save offers sign-in", async ({ pag
   await expect(page.locator("#waiterBtn")).toHaveCount(0);
   await expect(page.locator("#lwBtn")).toBeVisible();
   await expect(page.getByTestId("trip-chip")).toBeHidden();
-  await page.getByTestId("settings-open").click(); // guests still have Personalization
+  await page.getByTestId("settings-open").click(); // guests reach Personalization through Settings
+  await expect(page.locator("#prof")).toBeVisible();
+  await page.getByTestId("pers-open").click();
+  await expect(page.locator("#prof")).toBeHidden();
   await expect(page.locator("#pers")).toBeVisible();
+  await expect(page.getByLabel("Halal only")).toBeVisible();
   await page.locator("#persClose").click();
   await ask(page);
   await page.getByTestId("save-place").first().click();
@@ -62,7 +66,7 @@ test("profile consolidates account actions and shows the validated Google avatar
   await expect(page.getByTestId("sign-out")).toBeVisible();
   await expect(page.locator("#themeToggle")).toBeVisible();
   await page.locator("#profClose").click();
-  await page.getByTestId("settings-open").click(); // the allergy card moved to Personalization
+  await page.getByTestId("account-open").click(); // signed in: the sidebar account button opens Personalization (allergy card)
   await expect(page.getByTestId("p-waiter")).toBeVisible();
   await page.locator("#persClose").click();
 
@@ -79,10 +83,7 @@ test("signed in: save into a trip with a smart default, trip chip, budget, route
   const sub = uniq(); await login(page, sub);
   await page.goto("/");
   await expect(page.getByTestId("acct-name")).toContainText("Tester");
-  await expect(page.getByTestId("trips-open")).toBeHidden();
-  await openProfile(page);
-  await expect(page.getByTestId("trips-open")).toBeVisible();
-  await page.locator("#profClose").click();
+  await expect(page.getByTestId("trips-open")).toBeVisible(); // My trips sits in the sidebar once signed in
   await ask(page);
 
   // first save: no trips yet, so it proposes a new trip named after the region

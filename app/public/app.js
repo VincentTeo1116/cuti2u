@@ -1077,7 +1077,7 @@ function showWaiter() {
   openWaiterCard({
     profile, allergens: ALLERGENS,
     onSaveNeeds: (n) => { profile = normProfile({ ...profile, ...n }, ALLERGENS); persistProfile(); profileChanged(); toast(t("Saved to My profile")); },
-    onEdit: () => $("#profBtn").click(),
+    onEdit: () => ($("#profBtn").hidden ? $("#persOpen") : $("#profBtn")).click(), // guests have no sidebar account button
   });
 }
 async function runSetup(startAt = "lang") {
@@ -1257,6 +1257,7 @@ function init() {
     $("#pers").returnValue = ""; $("#pers").showModal();
   };
   $("#profBtn").onclick = openPersonalization;
+  $("#persOpen").onclick = () => { $("#prof").close(); openPersonalization(); }; // everyone, guests included, can reach halal / allergy settings from Settings
   $("#settingsBtn").append(icon("sliders", 20));
   $("#settingsBtn").onclick = openProfile;
   $("#profClose").onclick = () => $("#prof").close();

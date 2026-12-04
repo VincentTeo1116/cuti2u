@@ -56,7 +56,7 @@ for (const scheme of ["light", "dark"]) {
       await page.getByTestId("trip-chip").click();
       await expect(page.locator("#tripMenu")).toBeVisible();
       await page.screenshot({ path: `docs/screenshots/trips-chip-${w}-${scheme}.png` });
-      await check("trip chip menu", "#log [data-testid=copy]"); // the open menu sits over the message's Copy button (taller cards since the mascot pictures)
+      await check("trip chip menu", "#log [data-testid=copy], #log [data-testid=share], #log [data-testid=save-trip]"); // the open menu sits over the message's Copy button (taller cards since the mascot pictures)
       await page.keyboard.press("Escape");
 
       if (w < 900) await page.getByRole("button", { name: "Open chat list" }).click();

@@ -30,22 +30,27 @@ export async function signedInUi(page, { name = "Test User", email = "test@examp
     }),
   }));
 }
-export async function openProfile(page) {
+// Layout since 3f9863b: the sliders button opens Settings (#prof: theme, language, sign-out, delete, Personalization link); the
+// sidebar account button (signed in) opens Personalization (#pers: halal, allergens, home, style, allergy card); My trips is in the sidebar.
+async function showSidebar(page) {
   const sidebarOpen = await page.locator("#sidebar").evaluate((sidebar) => sidebar.classList.contains("open"));
   if ((page.viewportSize()?.width || 1280) <= 900 && !sidebarOpen) await page.locator("#menuBtn").click();
+}
+export async function openProfile(page) { // Settings
+  await showSidebar(page);
+  await page.getByTestId("settings-open").click();
+  await page.locator("#prof").waitFor();
+}
+export async function openPersonalization(page) {
+  await showSidebar(page);
   const account = page.getByTestId("account-open");
   if (await account.isVisible()) await account.click();
-  else await page.getByTestId("settings-open").click(); // guests: the profile button is shown only when signed in
-}
-// Preferences (halal, allergens, home state, style, allergy card, retake quiz) live in the Personalization dialog since f91eddc
-export async function openPersonalization(page) {
-  const sidebarOpen = await page.locator("#sidebar").evaluate((sidebar) => sidebar.classList.contains("open"));
-  if ((page.viewportSize()?.width || 1280) <= 900 && !sidebarOpen) await page.locator("#menuBtn").click();
-  await page.getByTestId("settings-open").click();
+  else { await page.getByTestId("settings-open").click(); await page.getByTestId("pers-open").click(); } // guests: through Settings
   await page.locator("#pers").waitFor();
 }
 export async function openTrips(page) {
-  if (!await page.locator("#prof").evaluate((dialog) => dialog.open)) await openProfile(page);
+  if (await page.locator("#prof").evaluate((dialog) => dialog.open)) await page.locator("#profClose").click();
+  await showSidebar(page);
   await page.getByTestId("trips-open").click();
 }
 
