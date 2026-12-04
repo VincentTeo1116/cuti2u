@@ -125,6 +125,15 @@ async function runPipeline(env, req, rid, faults, send) {
   // a food question with no place named, while location sharing is on, means "near where I am now" (asking for a state would ignore the shared location)
   if (q.intent === "food" && !q.region && req.location && !q.near_me) { q.near_me = true; q.near_me_inferred = true; }
   const canLocate = q.intent === "food" && q.near_me && req.location;
+  if (canLocate) q.located = true; // tells the answer prompt that the places were picked around the user
+  // "places near me" read as sightseeing: take the state from the listed attraction nearest to the shared location, instead of asking for it
+  if (q.intent === "trip" && q.near_me && !q.region && req.location && !req.plan) {
+    try {
+      const near = await env.DB.prepare("SELECT region FROM attractions WHERE lat IS NOT NULL ORDER BY (lat - ?) * (lat - ?) + (lng - ?) * (lng - ?) LIMIT 1")
+        .bind(req.location.lat, req.location.lat, req.location.lng, req.location.lng).first();
+      if (near?.region) { q.region = near.region; q.located = true; }
+    } catch { /* no database: ask for the state below */ }
+  }
   if (q.intent === "chat" || (!q.region && !canLocate)) {
     await emit("clarify", "done", { note: q.intent === "chat" ? "This is not a Malaysia travel or food question, so no search was run." : "No state or city was found, so I ask instead of guessing places." });
     await send("meta", { request_id: rid, query: q, cards: {}, degraded: [...st.degraded] });

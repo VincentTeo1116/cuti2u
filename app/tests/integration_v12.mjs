@@ -25,5 +25,20 @@ console.log("== food with no place named ==");
   ok(named.meta?.query?.region === "PNG" && named.meta.cards.items.every((r) => r.region === "PNG"), "a named state still wins over the shared location");
 }
 
+console.log("== sights near me ==");
+{
+  const t = await chat({ message: "what to visit nearby", location: { lat: 3.1478, lng: 101.6953 } });
+  ok(t.meta?.query?.region === "KUL" && t.meta.query.located === true && !ASK.test(t.answer), "places near me: the state comes from the shared location", JSON.stringify(t.meta?.query?.region));
+  const off = await chat({ message: "what to visit nearby" });
+  ok(ASK.test(off.answer), "places near me with location off: asks which state or city");
+}
+
+console.log("== the answer prompt knows the places are near the user ==");
+{
+  const { buildSystemPrompt } = await import("../src/lib/answer.js");
+  ok(/Never say you cannot see their location/.test(buildSystemPrompt({ language: "en", located: true }, {})), "located: the prompt says the location is known");
+  ok(!/LOCATION:/.test(buildSystemPrompt({ language: "en" }, {})), "no location: no location rule");
+}
+
 console.log(`\n${n - failed}/${n} passed`);
 process.exit(failed ? 1 : 0);
