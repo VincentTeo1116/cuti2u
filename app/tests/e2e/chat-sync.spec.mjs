@@ -163,4 +163,5 @@ test("a slow sign-in sync keeps the chat being used and does not close an open m
   await expect(page.getByTestId("bot-text")).toHaveCount(1);
   await page.reload();
   await expect(page.getByTestId("bot-text").last(), "the chat survived the sync").toContainText("two ideas");
+  await page.unrouteAll({ behavior: "ignoreErrors" }); // a list request still held by the route when the test ends must not fail the next test
 });

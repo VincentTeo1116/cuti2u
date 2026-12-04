@@ -102,7 +102,7 @@ async function runPipeline(env, req, rid, faults, send) {
   }
   await emit("understand", "done", {
     ms: Date.now() - tU, ...traceFor(env, uTrace),
-    result: { intent: q.intent, region: q.region, language: q.language, halal_required: q.halal_required, avoid_allergens: q.avoid_allergens, vegetarian: q.vegetarian, days: q.days, categories: q.categories, near_me: q.near_me, style_used: !!styleSummary(q.style) },
+    result: { intent: q.intent, region: q.region, language: q.language, halal_required: q.halal_required, avoid_allergens: q.avoid_allergens, vegetarian: q.vegetarian, days: q.days, categories: q.categories, near_me: q.near_me, car_free: !!q.car_free, style_used: !!styleSummary(q.style) },
     note: req.plan ? "The trip planner form is already structured, so no AI call was needed to understand it. Your saved profile (halal, allergies) is still merged in as a safety constraint." : nluDown ? "The AI was unavailable, so deterministic rules extracted the constraints instead." : "Your saved profile (halal, allergies) is always merged in as a safety constraint.",
   });
   const t = tr(q.language);
@@ -145,6 +145,7 @@ async function runPipeline(env, req, rid, faults, send) {
 
   // 4. retrieve + rerank (hard filters always applied; throws ApiError 503 if the database is down). Stages emit their own traces.
   let data = req.plan ? await findPlan(env, q, req.location, st, req.plan) : q.intent === "trip" ? await findTrip(env, q, req.location, st) : await findFood(env, q, req.location, st);
+  if (data.car_free?.no_data) q.car_free_no_data = true; // no car, but we hold no public transport details for this state
   if (canLocate && !q.region && !data.items.length) { q.radius_km = 50; data = await findFood(env, q, req.location, st); } // nothing within 15 km: look further out before giving up
   // 4b. weather (never blocks the answer): dates from the planner form or the message; a failure just means no forecast
   let wx = null;

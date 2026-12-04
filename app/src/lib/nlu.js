@@ -1,6 +1,7 @@
 // Query understanding. Primary: ILMU JSON extraction. Fallback: deterministic rules (works with no AI at all).
 // Safety rule: the user's saved profile (halal, allergens, vegetarian) ALWAYS applies, whatever the model returns.
 import { chatJson } from "./ilmu.js";
+import { saysCarFree } from "./carfree.js";
 import { detectLang, pickLanguage } from "./i18n.js";
 import { ALLERGENS } from "./validate.js";
 
@@ -84,6 +85,7 @@ export function heuristic(message) {
     vegetarian: VEG_RE.test(message), max_price_tier: null, days: null,
     near_me: /near me|nearby|around here|dekat sini|berdekatan|sekitar|附近|这附近|我这/i.test(message),
     start: null, end: null, query_text: message.slice(0, 200),
+    car_free: saysCarFree(message),
   };
   if (ALLERGY_CTX.test(message)) for (const [a, re] of Object.entries(ALLERGEN_WORDS)) if (re.test(message)) q.avoid_allergens.push(a);
   for (const [c, re] of Object.entries(CATEGORY_WORDS)) if (re.test(message)) q.categories.push(c);
@@ -114,6 +116,7 @@ function sanitize(raw, h, message, profile, mode) {
   q.days = h.days_said && h.days > 0 ? Math.min(h.days, 5) : Number.isInteger(q.days) && q.days > 0 ? Math.min(q.days, 5) : h.days ? Math.min(h.days, 5) : null;
   q.max_price_tier = [1, 2, 3, 4].includes(q.max_price_tier) ? q.max_price_tier : null;
   q.near_me = !!(q.near_me || h.near_me);
+  q.car_free = h.car_free || raw.car_free === true; // the phrase list or the model: either one saying "no car" is enough
   q.query_text = typeof q.query_text === "string" && q.query_text.trim() ? q.query_text.slice(0, 200) : message.slice(0, 200);
   // profile + message safety constraints are always applied
   q.avoid_allergens = [...new Set([...q.avoid_allergens, ...h.avoid_allergens, ...(profile.allergens || [])])];
@@ -128,6 +131,7 @@ region (one of ${Object.keys(REGIONS).join(",")} or null; map place names e.g. G
 halal_required (bool), avoid_allergens (array from ${ALLERGENS.join(",")}),
 cuisines (array of cuisine words), categories (array from ${Object.keys(CATEGORY_WORDS).join(",")}),
 vegetarian (bool), max_price_tier (1-4 or null), days (int or null), near_me (bool), start (string or null), end (string or null),
+car_free (bool: true only if the user has no car, does not want to drive, or wants to use public transport),
 query_text (short English search phrase of what they want).
 If the user only chats, greets, or asks something unrelated to Malaysian travel or food, intent="chat".`;
 

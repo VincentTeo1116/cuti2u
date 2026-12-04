@@ -5,6 +5,7 @@ import { embed, rerank } from "./ilmu.js";
 import { ApiError } from "./http.js";
 import { applyStyle, stopsPerDay } from "./style.js";
 import { groupDays, DAY_RADIUS_KM } from "./daygroup.js";
+import { carFreeRows, carFreeBoost, access } from "./carfree.js";
 
 const HALAL_OK = ["jakim_certified", "muslim_owned"];
 const emit = (st, step, status, data) => (st.emit ? st.emit(step, status, data) : undefined);
@@ -183,15 +184,21 @@ export async function findTrip(env, q, loc, st) {
     const f = rows.filter((r) => q.categories.some((c) => r.categories.includes("|" + c + "|")));
     if (f.length >= 4) { rows = f; extra.push(`categories: ${q.categories.join(", ")}`); }
   }
+  const days = Math.min(Math.max(q.days || 1, 1), q.days_cap || 5); // days_cap: only the multi-state planner asks for more than 5
+  const want = Math.min(days * stopsPerDay(q.style), 20);
+  let carFree = null;
+  if (q.car_free && rows.length) { // no car: near public transport, around the main town on short trips (only when enough places are left)
+    carFree = carFreeRows(rows, { region: q.region, days, pinIds: q.pin_ids || [], want, dist: hav });
+    rows = carFree.rows; extra.push(...carFree.notes);
+  }
   if (!rows.length) {
     await emit(st, "search", "done", { ms: Date.now() - t0, filters: describeFilters(q, extra), sql_rows: afterSql, candidates: 0, method: null, top: [] });
     return { days: [] };
   }
-  const days = Math.min(Math.max(q.days || 1, 1), q.days_cap || 5); // days_cap: only the multi-state planner asks for more than 5
-  const want = Math.min(days * stopsPerDay(q.style), 20);
   const query = q.query_text || "top attractions";
   const method = await score(env, query, rows, (r) => `${r.name_en} ${r.name_zh} ${r.categories} ${r.tags} ${r.desc_en}`, st);
   const styled = applyStyle(rows, q.style, "trip", method);
+  if (carFree) carFreeBoost(rows, method);
   // (each day is kept inside one area later, by groupDays; a trip may still visit several areas of a large state)
   const top = rows.slice(0, Math.max(want * 2, 12));
   await emit(st, "search", "done", {
@@ -219,8 +226,9 @@ export async function findTrip(env, q, loc, st) {
     const c = { lat: stops.reduce((s, x) => s + x.lat, 0) / stops.length, lng: stops.reduce((s, x) => s + x.lng, 0) / stops.length };
     let meals = [];
     try {
-      const f = await findFood(env, { ...q, region: q.region || stops[0].region, near_me: true, radius_km: 60, query_text: "local lunch dinner" }, c, quiet, 2, usedMeals);
-      meals = f.items;
+      // no car: meals a short walk or ride from the stops of that day come first
+      if (carFree) meals = (await findFood(env, { ...q, region: q.region || stops[0].region, near_me: true, radius_km: 3, query_text: "local lunch dinner" }, c, quiet, 2, usedMeals)).items;
+      if (!meals.length) meals = (await findFood(env, { ...q, region: q.region || stops[0].region, near_me: true, radius_km: 60, query_text: "local lunch dinner" }, c, quiet, 2, usedMeals)).items;
       // nothing within 60 km (e.g. a national park): offer the nearest ones within 150 km, marked as far
       if (!meals.length) meals = (await findFood(env, { ...q, region: q.region || stops[0].region, near_me: true, radius_km: 150, query_text: "local lunch dinner" }, c, quiet, 2, usedMeals)).items.map((m) => ({ ...m, far: true }));
       usedMeals.push(...meals.filter((m) => !m.far).map((m) => m.id)); // a far fallback may still be the nearby choice of a later day
@@ -233,9 +241,10 @@ export async function findTrip(env, q, loc, st) {
         history: r.history_note, fee_myr: [r.fee_min, r.fee_max], hours: r.opening_hours, duration_min: r.duration_min,
         best_time: r.best_time, etiquette: r.etiquette, setting: r.setting, rain_friendly: !!r.rain_friendly,
         transit: r.transit_name ? `${r.transit_name} (${r.transit_type}, ${r.transit_m} m)` : null, confidence: r.confidence,
+        ...(carFree ? { access: access(r) } : {}),
       })),
       meals,
     });
   }
-  return { days: plan };
+  return { days: plan, ...(carFree ? { car_free: { no_data: carFree.no_data } } : {}) };
 }

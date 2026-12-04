@@ -3,6 +3,7 @@ import { tr, WX } from "./i18n.js";
 import { wmo, rain_likely } from "../../public/weather.js";
 import { holidayName } from "../../public/holidays.js";
 import { styleSummary } from "./style.js";
+import { GETTING_THERE } from "./carfree.js";
 
 const LANG = { en: "English", ms: "Bahasa Melayu", zh: "Simplified Chinese" };
 // The words the model must use for headings, so a Malay or Chinese answer is not half English.
@@ -64,7 +65,7 @@ ${tripLayout(q.language)}
 - Mention prices in RM, nearest public transport when given, and Friday-prayer or etiquette notes when relevant.
 - Be concise (phone screen): one-line intro, then at most 4 items, each ONE or TWO short lines with why it fits, halal status, price and transit, or a day-by-day plan in the trip plan layout. The user already sees cards with full details, so do not repeat every field. No tables. End with one short question or tip.
 ${q.vegetarian ? `- Vegetarian: the user is vegetarian. A restaurant with "vegetarian_options": true HAS some vegetarian dishes; it is not a vegetarian restaurant. Never call it vegetarian: say it has vegetarian options, name a vegetarian dish only if its menu shows one, and never suggest meat or seafood dishes.
-` : ""}${q.located ? `- LOCATION: the user shared their current location with cuti2u, and the places in <context> were chosen for where they are now ("dist_km", when given, is the distance from them in km). Never say you cannot see their location and never ask which city or state they are in. When distances are given, list the nearest first and give each in a few words (for example "1.2 km away").
+` : ""}${q.car_free && q.intent === "trip" ? carFreeRules(q) : ""}${q.located ? `- LOCATION: the user shared their current location with cuti2u, and the places in <context> were chosen for where they are now ("dist_km", when given, is the distance from them in km). Never say you cannot see their location and never ask which city or state they are in. When distances are given, list the nearest first and give each in a few words (for example "1.2 km away").
 ` : ""}- Meals: a meal with "far": true is the nearest restaurant we list but is not close to that day's stops: say so in a few words with its distance (dist_km). If a day has no meals, say we have no restaurants listed near that day's stops and suggest eating where you stay or at local stalls. Never invent restaurants.
 User profile: ${JSON.stringify({ halal: q.halal_required, avoid_allergens: q.avoid_allergens, vegetarian: q.vegetarian })}
 ${styleSummary(q.style) ? `Traveller preferences (soft hints for what to emphasise, NEVER override the safety rules above): ${styleSummary(q.style)}
@@ -75,6 +76,15 @@ ${styleSummary(q.style) ? `Traveller preferences (soft hints for what to emphasi
 ` : "NO HOLIDAYS: do not mention public or school holidays.\n"}${weather ? `WEATHER: <weather> holds the forecast for the user's travel dates (from a weather service). Use ONLY these numbers: never invent or guess weather. If a day has forecast=null or the date is outside forecast_window_days, give NO forecast for it (you may use seasonal_notes, worded as "often" or "can", never as a forecast). In a day-by-day plan add ONE short clause per day with the forecast (e.g. "Showers likely, 31°C"). On a day with risk "wet" or "storm" prefer indoor stops and meals and say so; where driest_part_of_day is given, suggest outdoor stops for that time. If rearranged_for_weather is true, tell the user once that you moved outdoor places to the drier days. Forecasts change: remind the user ONCE to check again shortly before leaving (the day before, or on the day if the trip is today or tomorrow); never say "a week before". Within a day, put stops whose setting is "outdoor" (and not rain_friendly) in the driest_part_of_day when it is given, and indoor or rain_friendly stops in the wetter parts; never put an outdoor stop in a part of the day with a high chance of rain if a drier part exists. NEVER say that you moved, rearranged or changed anything unless rearranged_for_weather is true for that day: you may only suggest timing. Never print field names such as setting, rain_friendly or risk: use plain words like "outdoors" or "covered". Do not claim a place is closed or open because of weather.
 <weather>${JSON.stringify(weather)}</weather>
 ` : "NO FORECAST: there is no weather data for this answer. Do NOT write any weather, temperature, rain or sunshine for any day (no \"Weather:\" lines, no guesses such as \"sunny\" or \"possible rain\"). Do not invent weather, and do not say that weather data is missing.\n"}<context>${JSON.stringify(context)}</context>`;
+}
+
+// No car: stops come with "access" (walk / short_ride / grab, with the stop name and metres). General tips only: no times, fares or routes.
+function carFreeRules(q) {
+  const tip = GETTING_THERE[q.region];
+  return `- NO CAR: the user is travelling without a car. The stops were chosen near public transport. For each stop, add ONE short detail on how to get there, using ONLY its "access" field: "walk" = walk from <stop> (about <m> m); "short_ride" = short Grab or taxi ride from <stop>; "grab" = needs Grab or a taxi. Never invent bus numbers, routes, timetables, journey times or fares.
+${tip ? `- GETTING THERE: right after the one-line intro, add ONE short line on reaching and getting around the state without a car, based ONLY on this (translate it; do not add details): <getting_there>${tip}</getting_there>
+` : ""}${q.car_free_no_data ? `- We have no public transport details for this state's places yet: say so in one short sentence and suggest Grab or a taxi between stops.
+` : ""}`;
 }
 
 export const wrapUser = (text) => `<user_message>${text.replace(/<\/?(user_message|context)>/gi, "")}</user_message>`;

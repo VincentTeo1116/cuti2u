@@ -771,4 +771,7 @@ export default {
   "Visit Malaysia mascots Wira and Manja": "Maskot Tahun Melawat Malaysia Wira dan Manja",
   "Malaysia": "Malaysia",
   "Back to Settings": "Kembali ke Tetapan",
+  "No car: walk about {m} m from {stop}": "Tanpa kereta: jalan kaki kira-kira {m} m dari {stop}",
+  "No car: short Grab or taxi ride from {stop} ({km} km)": "Tanpa kereta: naik Grab atau teksi sekejap dari {stop} ({km} km)",
+  "No car: needs Grab or a taxi": "Tanpa kereta: perlu Grab atau teksi",
 };

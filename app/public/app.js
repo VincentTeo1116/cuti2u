@@ -261,7 +261,8 @@ function attCard(s) {
   if (s.confidence === "low") row.append(el("span", "badge warn", t("Details unverified")));
   c.append(row);
   c.append(el("div", "mut", [s.city, s.hours, s.fee_myr?.[1] > 0 ? `RM${s.fee_myr[0]}–${s.fee_myr[1]}` : t("Free")].filter(Boolean).join(" · ")));
-  if (s.transit) c.append(el("div", "mut", t("Transit: {text}", { text: s.transit })));
+  if (s.access) c.append(el("div", "mut car-free", accessText(s.access), { "data-testid": "stop-access" }));
+  else if (s.transit) c.append(el("div", "mut", t("Transit: {text}", { text: s.transit })));
   if (s.etiquette) c.append(el("div", "mut", t("Note: {text}", { text: s.etiquette })));
   const acts = el("div", "card-acts"); acts.append(mapLink(s), ...[bookLink(s)].filter(Boolean), saveButton(s)); c.append(acts);
   return c;
@@ -965,6 +966,12 @@ function setAvatar(img, fallback, url, name) {
   if (!url) return;
   img.onerror = () => { img.hidden = true; fallback.hidden = false; };
   img.src = url;
+}
+// car-free plans: how to reach a stop, from our transit data (walk from the stop, a short ride from it, or Grab)
+function accessText(a) {
+  if (a.kind === "walk") return t("No car: walk about {m} m from {stop}", { m: a.m, stop: a.stop });
+  if (a.kind === "short_ride") return t("No car: short Grab or taxi ride from {stop} ({km} km)", { stop: a.stop, km: (a.m / 1000).toFixed(1) });
+  return t("No car: needs Grab or a taxi");
 }
 function placeProfileButton(name) {
   const b = $("#profBtn");
