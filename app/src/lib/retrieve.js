@@ -81,6 +81,10 @@ export async function findFood(env, q, loc, st, limit = 6, exclude = []) {
   const where = [], args = [];
   if (exclude.length) { where.push(`id NOT IN (${exclude.map(() => "?").join(",")})`); args.push(...exclude); }
   if (q.region) { where.push("region = ?"); args.push(q.region); }
+  if (q.near_me && loc) { // a box around the user first, so the LIMIT below never cuts off the places that are actually near
+    const dLat = ((q.radius_km || 15) + 1) / 111, dLng = dLat / Math.max(0.5, Math.cos((loc.lat * Math.PI) / 180));
+    where.push("lat BETWEEN ? AND ? AND lng BETWEEN ? AND ?"); args.push(loc.lat - dLat, loc.lat + dLat, loc.lng - dLng, loc.lng + dLng);
+  }
   for (const a of q.avoid_allergens) {
     where.push("NOT EXISTS (SELECT 1 FROM restaurant_allergen ra WHERE ra.restaurant_id = restaurants.id AND ra.allergen = ?)");
     args.push(a);

@@ -122,6 +122,8 @@ async function runPipeline(env, req, rid, faults, send) {
   }
 
   // 3. off-topic chat or missing region: fixed guidance instead of guessing places
+  // a food question with no place named, while location sharing is on, means "near where I am now" (asking for a state would ignore the shared location)
+  if (q.intent === "food" && !q.region && req.location && !q.near_me) { q.near_me = true; q.near_me_inferred = true; }
   const canLocate = q.intent === "food" && q.near_me && req.location;
   if (q.intent === "chat" || (!q.region && !canLocate)) {
     await emit("clarify", "done", { note: q.intent === "chat" ? "This is not a Malaysia travel or food question, so no search was run." : "No state or city was found, so I ask instead of guessing places." });
@@ -131,7 +133,8 @@ async function runPipeline(env, req, rid, faults, send) {
   }
 
   // 4. retrieve + rerank (hard filters always applied; throws ApiError 503 if the database is down). Stages emit their own traces.
-  const data = req.plan ? await findPlan(env, q, req.location, st, req.plan) : q.intent === "trip" ? await findTrip(env, q, req.location, st) : await findFood(env, q, req.location, st);
+  let data = req.plan ? await findPlan(env, q, req.location, st, req.plan) : q.intent === "trip" ? await findTrip(env, q, req.location, st) : await findFood(env, q, req.location, st);
+  if (canLocate && !q.region && !data.items.length) { q.radius_km = 50; data = await findFood(env, q, req.location, st); } // nothing within 15 km: look further out before giving up
   // 4b. weather (never blocks the answer): dates from the planner form or the message; a failure just means no forecast
   let wx = null;
   if (q.intent !== "chat") {
@@ -151,7 +154,7 @@ async function runPipeline(env, req, rid, faults, send) {
 
   if (n === 0) {
     await emit("generate", "skipped", { note: "Nothing matched the filters, so no answer was generated." });
-    await send("delta", { text: t.no_results });
+    await send("delta", { text: q.near_me_inferred ? t.none_near + " " + t.ask_region : t.no_results });
     return done(q, 0, "no_results");
   }
 
