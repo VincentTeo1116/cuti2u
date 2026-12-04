@@ -57,7 +57,7 @@ test("nickname is required to continue; Enter submits; hostile characters are re
   expect((await getProfile(page)).name).toBe("bAix/b");
 });
 
-test("skip keeps what was entered and never asks again automatically, also when signed in", async ({ page }) => {
+test("skip keeps what was entered and never asks again automatically; signed in, it can be resumed from My profile", async ({ page }) => {
   await fresh(page); await page.goto("/");
   await page.getByTestId("setup-next").click();
   await page.getByTestId("setup-name").fill("Kai");
@@ -66,9 +66,12 @@ test("skip keeps what was entered and never asks again automatically, also when 
   expect(await getProfile(page)).toMatchObject({ setup: "skipped", name: "Kai" });
   await page.reload();
   await expect(wiz(page)).toHaveCount(0);
-  await signedInUi(page, { profile: { halal: false, vegetarian: false, allergens: [], name: "Kai", setup: "skipped" } });
+  await signedInUi(page, { profile: { halal: false, vegetarian: false, allergens: [], name: "Kai", setup: "skipped" } }); // "Finish your setup" is offered to signed-in users only
   await page.reload();
-  await expect(page.getByTestId("acct-name")).toBeVisible();
+  await openPersonalization(page);
+  await page.getByTestId("retake-quiz").click();
+  await expect(wiz(page)).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(wiz(page)).toHaveCount(0);
 });
 

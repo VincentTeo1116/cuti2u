@@ -368,6 +368,8 @@ export default {
   "Sign in to see your trips.": "Log masuk untuk melihat perjalanan anda.",
   "Close trips": "Tutup perjalanan",
   "Back to chat": "Kembali ke sembang",
+  "Could not create trip.": "Tidak dapat mencipta perjalanan.",
+  "Map could not load right now. Use Plan a route for Google Maps.": "Peta tidak dapat dimuatkan sekarang. Gunakan Rancang laluan untuk Google Maps.",
   "Back": "Kembali",
   "Loading…": "Memuatkan…",
   "New trip name, e.g. Penang long weekend": "Nama perjalanan baharu, cth. Hujung minggu panjang di Pulau Pinang",

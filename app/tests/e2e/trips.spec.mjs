@@ -34,14 +34,9 @@ test("guest: sign-in button, no trips button, Save offers sign-in", async ({ pag
   await expect(page.locator("#waiterBtn")).toHaveCount(0);
   await expect(page.locator("#lwBtn")).toBeVisible();
   await expect(page.getByTestId("trip-chip")).toBeHidden();
-  await page.getByTestId("settings-open").click(); // guests reach Personalization through Settings
+  await page.getByTestId("settings-open").click(); // guests reach Settings
   await expect(page.locator("#prof")).toBeVisible();
-  await page.getByTestId("pers-open").click();
-  await expect(page.locator("#prof")).toBeHidden();
-  await expect(page.locator("#pers")).toBeVisible();
-  await expect(page.getByLabel("Halal only")).toBeVisible();
-  await page.getByTestId("pers-back").click(); // opened from Settings: back returns there
-  await expect(page.locator("#prof")).toBeVisible();
+  await expect(page.getByTestId("p-lang")).toBeVisible();
   await page.locator("#profClose").click();
   await ask(page);
   await page.getByTestId("save-place").first().click();

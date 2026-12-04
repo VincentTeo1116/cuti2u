@@ -368,6 +368,8 @@ export default {
   "Sign in to see your trips.": "登录后查看您的行程。",
   "Close trips": "关闭行程",
   "Back to chat": "返回对话",
+  "Could not create trip.": "无法创建行程。",
+  "Map could not load right now. Use Plan a route for Google Maps.": "地图暂时无法加载，请使用“规划路线”在 Google Maps 中查看。",
   "Back": "返回",
   "Loading…": "加载中…",
   "New trip name, e.g. Penang long weekend": "新行程名称，例如：槟城长周末",

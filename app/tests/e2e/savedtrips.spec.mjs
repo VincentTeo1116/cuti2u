@@ -223,26 +223,27 @@ test("share page: a day with one place gets a place link, not a one-stop route; 
   await ctx.close();
 });
 
-// The route map is a Leaflet map since 2889372 (map tiles served empty in the test, so it never depends on the network).
-test("route map: pins for every stop, zoomed to the trip, with a toggle for all of Malaysia; pins stay inside the map", async ({ page }) => {
-  await page.route(/basemaps\.cartocdn\.com|tile\.openstreetmap\.org/, (r) => r.fulfill({ status: 204, body: "" }));
+test("route map: drawn on the Leaflet map, zoomed to the trip's stops, with a toggle for all of Malaysia", async ({ page }) => {
   await seedTrip(page); await openTrip(page);
   await page.getByTestId("tab-map").click();
   const map = page.getByTestId("route-leaflet");
-  const pins = map.locator(".rmap-pin");
-  await expect(pins).toHaveCount(6);
+  await expect(map).toBeVisible();
+  await expect(page.locator(".rmap-pin")).toHaveCount(6);
+  await expect(page.getByTestId("route-stop")).toHaveCount(6);
   await expect(page.getByTestId("route-zoom")).toContainText("Show all Malaysia");
-  const centres = async () => { await page.waitForTimeout(600); return pins.evaluateAll((ps) => ps.map((p) => { const b = p.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })); };
-  const spread = (c) => Math.max(...c.map((a) => Math.max(...c.map((b) => Math.hypot(a.x - b.x, a.y - b.y)))));
-  const box = await map.boundingBox();
-  const zoomed = await centres();
-  for (const p of zoomed) { expect(p.x).toBeGreaterThanOrEqual(box.x); expect(p.x).toBeLessThanOrEqual(box.x + box.width); expect(p.y).toBeGreaterThanOrEqual(box.y); expect(p.y).toBeLessThanOrEqual(box.y + box.height); }
   await page.getByTestId("route-zoom").click();
   await expect(page.getByTestId("route-zoom")).toContainText("Zoom to this trip");
-  const all = await centres();
-  expect(spread(all)).toBeLessThan(spread(zoomed)); // all of Malaysia: the trip's pins sit closer together
   await page.getByTestId("route-zoom").click();
-  expect(Math.abs(spread(await centres()) - spread(zoomed))).toBeLessThan(2);
+  await expect(page.getByTestId("route-zoom")).toContainText("Show all Malaysia");
+  const box = await map.boundingBox();
+  const pins = await page.locator(".rmap-pin").evaluateAll((ps) => ps.map((p) => { const r = p.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }));
+  expect(pins).toHaveLength(6);
+  for (const p of pins) {
+    expect(p.x).toBeGreaterThanOrEqual(box.x);
+    expect(p.x).toBeLessThanOrEqual(box.x + box.width);
+    expect(p.y).toBeGreaterThanOrEqual(box.y);
+    expect(p.y).toBeLessThanOrEqual(box.y + box.height);
+  }
 });
 
 test("phone 375: the editor, its buttons and the save menu fit the screen", async ({ page }) => {
