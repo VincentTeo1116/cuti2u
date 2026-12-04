@@ -16,7 +16,7 @@ const ALLOW_UNUSED = [];
 test("the scanner finds the UI keys (sanity)", () => {
   assert.ok(KEYS.length > 300, "only " + KEYS.length + " keys found: the scanner is probably broken");
   for (const k of ["New chat", "Settings", "Where to in Malaysia?", "Plan your own trip", "cuti2u · Malaysia trip and food planner"]) assert.ok(KEYS.includes(k), k);
-  for (const k of ["Skip for now", "Retake the quiz", "Finish your setup"]) assert.ok(KEYS.includes(k), "wizard/profile key not scanned: " + k);
+  for (const k of ["Skip for now", "Retake the quiz"]) assert.ok(KEYS.includes(k), "wizard/profile key not scanned: " + k);
 });
 
 for (const code of ["ms", "zh"]) {

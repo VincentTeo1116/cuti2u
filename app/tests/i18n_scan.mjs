@@ -23,7 +23,7 @@ const unSq = (s) => s.replace(/\\(.)/g, "$1");
 
 export function jsKeys() {
   const out = [];
-  for (const f of walk(PUBLIC).filter((x) => x.endsWith(".js") && !rel(x).startsWith("lang/") && rel(x) !== "i18n.js" && !WIZARD_FILES.includes(rel(x)))) {
+  for (const f of walk(PUBLIC).filter((x) => x.endsWith(".js") && !rel(x).startsWith("lang/") && !rel(x).startsWith("vendor/") && rel(x) !== "i18n.js" && !WIZARD_FILES.includes(rel(x)))) {
     const src = fs.readFileSync(f, "utf8").split("\n").map((l) => (/^\s*\/\//.test(l) ? "" : l)).join("\n");
     for (const m of src.matchAll(DQ)) out.push({ key: unDq(m[1]), file: rel(f) });
     for (const m of src.matchAll(SQ)) out.push({ key: unSq(m[1]), file: rel(f) });
@@ -54,7 +54,7 @@ export const placeholders = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m)
 // t("..." + x) would split a sentence across languages: never allowed.
 export function concatenated() {
   const out = [];
-  for (const f of walk(PUBLIC).filter((x) => x.endsWith(".js") && !rel(x).startsWith("lang/") && rel(x) !== "i18n.js" && !WIZARD_FILES.includes(rel(x)))) {
+  for (const f of walk(PUBLIC).filter((x) => x.endsWith(".js") && !rel(x).startsWith("lang/") && !rel(x).startsWith("vendor/") && rel(x) !== "i18n.js" && !WIZARD_FILES.includes(rel(x)))) {
     const src = fs.readFileSync(f, "utf8");
     src.split("\n").forEach((l, i) => { if (!/^\s*\/\//.test(l) && /\b(?:t|N_)\(\s*(?:"[^"]*"|'[^']*')\s*\+/.test(l)) out.push(`${rel(f)}:${i + 1}`); });
   }

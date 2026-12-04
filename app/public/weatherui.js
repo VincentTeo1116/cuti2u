@@ -118,10 +118,18 @@ export function paintWeather(root, wx, byDay = {}) {
   }
 }
 
+// Open-Meteo's free forecast data is licensed CC BY 4.0, so a forecast is always shown with this short credit.
+export function weatherCredit(tag = "div") {
+  const box = el(tag, "mut small wx-credit", null, { "data-testid": "wx-source" });
+  const label = t("Weather:"); box.append(label.endsWith("：") ? label : label + " ", el("a", null, "Open-Meteo.com", { href: "https://open-meteo.com/", target: "_blank", rel: "noopener" }));
+  return box;
+}
+
 // The line under the start date: where the forecast comes from, or why there is none, plus typical-season notes for dates beyond the forecast.
 export function fillWeatherBox(box, wx, trip, places) {
   box.replaceChildren();
   if (wx.state === "ok" && trip.start_date) { const s = forecastStrip(Object.keys(wx.byDay || {}).map(Number).sort((a, b) => a - b).map((n) => ({ day: n, date: addDaysISO(trip.start_date, n - 1), w: wx.byDay[n] })), box.parentElement); if (s) box.append(s); }
+  if (wx.state === "ok" && wx.updated) box.append(weatherCredit("span"));
   if (wx.state === "unavailable") box.append(el("div", "notice", t("The weather forecast is not available right now. Please check the forecast before you go."), { "data-testid": "wx-unavailable" }));
   if (wx.state === "beyond") box.append(el("div", "notice", t("These dates are more than 16 days away, so there is no forecast yet. Check again closer to the trip."), { "data-testid": "wx-beyond" }));
   const regions = [...new Set([trip.region, ...(places || []).map((p) => p.region)].filter(Boolean))];

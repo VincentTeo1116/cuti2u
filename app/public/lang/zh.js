@@ -774,4 +774,7 @@ export default {
   "No car: walk about {m} m from {stop}": "无车出行：从{stop}步行约 {m} 米",
   "No car: short Grab or taxi ride from {stop} ({km} km)": "无车出行：从{stop}搭 Grab 或德士一小段路（{km} 公里）",
   "No car: needs Grab or a taxi": "无车出行：需搭 Grab 或德士",
+  "Could not create trip.": "无法创建行程。",
+  "Map could not load right now. Use Plan a route for Google Maps.": "地图暂时无法加载，请使用「规划路线」在 Google Maps 查看。",
+  "Weather:": "天气数据：",
 };

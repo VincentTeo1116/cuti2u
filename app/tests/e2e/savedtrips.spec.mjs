@@ -223,27 +223,26 @@ test("share page: a day with one place gets a place link, not a one-stop route; 
   await ctx.close();
 });
 
-test("route map: drawn on the Malaysia map, zoomed to the trip's states, with a toggle for all of Malaysia; markers sit inside their state", async ({ page }) => {
+// The route map is a Leaflet map since 2889372 (map tiles served empty in the test, so it never depends on the network).
+test("route map: pins for every stop, zoomed to the trip, with a toggle for all of Malaysia; pins stay inside the map", async ({ page }) => {
+  await page.route(/basemaps\.cartocdn\.com|tile\.openstreetmap\.org/, (r) => r.fulfill({ status: 204, body: "" }));
   await seedTrip(page); await openTrip(page);
   await page.getByTestId("tab-map").click();
-  const svg = page.locator("[data-testid=route-map] svg.rmap-svg");
-  const vb = async () => (await svg.getAttribute("viewBox")).split(" ").map(Number);
-  const zoomed = await vb();
-  await expect(page.getByTestId("route-state")).toHaveCount(16);
-  await expect(page.locator(".rmap-st.used")).toHaveCount(2); // Melaka and Penang
+  const map = page.getByTestId("route-leaflet");
+  const pins = map.locator(".rmap-pin");
+  await expect(pins).toHaveCount(6);
   await expect(page.getByTestId("route-zoom")).toContainText("Show all Malaysia");
+  const centres = async () => { await page.waitForTimeout(600); return pins.evaluateAll((ps) => ps.map((p) => { const b = p.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })); };
+  const spread = (c) => Math.max(...c.map((a) => Math.max(...c.map((b) => Math.hypot(a.x - b.x, a.y - b.y)))));
+  const box = await map.boundingBox();
+  const zoomed = await centres();
+  for (const p of zoomed) { expect(p.x).toBeGreaterThanOrEqual(box.x); expect(p.x).toBeLessThanOrEqual(box.x + box.width); expect(p.y).toBeGreaterThanOrEqual(box.y); expect(p.y).toBeLessThanOrEqual(box.y + box.height); }
   await page.getByTestId("route-zoom").click();
-  const all = await vb();
-  expect(all[2]).toBeGreaterThan(zoomed[2]); expect(all[2]).toBeGreaterThan(800); // the whole map
   await expect(page.getByTestId("route-zoom")).toContainText("Zoom to this trip");
+  const all = await centres();
+  expect(spread(all)).toBeLessThan(spread(zoomed)); // all of Malaysia: the trip's pins sit closer together
   await page.getByTestId("route-zoom").click();
-  expect((await vb())[2]).toBeCloseTo(zoomed[2], 0);
-  // every marker lies inside the zoomed view and the markers are told apart
-  const pts = await page.getByTestId("route-point").evaluateAll((gs) => gs.map((g) => { const c = g.querySelector("circle"); return { x: +c.getAttribute("cx"), y: +c.getAttribute("cy"), r: +c.getAttribute("r") }; }));
-  expect(pts).toHaveLength(6);
-  const [x, y, w, h] = zoomed;
-  for (const p of pts) { expect(p.x).toBeGreaterThanOrEqual(x); expect(p.x).toBeLessThanOrEqual(x + w); expect(p.y).toBeGreaterThanOrEqual(y); expect(p.y).toBeLessThanOrEqual(y + h); }
-  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) expect(Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y)).toBeGreaterThanOrEqual(pts[i].r * 2 - 0.5);
+  expect(Math.abs(spread(await centres()) - spread(zoomed))).toBeLessThan(2);
 });
 
 test("phone 375: the editor, its buttons and the save menu fit the screen", async ({ page }) => {

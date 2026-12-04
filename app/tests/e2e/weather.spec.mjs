@@ -52,7 +52,7 @@ test("chat answer: each day shows its forecast, the driest part of the day, a 'm
   await expect(page.getByTestId("wx-moved")).toHaveCount(1);
   await expect(page.getByTestId("wx-rearranged")).toContainText("Day 1, Day 2");
   await expect(page.getByTestId("wx-source")).toContainText("Open-Meteo");
-  await expect(page.getByTestId("wx-source")).toContainText("check again the day before");
+  await expect(page.getByTestId("wx-source").locator("a")).toHaveAttribute("href", "https://open-meteo.com/"); // CC BY 4.0 credit
   if (w1.pop > 50) await expect(page.getByTestId("day-label").first()).toContainText("Driest in the morning");
   await expect(page.getByTestId("wx-unavailable")).toHaveCount(0);
 });
@@ -184,7 +184,7 @@ test("share page: the forecast service being down leaves the page intact", async
   await ctx.close();
 });
 test("language: chip descriptions, notes and notices follow Malay and Chinese", async ({ browser }) => {
-  const want = { ms: { aria: /peratus kemungkinan hujan/, notice: /Ramalan daripada Open-Meteo/ }, zh: { aria: /降雨概率/, notice: /天气预报来自 Open-Meteo/ } };
+  const want = { ms: { aria: /peratus kemungkinan hujan/, notice: /Cuaca: Open-Meteo\.com/ }, zh: { aria: /降雨概率/, notice: /天气数据：Open-Meteo\.com/ } };
   for (const lang of ["ms", "zh"]) {
     const ctx = await browser.newContext(); await ctx.addInitScript(([k, v]) => localStorage.setItem(k, v), ["cuti2u.profile.v1", JSON.stringify({ halal: false, vegetarian: false, allergens: [], lang, setup: "skipped" })]);
     const page = await ctx.newPage(); await prepare(page); await mockPlan(page, CARDS);

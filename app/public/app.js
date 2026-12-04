@@ -6,7 +6,7 @@ import { blankProfile, normProfile, profileIsBlank, chatProfile } from "/profile
 import { openSetup } from "/setup.js";
 import { placeUrl } from "/maps.js";
 import { bookingUrl } from "/booking.js";
-import { weatherChip, windowNote, fmtTime, forecastStrip } from "/weatherui.js";
+import { weatherCredit, weatherChip, windowNote, fmtTime, forecastStrip } from "/weatherui.js";
 import { headline, hasStyle } from "/quizcore.js";
 import { openPlanner } from "/planner.js";
 import { orderStates, planSentence } from "/plan.js";
@@ -309,6 +309,7 @@ function weatherNotices(host, wx, cards) {
   if (wx.state === "unavailable") host.append(el("div", "notice", t("The weather forecast is not available right now. Please check the forecast before you go."), { "data-testid": "wx-unavailable" }));
   if (wx.state === "beyond") host.append(el("div", "notice", t("These dates are more than 16 days away, so there is no forecast yet. Check again closer to the trip."), { "data-testid": "wx-beyond" }));
   if (wx.moved?.length) host.append(el("div", "notice", t("To keep outdoor places for the driest days, we moved some plans between days: {days}.", { days: wx.moved.map((n) => t("Day {n}", { n })).join(", ") }), { "data-testid": "wx-rearranged" }));
+  if (wx.state === "ok" && wx.updated) host.append(weatherCredit());
   if (wx.state === "ok" && wx.single) { const row = el("div", "daylabel", null, { "data-testid": "wx-single" }); row.append(el("span", null, shortDate(wx.single.date)), weatherChip(wx.single) || ""); const wn = windowNote(wx.single); if (wn) row.append(el("span", "mut wx-note", wn)); host.append(row); }
   for (const s of wx.season || []) host.append(el("div", "notice", t(s), { "data-testid": "wx-season" }));
 }
@@ -995,6 +996,7 @@ function renderAccount() {
   $("#signOutBtn").hidden = !acct.signedIn;
   $("#delAcct").hidden = !acct.signedIn;
   $("#accountIdentity").hidden = !acct.signedIn;
+  $("#persOpen").hidden = acct.signedIn; // guests have no sidebar account button: they reach halal / allergy settings from Settings
   if (!acct.ready) return;
   if (acct.signedIn) {
     const name = profile.name || acct.user?.name || acct.user?.email || t("Signed in");
@@ -1087,7 +1089,7 @@ function showWaiter() {
   openWaiterCard({
     profile, allergens: ALLERGENS,
     onSaveNeeds: (n) => { profile = normProfile({ ...profile, ...n }, ALLERGENS); persistProfile(); profileChanged(); toast(t("Saved to My profile")); },
-    onEdit: () => $("#profBtn").click(),
+    onEdit: () => ($("#profBtn").hidden ? $("#persOpen") : $("#profBtn")).click(), // guests have no sidebar account button
   });
 }
 async function runSetup(startAt = "lang") {
@@ -1275,7 +1277,7 @@ function init() {
   }
   if ($("#persBack")) {
     $("#persBack").append(icon("back", 20));
-    $("#persBack").onclick = () => { $("#pers").close(); openProfile(); };
+    $("#persBack").onclick = () => { $("#pers").close(); openProfile(); if (!$("#persOpen").hidden) $("#persOpen").focus(); }; // unsaved edits are dropped, as with Cancel
   }
   $("#settingsBtn").append(icon("sliders", 20));
   $("#settingsBtn").onclick = openProfile;
