@@ -65,7 +65,9 @@ async function rank(env, query, top, docOf, n, st) {
 
 const dbFail = () => { throw new ApiError(503, "data_unavailable", "Place data is temporarily unavailable.", { "Retry-After": "5" }); };
 
+const RELAXED_TEXT = { price: "widened: no price limit", categories: "widened: any kind of place", car_free: "widened: not only near public transport", near_me: "widened: the whole state" };
 const describeFilters = (q, extra = []) => [
+  ...(q.relaxed || []).map((r) => (r.what === "region" ? `widened: nearby state ${r.to} (nothing in ${r.from})` : RELAXED_TEXT[r.what])),
   q.region && `region = ${q.region}`,
   q.halal_required && "halal required (no pork dishes, not non-halal)",
   ...(q.avoid_allergens || []).map((a) => `no ${a}`),

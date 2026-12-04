@@ -25,9 +25,11 @@ import { findPlan, slimDays } from "./lib/planner.js";
 import { inferPlan } from "./lib/multistate.js";
 import { findFood, findTrip, hav } from "./lib/retrieve.js";
 import { chatStream, streamText, breaker, UpstreamError } from "./lib/ilmu.js";
-import { buildSystemPrompt, wrapUser, templateAnswer, forModel } from "./lib/answer.js";
+import { buildSystemPrompt, wrapUser, templateAnswer, forModel, allergenNames } from "./lib/answer.js";
 import { styleSummary } from "./lib/style.js";
 import { regionFromNames, namedIn } from "./lib/placeref.js";
+import { relaxSearch, safetyOn, widenedLine } from "./lib/relax.js";
+import { REGIONS as STATE_INFO } from "../public/regions.js";
 
 const PIPELINE_BUDGET_MS = 50000; // after this we stop calling the model and answer from the template
 const PROMPT_CLIP = 12000;         // test-mode only: clip for the trace (the full prompt is still what the model gets)
@@ -147,6 +149,20 @@ async function runPipeline(env, req, rid, faults, send) {
   let data = req.plan ? await findPlan(env, q, req.location, st, req.plan) : q.intent === "trip" ? await findTrip(env, q, req.location, st) : await findFood(env, q, req.location, st);
   if (data.car_free?.no_data) q.car_free_no_data = true; // no car, but we hold no public transport details for this state
   if (canLocate && !q.region && !data.items.length) { q.radius_km = 50; data = await findFood(env, q, req.location, st); } // nothing within 15 km: look further out before giving up
+  // nothing at all: loosen one non-safety filter at a time (price, kind of place, car-free, near me, then a neighbouring state) and say so.
+  // Halal, allergens and vegetarian are never loosened.
+  const found = (d) => (q.intent === "trip" ? (d.days || []).reduce((s, x) => s + x.stops.length, 0) : (d.items || []).length);
+  if (!req.plan && q.region && !found(data)) {
+    const r = await relaxSearch(q, (qq) => (qq.intent === "trip" ? findTrip(env, qq, req.location, st) : findFood(env, qq, req.location, st)));
+    if (r.data) {
+      Object.assign(q, r.q); data = r.data;
+      const sn = (c) => (STATE_INFO[c]?.name || c).split(" (")[0];
+      q.widened = widenedLine(r.relaxed, t, sn); // shown to the user, in their language, above the answer
+      q.widened_en = widenedLine(r.relaxed, tr("en"), sn); // the same facts for the model
+      const moved = r.relaxed.find((x) => x.what === "region");
+      if (moved) q.widened_where = { from: sn(moved.from), to: sn(moved.to) };
+    }
+  }
   // 4b. weather (never blocks the answer): dates from the planner form or the message; a failure just means no forecast
   let wx = null;
   if (q.intent !== "chat") {
@@ -166,7 +182,8 @@ async function runPipeline(env, req, rid, faults, send) {
 
   if (n === 0) {
     await emit("generate", "skipped", { note: "Nothing matched the filters, so no answer was generated." });
-    await send("delta", { text: q.near_me_inferred ? t.none_near + " " + t.ask_region : t.no_results });
+    const safe = safetyOn(q, (a) => allergenNames([a], q.language)[0]);
+    await send("delta", { text: q.near_me_inferred ? t.none_near + " " + t.ask_region : safe.length ? t.no_results_safety.replace("{filters}", safe.join(q.language === "zh" ? "、" : ", ")) : t.no_results });
     return done(q, 0, "no_results");
   }
 
@@ -176,6 +193,7 @@ async function runPipeline(env, req, rid, faults, send) {
   const gStart = Date.now();
   const gTrace = { model: env.CHAT_MODEL, prompt: clip(system, PROMPT_CLIP), prompt_chars: system.length, prompt_clipped: system.length > PROMPT_CLIP, history_turns: req.history.length, context_items: n };
   await emit("generate", "start", traceFor(env, gTrace));
+  if (q.widened) await send("delta", { text: q.widened + "\n\n" });
   const fallback = async (why, reason) => {
     st.degraded.add(why);
     await send("delta", { text: templateAnswer(q, data) });
