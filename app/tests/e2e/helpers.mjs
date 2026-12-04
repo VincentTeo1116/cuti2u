@@ -45,7 +45,7 @@ export async function openPersonalization(page) {
   await showSidebar(page);
   const account = page.getByTestId("account-open");
   if (await account.isVisible()) await account.click();
-  else await page.evaluate(() => document.querySelector("#profBtn")?.click()); // guests: #profBtn is hidden in sidebar
+  else await page.getByTestId("pers-open").click(); // guests: Personalization button in sidebar
   await page.locator("#pers").waitFor();
 }
 export async function openTrips(page) {

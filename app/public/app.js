@@ -1272,8 +1272,8 @@ function init() {
   };
   $("#profBtn").onclick = () => openPersonalization(false);
   if ($("#persOpen")) {
-    $("#persOpen").prepend(icon("gear", 18));
-    $("#persOpen").onclick = () => { $("#prof").close(); openPersonalization(true); };
+    $("#persOpen").prepend(icon("sliders", 18));
+    $("#persOpen").onclick = () => openPersonalization(false);
   }
   if ($("#persBack")) {
     $("#persBack").append(icon("back", 20));
@@ -1314,7 +1314,7 @@ function init() {
   };
   $("#retake").onclick = () => { $("#pers").close(); runSetup("quiz"); };
   $("#lwBtn").onclick = showLongWeekends;
-  $("#pWaiter").onclick = () => { $("#pers").close(); ($("#profBtn").hidden ? $("#settingsBtn") : $("#profBtn")).focus(); showWaiter(); }; // unsaved personalization edits are dropped, as with Cancel
+  $("#pWaiter").onclick = () => { $("#pers").close(); ($("#profBtn").hidden ? $("#persOpen") : $("#profBtn")).focus(); showWaiter(); }; // unsaved personalization edits are dropped, as with Cancel
   window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();
   onLangChange(relocalize);
   showLoc(() => setLocState("off")); // replaces the static English label from the HTML
