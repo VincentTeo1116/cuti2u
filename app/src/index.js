@@ -17,6 +17,7 @@ import { smallTalk } from "./lib/smalltalk.js";
 import { handleAuthRoute, getUser, csrfOk } from "./auth.js";
 import { handleTripRoute, handleTripShareGet, tripContext } from "./trips.js";
 import { handleVoiceRoute } from "./voice.js";
+import { handleTourRoute } from "./tour.js";
 import { enforcing, verifyToken, requireHuman, makePass, passCookie } from "./lib/turnstile.js";
 import { tr, wrongLanguage } from "./lib/i18n.js";
 import { understand, understandPlan } from "./lib/nlu.js";
@@ -452,6 +453,7 @@ export default {
       }
       if (path === "/api/stats") return await handleStats(request, env);
       if (path.startsWith("/api/voice/")) return await handleVoiceRoute(request, env, ctx, rid, path, readBody); // R37-R41, own guards and quotas
+      if (path.startsWith("/api/tour/")) return await handleTourRoute(request, env, ctx, rid, path); // R43 virtual tour guide, own guards and quota
       if (path.startsWith("/api/")) throw new ApiError(404, "not_found", "Not found");
       if (path.startsWith("/s/")) { // shared conversation page; the id is validated when the page fetches /api/share/<id>
         if (!SHARE_ID.test(path.slice(3))) return await notFoundPage(env, url);

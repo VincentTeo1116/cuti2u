@@ -39,7 +39,7 @@ export const ICONS = {
   food: "M7 3v8|M4 3v5a3 3 0 0 0 6 0V3|M7 11v10|M17 3c-2 2-3 5-3 8h3v10",
   trip: "M9 4L4 6v14l5-2 6 2 5-2V4l-5 2z|M9 4v14|M15 6v14",
   bookmark: "M6 4h12v17l-6-4-6 4z", user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M4 21c0-4 4-6 8-6s8 2 8 6",
-  logout: "M10 4H5v16h5|M15 8l4 4-4 4|M9 12h10", close: "M6 6l12 12|M18 6L6 18", back: "M19 12H5|M11 6l-6 6 6 6",
+  logout: "M10 4H5v16h5|M15 8l4 4-4 4|M9 12h10", close: "M6 6l12 12|M18 6L6 18", camera: "M4 8h3l2-3h6l2 3h3v11H4z|M8.5 13a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0", back: "M19 12H5|M11 6l-6 6 6 6",
   route: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z|M18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z|M8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
   link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1|M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
   print: "M7 9V3h10v6|M7 17H4v-7h16v7h-3|M7 14h10v7H7z", calendar: "M4 6h16v14H4z|M4 10h16|M8 3v5|M16 3v5",

@@ -17,6 +17,7 @@ import { acct, loadMe, signInUrl, signOut, deleteAccount, pushProfile, pushChat,
 import { ensureHuman, resetHuman } from "/human.js";
 import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, openSaveTripMenu } from "/trips.js";
 import { initVoice } from "/voice.js";
+import { initTour } from "/tour.js";
 import { createDictation, cancelAllDictation, fmtClock } from "/voiceinput.js";
 import { transcribeForm } from "/voiceapi.js";
 import { openWaiterCard, relocalizeWaiter } from "/waiter.js";
@@ -1274,6 +1275,7 @@ function init() {
   autosize();
   initTrips();
   initDictation();
+  initTour({ attCard, ask: (text) => send(text), getLoc: () => loc, startLoc: () => locStart() }); // R43 virtual tour guide
   initVoice({ prefill: (text) => { const q = $("#q"); q.value = text.slice(0, 1000); autosize(); updateCount(); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }); // R37-R40 voice helper
   startAccount();
   window.addEventListener("online", syncAll);

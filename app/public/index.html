@@ -101,6 +101,9 @@
           <button id="voiceBtn" class="tool-icon" type="button" aria-label="Voice helper: understand a local or speak for me" data-t-attr="aria-label" aria-haspopup="dialog" data-testid="voice">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg>
           </button>
+          <button id="tourBtn" class="tool-icon" type="button" aria-label="Virtual tour guide: snap a building to learn about it" data-t-attr="aria-label" aria-haspopup="dialog" data-testid="tour">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          </button>
           <span class="spacer"></span>
           <span id="dictStatus" class="dict-status" aria-live="off"></span>
           <span id="dictAnnounce" class="sr" role="status" aria-live="polite"></span>
@@ -172,6 +175,7 @@
 
 <dialog id="tripsDlg" class="wide" aria-labelledby="tripsTitle"><div id="tripsBody"></div></dialog>
 <dialog id="voiceDlg" class="wide voice-dlg" aria-labelledby="voiceTitle" data-testid="voice-dialog"></dialog>
+<dialog id="tourDlg" class="wide voice-dlg tour-dlg" aria-labelledby="tourTitle" data-testid="tour-dialog"></dialog>
 
 <dialog id="confirm" aria-labelledby="confTitle">
   <form method="dialog">

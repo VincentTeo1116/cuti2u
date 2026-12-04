@@ -10,6 +10,8 @@ export const KINDS = {
   asr: { intent: "voice_asr", user: "VOICE_ASR_SECONDS_USER", userDef: 600, global: "VOICE_ASR_SECONDS_DAY", globalDef: 7200 },
   llm: { intent: "voice_llm", user: "VOICE_LLM_CALLS_USER", userDef: 80, global: "VOICE_LLM_CALLS_DAY", globalDef: 2000 },
   tts: { intent: "voice_tts", user: "VOICE_TTS_CHARS_USER", userDef: 5000, global: "VOICE_TTS_CHARS_DAY", globalDef: 60000 },
+  narrate: { intent: "tour_tts", user: "TOUR_TTS_CHARS_USER", userDef: 12000, global: "TOUR_TTS_CHARS_DAY", globalDef: 150000 }, // tour guide narration, characters spoken (cache hits are free)
+  vision: { intent: "tour_vision", user: "TOUR_PHOTOS_USER", userDef: 40, global: "TOUR_PHOTOS_DAY", globalDef: 1500 }, // photos identified (2 vision calls each)
 };
 export const VOICE_INTENTS = Object.values(KINDS).map((k) => k.intent);
 

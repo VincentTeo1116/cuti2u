@@ -13,25 +13,26 @@ export function ttsSettings(env) {
   return { model: env.TTS_MODEL || "ilmu-tts-v2.1", voice: /^voice_[1-5]$/.test(env.TTS_VOICE || "") ? env.TTS_VOICE : "voice_1", speed: Number.isFinite(speed) && speed >= 0.8 && speed <= 1.2 ? speed : 1 };
 }
 
-async function cacheKey(env, text) {
+async function cacheKey(env, text, language = "ms") {
   const s = ttsSettings(env);
-  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${s.model}|${s.voice}|${s.speed}|ms|${text}`));
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${s.model}|${s.voice}|${s.speed}|${language}|${text}`));
   return new Request(CACHE_HOST + [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""));
 }
 
-export async function cachedAudio(env, text) {
+export async function cachedAudio(env, text, language = "ms") {
   if (env.APP_ENV === "test" || typeof caches === "undefined") return null;
-  try { const r = await caches.default.match(await cacheKey(env, text)); return r ? await r.arrayBuffer() : null; } catch { return null; }
+  try { const r = await caches.default.match(await cacheKey(env, text, language)); return r ? await r.arrayBuffer() : null; } catch { return null; }
 }
-export async function storeAudio(env, text, buf) {
+export async function storeAudio(env, text, buf, language = "ms") {
   if (env.APP_ENV === "test" || typeof caches === "undefined") return;
-  try { await caches.default.put(await cacheKey(env, text), new Response(buf, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=86400" } })); } catch { /* caching is optional */ }
+  try { await caches.default.put(await cacheKey(env, text, language), new Response(buf, { headers: { "content-type": "audio/mpeg", "cache-control": "public, max-age=86400" } })); } catch { /* caching is optional */ }
 }
 
-export async function synthesize(env, text, { faults } = {}) {
+// language: ms (the voice helper) or en / zh (the tour guide reads our place text in the user's language; checked by ASR round trip)
+export async function synthesize(env, text, { faults, language = "ms" } = {}) {
   const s = ttsSettings(env);
   const r = await voiceFetch(env, "/audio/speech", {
-    json: { model: s.model, input: text, voice: s.voice, language: "ms", response_format: "mp3", speed: s.speed },
+    json: { model: s.model, input: text, voice: s.voice, language: ["ms", "en", "zh"].includes(language) ? language : "ms", response_format: "mp3", speed: s.speed },
     breaker: breakers.tts, name: "tts", timeoutMs: Number(env.TTS_TIMEOUT_MS || 20000), retries: 1, faults,
   });
   const type = (r.headers.get("content-type") || "").toLowerCase();

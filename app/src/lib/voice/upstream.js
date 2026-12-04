@@ -11,6 +11,7 @@ export const breakers = {
   asr: createBreaker({ threshold: 3, cooldownMs: 60000 }),
   llm: createBreaker({ threshold: 5, cooldownMs: 30000 }),
   tts: createBreaker({ threshold: 3, cooldownMs: 60000 }),
+  vision: createBreaker({ threshold: 4, cooldownMs: 60000 }), // the virtual tour guide (src/vision.js)
 };
 
 // ILMU's machine-readable error code (e.g. "asr.unreadable_audio", "insufficient_quota"); the body itself is never logged or returned
