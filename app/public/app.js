@@ -22,7 +22,7 @@ import { createDictation, cancelAllDictation, fmtClock } from "/voiceinput.js";
 import { transcribeForm } from "/voiceapi.js";
 import { openWaiterCard, relocalizeWaiter } from "/waiter.js";
 import { cardNeeds, hasNeeds } from "/waiter-text.js";
-import { loadPhotos, photosFor, photoStrip, relocalizeViewer } from "/photos.js";
+import { loadPhotos, photosFor, photoStrip, photoFallback, relocalizeViewer } from "/photos.js";
 import { openLongWeekends, stateOptions, nextLongWeekend, breakDates, breakName } from "/longweekend.js";
 import { holidayName } from "/holidays.js";
 
@@ -224,6 +224,8 @@ function bookLink(x) {
 function mapLink(x) { const a = el("a", "act map-link", null, { href: placeUrl(x), target: "_blank", rel: "noopener noreferrer", "data-testid": "map-link" }); a.append(icon("pin", 16), el("span", null, t("Open in Maps"))); return a; }
 function restCard(r) {
   const c = el("article", "card");
+  const ph = photoStrip(r.id, r.name) || photoFallback(r.name);
+  c.classList.add("has-ph"); c.append(ph);
   c.append(el("h3", null, r.name));
   const row = el("div");
   const h = HALAL_LABEL[r.halal_status] || HALAL_LABEL.unknown;
@@ -245,7 +247,8 @@ function restCard(r) {
 }
 function attCard(s) {
   const c = el("article", "card");
-  const ph = photoStrip(s.id, s.name); if (ph) { c.classList.add("has-ph"); c.append(ph); }
+  const ph = photoStrip(s.id, s.name) || photoFallback(s.name);
+  c.classList.add("has-ph"); c.append(ph);
   c.append(el("h3", null, s.name));
   const row = el("div");
   (s.categories || []).slice(0, 3).forEach((cat) => row.append(el("span", "badge", label("category", cat))));
@@ -709,6 +712,13 @@ function refreshSend() { $("#send").disabled = busy || !navigator.onLine || !$("
 function setBusy(v) {
   busy = v;
   $("#send").hidden = v; $("#stop").hidden = !v;
+  const mascot = $("#chatMascot");
+  if (mascot) {
+    mascot.classList.toggle("thinking", v);
+    const idle = mascot.querySelector(".mascot-idle"), think = mascot.querySelector(".mascot-think");
+    if (idle) idle.hidden = v;
+    if (think) think.hidden = !v;
+  }
   document.querySelectorAll(".chip").forEach((b) => { b.disabled = v; }); // sample chips too; typing stays enabled to draft the next question
   refreshSend();
 }
@@ -1064,7 +1074,7 @@ function showWaiter() {
   openWaiterCard({
     profile, allergens: ALLERGENS,
     onSaveNeeds: (n) => { profile = normProfile({ ...profile, ...n }, ALLERGENS); persistProfile(); profileChanged(); toast(t("Saved to My profile")); },
-    onEdit: () => $("#profBtn").click(),
+    onEdit: () => $("#settingsBtn").click(),
   });
 }
 async function runSetup(startAt = "lang") {
@@ -1185,7 +1195,7 @@ function init() {
   setLang(savedLang()); // before the first render, so nothing flashes in English
   loadState();
   // cards drawn before the photo list arrived get their photos; only those answers are redrawn (a redraw would close an open menu)
-  loadPhotos().then((any) => { if (any) for (const r of mounted) if (r.m.cards?.days?.some((d) => d.stops?.some((x) => photosFor(x.id).length)) && !r.cardsHost.querySelector(".ph")) r.setCards(); });
+  loadPhotos().then((any) => { if (any) for (const r of mounted) if (r.m.cards?.days?.some((d) => d.stops?.some((x) => photosFor(x.id).length)) && !r.cardsHost.querySelector(".ph:not(.ph-fallback)")) r.setCards(); });
   if (!chats.length) newChat(); else { activeId = chats[0].id; renderSidebar(); renderChat(); }
   if (storageBlocked) showBanner(t("Your browser blocks saving, so chats will be lost when you close this tab."));
 
@@ -1228,6 +1238,9 @@ function init() {
   $("#locRefresh").onclick = () => locStart();
   $("#locOff").onclick = () => locOff();
   const openProfile = () => {
+    $("#prof").returnValue = ""; $("#prof").showModal();
+  };
+  const openPersonalization = () => {
     $("#pHalal").checked = profile.halal; $("#pVeg").checked = profile.vegetarian;
     $("#pName").value = profile.name; $("#pLang").value = profile.lang || getLang();
     $("#pHome").replaceChildren(el("option", null, t("Not set"), { value: "" }), ...stateOptions().map(([c, n]) => el("option", null, n, { value: c }))); // rebuilt each time: names follow the language
@@ -1235,12 +1248,13 @@ function init() {
     $("#pUseStyle").checked = profile.use_style;
     $("#pStyle").textContent = hasStyle(profile.style) ? headline(profile.style).map((x) => t(x)).join(" · ") : t("Not set yet");
     $("#pAl").querySelectorAll("input").forEach((i) => { i.checked = profile.allergens.includes(i.value); });
-    $("#prof").returnValue = ""; $("#prof").showModal();
+    $("#pers").returnValue = ""; $("#pers").showModal();
   };
   $("#profBtn").onclick = openProfile;
   $("#settingsBtn").append(icon("sliders", 20));
-  $("#settingsBtn").onclick = openProfile;
+  $("#settingsBtn").onclick = openPersonalization;
   $("#profClose").onclick = () => $("#prof").close();
+  $("#persClose").onclick = () => $("#pers").close();
   $("#signOutBtn").onclick = async () => {
     const out = $("#signOutBtn");
     out.disabled = true;
@@ -1258,16 +1272,16 @@ function init() {
     if (!(await confirmBox(t("Delete your account?"), t("Your account, trips, shared trip links and synced chats are removed for good. Chats stored in this browser stay here."), t("Delete everything")))) return;
     try { await deleteAccount(); chats.forEach((c) => { delete c.synced; }); store.del(LS.owner); clearPendingDeletes(); save(); /* kept here as plain guest chats */ toast(t("Account deleted")); setTimeout(() => location.reload(), 600); } catch (e) { toast(e.message); }
   };
-  $("#prof").addEventListener("close", () => {
-    if ($("#prof").returnValue !== "save") return;
+  $("#pers").addEventListener("close", () => {
+    if ($("#pers").returnValue !== "save") return;
     profile = normProfile({ ...profile, halal: $("#pHalal").checked, vegetarian: $("#pVeg").checked, allergens: [...$("#pAl").querySelectorAll("input:checked")].map((i) => i.value), name: $("#pName").value, lang: $("#pLang").value, home: $("#pHome").value || null, use_style: $("#pUseStyle").checked }, ALLERGENS);
     store.set(LS.profile, JSON.stringify(profile)); profileChanged();
     if (acct.signedIn) pushProfile(profile).then(() => toast(t("Profile saved to your account")), () => toast(t("Saved here, but it could not sync to your account."))); else toast(t("Profile saved"));
   });
   $("#pLang").append(...LANGS.map((l) => el("option", null, l.label, { value: l.code })));
-  $("#retake").onclick = () => { $("#prof").close(); runSetup("quiz"); };
+  $("#retake").onclick = () => { $("#pers").close(); runSetup("quiz"); };
   $("#lwBtn").onclick = showLongWeekends;
-  $("#pWaiter").onclick = () => { $("#prof").close(); $("#profBtn").focus(); showWaiter(); }; // unsaved profile edits are dropped, as with Cancel
+  $("#pWaiter").onclick = () => { $("#pers").close(); $("#settingsBtn").focus(); showWaiter(); }; // unsaved personalization edits are dropped, as with Cancel
   $("#setupBtn").onclick = () => { $("#prof").close(); runSetup("lang"); };
   window.addEventListener("online", netBanner); window.addEventListener("offline", netBanner); netBanner();
   onLangChange(relocalize);

@@ -36,7 +36,7 @@
     <div class="side-head">
       <div class="side-brand-row">
         <a class="logo" href="/"><img class="logo-img" src="/images/logo-96.webp" alt="" width="42" height="42"><span class="wordmark">Cuti<span class="wm-accent">2U</span></span></a>
-        <button id="settingsBtn" class="icon" type="button" aria-label="My profile" title="My profile" data-t-attr="aria-label title" data-testid="settings-open"></button>
+        <button id="settingsBtn" class="icon" type="button" aria-label="Personalization" title="Personalization" data-t-attr="aria-label title" data-testid="settings-open"></button>
       </div>
       <button id="newChat" class="btn primary" type="button" aria-label="New chat" title="New chat" data-t-attr="aria-label title" data-testid="new-chat">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -85,7 +85,7 @@
             <button id="locOff" class="act" type="button" data-t>Turn off</button>
           </div>
         </section>
-        <div class="chatbox-mascot" aria-hidden="true"><img src="/images/chatbox.png" alt=""></div>
+        <div class="chatbox-mascot" id="chatMascot" aria-hidden="true"><img class="mascot-idle" src="/images/chatbox.png" alt=""><img class="mascot-think" src="/images/chatbox-thinking.png" alt="" hidden></div>
         <textarea id="q" rows="1" maxlength="1000" aria-label="Your message" placeholder="Ask about a trip or food in Malaysia…" data-t-attr="aria-label placeholder" data-testid="composer"></textarea>
         <div class="ctools">
           <button id="modeBtn" class="mode-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="modeMenu" data-testid="mode">
@@ -148,9 +148,23 @@
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <span data-t>Dark mode</span>
       </button>
+    </div>
+    <div class="del-acct">
       <button id="signOutBtn" class="btn" type="button" data-testid="sign-out" hidden>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
         <span data-t>Sign out</span>
+      </button>
+      <button class="btn danger" type="button" id="delAcct" data-testid="delete-account" hidden data-t>Delete my account and data</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pers" aria-labelledby="persTitle" data-testid="personalization-dialog">
+  <form method="dialog">
+    <div class="prof-top">
+      <h2 id="persTitle" data-t>Personalization</h2>
+      <button id="persClose" class="icon" type="button" aria-label="Close" title="Close" data-t-attr="aria-label title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <div class="prof-field"><label for="pName" data-t>Nickname</label><input type="text" id="pName" maxlength="30" autocomplete="nickname" data-testid="p-name"></div>
@@ -166,8 +180,7 @@
       <label><input type="checkbox" id="pUseStyle" data-testid="p-use-style"> <span data-t>Use my travel style to rank places and food</span></label>
       <button class="btn" type="button" id="retake" data-testid="retake-quiz" data-t>Retake the quiz</button>
     </section>
-    <div class="dlg-actions"><button class="btn" value="cancel" data-t>Cancel</button><button class="btn primary" value="save" id="profSave" data-t>Save</button></div>
-    <p class="del-acct"><button class="btn danger" type="button" id="delAcct" data-testid="delete-account" hidden data-t>Delete my account and data</button></p>
+    <div class="dlg-actions"><button class="btn" value="cancel" data-t>Cancel</button><button class="btn primary" value="save" id="persSave" data-t>Save</button></div>
   </form>
 </dialog>
 

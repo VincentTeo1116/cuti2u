@@ -138,6 +138,7 @@ export default {
   "New chat": "新对话",
   "My trips": "我的行程",
   "My profile": "我的资料",
+  "Personalization": "个性化设置",
   "Dark mode": "深色模式",
   "Light mode": "浅色模式",
   "Open chat list": "打开对话列表",

@@ -2,7 +2,7 @@
 import { $, el, icon, actBtn, toast, copyText, confirmBox, closeMenus, label, placeMenu, skeleton, googleSignInLink } from "/ui.js";
 import { renderPlanEditor } from "/tripedit.js";
 import { bookingUrl } from "/booking.js";
-import { loadPhotos, photosFor, openViewer } from "/photos.js";
+import { loadPhotos, photosFor, openViewer, MASCOT_FALLBACK_SRC } from "/photos.js";
 import { loadTripWeather, paintWeather, fillWeatherBox } from "/weatherui.js";
 let wxCache = null; // the last forecast of the open trip, so a reorder does not blank the chips while the trip reloads
 import { validDate } from "/tripviz.js";
@@ -361,9 +361,14 @@ function placeRow(tripId, e, reload) {
   if (pics.length) { // a small photo of a sight; opens the full-screen viewer
     const th = el("button", "prow-ph", null, { type: "button", "aria-label": t("Open photo {n} of {total} full screen", { n: 1, total: pics.length }) + ": " + p.name, "data-testid": "trip-photo" });
     const im = el("img", null, null, { src: pics[0].sm, width: "400", height: "225", alt: "", loading: "lazy", decoding: "async" });
-    im.addEventListener("error", () => th.remove(), { once: true }); // a photo that fails to load is dropped, not shown broken
+    im.addEventListener("error", () => { th.classList.add("prow-ph-fallback"); im.src = MASCOT_FALLBACK_SRC; }, { once: true });
     th.append(im);
     th.onclick = () => openViewer(p.id, p.name, 0);
+    top.append(th);
+  } else if (p) {
+    const th = el("div", "prow-ph prow-ph-fallback", null, { "data-testid": "trip-photo-fallback" });
+    const im = el("img", null, null, { src: MASCOT_FALLBACK_SRC, width: "400", height: "225", alt: "", loading: "lazy", decoding: "async" });
+    th.append(im);
     top.append(th);
   }
   top.append(el("b", null, p ? p.name : t("Place no longer in our data")));

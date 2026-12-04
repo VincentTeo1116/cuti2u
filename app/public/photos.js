@@ -18,6 +18,23 @@ function creditLink(p, cls) {
   return a;
 }
 
+export const MASCOT_FALLBACK_SRC = "/images/wira-manja-fallback.jpg";
+
+// Fallback card header when a place has no photo: Visit Malaysia 2026 mascots (Wira & Manja) on the Figma emerald green background.
+export function photoFallback(name) {
+  const fig = el("figure", "ph ph-fallback", null, { "data-testid": "photo-fallback" });
+  const img = el("img", null, null, {
+    src: MASCOT_FALLBACK_SRC,
+    width: "400",
+    height: "225",
+    loading: "lazy",
+    decoding: "async",
+    alt: name ? t("Visit Malaysia mascots Wira and Manja for {name}", { name }) : t("Visit Malaysia mascots Wira and Manja"),
+  });
+  fig.append(img);
+  return fig;
+}
+
 // The strip on a card: one photo visible, swipe or arrows for the others, dots show where you are. Never moves by itself.
 export function photoStrip(id, name) {
   const list = photosFor(id);
@@ -27,7 +44,7 @@ export function photoStrip(id, name) {
   list.forEach((p, i) => {
     const b = el("button", "ph-slide", null, { type: "button", "aria-label": t("Open photo {n} of {total} full screen", { n: i + 1, total: list.length }), "data-testid": "photo-open" });
     const img = el("img", null, null, { src: p.sm, srcset: `${p.sm} 400w, ${p.src} 960w`, sizes: "(max-width: 600px) 92vw, 320px", width: "400", height: "225", loading: "lazy", decoding: "async", alt: t("{name}, photo {n} of {total}", { name, n: i + 1, total: list.length }) });
-    img.addEventListener("error", () => { fig.hidden = true; }, { once: true }); // a photo that fails to load hides the strip; the card stays whole
+    img.addEventListener("error", () => { fig.replaceWith(photoFallback(name)); }, { once: true }); // a photo that fails to load falls back to Wira & Manja
     b.append(img);
     b.onclick = () => openViewer(id, name, i);
     track.append(b);

@@ -3,6 +3,7 @@
 import { $, el, icon, toast, label } from "/ui.js";
 import { t, N_ } from "/i18n.js";
 import { WAITER_LANGS, DEFAULT_WAITER_LANG, buildCard, cardNeeds, hasNeeds } from "/waiter-text.js";
+import { allergenImg, loadIconImage } from "/waiter-icons.js";
 
 const KEY = "cuti2u.waiter.lang";
 const RESULT = {
@@ -74,11 +75,29 @@ function render() {
   if (c.allergic) {
     card.append(el("p", "wc-lead", c.allergic));
     const ul = el("ul", "wc-al");
-    for (const a of c.allergens) { const li = el("li", null, null, { "data-allergen": a.code }); li.append(el("strong", null, a.name), el("span", null, a.often)); ul.append(li); }
+    for (const a of c.allergens) {
+      const li = el("li", null, null, { "data-allergen": a.code });
+      const ico = allergenImg(a.code);
+      const info = el("div", "wc-al-body");
+      info.append(el("strong", null, a.name), el("span", null, a.often));
+      if (ico) li.append(ico);
+      li.append(info);
+      ul.append(li);
+    }
     card.append(ul, el("p", "wc-severe", c.severe));
   }
-  if (c.halal) card.append(el("p", "wc-diet", c.halal, { "data-testid": "wc-halal" }));
-  if (c.veg) card.append(el("p", "wc-diet", c.veg, { "data-testid": "wc-veg" }));
+  if (c.halal) {
+    const row = el("div", "wc-diet-row", null, { "data-testid": "wc-halal" });
+    const ico = allergenImg("halal"); if (ico) row.append(ico);
+    row.append(el("p", "wc-diet", c.halal));
+    card.append(row);
+  }
+  if (c.veg) {
+    const row = el("div", "wc-diet-row", null, { "data-testid": "wc-veg" });
+    const ico = allergenImg("veg"); if (ico) row.append(ico);
+    row.append(el("p", "wc-diet", c.veg));
+    card.append(row);
+  }
   card.append(el("p", "wc-ask", c.ask), el("p", "wc-lead", c.answer));
   const ans = el("div", "wc-answers");
   const thanks = el("p", "wc-thanks", st.answer ? c.thanks : "");
@@ -150,11 +169,11 @@ export function cardBlocks(c) {
   const b = [{ text: c.title, size: 64, weight: 700, gap: 28 }];
   if (c.allergic) {
     b.push({ text: c.allergic, size: 38, weight: 700, gap: 14 });
-    for (const a of c.allergens) { b.push({ text: "• " + a.name, size: 46, weight: 700, gap: 4 }); b.push({ text: a.often, size: 32, weight: 500, gap: 18, mut: true, indent: 40 }); }
+    for (const a of c.allergens) { b.push({ text: a.name, size: 46, weight: 700, gap: 4, icon: a.code, indent: 120 }); b.push({ text: a.often, size: 32, weight: 500, gap: 22, mut: true, indent: 120 }); }
     b.push({ text: c.severe, size: 36, weight: 600, gap: 24 });
   }
-  if (c.halal) b.push({ text: c.halal, size: 36, weight: 600, gap: 24 });
-  if (c.veg) b.push({ text: c.veg, size: 36, weight: 600, gap: 24 });
+  if (c.halal) b.push({ text: c.halal, size: 36, weight: 600, gap: 24, icon: "halal", indent: 120 });
+  if (c.veg) b.push({ text: c.veg, size: 36, weight: 600, gap: 24, icon: "veg", indent: 120 });
   b.push({ text: c.ask, size: 44, weight: 700, gap: 24 });
   return b;
 }
@@ -163,10 +182,24 @@ async function saveImage(c) {
     await document.fonts?.ready;
     const W = 1080, pad = 72, cv = document.createElement("canvas"), ctx = cv.getContext("2d");
     const blocks = cardBlocks(c);
-    const lay = () => { let y = pad; const out = []; for (const bl of blocks) { ctx.font = `${bl.weight} ${bl.size}px ${FONT}`; for (const line of wrap(ctx, bl.text, W - pad * 2 - (bl.indent || 0))) { y += bl.size * 1.25; out.push({ bl, line, y }); } y += bl.gap; } return { out, h: y + pad + 40 }; };
+    const icons = {};
+    await Promise.all([...new Set(blocks.map((bl) => bl.icon).filter(Boolean))].map(async (code) => { icons[code] = await loadIconImage(code); }));
+    const lay = () => {
+      let y = pad; const out = []; const imgs = [];
+      for (const bl of blocks) {
+        const startY = y;
+        if (bl.icon && icons[bl.icon]) imgs.push({ img: icons[bl.icon], y: startY + 6 });
+        ctx.font = `${bl.weight} ${bl.size}px ${FONT}`;
+        for (const line of wrap(ctx, bl.text, W - pad * 2 - (bl.indent || 0))) { y += bl.size * 1.25; out.push({ bl, line, y }); }
+        if (bl.icon && icons[bl.icon] && y - startY < 96) y = startY + 96;
+        y += bl.gap;
+      }
+      return { out, imgs, h: y + pad + 40 };
+    };
     cv.width = W; let L = lay(); cv.height = Math.ceil(L.h); L = lay(); // resizing resets the context, so lay out again
     ctx.fillStyle = "#fffdf8"; ctx.fillRect(0, 0, W, cv.height);
     ctx.fillStyle = "#145243"; ctx.fillRect(0, 0, W, 16);
+    for (const { img, y } of L.imgs) ctx.drawImage(img, pad, y, 96, 96);
     for (const { bl, line, y } of L.out) { ctx.font = `${bl.weight} ${bl.size}px ${FONT}`; ctx.fillStyle = bl.mut ? "#3f4f4c" : "#111c1a"; ctx.fillText(line, pad + (bl.indent || 0), y); }
     ctx.font = `600 28px ${FONT}`; ctx.fillStyle = "#3f4f4c"; ctx.fillText("cuti2u", pad, cv.height - pad + 10);
     const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
