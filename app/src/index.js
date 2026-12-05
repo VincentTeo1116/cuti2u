@@ -4,7 +4,7 @@
 //   smalltalk (no AI) -> understand (AI, else rules) -> retrieve (SQL filters; embeddings, else keywords)
 //   -> rerank (AI, else similarity order) -> generate (AI, else template).
 // SSE events: trace {step,status,t,...} | meta {cards,query,degraded} | delta {text} | notice | error | done   (R16)
-import { ApiError, errorResponse, jsonResponse, secureHeaders, newId, shortHash } from "./lib/http.js";
+import { ApiError, errorResponse, jsonResponse, secureHeaders, newId, shortHash, safeEqual } from "./lib/http.js";
 import { traceFor } from "./lib/trace.js";
 import { probesPrompt, leaksPrompt } from "./lib/leak.js";
 import { applyWeather } from "./lib/weatherctx.js";
@@ -14,12 +14,14 @@ import { validISO, todayMYT } from "../public/when.js";
 import { clientIp, checkRate, memLimit, dailyCapReached, originOk, requireAdmin, faultsFrom } from "./lib/guard.js";
 import { validateChat, validateShare, validateFeedback, MAX_BODY } from "./lib/validate.js";
 import { smallTalk } from "./lib/smalltalk.js";
-import { handleAuthRoute, getUser, csrfOk } from "./auth.js";
-import { handleTripRoute, handleTripShareGet, tripContext } from "./trips.js";
+import { handleAuthRoute, getUser, csrfOk, sha256hex } from "./auth.js";
+import { handleTripRoute, handleTripShareGet, handleTripShareDelete, tripContext } from "./trips.js";
 import { handleVoiceRoute } from "./voice.js";
 import { handleTourRoute } from "./tour.js";
 import { enforcing, verifyToken, requireHuman, makePass, passCookie } from "./lib/turnstile.js";
 import { tr, wrongLanguage } from "./lib/i18n.js";
+import { saltOf } from "./lib/voice/quota.js";
+import { purgeOld } from "./lib/retention.js";
 import { understand, understandPlan } from "./lib/nlu.js";
 import { findPlan, slimDays } from "./lib/planner.js";
 import { inferPlan } from "./lib/multistate.js";
@@ -72,7 +74,7 @@ async function runPipeline(env, req, rid, faults, send) {
   const t0 = Date.now();
   const emit = (step, status, data = {}) => send("trace", { step, status, t: Date.now() - t0, ...data });
   const st = { faults, degraded: new Set(), opts: { faults }, emit };
-  const session = await shortHash(req.session);
+  const session = await shortHash(saltOf(env) + "|" + req.session);
   const done = (q, n, status) => logUsage(env, { rid, session, intent: q.intent, region: q.region || null, lang: q.language, n, ms: Date.now() - t0, degraded: [...st.degraded].join(",") || null, status });
 
   // 1. greetings etc: fixed reply, no AI call at all
@@ -300,14 +302,43 @@ async function handleShareCreate(request, env) {
     throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
   const v = validateShare(await readBody(request));
   // a share page shows text written by the browser on the cuti2u domain: guests need the same human pass as for the chat, so bots cannot mass-publish fake answers
-  await requireHuman(request, env, await getUser(request, env));
+  const user = await getUser(request, env);
+  await requireHuman(request, env, user);
   const id = randomId();
+  // P1: the creator can delete the link later. Signed-in users by account; guests (and every creator) with a delete key only their browser keeps.
+  const deleteKey = randomId(24);
   try {
     await env.DB.prepare("DELETE FROM shares WHERE expires_at < datetime('now')").run().catch(() => {}); // opportunistic expiry cleanup
-    await env.DB.prepare("INSERT INTO shares (id, data, expires_at) VALUES (?, ?, datetime('now','+30 days'))").bind(id, JSON.stringify(v)).run();
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO shares (id, data, expires_at) VALUES (?, ?, datetime('now','+30 days'))").bind(id, JSON.stringify(v)),
+      env.DB.prepare("INSERT INTO share_owners (share_id, user_id, key_hash, title) VALUES (?, ?, ?, ?)").bind(id, user?.id || null, await sha256hex(deleteKey), v.title),
+    ]);
   } catch { throw new ApiError(503, "data_unavailable", "Sharing is temporarily unavailable.", { "Retry-After": "10" }); }
-  return jsonResponse({ id, url: `${new URL(request.url).origin}/s/${id}`, expires_in_days: 30 }, 201);
+  return jsonResponse({ id, url: `${new URL(request.url).origin}/s/${id}`, expires_in_days: 30, delete_key: deleteKey }, 201);
 }
+
+// P1: DELETE /api/share/:id by the signed-in creator, or by anyone holding the delete key (x-delete-key) the creation returned.
+// Same answer (404) for "no such link" and "not yours", so ids cannot be probed.
+async function handleShareDelete(request, env, id) {
+  csrfOk(request, env);
+  if (!memLimit("sharedel:" + clientIp(request, env), 30, 60000)) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
+  const gone = () => new ApiError(404, "not_found", "This shared link does not exist or was already removed.");
+  if (!SHARE_ID.test(id)) throw gone();
+  let row;
+  try { row = await env.DB.prepare("SELECT user_id, key_hash FROM share_owners WHERE share_id = ?").bind(id).first(); }
+  catch { throw new ApiError(503, "data_unavailable", "Shared links are temporarily unavailable.", { "Retry-After": "10" }); }
+  if (!row) throw gone();
+  const key = request.headers.get("x-delete-key") || "";
+  const user = await getUser(request, env);
+  const mine = (user && row.user_id === user.id) || (key.length >= 16 && key.length <= 64 && (await safeEqual(await sha256hex(key), row.key_hash)));
+  if (!mine) throw gone();
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM shares WHERE id = ?").bind(id),
+    env.DB.prepare("DELETE FROM share_owners WHERE share_id = ?").bind(id),
+  ]);
+  return jsonResponse({ ok: true });
+}
+
 
 async function handleShareGet(id, env) {
   if (!SHARE_ID.test(id)) throw new ApiError(404, "not_found", "This shared link does not exist or has expired.");
@@ -372,7 +403,7 @@ async function handleHuman(request, env) {
     return jsonResponse({ detail: "We could not verify you are human. Please try again.", code: "human_check_failed", reason: v.reason, error_codes: v.codes }, 403);
   }
   const h = secureHeaders(new Headers({ "content-type": "application/json", "cache-control": "no-store" }));
-  h.append("Set-Cookie", passCookie(request, await makePass(env)));
+  h.append("Set-Cookie", passCookie(request, await makePass(env, Date.now(), ip)));
   return new Response(JSON.stringify({ ok: true }), { status: 200, headers: h });
 }
 
@@ -444,7 +475,8 @@ export default {
         return await handleShareCreate(request, env);
       }
       if (path.startsWith("/api/share/")) {
-        if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET.", { Allow: "GET" });
+        if (request.method === "DELETE") return await handleShareDelete(request, env, path.slice("/api/share/".length));
+        if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET or DELETE.", { Allow: "GET, DELETE" });
         if (!(await checkRate(env, "shareget:" + clientIp(request, env), 60, 60000))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
         return await handleShareGet(path.slice("/api/share/".length), env);
       }
@@ -460,7 +492,8 @@ export default {
         return await handleAuthRoute(request, env, path, readBody);
       if (path === "/api/trips" || path.startsWith("/api/trips/")) return await handleTripRoute(request, env, path, readBody);
       if (path.startsWith("/api/trip-share/")) {
-        if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET.", { Allow: "GET" });
+        if (request.method === "DELETE") return await handleTripShareDelete(request, env, path.slice("/api/trip-share/".length));
+        if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET or DELETE.", { Allow: "GET, DELETE" });
         if (!(await checkRate(env, "shareget:" + clientIp(request, env), 60, 60000))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
         return await handleTripShareGet(path.slice("/api/trip-share/".length), env);
       }
@@ -496,5 +529,9 @@ export default {
     } catch (e) {
       return errorResponse(e, rid);
     }
+  },
+  // P2: the daily retention run (cron in wrangler.toml)
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(purgeOld(env));
   },
 };

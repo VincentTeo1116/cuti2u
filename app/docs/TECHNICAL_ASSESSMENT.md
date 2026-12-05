@@ -120,7 +120,8 @@ Internet -> Cloudflare -> Worker
 | Public | `/api/health`, `/api/coverage`, `/api/weather`, `/api/whereami`, `/api/feedback`, `/api/human`, `GET /api/share/:id`, `GET /api/trip-share/:id`, `/s/:id`, `/t/:id`, Google sign-in start and callback | Rate limits, except health and the two share lookups. Input checks. Share ids are random (about 59 bits) and expire after 30 days. |
 | Guest with human check, or signed in | `POST /api/chat`, `/api/voice/*`, `/api/tour/*` | Turnstile pass (30-minute signed cookie), 15/min per IP, a daily quota, size limits, file type sniffing for photos and audio |
 | Public, **no** human check | `POST /api/share` | Origin check, rate limit, at most 20 messages. See S1. |
-| Signed in, own data only | `/api/me`, `/api/me/profile`, `/api/chats/*`, `/api/trips/*` | Session cookie, CSRF header, owner filter in every query (a foreign id gives 404), at most 50 synced chats |
+| Creator of the link | `DELETE /api/share/:id` (signed-in creator, or the delete key the creator's browser keeps), `DELETE /api/trip-share/:id` (signed-in owner) | CSRF header, origin check, rate limit. "Not yours" and "no such link" both give 404. Added after this review (P1). |
+| Signed in, own data only | `/api/me`, `/api/me/profile`, `/api/me/shares`, `/api/chats/*`, `/api/trips/*` | Session cookie, CSRF header, owner filter in every query (a foreign id gives 404), at most 50 synced chats |
 | Admin | `/api/stats` | Bearer token compared in constant time. 404 when the token is not set. No rate limit (S3). |
 | Test only | `/api/auth/test-login` and the `x-fault`, `x-test-ip` and other test headers | Work only when APP_ENV=test. **Verified:** APP_ENV is not a production secret and not in `wrangler.toml`. |
 
@@ -130,7 +131,7 @@ Internet -> Cloudflare -> Worker
 |---|---|---|
 | Google sign-in | Authorization code with PKCE S256. State is hashed, single use and lives 10 minutes. Nonce, issuer, audience and expiry are checked. An unverified email is refused. Redirects stay on the site. | Per review |
 | Session | 32 random bytes; only the hash is stored. HttpOnly, SameSite=Lax, Secure. 30 days. Logout deletes the server row. | Per review |
-| Account deletion | Deletes the profile, synced chats, trips, trip shares, sessions and profile picture. Conversation shares remain (P1). | Per review |
+| Account deletion | Deletes the profile, synced chats, trips, trip shares, sessions and profile picture. Since the P1 fix, conversation shares made while signed in go too. | Verified (`integration_v17`) |
 | CSRF | Writes need the Origin check plus `x-requested-with: cuti2u`. JSON only. SameSite=Lax. | Per review |
 | Rate limit | Keyed on `CF-Connecting-IP`. A forged `x-test-ip` is ignored outside test mode. A per-isolate limit is a second layer. | Verified (config), per review (code) |
 | Human check | Turnstile is verified on the server and fails closed. Action and hostname are checked. | Per review, and tested in `e2e/turnstile.spec.mjs` |
@@ -139,7 +140,7 @@ Internet -> Cloudflare -> Worker
 | Halal and allergy safety | Never loosened by the widening fallback; filtered in the database, not by the AI. | Verified (`integration_v15`, `unit_v23`) |
 | Security headers | nosniff, X-Frame-Options DENY, Referrer-Policy no-referrer, Permissions-Policy on all responses. Strict CSP on static files. | Verified live. No HSTS; no CSP on `/s/` and `/t/` (S2). |
 | Secrets | Five Worker secrets (`ADMIN_TOKEN`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ILMU_API_KEY`, `TURNSTILE_SECRET`). `.dev.vars` is git-ignored. No key-like string in any tracked file or in git history. | Verified |
-| Dependencies | The live app has no npm runtime packages. `npm audit` reports 3 high issues, all in the local dev tool (`wrangler` → `miniflare` → `ws`, a memory-exhaustion bug in a local websocket). Not shipped. | Verified |
+| Dependencies | The live app has no npm runtime packages. `npm audit` reported 3 high issues, all in the local dev tool (`wrangler` → `miniflare` → `ws`). Fixed (D1): 0 issues. | Verified |
 
 ---
 
@@ -153,7 +154,8 @@ Internet -> Cloudflare -> Worker
 | What is logged? | Request id, intent, state, language, counts, timings, status. Not the question, the location or the email. | Per review |
 | What goes to the AI (ILMU)? | The question, up to 8 earlier turns, halal/allergy/vegetarian/style settings, trip context, the places found, and photos or audio when used. **Not** the nickname, email or GPS. | Per review |
 | Other third parties | Google (sign-in), Cloudflare (human check, sees the IP), Open-Meteo (place coordinates only, rounded), CARTO and OpenStreetMap map tiles (see the IP and the area viewed) | Per review |
-| Deletion | Signing out wipes the account's data from the browser. Deleting the account removes the server data, except conversation shares (P1). | Per review |
+| Deletion | Signing out wipes the account's data from the browser. Deleting the account removes the server data, including the shared links it made. Any link can be deleted by its creator under Settings > Shared links. | Verified (`integration_v17`, `e2e/shared-links`) |
+| How long is it kept? | Usage logs and thumbs up/down: 90 days, then a daily job deletes them. Shared links: 30 days. Sessions: 30 days. | Verified (`integration_v17`) |
 
 ---
 
@@ -199,7 +201,17 @@ Internet -> Cloudflare -> Worker
 | S3 | Rate limits on `/api/stats` (checked before the token), `/api/share/:id` and `/api/trip-share/:id`. | `integration_v16` |
 | E2 | The trace only carries our own fixed upstream reasons, never raw exception text. | Code read |
 
-After the fixes, the suite is: 254 unit tests, 533 API checks and 247 browser tests (1 skipped), all passing.
+Second round, same day (the remaining open items):
+
+| # | Fix | Test |
+|---|---|---|
+| P1 | Every chat link records its creator in a new `share_owners` table (migration 006; links made before keep working and expire as before). Creating a link returns a delete key that the browser keeps. **Settings > Shared links** lists your links (chat and trip; signed-in users also see links from other devices) with a Delete button. Deleting the account removes its chat links. | `integration_v17` (key, owner, stranger, CSRF, account deletion), `e2e/shared-links` (light, dark, axe, 中文) |
+| P2 | A daily job (cron 03:00 Malaysia time) deletes usage logs and feedback older than 90 days, expired links, sessions and sign-in states. The quota hash uses a secret salt (`HASH_SALT`); without it, the old salt is used. | `unit_v24`, `integration_v17` (runs the job on seeded old rows) |
+| S4 | The human pass is signed with the client's IP (IPv6 by its /64), so a copied pass does not work elsewhere. | `unit_v24` |
+| S5 | Three rate-limit bindings: 10, 15 and 60 per minute. Each limit uses the nearest one, so 60/min limits are no longer cut to 15. | `unit_v24` |
+| D1 | `npm audit fix` (wrangler 4.171): `npm audit` now reports 0 issues. | Full test run on the new version |
+
+After both rounds, the suite is: 260 unit tests, 568 API checks (17 files) and 252 browser tests (1 skipped), all passing. No finding from section 7 is still open.
 
 ## 8. Recommended order of work (before the 8 Dec deadline)
 
@@ -207,7 +219,7 @@ After the fixes, the suite is: 254 unit tests, 533 API checks and 247 browser te
 2. **PF1** mascot images: no code change, same look, makes the phone load several times faster.
 3. **S1** human check on share creation, plus the "shared by a user" label.
 4. **S2, S3, E2** small hardening, each with a test.
-5. **P1, P2, S4, S5, D1** after the demo freeze, unless time allows.
+5. **P1, P2, S4, S5, D1**: done the same day (section 7a).
 
 Each fix should come with a test that fails without it, in the style of the existing `tests/` files.
 

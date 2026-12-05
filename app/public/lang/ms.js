@@ -781,4 +781,18 @@ export default {
   "This chat is too long to save to your account. It stays in this browser; start a new chat to keep syncing.": "Sembang ini terlalu panjang untuk disimpan ke akaun anda. Ia kekal dalam pelayar ini; mulakan sembang baharu untuk terus menyegerak.",
   "1 chat is too long to save to your account. If you sign out now, it will be lost from this browser.": "1 sembang terlalu panjang untuk disimpan ke akaun anda. Jika anda log keluar sekarang, ia akan hilang dari pelayar ini.",
   "{n} chats are too long to save to your account. If you sign out now, they will be lost from this browser.": "{n} sembang terlalu panjang untuk disimpan ke akaun anda. Jika anda log keluar sekarang, ia akan hilang dari pelayar ini.",
+  // Settings > Shared links (P1, 5 Dec 2026)
+  "Shared links": "Pautan dikongsi",
+  "Links you made to a chat or a trip. Delete one and nobody can open it any more.": "Pautan yang anda buat untuk sembang atau perjalanan. Padam satu dan tiada sesiapa boleh membukanya lagi.",
+  "You can delete it in Settings > Shared links.": "Anda boleh memadamnya di Tetapan > Pautan dikongsi.",
+  "Could not delete the link. Please try again.": "Tidak dapat memadam pautan. Sila cuba lagi.",
+  "You have no shared links.": "Anda tiada pautan dikongsi.",
+  "Chat": "Sembang",
+  "Chat link": "Pautan sembang",
+  "expires {date}": "tamat {date}",
+  "Delete link: {name}": "Padam pautan: {name}",
+  "Delete this link?": "Padam pautan ini?",
+  "Anyone who has this link will no longer be able to open it. This cannot be undone.": "Sesiapa yang ada pautan ini tidak lagi boleh membukanya. Tindakan ini tidak boleh dibuat asal.",
+  "Link deleted": "Pautan dipadam",
+  "Links you create in this browser are listed here. Sign in to see links from your other devices.": "Pautan yang anda buat dalam pelayar ini disenaraikan di sini. Log masuk untuk melihat pautan dari peranti anda yang lain.",
 };

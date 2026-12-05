@@ -34,7 +34,7 @@ async function identify(request, env, ip) {
   const user = await getUser(request, env);
   if (env.REQUIRE_LOGIN === "1" && !user) throw new ApiError(401, "auth_required", "Please sign in to use cuti2u.");
   await requireHuman(request, env, user); // guests need the short Turnstile pass, exactly as for the chat
-  return subjectHash(user, ip);
+  return subjectHash(user, ip, env);
 }
 
 // Did ILMU (probably) bill this failed call? ILMU does not charge failed requests; a timeout or a cut-off answer may still have been processed.

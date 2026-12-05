@@ -8,6 +8,7 @@ SQL files that change an **existing** D1 database without deleting data. Every f
 | `003_auth_trips.sql` | `users`, `sessions` (stores only a hash of the token), `oauth_tx` (sign-in state, single use), `user_chats`, `trips`, `trip_places`, `trip_shares`. |
 | `004_trip_order_dates.sql` | `trip_meta` and `trip_order` for saved trip dates and place order. |
 | `005_google_profile_picture.sql` | `user_profile_pictures` (one validated Google avatar URL per account; removed when the account is deleted). |
+| `006_share_owners.sql` | `share_owners` (who made each chat link and a hash of its delete key, so links can be listed and deleted, and removed with the account). Needed before deploying the Shared links feature. |
 
 ## Apply a migration
 

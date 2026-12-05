@@ -26,10 +26,18 @@ export function memLimit(key, limit, windowMs, now = Date.now()) {
 // Both layers must allow the request. Cloudflare's binding is approximate and per-location: a live test showed it let
 // 65 rapid requests from one client through, so the in-isolate window is enforced as well (it stops a single client's burst
 // that lands on the same instance). If the binding is missing or throws, only the in-memory layer applies.
+// S5: a Cloudflare binding has one fixed limit, so each limit class has its own (wrangler.toml): RL_LOW 10/min, RL 15/min, RL_HIGH 60/min.
+// The binding nearest above the asked limit is the cross-location backstop; the in-memory window enforces the exact number.
+export function bindingFor(env, limit) {
+  if (limit <= 10 && env.RL_LOW) return env.RL_LOW;
+  if (limit > 15 && env.RL_HIGH) return env.RL_HIGH;
+  return env.RL;
+}
 export async function checkRate(env, key, limit = 15, windowMs = 60000) {
   let bindingOk = true;
-  if (env.RL && typeof env.RL.limit === "function") {
-    try { bindingOk = (await env.RL.limit({ key })).success; } catch { /* in-memory layer still applies */ }
+  const rl = bindingFor(env, limit);
+  if (rl && typeof rl.limit === "function") {
+    try { bindingOk = (await rl.limit({ key })).success; } catch { /* in-memory layer still applies */ }
   }
   const memOk = memLimit(key, limit, windowMs);
   return bindingOk && memOk;

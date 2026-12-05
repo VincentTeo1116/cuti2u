@@ -781,4 +781,18 @@ export default {
   "This chat is too long to save to your account. It stays in this browser; start a new chat to keep syncing.": "此对话太长，无法保存到您的账户。它仍保留在此浏览器中；请开始新对话以继续同步。",
   "1 chat is too long to save to your account. If you sign out now, it will be lost from this browser.": "有 1 个对话太长，无法保存到您的账户。如果现在登出，它将从此浏览器中消失。",
   "{n} chats are too long to save to your account. If you sign out now, they will be lost from this browser.": "有 {n} 个对话太长，无法保存到您的账户。如果现在登出，它们将从此浏览器中消失。",
+  // Settings > Shared links (P1, 5 Dec 2026)
+  "Shared links": "已分享的链接",
+  "Links you made to a chat or a trip. Delete one and nobody can open it any more.": "您为对话或行程创建的链接。删除后，任何人都无法再打开。",
+  "You can delete it in Settings > Shared links.": "您可以在 设置 > 已分享的链接 中删除它。",
+  "Could not delete the link. Please try again.": "无法删除链接，请重试。",
+  "You have no shared links.": "您没有已分享的链接。",
+  "Chat": "对话",
+  "Chat link": "对话链接",
+  "expires {date}": "{date} 到期",
+  "Delete link: {name}": "删除链接：{name}",
+  "Delete this link?": "删除此链接？",
+  "Anyone who has this link will no longer be able to open it. This cannot be undone.": "持有此链接的人将无法再打开它。此操作无法撤销。",
+  "Link deleted": "链接已删除",
+  "Links you create in this browser are listed here. Sign in to see links from your other devices.": "此处列出您在此浏览器中创建的链接。登录后可查看您在其他设备上创建的链接。",
 };

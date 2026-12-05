@@ -285,7 +285,7 @@ async function showTrip(id) {
       const input = el("input", null, null, { type: "text", readonly: "", "aria-label": t("Trip link"), "data-testid": "trip-share-url" }); input.value = d.url;
       const cp = el("button", "btn primary", t("Copy link"), { type: "button" });
       cp.onclick = async () => toast((await copyText(d.url)) ? t("Link copied") : t("Couldn't copy"));
-      row.append(el("span", "mut", t("Anyone with this link can see this trip (places, tiers, budget) for 30 days. It never shows your name or your halal/allergy profile.")), input, cp);
+      row.append(el("span", "mut", t("Anyone with this link can see this trip (places, tiers, budget) for 30 days. It never shows your name or your halal/allergy profile.") + " " + t("You can delete it in Settings > Shared links.")), input, cp);
       shareHost.append(row); input.select();
     } catch (e) { toast(e.message); }
     sh.disabled = false;

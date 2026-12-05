@@ -59,7 +59,7 @@ async function handleIdentify(request, env, rid) {
   const faults = faultsFrom(request, env);
   let fixture = null;
   if (env.APP_ENV === "test" && request.headers.get("x-test-vision")) { try { fixture = JSON.parse(request.headers.get("x-test-vision")); } catch { /* ignored */ } }
-  const subject = await subjectHash(user, ip);
+  const subject = await subjectHash(user, ip, env);
   const id = await reserve(env, "vision", subject, 1, { rid, lang });
   const t0 = Date.now();
   let read;
@@ -133,7 +133,7 @@ async function handleNarrate(request, env, ctx, rid) {
 
   const hit = await cachedAudio(env, text, lang);
   if (hit) { log({ rid, kind: "narrate", status: "cached", chars: text.length }); return send(hit, "hit"); }
-  const subject = await subjectHash(user, ip);
+  const subject = await subjectHash(user, ip, env);
   const qid = await reserve(env, "narrate", subject, text.length, { rid, lang });
   const faults = faultsFrom(request, env);
   const t0 = Date.now();

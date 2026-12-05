@@ -23,9 +23,28 @@ database_name = "cuti2u"
 database_id = "bba26af2-45d5-437c-b4f5-d297862aedb2"
 
 # Cloudflare rate limiting (per client IP). Falls back to an in-memory limiter if the binding is unavailable.
+# S5: one binding per limit class (a binding has a single fixed limit); see bindingFor() in src/lib/guard.js
 [[ratelimits]]
 name = "RL"
 namespace_id = "1001"
   [ratelimits.simple]
   limit = 15
   period = 60
+
+[[ratelimits]]
+name = "RL_LOW"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+[[ratelimits]]
+name = "RL_HIGH"
+namespace_id = "1003"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+# P2: daily retention run at 03:00 Malaysia time (19:00 UTC): purgeOld() in src/index.js
+[triggers]
+crons = ["0 19 * * *"]

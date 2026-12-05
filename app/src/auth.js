@@ -220,6 +220,8 @@ export async function handleAuthRoute(request, env, path, readBody) {
         env.DB.prepare("DELETE FROM trip_places WHERE trip_id IN (SELECT id FROM trips WHERE user_id = ?)").bind(u.id),
         env.DB.prepare("DELETE FROM trips WHERE user_id = ?").bind(u.id),
         env.DB.prepare("DELETE FROM trip_shares WHERE user_id = ?").bind(u.id),
+        env.DB.prepare("DELETE FROM shares WHERE id IN (SELECT share_id FROM share_owners WHERE user_id = ?)").bind(u.id), // P1: chat links go too
+        env.DB.prepare("DELETE FROM share_owners WHERE user_id = ?").bind(u.id),
         env.DB.prepare("DELETE FROM user_chats WHERE user_id = ?").bind(u.id),
         env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(u.id),
         env.DB.prepare("DELETE FROM user_profile_pictures WHERE user_id = ?").bind(u.id),
@@ -232,6 +234,21 @@ export async function handleAuthRoute(request, env, path, readBody) {
     need("GET");
     const u = await getUser(request, env);
     return jsonResponse(u ? { signed_in: true, user: { id: u.id, name: u.name, email: u.email, picture: u.picture }, profile: u.profile, login_required: env.REQUIRE_LOGIN === "1" } : { signed_in: false, login_required: env.REQUIRE_LOGIN === "1", human_required: enforcing(request, env), turnstile_sitekey: enforcing(request, env) ? env.TURNSTILE_SITEKEY : undefined });
+  }
+
+  // P1: the signed-in user's live links (chat and trip), newest first, so they can be removed
+  if (path === "/api/me/shares") {
+    need("GET");
+    const u = await requireUser(request, env);
+    const [c, t] = await Promise.all([
+      env.DB.prepare("SELECT o.share_id AS id, o.title, s.created_at, s.expires_at FROM share_owners o JOIN shares s ON s.id = o.share_id WHERE o.user_id = ? AND s.expires_at > datetime('now') ORDER BY s.created_at DESC LIMIT 100").bind(u.id).all(),
+      env.DB.prepare("SELECT id, data, created_at, expires_at FROM trip_shares WHERE user_id = ? AND expires_at > datetime('now') ORDER BY created_at DESC LIMIT 100").bind(u.id).all(),
+    ]);
+    const name = (d) => { try { return String(JSON.parse(d).name || "").slice(0, 120); } catch { return ""; } };
+    return jsonResponse({
+      chats: c.results.map((r) => ({ id: r.id, title: r.title || "", created_at: r.created_at, expires_at: r.expires_at })),
+      trips: t.results.map((r) => ({ id: r.id, title: name(r.data), created_at: r.created_at, expires_at: r.expires_at })),
+    }, 200, { "cache-control": "no-store" });
   }
 
   if (path === "/api/me/profile") {

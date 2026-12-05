@@ -26,10 +26,13 @@ export function ipv6Prefix(ip) {
   const all = t === null ? h : [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t];
   return all.slice(0, 4).map((x) => (x || "0").toLowerCase().replace(/^0+(?=.)/, "")).join(":") + "::/64";
 }
+// P2: the salt is a Worker secret (HASH_SALT) in production, so a stored hash cannot be matched to an IP by someone who reads this code.
+// Without the secret (local runs) the old fixed salt is used.
+export const saltOf = (env) => (env && typeof env.HASH_SALT === "string" && env.HASH_SALT.length >= 16 ? env.HASH_SALT : "cuti2u-voice-v1");
 // Signed-in users by account (cookies and sessions are never part of the key); guests by IP. Stored only as a short salted hash.
-export async function subjectHash(user, ip) {
+export async function subjectHash(user, ip, env) {
   const key = user ? "u:" + user.id : "ip:" + (ip.includes(":") ? ipv6Prefix(ip) : ip);
-  return shortHash("cuti2u-voice-v1|" + key);
+  return shortHash(saltOf(env) + "|" + key);
 }
 
 // Returns the reservation row id. Throws 429 (this user is out for today) or 503 (the whole service is out, or D1 is down: fail closed).

@@ -6,6 +6,7 @@ DROP TABLE IF EXISTS dishes;
 DROP TABLE IF EXISTS usage_log;
 DROP TABLE IF EXISTS shares;
 DROP TABLE IF EXISTS feedback;
+DROP TABLE IF EXISTS share_owners;
 
 CREATE TABLE attractions (
   id TEXT PRIMARY KEY,
@@ -103,3 +104,12 @@ CREATE TABLE IF NOT EXISTS feedback (
   ts TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_feedback_req ON feedback(request_id);
+
+CREATE TABLE IF NOT EXISTS share_owners (
+  share_id TEXT PRIMARY KEY,          -- shares.id
+  user_id TEXT,                       -- the signed-in creator, NULL for a guest
+  key_hash TEXT NOT NULL,             -- SHA-256 of the delete key the creator's browser keeps (guests delete with it)
+  title TEXT,                         -- shown in the creator's "Shared links" list
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_so_user ON share_owners(user_id);

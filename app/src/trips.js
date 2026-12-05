@@ -348,6 +348,15 @@ function randomShareId(n = 10) {
   return [...crypto.getRandomValues(new Uint8Array(n))].map((x) => chars[x % chars.length]).join("");
 }
 
+// P1: DELETE /api/trip-share/:id, only by the signed-in owner. "Not yours" answers 404 like "no such link".
+export async function handleTripShareDelete(request, env, id) {
+  csrfOk(request, env);
+  const user = await requireUser(request, env);
+  const r = SHARE_ID.test(id) ? await env.DB.prepare("DELETE FROM trip_shares WHERE id = ? AND user_id = ?").bind(id, user.id).run() : null;
+  if (!r?.meta?.changes) throw new ApiError(404, "not_found", "This trip link does not exist or was already removed.");
+  return jsonResponse({ ok: true });
+}
+
 // public, read-only, no sign-in (the id is the secret)
 export async function handleTripShareGet(id, env) {
   if (!SHARE_ID.test(id)) throw new ApiError(404, "not_found", "This trip link does not exist or has expired.");

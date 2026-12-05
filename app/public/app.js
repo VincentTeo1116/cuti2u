@@ -15,6 +15,7 @@ import { GATEWAY } from "/gateways.js";
 import { errKey, errText } from "/api.js";
 import { acct, loadMe, signInUrl, signOut, deleteAccount, pushProfile, pushChat, deleteRemoteChat, mergeChats, flushChats, flushDeletes, pendingDeletes, clearPendingDeletes } from "/account.js";
 import { ensureHuman, resetHuman } from "/human.js";
+import { initShares, rememberShare, forgetShares } from "/shares.js";
 import { initTrips, saveButton, refreshTrips, activeTripId, relocalizeTrips, openSaveTripMenu } from "/trips.js";
 import { initVoice } from "/voice.js";
 import { initTour } from "/tour.js";
@@ -141,7 +142,7 @@ async function syncAll() {
 function wipeLocalAccountData() {
   chats = []; activeId = null;
   profile = blankProfile();
-  store.del(LS.chats); store.del(LS.profile); store.del(LS.owner); clearPendingDeletes();
+  store.del(LS.chats); store.del(LS.profile); store.del(LS.owner); clearPendingDeletes(); forgetShares();
 }
 
 // ---------------------------------------------------------------- small helpers
@@ -660,13 +661,14 @@ function openShareMenu(refs, anchor) {
       let res = await post(), d = await res.json().catch(() => ({}));
       if (d.code === "human_check_required") { resetHuman(); await ensureHuman(); res = await post(); d = await res.json().catch(() => ({})); }
       if (!res.ok) throw new Error(d.code || d.detail ? errText(d.code, d.detail) : t("Could not create the link."));
+      rememberShare({ id: d.id, key: d.delete_key, title: activeChat().title }); // listed under Settings > Shared links, where it can be deleted
       menu.replaceChildren();
       const row = el("div", "linkrow");
       const input = el("input", null, null, { type: "text", readonly: "", "aria-label": t("Share link"), "data-testid": "share-url" });
       input.value = d.url;
       const cp = el("button", "btn primary", t("Copy link"), { type: "button" });
       cp.onclick = async () => { toast((await copyText(d.url)) ? t("Link copied") : t("Couldn't copy")); };
-      row.append(el("span", null, t("Anyone with this link can read this conversation for 30 days. Don't share anything private.")), input, cp);
+      row.append(el("span", null, t("Anyone with this link can read this conversation for 30 days. Don't share anything private.") + " " + t("You can delete it in Settings > Shared links.")), input, cp);
       menu.append(row);
       input.select(); input.focus();
     } catch (e) { l.disabled = false; l.textContent = t("Create a link (valid 30 days)"); toast(e.message || t("Could not create the link.")); }
@@ -1298,6 +1300,7 @@ function init() {
     $("#persBack").append(icon("back", 20));
     $("#persBack").onclick = () => { $("#pers").close(); openProfile(); if (!$("#persSettings").hidden) $("#persSettings").focus(); }; // unsaved edits are dropped, as with Cancel
   }
+  initShares(openProfile);
   $("#settingsBtn").append(icon("sliders", 20));
   $("#settingsBtn").onclick = openProfile;
   $("#profClose").onclick = () => $("#prof").close();
