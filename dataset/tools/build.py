@@ -139,6 +139,18 @@ for s, d in dishes.items():
     if set(d.get("allergens", [])) - ALLERGENS:
         err(f"dish {s}: bad allergens")
 
+# map-checked stops (tools/osm_stops.py) replace the AI-written nearest_transit; null = no named stop within 5 km. Kept across rebuilds.
+_stops_path = os.path.join(OUT, "osm_stops.json")
+if os.path.exists(_stops_path):
+    with open(_stops_path, encoding="utf-8") as _f:
+        _stops = json.load(_f)["stops"]
+    for _r in attractions + restaurants:
+        if _r["id"] in _stops:
+            _r["nearest_transit"] = _stops[_r["id"]]
+        else:
+            warn(f"{_r['id']}: no map-checked stop yet (run tools/osm_stops.py)")
+
+
 # write outputs
 def dump(name, rows):
     with open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8") as f:

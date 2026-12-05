@@ -33,9 +33,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Bukit Nanas Monorail",
-   "type": "Monorail",
-   "distance_m": 500
+   "name": "KL Hop-on Hop-off Stop 08 - KL Tower",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5151255350"
   },
   "tags": [
    "instagrammable",
@@ -86,9 +88,11 @@
   "accessible": true,
   "etiquette": "Smart casual dress; security screening at entrance.",
   "nearest_transit": {
-   "name": "KLCC LRT",
-   "type": "LRT",
-   "distance_m": 300
+   "name": "KLCC",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10624145825"
   },
   "tags": [
    "instagrammable",
@@ -138,9 +142,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Merdeka MRT",
-   "type": "MRT",
-   "distance_m": 250
+   "name": "Hop-on Hop-off Stop 16 - Chinatown",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/5151089421"
   },
   "tags": [
    "instagrammable",
@@ -190,9 +196,11 @@
   "accessible": false,
   "etiquette": "Do not feed monkeys; wear walking shoes; canopy walk may close after rain.",
   "nearest_transit": {
-   "name": "Bukit Nanas Monorail",
-   "type": "Monorail",
-   "distance_m": 300
+   "name": "Kuala Lumpur Tower",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10621852785"
   },
   "tags": [
    "quiet",
@@ -240,9 +248,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Masjid Jamek LRT",
-   "type": "LRT",
-   "distance_m": 450
+   "name": "KL Hop-on Hop-off Stop 24 - Merdeka Square",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/14127971001"
   },
   "tags": [
    "photography",
@@ -289,9 +299,11 @@
   "accessible": true,
   "etiquette": "Cover arms and legs (robes provided); remove shoes; avoid prayer times and Friday midday.",
   "nearest_transit": {
-   "name": "KL Sentral KTM/LRT/MRT",
-   "type": "KTM",
-   "distance_m": 1200
+   "name": "KL Hop-on Hop-off Stop 23 - National Mosque",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5151093822"
   },
   "tags": [
    "spiritual",
@@ -340,9 +352,11 @@
   "accessible": true,
   "etiquette": "Bargaining is common at stalls.",
   "nearest_transit": {
-   "name": "Pasar Seni LRT/MRT",
-   "type": "LRT",
-   "distance_m": 200
+   "name": "Central Market",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/7822870233"
   },
   "tags": [
    "lively",
@@ -394,9 +408,11 @@
   "accessible": true,
   "etiquette": "Bargain politely; watch for counterfeit goods and pickpockets.",
   "nearest_transit": {
-   "name": "Pasar Seni LRT/MRT",
+   "name": "Pasar Seni",
    "type": "LRT",
-   "distance_m": 350
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/28224155"
   },
   "tags": [
    "lively",
@@ -449,9 +465,11 @@
   "accessible": true,
   "etiquette": "Remove shoes; dress modestly; small fee may apply for camera use.",
   "nearest_transit": {
-   "name": "Pasar Seni LRT/MRT",
-   "type": "LRT",
-   "distance_m": 450
+   "name": "Central Market",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7822870233"
   },
   "tags": [
    "spiritual",
@@ -499,7 +517,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Dress modestly; avoid pointing feet at altars; photography allowed outside prayer halls.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Seputih Permai Condominium",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/5201056422"
+  },
   "tags": [
    "spiritual",
    "photography",
@@ -545,9 +569,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Muzium Negara MRT",
-   "type": "MRT",
-   "distance_m": 1000
+   "name": "KL Hop-on Hop-off Stop 22 - Bird Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5151092521"
   },
   "tags": [
    "quiet",
@@ -599,9 +625,11 @@
   "accessible": true,
   "etiquette": "Do not touch or chase birds.",
   "nearest_transit": {
-   "name": "Muzium Negara MRT",
-   "type": "MRT",
-   "distance_m": 1200
+   "name": "KL Hop-on Hop-off Stop 22 - Bird Park",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5151092521"
   },
   "tags": [
    "kids",
@@ -649,9 +677,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; cafe on site serves halal food.",
   "nearest_transit": {
-   "name": "Muzium Negara MRT",
-   "type": "MRT",
-   "distance_m": 1300
+   "name": "KL Hop-on Hop-off Stop 23 - National Mosque",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5151093822"
   },
   "tags": [
    "educational",
@@ -699,9 +729,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Muzium Negara MRT",
-   "type": "MRT",
-   "distance_m": 100
+   "name": "National Museum",
+   "type": "LRT",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "way/588168488"
   },
   "tags": [
    "educational",
@@ -751,9 +783,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Masjid Jamek LRT",
-   "type": "LRT",
-   "distance_m": 600
+   "name": "Hab Medan Pasar (TSS)",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/10880950604"
   },
   "tags": [
    "educational",
@@ -801,9 +835,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Bukit Bintang MRT/Monorail",
-   "type": "MRT",
-   "distance_m": 200
+   "name": "Pavilion",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4282463791"
   },
   "tags": [
    "lively",
@@ -854,9 +890,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "KLCC LRT",
-   "type": "LRT",
-   "distance_m": 300
+   "name": "Grand Hyatt Hotel",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6176555577"
   },
   "tags": [
    "relaxing",
@@ -905,9 +943,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "KLCC LRT",
-   "type": "LRT",
-   "distance_m": 300
+   "name": "Grand Hyatt Hotel",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6176555577"
   },
   "tags": [
    "kids",
@@ -953,9 +993,11 @@
   "accessible": true,
   "etiquette": "Check prices before ordering; many stalls serve pork and are non-halal.",
   "nearest_transit": {
-   "name": "Bukit Bintang MRT/Monorail",
-   "type": "MRT",
-   "distance_m": 400
+   "name": "Changkat (Hop-on Bus)",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/7425652899"
   },
   "tags": [
    "lively",
@@ -1006,9 +1048,11 @@
   "accessible": false,
   "etiquette": "Wet floors; busy and crowded; watch belongings.",
   "nearest_transit": {
-   "name": "Chow Kit Monorail",
+   "name": "Chow Kit",
    "type": "Monorail",
-   "distance_m": 100
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "way/24375086"
   },
   "tags": [
    "local_life",
@@ -1060,9 +1104,11 @@
   "accessible": true,
   "etiquette": "Dress modestly out of respect for the local community.",
   "nearest_transit": {
-   "name": "Kampung Baru LRT",
-   "type": "LRT",
-   "distance_m": 300
+   "name": "Masjid Jamek Kampung Bharu",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5454221021"
   },
   "tags": [
    "local_life",
@@ -1113,9 +1159,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Muzium Negara MRT",
-   "type": "MRT",
-   "distance_m": 1000
+   "name": "KL Hop-on Hop-off Stop 20 - National Museum",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/5151040024"
   },
   "tags": [
    "educational",
@@ -1161,9 +1209,11 @@
   "accessible": true,
   "etiquette": "Respectful behaviour; ceremonies held on Warriors' Day (31 July).",
   "nearest_transit": {
-   "name": "Muzium Negara MRT",
-   "type": "MRT",
-   "distance_m": 1000
+   "name": "KL Hop-on Hop-off Stop 22 - Bird Park",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/5151092521"
   },
   "tags": [
    "quiet",
@@ -1210,9 +1260,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "KLCC LRT",
-   "type": "LRT",
-   "distance_m": 100
+   "name": "KL Hop-on Hop-off Stop 10 - Aquaria - KLCC Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5151330821"
   },
   "tags": [
    "kids",
@@ -1258,9 +1310,11 @@
   "accessible": true,
   "etiquette": "Do not touch butterflies.",
   "nearest_transit": {
-   "name": "Muzium Negara MRT",
-   "type": "MRT",
-   "distance_m": 1300
+   "name": "KL Hop-on Hop-off Stop 22 - Bird Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5151092521"
   },
   "tags": [
    "kids",
@@ -1306,9 +1360,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Titiwangsa LRT/Monorail/MRT",
-   "type": "LRT",
-   "distance_m": 500
+   "name": "Titiwangsa (West)",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/5629931323"
   },
   "tags": [
    "relaxing",
@@ -1356,9 +1412,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Kuala Lumpur KTM Station",
-   "type": "KTM",
-   "distance_m": 0
+   "name": "KL Hop-on Hop-off Stop 20 - National Museum",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/5151040024"
   },
   "tags": [
    "photography",
@@ -1406,9 +1464,11 @@
   "accessible": true,
   "etiquette": "Modest dress; robes provided; remove shoes; avoid prayer times.",
   "nearest_transit": {
-   "name": "Masjid Jamek LRT",
-   "type": "LRT",
-   "distance_m": 100
+   "name": "LRT Masjid Jamek (LRT Replacement Bus)",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6139823485"
   },
   "tags": [
    "spiritual",
@@ -1455,9 +1515,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Titiwangsa LRT/Monorail/MRT",
-   "type": "LRT",
-   "distance_m": 1500
+   "name": "Hospital Kuala Lumpur (Opp)",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9492037393"
   },
   "tags": [
    "educational",
@@ -1504,7 +1566,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Modest dress; robes provided; remove shoes; avoid prayer times and Friday midday.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Putra Square",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5645453821"
+  },
   "tags": [
    "spiritual",
    "photography",
@@ -1550,7 +1618,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Government complex; photography of guarded areas restricted.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Kompleks B / Laman Perdana (Timur)",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/8141224943"
+  },
   "tags": [
    "photography",
    "instagrammable",
@@ -1594,7 +1668,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Putra Square",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/11409097966"
+  },
   "tags": [
    "photography",
    "sunset",
@@ -1640,7 +1720,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Kompleks Lanai",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/11470443833"
+  },
   "tags": [
    "relaxing",
    "sporty",
@@ -1687,7 +1773,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Stay on marked paths; do not feed wildlife.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Pangsapuri Putra Harmoni P9",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10723067412"
+  },
   "tags": [
    "quiet",
    "relaxing",
@@ -1734,7 +1826,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Kompleks B / Laman Perdana (Timur)",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/8141224943"
+  },
   "tags": [
    "relaxing",
    "photography",
@@ -1782,9 +1880,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 150
+   "name": "Kampung Kolam",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/1821269559"
   },
   "tags": [
    "instagrammable",
@@ -1836,9 +1936,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; remove shoes where indicated; closed on some clan ceremony days.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 200
+   "name": "Restoran Kapitan",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5470506922"
   },
   "tags": [
    "educational",
@@ -1889,9 +1991,11 @@
   "accessible": false,
   "etiquette": "Photography restrictions may apply in some rooms; steep stairs.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 300
+   "name": "Love Lane",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4948509220"
   },
   "tags": [
    "educational",
@@ -1940,9 +2044,11 @@
   "accessible": false,
   "etiquette": "Guided tours only; some floors have steps.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 250
+   "name": "Dewan Sri Pinang",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9177853666"
   },
   "tags": [
    "educational",
@@ -1991,9 +2097,11 @@
   "accessible": false,
   "etiquette": "Residential area: be quiet, respect privacy, avoid photographing inside homes. Wooden planks can be slippery.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 500
+   "name": "Jetty B",
+   "type": "Bus station",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9119710650"
   },
   "tags": [
    "instagrammable",
@@ -2043,9 +2151,11 @@
   "accessible": false,
   "etiquette": "Residential: keep voices low and ask before photographing people.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 500
+   "name": "Jetty A",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10039599220"
   },
   "tags": [
    "quiet",
@@ -2095,9 +2205,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 150
+   "name": "Esplanade Grounds",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/9177853667"
   },
   "tags": [
    "educational",
@@ -2147,9 +2259,11 @@
   "accessible": true,
   "etiquette": "Verify current opening days; usually closed for Friday midday on some years.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 300
+   "name": "SMK St. Xavier",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9033666014"
   },
   "tags": [
    "educational",
@@ -2196,9 +2310,11 @@
   "accessible": true,
   "etiquette": "Queues on weekends; carry a rain jacket. Funicular tickets sold separately.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 204 to Air Itam / Penang Hill Lower Station",
-   "type": "Bus",
-   "distance_m": 250
+   "name": "Upper Station",
+   "type": "Rail",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/5319296471"
   },
   "tags": [
    "relaxing",
@@ -2249,9 +2365,11 @@
   "accessible": true,
   "etiquette": "Dress modestly with shoulders and knees covered; pagoda and Kuan Yin statue may have small fees.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 201/203/204 to Air Itam",
-   "type": "Bus",
-   "distance_m": 300
+   "name": "Klinik Desa Paya Terubong",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/9164354776"
   },
   "tags": [
    "spiritual",
@@ -2299,9 +2417,11 @@
   "accessible": true,
   "etiquette": "Beware of jellyfish season and rough surf; use lifeguarded zones.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 101 Batu Ferringhi",
-   "type": "Bus",
-   "distance_m": 200
+   "name": "Hop On Hop Off Stop 17 Holiday Inn",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/4409006393"
   },
   "tags": [
    "relaxing",
@@ -2353,9 +2473,11 @@
   "accessible": false,
   "etiquette": "Register at the entrance; bring water, insect repellent and good shoes; do not feed monkeys.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 101 to Teluk Bahang",
-   "type": "Bus",
-   "distance_m": 700
+   "name": "National Park",
+   "type": "Bus stop",
+   "distance_m": 1950,
+   "source": "osm",
+   "osm": "node/1712381160"
   },
   "tags": [
    "adventurous",
@@ -2405,9 +2527,11 @@
   "accessible": true,
   "etiquette": "Do not touch the snakes; modest dress.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 401/401E, Bayan Lepas",
-   "type": "Bus",
-   "distance_m": 400
+   "name": "Queensbay Mall",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/1674110999"
   },
   "tags": [
    "spiritual",
@@ -2453,9 +2577,11 @@
   "accessible": true,
   "etiquette": "Cover shoulders and knees; remove shoes before temple halls.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 10 to Burma Road",
-   "type": "Bus",
-   "distance_m": 300
+   "name": "Kem Wataniah 509",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1610800796"
   },
   "tags": [
    "spiritual",
@@ -2502,9 +2628,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; women provided with robes; non-Muslims should avoid prayer times.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 200
+   "name": "Kampung Kolam",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1821269559"
   },
   "tags": [
    "educational",
@@ -2553,9 +2681,11 @@
   "accessible": true,
   "etiquette": "Quiet respect during services.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 150
+   "name": "Dewan Sri Pinang",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9177853666"
   },
   "tags": [
    "quiet",
@@ -2602,9 +2732,11 @@
   "accessible": true,
   "etiquette": "Keep food away from macaques.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 10 / 101 to Botanic Gardens",
-   "type": "Bus",
-   "distance_m": 150
+   "name": "Botanical Gardens",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/355426900"
   },
   "tags": [
    "relaxing",
@@ -2652,9 +2784,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Rapid Penang bus 101 to Teluk Bahang",
-   "type": "Bus",
-   "distance_m": 500
+   "name": "Escape from",
+   "type": "Bus stop",
+   "distance_m": 1150,
+   "source": "osm",
+   "osm": "node/2666669702"
   },
   "tags": [
    "educational",
@@ -2701,9 +2835,11 @@
   "accessible": false,
   "etiquette": "Uneven garden paths with steps.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 101 to Teluk Bahang",
-   "type": "Bus",
-   "distance_m": 600
+   "name": "Tropical Spice Westward",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4655206852"
   },
   "tags": [
    "relaxing",
@@ -2750,9 +2886,11 @@
   "accessible": false,
   "etiquette": "Closed-toe shoes recommended; weight/height limits apply.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 101 to Teluk Bahang",
-   "type": "Bus",
-   "distance_m": 1000
+   "name": "Teluk Bahang Hub",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/4992378921"
   },
   "tags": [
    "adventurous",
@@ -2799,9 +2937,11 @@
   "accessible": false,
   "etiquette": "Uneven steps and tunnels; wear sturdy shoes.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 401 to Batu Maung",
-   "type": "Bus",
-   "distance_m": 400
+   "name": "Batu Maung Hub",
+   "type": "Bus stop",
+   "distance_m": 2150,
+   "source": "osm",
+   "osm": "node/1928903079"
   },
   "tags": [
    "educational",
@@ -2847,9 +2987,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Rapid Penang bus 10 / 101 Gurney Drive",
-   "type": "Bus",
-   "distance_m": 150
+   "name": "Bus stop 1 hop on hop off start beach route/city route",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/1822544284"
   },
   "tags": [
    "lively",
@@ -2901,9 +3043,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Rapid Penang bus 10 / 101 Penang Road",
-   "type": "Bus",
-   "distance_m": 300
+   "name": "Transfer Road",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6874405343"
   },
   "tags": [
    "local_life",
@@ -2953,9 +3097,11 @@
   "accessible": true,
   "etiquette": "Modest dress when entering temples; remove shoes.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 250
+   "name": "Container Hotel",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1707945854"
   },
   "tags": [
    "lively",
@@ -3006,9 +3152,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 300
+   "name": "Jejantas Terminal Feri",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5783629554"
   },
   "tags": [
    "kids",
@@ -3055,9 +3203,11 @@
   "accessible": false,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 200
+   "name": "Kampung Kolam",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1821269559"
   },
   "tags": [
    "educational",
@@ -3103,9 +3253,11 @@
   "accessible": false,
   "etiquette": "Do not feed monkeys; take rubbish out.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 101 to Teluk Bahang",
-   "type": "Bus",
-   "distance_m": 800
+   "name": "National Park",
+   "type": "Bus stop",
+   "distance_m": 2650,
+   "source": "osm",
+   "osm": "node/1712381160"
   },
   "tags": [
    "adventurous",
@@ -3152,9 +3304,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; do not point at statues; avoid stepping on thresholds.",
   "nearest_transit": {
-   "name": "Rapid Penang CAT free shuttle (George Town)",
-   "type": "Bus",
-   "distance_m": 200
+   "name": "Love Lane",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/1823784647"
   },
   "tags": [
    "spiritual",
@@ -3201,9 +3355,11 @@
   "accessible": true,
   "etiquette": "Bargaining expected.",
   "nearest_transit": {
-   "name": "Rapid Penang bus 101 Batu Ferringhi",
-   "type": "Bus",
-   "distance_m": 200
+   "name": "Hop On Hop Off Stop 17 Holiday Inn",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4409006393"
   },
   "tags": [
    "lively",
@@ -3253,9 +3409,11 @@
   "accessible": true,
   "etiquette": "Pay in cash or card at terminal; bring umbrella.",
   "nearest_transit": {
-   "name": "Raja Tun Uda Ferry Terminal",
-   "type": "Ferry",
-   "distance_m": 100
+   "name": "Church Street Pier",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/250284170"
   },
   "tags": [
    "budget",
@@ -3304,7 +3462,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Bridge may close in wind or storms; book tickets early on weekends.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Telaga Harbor",
+   "type": "Ferry",
+   "distance_m": 2850,
+   "source": "osm",
+   "osm": "node/7287959985"
+  },
   "tags": [
    "adventurous",
    "photography",
@@ -3350,7 +3514,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Observe jellyfish warnings; dress modestly away from the beach.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Awana Pier",
+   "type": "Ferry",
+   "distance_m": 3600,
+   "source": "osm",
+   "osm": "node/585049822"
+  },
   "tags": [
    "relaxing",
    "sunset",
@@ -3441,7 +3611,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Rocks are slippery; do not swim after heavy rain.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Telaga Harbor",
+   "type": "Ferry",
+   "distance_m": 2800,
+   "source": "osm",
+   "osm": "node/7287959985"
+  },
   "tags": [
    "adventurous",
    "photography",
@@ -3487,9 +3663,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Kuah Jetty / Kuah Ferry Terminal",
+   "name": "Kuah Jetty",
    "type": "Ferry",
-   "distance_m": 1200
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/633356199"
   },
   "tags": [
    "photography",
@@ -3579,7 +3757,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Dress modestly; women are given robes; non-Muslims should not enter prayer times.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus to Ferry",
+   "type": "Bus stop",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/12597663901"
+  },
   "tags": [
    "quiet",
    "educational",
@@ -3623,7 +3807,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Hentian Seberang Perak",
+   "type": "Bus stop",
+   "distance_m": 850,
+   "source": "osm",
+   "osm": "node/11583775616"
+  },
   "tags": [
    "photography",
    "kids"
@@ -3849,7 +4039,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Check for Friday closures.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Terminal Bukit Lagi",
+   "type": "Bus station",
+   "distance_m": 1050,
+   "source": "osm",
+   "osm": "way/1064752390"
+  },
   "tags": [
    "educational",
    "quiet"
@@ -3892,7 +4088,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Dress modestly; avoid prayer times and Friday congregation.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Terminal Bukit Lagi",
+   "type": "Bus station",
+   "distance_m": 1050,
+   "source": "osm",
+   "osm": "way/1064752390"
+  },
   "tags": [
    "quiet",
    "spiritual"
@@ -3936,7 +4138,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Do not touch animals without staff.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Arau",
+   "type": "KTM",
+   "distance_m": 3150,
+   "source": "osm",
+   "osm": "node/13854431944"
+  },
   "tags": [
    "kids",
    "educational"
@@ -3981,9 +4189,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Kuala Perlis Ferry Terminal",
-   "type": "Ferry",
-   "distance_m": 100
+   "name": "Kuala Perlis Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/546673882"
   },
   "tags": [
    "local_life",
@@ -4032,9 +4242,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 2900
+   "name": "Dataran Pahlawan Jalan Merdeka",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/3860942924"
   },
   "tags": [
    "educational",
@@ -4085,9 +4297,11 @@
   "accessible": false,
   "etiquette": "Modest dress appreciated in museums",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 2900
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "educational",
@@ -4136,9 +4350,11 @@
   "accessible": true,
   "etiquette": "Active church; dress modestly and keep quiet",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 2900
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "quiet",
@@ -4186,9 +4402,11 @@
   "accessible": true,
   "etiquette": "Very crowded on weekend nights; watch belongings",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3000
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "lively",
@@ -4241,9 +4459,11 @@
   "accessible": true,
   "etiquette": "Cruise may pause during heavy rain",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3000
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "relaxing",
@@ -4291,9 +4511,11 @@
   "accessible": false,
   "etiquette": "Guided tour only; photography restricted in some areas",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3000
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "educational",
@@ -4344,9 +4566,11 @@
   "accessible": true,
   "etiquette": "Ride may be halted in strong wind or storm",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3000
+   "name": "Dataran Pahlawan Jalan Merdeka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/3860942924"
   },
   "tags": [
    "instagrammable",
@@ -4394,9 +4618,11 @@
   "accessible": false,
   "etiquette": "Uneven steps; slippery when wet",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 2900
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "photography",
@@ -4442,9 +4668,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 2900
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "instagrammable",
@@ -4493,9 +4721,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; remove hats; do not point at statues",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3200
+   "name": "SJK (C) Yok Bin",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/4374967291"
   },
   "tags": [
    "spiritual",
@@ -4542,9 +4772,11 @@
   "accessible": true,
   "etiquette": "Dress modestly (covered arms and legs); avoid prayer times; remove shoes",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3200
+   "name": "SJK (C) Yok Bin",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/4374967291"
   },
   "tags": [
    "quiet",
@@ -4591,9 +4823,11 @@
   "accessible": false,
   "etiquette": "Remove shoes at the entrance",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 2800
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "educational",
@@ -4640,9 +4874,11 @@
   "accessible": false,
   "etiquette": "Steep staircases on the ship",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 2800
+   "name": "Medan Samudera",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4144712294"
   },
   "tags": [
    "educational",
@@ -4688,9 +4924,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 2800
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "educational",
@@ -4736,9 +4974,11 @@
   "accessible": true,
   "etiquette": "Dress modestly at the church",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 5500
+   "name": "Malacca Club",
+   "type": "Bus stop",
+   "distance_m": 1400,
+   "source": "osm",
+   "osm": "node/11813761172"
   },
   "tags": [
    "lively",
@@ -4788,9 +5028,11 @@
   "accessible": true,
   "etiquette": "Respect residents; remove shoes at houses",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3500
+   "name": "SJK (C) Yok Bin",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4374967291"
   },
   "tags": [
    "quiet",
@@ -4836,9 +5078,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; avoid prayer times; remove shoes",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 5000
+   "name": "CIMB Bank",
+   "type": "Bus stop",
+   "distance_m": 1150,
+   "source": "osm",
+   "osm": "node/11813754414"
   },
   "tags": [
    "instagrammable",
@@ -4886,9 +5130,11 @@
   "accessible": false,
   "etiquette": "Respect graves and tombs; avoid noise",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3500
+   "name": "Tun Sri Lanang",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5014524021"
   },
   "tags": [
    "quiet",
@@ -4934,9 +5180,11 @@
   "accessible": true,
   "etiquette": "Follow feeding rules; keep quiet near animals",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 12000
+   "name": "M21 to Malacca Central",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/13518302323"
   },
   "tags": [
    "kids",
@@ -4982,9 +5230,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 12000
+   "name": "M21 to Malacca Central",
+   "type": "Bus stop",
+   "distance_m": 1000,
+   "source": "osm",
+   "osm": "node/13518302323"
   },
   "tags": [
    "kids",
@@ -5031,9 +5281,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 12000
+   "name": "M21 to Malacca Central",
+   "type": "Bus stop",
+   "distance_m": 1000,
+   "source": "osm",
+   "osm": "node/13518302323"
   },
   "tags": [
    "educational",
@@ -5079,7 +5331,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Modest dress at shrines; some shrines are active worship sites",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Pulau Besar Jetty",
+   "type": "Ferry",
+   "distance_m": 4450,
+   "source": "osm",
+   "osm": "node/8061398685"
+  },
   "tags": [
    "relaxing",
    "quiet",
@@ -5125,7 +5383,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Perhentian Jalan Limbongan",
+   "type": "Bus stop",
+   "distance_m": 3950,
+   "source": "osm",
+   "osm": "node/12168595807"
+  },
   "tags": [
    "sunset",
    "relaxing",
@@ -5174,9 +5438,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3000
+   "name": "Klinik Chin",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4144712293"
   },
   "tags": [
    "educational",
@@ -5222,9 +5488,11 @@
   "accessible": false,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3000
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "educational",
@@ -5269,7 +5537,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Jalan Panglima",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/11813761198"
+  },
   "tags": [
    "educational",
    "quiet",
@@ -5314,9 +5588,11 @@
   "accessible": true,
   "etiquette": "Respect private homes",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3000
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/2913710279"
   },
   "tags": [
    "photography",
@@ -5365,9 +5641,11 @@
   "accessible": true,
   "etiquette": "Remove shoes; dress modestly",
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3200
+   "name": "SJK (C) Yok Bin",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/4374967291"
   },
   "tags": [
    "spiritual",
@@ -5413,7 +5691,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Respect the grave site",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Inter-State Bus",
+   "type": "Bus stop",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/3884913945"
+  },
   "tags": [
    "quiet",
    "educational",
@@ -5458,9 +5742,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Melaka Sentral",
-   "type": "Bus",
-   "distance_m": 3500
+   "name": "Bayview Hotel Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4836479621"
   },
   "tags": [
    "educational",
@@ -5506,7 +5792,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Remove shoes; dress modestly",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Pasaraya Besar Giant Melang",
+   "type": "Bus stop",
+   "distance_m": 3850,
+   "source": "osm",
+   "osm": "node/10859850608"
+  },
   "tags": [
    "educational",
    "quiet",
@@ -5553,7 +5845,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Currents and seasonal jellyfish; take care at dusk",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "KM 16 (Batu 10)",
+   "type": "Bus stop",
+   "distance_m": 3650,
+   "source": "osm",
+   "osm": "node/2074052129"
+  },
   "tags": [
    "relaxing",
    "sunset",
@@ -5601,7 +5899,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Wear sturdy shoes; monkeys present, do not feed",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "KM 16 (Batu 10)",
+   "type": "Bus stop",
+   "distance_m": 1750,
+   "source": "osm",
+   "osm": "node/2074052129"
+  },
   "tags": [
    "adventurous",
    "photography",
@@ -5646,7 +5950,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Padang Merdeka Port Dickson",
+   "type": "Bus stop",
+   "distance_m": 1150,
+   "source": "osm",
+   "osm": "node/4861632072"
+  },
   "tags": [
    "educational",
    "quiet",
@@ -5691,9 +6001,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Seremban KTM",
+   "name": "Seremban",
    "type": "KTM",
-   "distance_m": 2800
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "way/529035242"
   },
   "tags": [
    "relaxing",
@@ -5742,9 +6054,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Seremban KTM",
-   "type": "KTM",
-   "distance_m": 4500
+   "name": "Jalan Yam Tuan",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/12917179675"
   },
   "tags": [
    "educational",
@@ -5790,7 +6104,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Padang Merdeka Port Dickson",
+   "type": "Bus stop",
+   "distance_m": 1700,
+   "source": "osm",
+   "osm": "node/4861632072"
+  },
   "tags": [
    "educational",
    "kids"
@@ -5834,7 +6154,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Do not swim during heavy rain",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Jalan Sungai Gadut - Rantau",
+   "type": "Bus stop",
+   "distance_m": 1450,
+   "source": "osm",
+   "osm": "node/8050672636"
+  },
   "tags": [
    "adventurous",
    "relaxing",
@@ -5879,7 +6205,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Slippery rocks; avoid after heavy rain",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Taman Mengkan",
+   "type": "Bus stop",
+   "distance_m": 700,
+   "source": "osm",
+   "osm": "node/12756750680"
+  },
   "tags": [
    "adventurous",
    "relaxing",
@@ -5923,7 +6255,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Dress modestly; avoid prolonged soaking if unwell",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Rembau",
+   "type": "KTM",
+   "distance_m": 4400,
+   "source": "osm",
+   "osm": "node/4531069396"
+  },
   "tags": [
    "relaxing",
    "local_life",
@@ -5968,7 +6306,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Mossy Mountain",
+   "type": "Bus stop",
+   "distance_m": 1900,
+   "source": "osm",
+   "osm": "node/6275828586"
+  },
   "tags": [
    "relaxing",
    "instagrammable",
@@ -6016,7 +6360,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Stay on boardwalk; cold and wet; wear a jacket",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bee farm stop from Tanah rata",
+   "type": "Bus stop",
+   "distance_m": 3150,
+   "source": "osm",
+   "osm": "node/6275832785"
+  },
   "tags": [
    "adventurous",
    "photography",
@@ -6062,7 +6412,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Hire guides for overnight treks; carry leech socks",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Public Bus to Jerantut",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/5580002328"
+  },
   "tags": [
    "adventurous",
    "photography",
@@ -6111,7 +6467,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Casino entry is age-restricted; dress code at some venues",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "First World Hotel",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9711655317"
+  },
   "tags": [
    "lively",
    "kids",
@@ -6155,7 +6517,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Observe warning flags",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Teluk Cempedak",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/13701005710"
+  },
   "tags": [
    "relaxing",
    "local_life",
@@ -6205,9 +6573,11 @@
   "accessible": false,
   "etiquette": "Monsoon months (Nov-Feb) may stop ferries",
   "nearest_transit": {
-   "name": "Tanjung Gemok Jetty",
+   "name": "Kg. Tekek Ferry Terminal",
    "type": "Ferry",
-   "distance_m": 0
+   "distance_m": 2300,
+   "source": "osm",
+   "osm": "way/591495581"
   },
   "tags": [
    "relaxing",
@@ -6301,7 +6671,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Mine tunnels are cool and damp",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Stesen Bas Sungai Lembing",
+   "type": "Bus stop",
+   "distance_m": 1600,
+   "source": "osm",
+   "osm": "node/5166820922"
+  },
   "tags": [
    "educational",
    "hidden_gem",
@@ -6390,7 +6766,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Dress modestly; avoid prayer times; remove shoes",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Casarano",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/14411461751"
+  },
   "tags": [
    "spiritual",
    "photography",
@@ -6434,7 +6816,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Bring sun protection and a change of clothes for water rides.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Legoland",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/9831050862"
+  },
   "tags": [
    "kids",
    "instagrammable",
@@ -6481,7 +6869,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Swimwear required in water park; no outside food in some zones.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Legoland",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/9831050862"
+  },
   "tags": [
    "kids",
    "relaxing"
@@ -6524,7 +6918,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Jalan Sentral 3",
+   "type": "Bus stop",
+   "distance_m": 1500,
+   "source": "osm",
+   "osm": "node/9762006264"
+  },
   "tags": [
    "kids",
    "instagrammable"
@@ -6567,7 +6967,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Jalan Sentral 3",
+   "type": "Bus stop",
+   "distance_m": 1450,
+   "source": "osm",
+   "osm": "node/9762006264"
+  },
   "tags": [
    "kids",
    "lively"
@@ -6611,7 +7017,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Modest dress; photography inside may be restricted.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Johor Bahru Checkpoint (Arrival Boarding)",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4668473981"
+  },
   "tags": [
    "educational",
    "photography",
@@ -6658,7 +7070,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Modest clothing required; robes may be lent; remove shoes; avoid prayer times and Friday midday.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Opposite R&F Mall",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/9793906347"
+  },
   "tags": [
    "spiritual",
    "photography",
@@ -6703,7 +7121,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Remove hats; modest clothing; do not step on thresholds.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bukit Timbalan",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9764633072"
+  },
   "tags": [
    "spiritual",
    "local_life",
@@ -6750,7 +7174,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "UTC Johor",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9764633073"
+  },
   "tags": [
    "local_life",
    "instagrammable",
@@ -6798,7 +7228,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Government offices; limited public access inside.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Menara Landmark",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9764633074"
+  },
   "tags": [
    "photography",
    "quiet"
@@ -6842,7 +7278,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Danga Bay",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/9831002501"
+  },
   "tags": [
    "sunset",
    "relaxing",
@@ -6890,7 +7332,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Swimwear required; bring sun protection.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Kolej Delima INSTEDT",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/11519325457"
+  },
   "tags": [
    "kids",
    "adventurous",
@@ -6935,7 +7383,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Swim only in marked areas; modest swimwear in public areas.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Public Beach Desaru",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/11516226734"
+  },
   "tags": [
    "relaxing",
    "sunset",
@@ -7029,7 +7483,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Marine park rules apply.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Besar Island Jetty",
+   "type": "Ferry",
+   "distance_m": 3450,
+   "source": "osm",
+   "osm": "node/760464554"
+  },
   "tags": [
    "relaxing",
    "adventurous"
@@ -7212,7 +7672,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Terminal Bas dan Teksi Kukup",
+   "type": "Bus station",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "way/201763365"
+  },
   "tags": [
    "local_life",
    "photography",
@@ -7259,7 +7725,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "RHB",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/7185855094"
+  },
   "tags": [
    "photography",
    "local_life"
@@ -7305,7 +7777,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "RHB",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/7185855094"
+  },
   "tags": [
    "relaxing",
    "sunset",
@@ -7354,7 +7832,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Modest clothing; remove shoes; avoid prayer times.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "RHB",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/7185855094"
+  },
   "tags": [
    "spiritual",
    "quiet",
@@ -7489,7 +7973,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Boat required; follow boardwalk only.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Terminal Bas dan Teksi Kukup",
+   "type": "Bus station",
+   "distance_m": 1200,
+   "source": "osm",
+   "osm": "way/201763365"
+  },
   "tags": [
    "quiet",
    "photography",
@@ -7535,7 +8025,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Johor Premium Outlets",
+   "type": "Bus stop",
+   "distance_m": 1100,
+   "source": "osm",
+   "osm": "node/2599466138"
+  },
   "tags": [
    "lively"
   ],
@@ -7577,7 +8073,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bukit Chagar",
+   "type": "LRT",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/13377979326"
+  },
   "tags": [
    "kids",
    "budget",
@@ -7621,7 +8123,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Opposite Wisma Peladang",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/13384560693"
+  },
   "tags": [
    "local_life",
    "budget",
@@ -7668,7 +8176,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Opposite Masjid Pasir Pelangi",
+   "type": "Bus stop",
+   "distance_m": 1100,
+   "source": "osm",
+   "osm": "node/10919363960"
+  },
   "tags": [
    "lively"
   ],
@@ -7710,7 +8224,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Pejabat Fama Negeri Johor",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/10913695416"
+  },
   "tags": [
    "relaxing",
    "sporty",
@@ -7755,7 +8275,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "KFC Stulang Laut",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/9764633068"
+  },
   "tags": [
    "relaxing",
    "sunset",
@@ -7805,7 +8331,9 @@
   "nearest_transit": {
    "name": "Batu Caves",
    "type": "KTM",
-   "distance_m": 300
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "way/1081572645"
   },
   "tags": [
    "spiritual",
@@ -7855,9 +8383,11 @@
   "accessible": true,
   "etiquette": "Swimwear for water zones.",
   "nearest_transit": {
-   "name": "Sunway Lagoon BRT",
-   "type": "BRT",
-   "distance_m": 300
+   "name": "Sunway Pyramid",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/9223854465"
   },
   "tags": [
    "kids",
@@ -7903,7 +8433,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Robes provided for visitors; modest clothing; shoes off; avoid prayer times.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Masjid SSAAS",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/14048353151"
+  },
   "tags": [
    "spiritual",
    "photography",
@@ -7948,7 +8484,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Pangsapuri PKNS Seksyen 7 (Selatan)",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10563322126"
+  },
   "tags": [
    "instagrammable",
    "lively",
@@ -7993,7 +8535,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Sekinchan Bus & Taxi Station",
+   "type": "Bus stop",
+   "distance_m": 750,
+   "source": "osm",
+   "osm": "node/5309667156"
+  },
   "tags": [
    "photography",
    "instagrammable",
@@ -8040,7 +8588,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "No flash photography or torches; keep quiet.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "SRA Pasangan Kampung Kuantan",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/13071895233"
+  },
   "tags": [
    "romantic",
    "photography",
@@ -8087,7 +8641,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Do not feed monkeys; secure food and phones.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Sri Theven Express dropoff",
+   "type": "Bus stop",
+   "distance_m": 1300,
+   "source": "osm",
+   "osm": "node/12057769810"
+  },
   "tags": [
    "educational",
    "photography",
@@ -8135,9 +8695,11 @@
   "accessible": false,
   "etiquette": "Check ferry return times.",
   "nearest_transit": {
-   "name": "Pelabuhan Klang",
-   "type": "KTM",
-   "distance_m": 500
+   "name": "Jeti Pulau Ketam",
+   "type": "Ferry",
+   "distance_m": 1250,
+   "source": "osm",
+   "osm": "node/3735846176"
   },
   "tags": [
    "local_life",
@@ -8185,7 +8747,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Wear grip shoes; check river conditions after rain.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Templer Saujana Garden",
+   "type": "Bus stop",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/8004065831"
+  },
   "tags": [
    "adventurous",
    "relaxing",
@@ -8233,7 +8801,9 @@
   "nearest_transit": {
    "name": "Klang",
    "type": "KTM",
-   "distance_m": 800
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "way/1084713840"
   },
   "tags": [
    "educational",
@@ -8553,9 +9123,11 @@
   "accessible": false,
   "etiquette": "Boat transfers from Jesselton Point; conservation fees apply.",
   "nearest_transit": {
-   "name": "Jesselton Point Ferry Terminal",
-   "type": "Ferry",
-   "distance_m": 0
+   "name": "Rumah Pangsa Bus Stop",
+   "type": "Bus stop",
+   "distance_m": 3950,
+   "source": "osm",
+   "osm": "node/2449627212"
   },
   "tags": [
    "relaxing",
@@ -8603,11 +9175,7 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": null,
-  "nearest_transit": {
-   "name": "Jesselton Point Ferry Terminal",
-   "type": "Ferry",
-   "distance_m": 0
-  },
+  "nearest_transit": null,
   "tags": [
    "relaxing",
    "kids",
@@ -8653,9 +9221,11 @@
   "accessible": false,
   "etiquette": "Do not feed monitor lizards.",
   "nearest_transit": {
-   "name": "Jesselton Point Ferry Terminal",
-   "type": "Ferry",
-   "distance_m": 0
+   "name": "Rumah Pangsa Bus Stop",
+   "type": "Bus stop",
+   "distance_m": 4050,
+   "source": "osm",
+   "osm": "node/2449627212"
   },
   "tags": [
    "relaxing",
@@ -8793,7 +9363,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Do not touch or feed animals; no flash photography.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "bus stop to KK",
+   "type": "Bus stop",
+   "distance_m": 1850,
+   "source": "osm",
+   "osm": "node/6220329885"
+  },
   "tags": [
    "educational",
    "kids",
@@ -8837,7 +9413,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Départ To KK",
+   "type": "Bus stop",
+   "distance_m": 2150,
+   "source": "osm",
+   "osm": "node/5492093222"
+  },
   "tags": [
    "educational",
    "kids"
@@ -8881,7 +9463,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "bus stop to KK",
+   "type": "Bus stop",
+   "distance_m": 2950,
+   "source": "osm",
+   "osm": "node/6220329885"
+  },
   "tags": [
    "educational",
    "quiet",
@@ -9019,9 +9607,11 @@
   "accessible": false,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Jesselton Point Ferry Terminal",
-   "type": "Ferry",
-   "distance_m": 0
+   "name": "Wawasan Plaza",
+   "type": "Bus stop",
+   "distance_m": 3500,
+   "source": "osm",
+   "osm": "node/4723902636"
   },
   "tags": [
    "adventurous",
@@ -9066,7 +9656,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Pasar Besar Kota Kinabalu KK05",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/2475184427"
+  },
   "tags": [
    "sunset",
    "photography",
@@ -9110,7 +9706,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Modest dress required; robes provided. Closed to visitors during prayer times.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Shell Innoprise",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/12087291716"
+  },
   "tags": [
    "spiritual",
    "photography",
@@ -9155,7 +9757,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Taman Sempelang",
+   "type": "Bus stop",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/12089903944"
+  },
   "tags": [
    "educational",
    "kids"
@@ -9198,7 +9806,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Suria Sabah",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4723902487"
+  },
   "tags": [
    "photography",
    "budget"
@@ -9241,7 +9855,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Pasar Besar Kota Kinabalu KK05",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2475184427"
+  },
   "tags": [
    "lively",
    "local_life",
@@ -9288,7 +9908,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Mini Bus Station",
+   "type": "Bus station",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/2124957481"
+  },
   "tags": [
    "educational",
    "quiet"
@@ -9331,7 +9957,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Respectful conduct.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Sek. Men. Tiong Hwa",
+   "type": "Bus stop",
+   "distance_m": 1300,
+   "source": "osm",
+   "osm": "node/1978790639"
+  },
   "tags": [
    "quiet",
    "educational"
@@ -9374,7 +10006,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Dress modestly; remove shoes at shrines.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus Stop Kim Fung Seberang",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/1971316446"
+  },
   "tags": [
    "spiritual",
    "photography",
@@ -9553,9 +10191,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Kota Kinabalu International Airport",
-   "type": "Airport",
-   "distance_m": 2500
+   "name": "SM La Salle (Senior Campus) Bus Stop",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/2451338295"
   },
   "tags": [
    "sunset",
@@ -9649,7 +10289,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Respectful conduct.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/4776262046"
+  },
   "tags": [
    "quiet",
    "educational"
@@ -9778,7 +10424,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Labuan-Limbang Express Platform",
+   "type": "Ferry",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6130570369"
+  },
   "tags": [
    "educational",
    "quiet"
@@ -9821,7 +10473,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Labuan-Limbang Express Platform",
+   "type": "Ferry",
+   "distance_m": 3650,
+   "source": "osm",
+   "osm": "node/6130570369"
+  },
   "tags": [
    "quiet",
    "educational"
@@ -9864,7 +10522,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/4776262046"
+  },
   "tags": [
    "educational",
    "kids"
@@ -9908,7 +10572,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "relaxing",
    "romantic",
@@ -9959,7 +10629,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "educational",
    "photography",
@@ -10007,7 +10683,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "educational",
    "quiet"
@@ -10053,7 +10735,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "educational",
    "photography",
@@ -10099,7 +10787,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Restricted access; grounds usually closed to the public.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "photography",
    "quiet"
@@ -10143,7 +10837,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Keep distance from orangutans; no food in hand; follow ranger guidance.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Free bus to Kuching (n°103)",
+   "type": "Bus stop",
+   "distance_m": 700,
+   "source": "osm",
+   "osm": "node/10017384620"
+  },
   "tags": [
    "adventurous",
    "educational",
@@ -10192,7 +10892,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Trail shoes recommended; macaques snatch food; weather can affect boat crossings.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Taman Negara Bako Jetty",
+   "type": "Ferry",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/11182496441"
+  },
   "tags": [
    "adventurous",
    "photography",
@@ -10241,9 +10947,11 @@
   "accessible": false,
   "etiquette": "Guided access to most caves; bring rain gear; Pinnacles climb is strenuous.",
   "nearest_transit": {
-   "name": "Mulu Airport",
-   "type": "Airport",
-   "distance_m": 3000
+   "name": "Batu Bungan",
+   "type": "Ferry",
+   "distance_m": 1650,
+   "source": "osm",
+   "osm": "node/2629398007"
   },
   "tags": [
    "adventurous",
@@ -10289,7 +10997,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Bring flashlight; caves may be slippery; avoid entering rain.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Pengkalan Lobang",
+   "type": "Ferry",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "node/1549424115"
+  },
   "tags": [
    "adventurous",
    "educational",
@@ -10335,9 +11049,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Miri Airport",
-   "type": "Airport",
-   "distance_m": 9000
+   "name": "Miri Public Bus Station",
+   "type": "Bus station",
+   "distance_m": 1400,
+   "source": "osm",
+   "osm": "way/262797507"
   },
   "tags": [
    "educational",
@@ -10384,7 +11100,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Dress modestly; remove shoes where indicated.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Local Buses",
+   "type": "Bus station",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/4225153093"
+  },
   "tags": [
    "spiritual",
    "quiet",
@@ -10432,11 +11154,7 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Respect longhouse customs; ask before photographing people.",
-  "nearest_transit": {
-   "name": "Bario Airport",
-   "type": "Airport",
-   "distance_m": 1500
-  },
+  "nearest_transit": null,
   "tags": [
    "hidden_gem",
    "adventurous",
@@ -10532,7 +11250,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Ask permission before entering homes; dress modestly.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Pangkalan jety bengoh",
+   "type": "Ferry",
+   "distance_m": 3150,
+   "source": "osm",
+   "osm": "node/13302920198"
+  },
   "tags": [
    "hidden_gem",
    "local_life",
@@ -10578,7 +11302,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Kat museum",
+   "type": "Bus stop",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "node/5480437521"
+  },
   "tags": [
    "kids",
    "educational",
@@ -10625,7 +11355,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 700,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "photography",
    "instagrammable"
@@ -10805,7 +11541,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Free bus to Semenggoh (Orangutan) + bus central + airport (n°103) - information ",
+   "type": "Bus stop",
+   "distance_m": 1550,
+   "source": "osm",
+   "osm": "node/10017387217"
+  },
   "tags": [
    "lively",
    "local_life",
@@ -10853,7 +11595,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Check bloom status before travelling.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Lundu Bus Stand",
+   "type": "Bus station",
+   "distance_m": 1400,
+   "source": "osm",
+   "osm": "node/4989957223"
+  },
   "tags": [
    "adventurous",
    "educational"
@@ -10897,7 +11645,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Swimming at falls depends on conditions.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus Stop Pan Borneo (Miri-Bintulu) KM911",
+   "type": "Bus stop",
+   "distance_m": 1150,
+   "source": "osm",
+   "osm": "node/12474928224"
+  },
   "tags": [
    "adventurous",
    "relaxing"
@@ -10987,7 +11741,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Dress modestly; do not point feet at altars.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "spiritual",
    "photography"
@@ -11033,7 +11793,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "educational",
    "quiet"
@@ -11167,7 +11933,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "educational",
    "kids"
@@ -11212,7 +11984,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
   "tags": [
    "lively",
    "local_life",
@@ -11303,7 +12081,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Kota Bharu",
+   "type": "KTM",
+   "distance_m": 2900,
+   "source": "osm",
+   "osm": "way/458968750"
+  },
   "tags": [
    "photography",
    "educational",
@@ -11350,9 +12134,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Ipoh KTM Station",
-   "type": "KTM",
-   "distance_m": 0
+   "name": "Ipoh Parade",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7188025800"
   },
   "tags": [
    "photography",
@@ -11401,9 +12187,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Ipoh KTM Station",
-   "type": "KTM",
-   "distance_m": 900
+   "name": "12 Panglima Kinta Mosque",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7279204682"
   },
   "tags": [
    "instagrammable",
@@ -11452,7 +12240,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Dress modestly; remove shoes in prayer halls.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Tasek",
+   "type": "Bus stop",
+   "distance_m": 1750,
+   "source": "osm",
+   "osm": "node/7288872860"
+  },
   "tags": [
    "spiritual",
    "photography"
@@ -11496,7 +12290,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Dress modestly.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Wisma Perkeso",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/7194958148"
+  },
   "tags": [
    "spiritual",
    "quiet",
@@ -11542,9 +12342,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Taiping KTM Station",
-   "type": "KTM",
-   "distance_m": 1700
+   "name": "Taiping Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 850,
+   "source": "osm",
+   "osm": "way/1342691730"
   },
   "tags": [
    "relaxing",
@@ -11640,9 +12442,11 @@
   "accessible": true,
   "etiquette": null,
   "nearest_transit": {
-   "name": "Lumut Jetty",
+   "name": "Pangkor Jetty",
    "type": "Ferry",
-   "distance_m": 0
+   "distance_m": 3000,
+   "source": "osm",
+   "osm": "way/560380349"
   },
   "tags": [
    "relaxing",
@@ -11689,7 +12493,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": null,
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Taman Perpaduan",
+   "type": "Bus stop",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/7288872828"
+  },
   "tags": [
    "kids",
    "adventurous"
@@ -11735,7 +12545,13 @@
   "family_friendly": true,
   "accessible": true,
   "etiquette": "Dress modestly; non-Muslims may enter restricted areas only.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Kuala Kangsar Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/514594730"
+  },
   "tags": [
    "spiritual",
    "photography"
@@ -11782,9 +12598,11 @@
   "accessible": true,
   "etiquette": "Modest dress; crowded in the morning.",
   "nearest_transit": {
-   "name": "Kota Bharu central bus stops",
-   "type": "Bus",
-   "distance_m": 300
+   "name": "Bus #10 to PCB beach",
+   "type": "Bus station",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/6938726885"
   },
   "tags": [
    "local_life",
@@ -11836,9 +12654,11 @@
   "accessible": true,
   "etiquette": "Dress modestly (cover shoulders and knees); remove shoes before entering halls; keep voices low.",
   "nearest_transit": {
-   "name": "Tumpat bus stop",
-   "type": "Bus",
-   "distance_m": 3000
+   "name": "Maahad Muhammadi Tumpat",
+   "type": "Bus stop",
+   "distance_m": 1600,
+   "source": "osm",
+   "osm": "node/14102210860"
   },
   "tags": [
    "spiritual",
@@ -11888,9 +12708,11 @@
   "accessible": false,
   "etiquette": "Remove shoes where requested; dress modestly.",
   "nearest_transit": {
-   "name": "Kota Bharu central bus stops",
-   "type": "Bus",
-   "distance_m": 600
+   "name": "Stesen Bas Kota Bharu",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/12660075700"
   },
   "tags": [
    "educational",
@@ -11939,9 +12761,11 @@
   "accessible": true,
   "etiquette": "Non-Muslim visitors should check access; cover arms and legs, women cover hair; avoid prayer times and Friday midday.",
   "nearest_transit": {
-   "name": "Kota Bharu central bus stops",
-   "type": "Bus",
-   "distance_m": 500
+   "name": "Kota Bharu Bus Station",
+   "type": "Bus station",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "way/157560553"
   },
   "tags": [
    "spiritual",
@@ -11988,9 +12812,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; remove shoes; respect prayer times.",
   "nearest_transit": {
-   "name": "Nilam Puri bus stop",
-   "type": "Bus",
-   "distance_m": 500
+   "name": "SMK Kadok",
+   "type": "Bus stop",
+   "distance_m": 3750,
+   "source": "osm",
+   "osm": "node/14098486820"
   },
   "tags": [
    "educational",
@@ -12036,9 +12862,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; swimming can be unsafe in monsoon season (Nov-Feb).",
   "nearest_transit": {
-   "name": "Kota Bharu bus stops",
-   "type": "Bus",
-   "distance_m": 10000
+   "name": "Pantai Cahaya Bulan",
+   "type": "Bus stop",
+   "distance_m": 2400,
+   "source": "osm",
+   "osm": "node/14098611058"
   },
   "tags": [
    "relaxing",
@@ -12089,9 +12917,11 @@
   "accessible": false,
   "etiquette": "Wear proper hiking footwear; check trail and weather conditions; avoid in monsoon floods.",
   "nearest_transit": {
-   "name": "Dabong railway station",
+   "name": "Dabong",
    "type": "KTM",
-   "distance_m": 15000
+   "distance_m": 1300,
+   "source": "osm",
+   "osm": "way/1098148571"
   },
   "tags": [
    "adventurous",
@@ -12139,9 +12969,11 @@
   "accessible": false,
   "etiquette": "Caves can be slippery; use a guide; avoid after heavy rain.",
   "nearest_transit": {
-   "name": "Gua Musang railway station",
+   "name": "Gua Musang",
    "type": "KTM",
-   "distance_m": 1500
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "way/818065196"
   },
   "tags": [
    "adventurous",
@@ -12188,9 +13020,11 @@
   "accessible": true,
   "etiquette": "Closed Fridays; bargain politely in shops.",
   "nearest_transit": {
-   "name": "Kota Bharu central bus stops",
-   "type": "Bus",
-   "distance_m": 800
+   "name": "Padang Garong",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/14102009968"
   },
   "tags": [
    "educational",
@@ -12237,9 +13071,11 @@
   "accessible": false,
   "etiquette": "No photography in some galleries; dress modestly.",
   "nearest_transit": {
-   "name": "Kota Bharu central bus stops",
-   "type": "Bus",
-   "distance_m": 700
+   "name": "SK Padang Garong",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/14102009969"
   },
   "tags": [
    "educational",
@@ -12287,9 +13123,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; remove shoes at mosque; women may need robes.",
   "nearest_transit": {
-   "name": "Kuala Terengganu bus terminal",
-   "type": "Bus",
-   "distance_m": 5000
+   "name": "Express Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 3650,
+   "source": "osm",
+   "osm": "node/5585598421"
   },
   "tags": [
    "photography",
@@ -12338,9 +13176,11 @@
   "accessible": true,
   "etiquette": "Dress modestly; women cover hair; shoes off.",
   "nearest_transit": {
-   "name": "Kuala Ibai bus stop",
-   "type": "Bus",
-   "distance_m": 800
+   "name": "Syahbandar Jetty",
+   "type": "Bus stop",
+   "distance_m": 3350,
+   "source": "osm",
+   "osm": "node/4161926091"
   },
   "tags": [
    "photography",
@@ -12388,9 +13228,11 @@
   "accessible": true,
   "etiquette": "Bargaining is normal; modest dress.",
   "nearest_transit": {
-   "name": "Kuala Terengganu bus terminal",
-   "type": "Bus",
-   "distance_m": 600
+   "name": "Terminal Bas MBKT",
+   "type": "Bus station",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "way/1395006468"
   },
   "tags": [
    "lively",
@@ -12442,9 +13284,11 @@
   "accessible": true,
   "etiquette": "Dress modestly.",
   "nearest_transit": {
-   "name": "Kuala Terengganu bus terminal",
-   "type": "Bus",
-   "distance_m": 4000
+   "name": "Rumah Haji Su Losong",
+   "type": "Bus stop",
+   "distance_m": 1800,
+   "source": "osm",
+   "osm": "node/4811280764"
   },
   "tags": [
    "educational",
@@ -12491,9 +13335,11 @@
   "accessible": true,
   "etiquette": "Be respectful in temples.",
   "nearest_transit": {
-   "name": "Kuala Terengganu bus terminal",
-   "type": "Bus",
-   "distance_m": 500
+   "name": "Terminal Bas MBKT",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/1395006468"
   },
   "tags": [
    "instagrammable",
@@ -12543,9 +13389,11 @@
   "accessible": false,
   "etiquette": "Respect marine park rules; no touching coral; alcohol restricted.",
   "nearest_transit": {
-   "name": "Merang jetty",
+   "name": "Redang Island (Pelangi Jetty)",
    "type": "Ferry",
-   "distance_m": 0
+   "distance_m": 2700,
+   "source": "osm",
+   "osm": "node/9488404258"
   },
   "tags": [
    "relaxing",
@@ -12595,11 +13443,7 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Respect marine park rules; modest dress off the beach.",
-  "nearest_transit": {
-   "name": "Kuala Besut jetty",
-   "type": "Ferry",
-   "distance_m": 0
-  },
+  "nearest_transit": null,
   "tags": [
    "relaxing",
    "adventurous",
@@ -12647,11 +13491,7 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Marine park rules apply.",
-  "nearest_transit": {
-   "name": "Marang jetty",
-   "type": "Ferry",
-   "distance_m": 0
-  },
+  "nearest_transit": null,
   "tags": [
    "relaxing",
    "quiet",
@@ -12699,11 +13539,7 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Boat safety rules; bring insect repellent.",
-  "nearest_transit": {
-   "name": "Kuala Berang bus stop",
-   "type": "Bus",
-   "distance_m": 15000
-  },
+  "nearest_transit": null,
   "tags": [
    "adventurous",
    "relaxing",
@@ -12751,11 +13587,7 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Boat trips may be needed; bring repellent.",
-  "nearest_transit": {
-   "name": "Setiu town bus stop",
-   "type": "Bus",
-   "distance_m": 5000
-  },
+  "nearest_transit": null,
   "tags": [
    "quiet",
    "hidden_gem",
@@ -12802,7 +13634,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Bring your passport or MyKad for the correct ticket rate; outside food is not allowed (baby food excepted). Giant pandas Chen Xing and Xiao Yue have been on show since January 2026.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Zoo Negara",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/1769223327"
+  },
   "tags": [
    "kids",
    "educational",
@@ -12854,7 +13692,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "The Forest Skywalk is an extra ticket (RM15 with MyKad, RM40 without) and children under 7 may not go on it; it closes in rain and on Fridays. The old canopy walkway is permanently closed.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "SK Selayang Utama",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/9528637663"
+  },
   "tags": [
    "adventurous",
    "educational",
@@ -12908,9 +13752,11 @@
   "accessible": false,
   "etiquette": "Entry and the guided tour are free; hands-on pewter workshops (School of Hard Knocks, The Foundry) are paid and best booked ahead.",
   "nearest_transit": {
-   "name": "Wangsa Maju LRT",
-   "type": "LRT",
-   "distance_m": 1600
+   "name": "Setapak Industrial Area",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/7319287114"
   },
   "tags": [
    "educational",
@@ -13065,7 +13911,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Big waves and rough seas in the north-east monsoon (November to March), when many places close. Visit the turtle hatchery at night.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Cherating Village",
+   "type": "Bus stop",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/4186748679"
+  },
   "tags": [
    "relaxing",
    "sporty",
@@ -13112,7 +13964,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "The tea houses are on the main road between Tanah Rata and Ringlet; watch for the signboard. Some listings mention a small fee to walk into the plantation.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus Stop (From KL)",
+   "type": "Bus stop",
+   "distance_m": 2050,
+   "source": "osm",
+   "osm": "node/5913026385"
+  },
   "tags": [
    "instagrammable",
    "relaxing",
@@ -13163,9 +14021,11 @@
   "accessible": false,
   "etiquette": "Height limits apply on many rides and pregnant visitors may not ride. Online tickets are cheaper than walk-in and valid on the chosen day only.",
   "nearest_transit": {
-   "name": "Awana SkyWay cable car (SkyAvenue)",
-   "type": "None",
-   "distance_m": 300
+   "name": "First World Hotel",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9711655317"
   },
   "tags": [
    "kids",
@@ -13215,7 +14075,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Feeding times for seals and penguins are posted at the entrance; the exit passes through a shop.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Awana Pier",
+   "type": "Ferry",
+   "distance_m": 3250,
+   "source": "osm",
+   "osm": "node/585049822"
+  },
   "tags": [
    "kids",
    "educational"
@@ -13315,11 +14181,7 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Visits are only by registered tour boats from Langkawi (about 45-60 minutes each way); book at least two days ahead. The fee shown is the park charge; snorkelling packages cost about RM300.",
-  "nearest_transit": {
-   "name": "Langkawi jetties (Kuah)",
-   "type": "Ferry",
-   "distance_m": 30000
-  },
+  "nearest_transit": null,
   "tags": [
    "adventurous",
    "photography",
@@ -13371,7 +14233,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Dry tours (40 minutes to 2 hours) need no special gear; wet river tours need a ranger guide, a group of at least 8 and clothes that can get wet, and may be cancelled after heavy rain. Do not touch the formations.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Bus 66 Ipoh - Kampar",
+   "type": "Bus stop",
+   "distance_m": 3050,
+   "source": "osm",
+   "osm": "node/4584727492"
+  },
   "tags": [
    "adventurous",
    "educational"
@@ -13418,7 +14286,13 @@
   "family_friendly": true,
   "accessible": false,
   "etiquette": "Book with an outfitter with a good safety record; gear and a safety briefing are included. Family trips take children from about 5, the white-water run from about 12.",
-  "nearest_transit": null,
+  "nearest_transit": {
+   "name": "Gopeng Bus and Taxi Terminal",
+   "type": "Bus stop",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "node/2854344986"
+  },
   "tags": [
    "adventurous",
    "sporty"

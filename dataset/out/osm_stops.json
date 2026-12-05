@@ -1,0 +1,3932 @@
+{
+ "generated": "2026-12-04",
+ "rule": "nearest named bus/rail stop within 5000 m; ferry only if nothing else; else null",
+ "licence": "(c) OpenStreetMap contributors, ODbL 1.0",
+ "summary": {
+  "JHR": {
+   "places": 60,
+   "before": 2,
+   "after": 53,
+   "walk": 51,
+   "changed": 52,
+   "cleared": 0,
+   "osm_stops": 7820
+  },
+  "KDH": {
+   "places": 27,
+   "before": 4,
+   "after": 21,
+   "walk": 12,
+   "changed": 19,
+   "cleared": 1,
+   "osm_stops": 46
+  },
+  "KTN": {
+   "places": 22,
+   "before": 22,
+   "after": 21,
+   "walk": 14,
+   "changed": 21,
+   "cleared": 1,
+   "osm_stops": 159
+  },
+  "KUL": {
+   "places": 60,
+   "before": 59,
+   "after": 60,
+   "walk": 60,
+   "changed": 60,
+   "cleared": 0,
+   "osm_stops": 2825
+  },
+  "LBN": {
+   "places": 14,
+   "before": 1,
+   "after": 10,
+   "walk": 8,
+   "changed": 10,
+   "cleared": 0,
+   "osm_stops": 5
+  },
+  "MLK": {
+   "places": 55,
+   "before": 46,
+   "after": 54,
+   "walk": 51,
+   "changed": 54,
+   "cleared": 0,
+   "osm_stops": 82
+  },
+  "NSN": {
+   "places": 23,
+   "before": 4,
+   "after": 23,
+   "walk": 12,
+   "changed": 23,
+   "cleared": 0,
+   "osm_stops": 348
+  },
+  "PHG": {
+   "places": 53,
+   "before": 2,
+   "after": 44,
+   "walk": 36,
+   "changed": 44,
+   "cleared": 0,
+   "osm_stops": 7377
+  },
+  "PJY": {
+   "places": 14,
+   "before": 0,
+   "after": 14,
+   "walk": 14,
+   "changed": 14,
+   "cleared": 0,
+   "osm_stops": 491
+  },
+  "PLS": {
+   "places": 14,
+   "before": 4,
+   "after": 11,
+   "walk": 10,
+   "changed": 11,
+   "cleared": 0,
+   "osm_stops": 15
+  },
+  "PNG": {
+   "places": 60,
+   "before": 60,
+   "after": 60,
+   "walk": 57,
+   "changed": 60,
+   "cleared": 0,
+   "osm_stops": 704
+  },
+  "PRK": {
+   "places": 32,
+   "before": 15,
+   "after": 29,
+   "walk": 23,
+   "changed": 29,
+   "cleared": 0,
+   "osm_stops": 550
+  },
+  "SBH": {
+   "places": 60,
+   "before": 5,
+   "after": 39,
+   "walk": 30,
+   "changed": 39,
+   "cleared": 1,
+   "osm_stops": 229
+  },
+  "SGR": {
+   "places": 25,
+   "before": 6,
+   "after": 24,
+   "walk": 22,
+   "changed": 21,
+   "cleared": 0,
+   "osm_stops": 5997
+  },
+  "SWK": {
+   "places": 64,
+   "before": 3,
+   "after": 49,
+   "walk": 39,
+   "changed": 49,
+   "cleared": 1,
+   "osm_stops": 159
+  },
+  "TRG": {
+   "places": 22,
+   "before": 22,
+   "after": 17,
+   "walk": 9,
+   "changed": 17,
+   "cleared": 5,
+   "osm_stops": 33
+  }
+ },
+ "stops": {
+  "att-jhr-001": {
+   "name": "Legoland",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/9831050862"
+  },
+  "att-jhr-002": {
+   "name": "Legoland",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/9831050862"
+  },
+  "att-jhr-003": {
+   "name": "Jalan Sentral 3",
+   "type": "Bus stop",
+   "distance_m": 1500,
+   "source": "osm",
+   "osm": "node/9762006264"
+  },
+  "att-jhr-004": {
+   "name": "Jalan Sentral 3",
+   "type": "Bus stop",
+   "distance_m": 1450,
+   "source": "osm",
+   "osm": "node/9762006264"
+  },
+  "att-jhr-005": {
+   "name": "Johor Bahru Checkpoint (Arrival Boarding)",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4668473981"
+  },
+  "att-jhr-006": {
+   "name": "Opposite R&F Mall",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/9793906347"
+  },
+  "att-jhr-007": {
+   "name": "Bukit Timbalan",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9764633072"
+  },
+  "att-jhr-008": {
+   "name": "UTC Johor",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9764633073"
+  },
+  "att-jhr-009": {
+   "name": "Menara Landmark",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9764633074"
+  },
+  "att-jhr-010": {
+   "name": "Danga Bay",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/9831002501"
+  },
+  "att-jhr-011": {
+   "name": "Kolej Delima INSTEDT",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/11519325457"
+  },
+  "att-jhr-012": {
+   "name": "Public Beach Desaru",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/11516226734"
+  },
+  "att-jhr-013": null,
+  "att-jhr-014": {
+   "name": "Besar Island Jetty",
+   "type": "Ferry",
+   "distance_m": 3450,
+   "source": "osm",
+   "osm": "node/760464554"
+  },
+  "att-jhr-015": null,
+  "att-jhr-016": null,
+  "att-jhr-017": null,
+  "att-jhr-018": {
+   "name": "Terminal Bas dan Teksi Kukup",
+   "type": "Bus station",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "way/201763365"
+  },
+  "att-jhr-019": {
+   "name": "RHB",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/7185855094"
+  },
+  "att-jhr-020": {
+   "name": "RHB",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/7185855094"
+  },
+  "att-jhr-021": {
+   "name": "RHB",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/7185855094"
+  },
+  "att-jhr-022": null,
+  "att-jhr-023": null,
+  "att-jhr-024": {
+   "name": "Terminal Bas dan Teksi Kukup",
+   "type": "Bus station",
+   "distance_m": 1200,
+   "source": "osm",
+   "osm": "way/201763365"
+  },
+  "att-jhr-025": {
+   "name": "Johor Premium Outlets",
+   "type": "Bus stop",
+   "distance_m": 1100,
+   "source": "osm",
+   "osm": "node/2599466138"
+  },
+  "att-jhr-026": {
+   "name": "Bukit Chagar",
+   "type": "LRT",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/13377979326"
+  },
+  "att-jhr-027": {
+   "name": "Opposite Wisma Peladang",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/13384560693"
+  },
+  "att-jhr-028": {
+   "name": "Opposite Masjid Pasir Pelangi",
+   "type": "Bus stop",
+   "distance_m": 1100,
+   "source": "osm",
+   "osm": "node/10919363960"
+  },
+  "att-jhr-029": {
+   "name": "Pejabat Fama Negeri Johor",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/10913695416"
+  },
+  "att-jhr-030": {
+   "name": "KFC Stulang Laut",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/9764633068"
+  },
+  "res-jhr-001": {
+   "name": "Wisma Persekutuan",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4998916522"
+  },
+  "res-jhr-002": {
+   "name": "Kluang",
+   "type": "KTM",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "way/1147661728"
+  },
+  "res-jhr-003": {
+   "name": "PPR Sri Stulang",
+   "type": "Bus stop",
+   "distance_m": 750,
+   "source": "osm",
+   "osm": "node/14338214407"
+  },
+  "res-jhr-004": {
+   "name": "Opposite Surau Nur Hidayah",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/9831031293"
+  },
+  "res-jhr-005": {
+   "name": "Bangunan Komuniti",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9845792493"
+  },
+  "res-jhr-006": {
+   "name": "RHB",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/7185855094"
+  },
+  "res-jhr-007": {
+   "name": "Terminal Bus Bentayan",
+   "type": "Bus station",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/14351654808"
+  },
+  "res-jhr-008": {
+   "name": "Terminal Bas dan Teksi Kukup",
+   "type": "Bus station",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "way/201763365"
+  },
+  "res-jhr-009": {
+   "name": "Majlis Daerah Mersing",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/10924659545"
+  },
+  "res-jhr-010": {
+   "name": "Public Beach Desaru",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/11516226734"
+  },
+  "res-jhr-011": {
+   "name": "UTC Johor",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/9764633073"
+  },
+  "res-jhr-012": {
+   "name": "Opposite Stadium Larkin",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/10921839904"
+  },
+  "res-jhr-013": {
+   "name": "Warung Saga",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/13384625924"
+  },
+  "res-jhr-014": {
+   "name": "Hutan Bandar 02",
+   "type": "Bus stop",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/9764633080"
+  },
+  "res-jhr-015": null,
+  "res-jhr-016": {
+   "name": "Jalan Bakau Condong",
+   "type": "Bus stop",
+   "distance_m": 550,
+   "source": "osm",
+   "osm": "node/12436874229"
+  },
+  "res-jhr-017": {
+   "name": "Terminal Bas Ekspres Batu Pahat",
+   "type": "Bus station",
+   "distance_m": 550,
+   "source": "osm",
+   "osm": "node/5739382294"
+  },
+  "res-jhr-018": {
+   "name": "Bus Terminal Segamat",
+   "type": "Bus station",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "way/199312780"
+  },
+  "res-jhr-019": {
+   "name": "Kulai Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "way/201940967"
+  },
+  "res-jhr-020": {
+   "name": "Sekolah Kebangsaan Seri Setia Jaya",
+   "type": "Bus stop",
+   "distance_m": 1600,
+   "source": "osm",
+   "osm": "node/11515698466"
+  },
+  "res-jhr-021": {
+   "name": "Danga Bay",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/9831002501"
+  },
+  "res-jhr-022": {
+   "name": "Sekolah Jenis Kebangsaan (C) Foon Yew 1",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/12436669437"
+  },
+  "res-jhr-023": {
+   "name": "Johor Bahru Sentral",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/3941631341"
+  },
+  "res-jhr-024": {
+   "name": "Terminal Bentayan Muar",
+   "type": "Bus station",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "way/493905394"
+  },
+  "res-jhr-025": {
+   "name": "RHB",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/7185855094"
+  },
+  "res-jhr-026": {
+   "name": "Jalan Sutera 04",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/11514398473"
+  },
+  "res-jhr-027": {
+   "name": "Jabatan Lingkaran Dalam",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/9764620492"
+  },
+  "res-jhr-028": {
+   "name": "UTC Johor",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/9764633073"
+  },
+  "res-jhr-029": {
+   "name": "Danga City Mall",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/1868473671"
+  },
+  "res-jhr-030": {
+   "name": "Court Mammoth 01",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/9764633079"
+  },
+  "att-kdh-001": {
+   "name": "Telaga Harbor",
+   "type": "Ferry",
+   "distance_m": 2850,
+   "source": "osm",
+   "osm": "node/7287959985"
+  },
+  "att-kdh-002": {
+   "name": "Awana Pier",
+   "type": "Ferry",
+   "distance_m": 3600,
+   "source": "osm",
+   "osm": "node/585049822"
+  },
+  "att-kdh-003": null,
+  "att-kdh-004": {
+   "name": "Telaga Harbor",
+   "type": "Ferry",
+   "distance_m": 2800,
+   "source": "osm",
+   "osm": "node/7287959985"
+  },
+  "att-kdh-005": {
+   "name": "Kuah Jetty",
+   "type": "Ferry",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/633356199"
+  },
+  "att-kdh-006": null,
+  "att-kdh-007": {
+   "name": "Bus to Ferry",
+   "type": "Bus stop",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/12597663901"
+  },
+  "att-kdh-008": {
+   "name": "Hentian Seberang Perak",
+   "type": "Bus stop",
+   "distance_m": 850,
+   "source": "osm",
+   "osm": "node/11583775616"
+  },
+  "att-kdh-009": null,
+  "att-kdh-010": null,
+  "att-kdh-011": {
+   "name": "Awana Pier",
+   "type": "Ferry",
+   "distance_m": 3250,
+   "source": "osm",
+   "osm": "node/585049822"
+  },
+  "att-kdh-012": null,
+  "att-kdh-013": null,
+  "res-kdh-001": {
+   "name": "Awana Pier",
+   "type": "Ferry",
+   "distance_m": 3600,
+   "source": "osm",
+   "osm": "node/585049822"
+  },
+  "res-kdh-002": {
+   "name": "Awana Pier",
+   "type": "Ferry",
+   "distance_m": 4100,
+   "source": "osm",
+   "osm": "node/585049822"
+  },
+  "res-kdh-003": {
+   "name": "Awana Pier",
+   "type": "Ferry",
+   "distance_m": 3700,
+   "source": "osm",
+   "osm": "node/585049822"
+  },
+  "res-kdh-004": {
+   "name": "Awana Pier",
+   "type": "Ferry",
+   "distance_m": 3900,
+   "source": "osm",
+   "osm": "node/585049822"
+  },
+  "res-kdh-005": {
+   "name": "Kuah Jetty",
+   "type": "Ferry",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/633356199"
+  },
+  "res-kdh-006": {
+   "name": "Bus to Ferry",
+   "type": "Bus stop",
+   "distance_m": 700,
+   "source": "osm",
+   "osm": "node/12597663901"
+  },
+  "res-kdh-007": {
+   "name": "Bus to Ferry",
+   "type": "Bus stop",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/12597663901"
+  },
+  "res-kdh-008": {
+   "name": "Kuala Kedah Jetty",
+   "type": "Ferry",
+   "distance_m": 1100,
+   "source": "osm",
+   "osm": "node/1756913499"
+  },
+  "res-kdh-009": {
+   "name": "Bus to Ferry",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/12597663901"
+  },
+  "res-kdh-010": {
+   "name": "Telaga Harbor",
+   "type": "Ferry",
+   "distance_m": 1750,
+   "source": "osm",
+   "osm": "node/7287959985"
+  },
+  "res-kdh-011": {
+   "name": "KTM Station",
+   "type": "Bus stop",
+   "distance_m": 1200,
+   "source": "osm",
+   "osm": "node/11234247040"
+  },
+  "res-kdh-012": {
+   "name": "Kuah Jetty",
+   "type": "Ferry",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/633356199"
+  },
+  "res-kdh-013": {
+   "name": "Bus to Ferry",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/12597663901"
+  },
+  "res-kdh-014": {
+   "name": "Bus to Ferry",
+   "type": "Bus stop",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "node/12597663901"
+  },
+  "att-ktn-001": {
+   "name": "Bus #10 to PCB beach",
+   "type": "Bus station",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/6938726885"
+  },
+  "att-ktn-002": {
+   "name": "Maahad Muhammadi Tumpat",
+   "type": "Bus stop",
+   "distance_m": 1600,
+   "source": "osm",
+   "osm": "node/14102210860"
+  },
+  "att-ktn-003": {
+   "name": "Stesen Bas Kota Bharu",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/12660075700"
+  },
+  "att-ktn-004": {
+   "name": "Kota Bharu Bus Station",
+   "type": "Bus station",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "way/157560553"
+  },
+  "att-ktn-005": {
+   "name": "SMK Kadok",
+   "type": "Bus stop",
+   "distance_m": 3750,
+   "source": "osm",
+   "osm": "node/14098486820"
+  },
+  "att-ktn-006": {
+   "name": "Pantai Cahaya Bulan",
+   "type": "Bus stop",
+   "distance_m": 2400,
+   "source": "osm",
+   "osm": "node/14098611058"
+  },
+  "att-ktn-007": {
+   "name": "Dabong",
+   "type": "KTM",
+   "distance_m": 1300,
+   "source": "osm",
+   "osm": "way/1098148571"
+  },
+  "att-ktn-008": {
+   "name": "Gua Musang",
+   "type": "KTM",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "way/818065196"
+  },
+  "att-ktn-009": {
+   "name": "Padang Garong",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/14102009968"
+  },
+  "att-ktn-010": {
+   "name": "SK Padang Garong",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/14102009969"
+  },
+  "res-ktn-001": {
+   "name": "Bus #10 to PCB beach",
+   "type": "Bus station",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/6938726885"
+  },
+  "res-ktn-002": {
+   "name": "SMK Penambang",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/14098611073"
+  },
+  "res-ktn-003": {
+   "name": "Stesen Bas Kota Bharu",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/12660075700"
+  },
+  "res-ktn-004": {
+   "name": "Padang Garong",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/14102009968"
+  },
+  "res-ktn-005": {
+   "name": "Pantai Cahaya Bulan",
+   "type": "Bus stop",
+   "distance_m": 2250,
+   "source": "osm",
+   "osm": "node/14098611058"
+  },
+  "res-ktn-006": null,
+  "res-ktn-007": {
+   "name": "Stesen Bas Kota Bharu",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/12660075700"
+  },
+  "res-ktn-008": {
+   "name": "Tumpat",
+   "type": "KTM",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/13709032135"
+  },
+  "res-ktn-009": {
+   "name": "Gua Musang",
+   "type": "KTM",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "way/818065196"
+  },
+  "res-ktn-010": {
+   "name": "Kampung Kok Pasir",
+   "type": "KTM",
+   "distance_m": 2350,
+   "source": "osm",
+   "osm": "way/810697029"
+  },
+  "res-ktn-011": {
+   "name": "Kampung Kok Pasir",
+   "type": "KTM",
+   "distance_m": 3300,
+   "source": "osm",
+   "osm": "way/810697029"
+  },
+  "res-ktn-012": {
+   "name": "Hospital USM",
+   "type": "Bus stop",
+   "distance_m": 2000,
+   "source": "osm",
+   "osm": "node/14102009957"
+  },
+  "att-kul-001": {
+   "name": "KL Hop-on Hop-off Stop 08 - KL Tower",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5151255350"
+  },
+  "att-kul-002": {
+   "name": "KLCC",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10624145825"
+  },
+  "att-kul-003": {
+   "name": "Hop-on Hop-off Stop 16 - Chinatown",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/5151089421"
+  },
+  "att-kul-004": {
+   "name": "Kuala Lumpur Tower",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10621852785"
+  },
+  "att-kul-006": {
+   "name": "KL Hop-on Hop-off Stop 24 - Merdeka Square",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/14127971001"
+  },
+  "att-kul-007": {
+   "name": "KL Hop-on Hop-off Stop 23 - National Mosque",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5151093822"
+  },
+  "att-kul-008": {
+   "name": "Central Market",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/7822870233"
+  },
+  "att-kul-009": {
+   "name": "Pasar Seni",
+   "type": "LRT",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/28224155"
+  },
+  "att-kul-010": {
+   "name": "Central Market",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7822870233"
+  },
+  "att-kul-011": {
+   "name": "Seputih Permai Condominium",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/5201056422"
+  },
+  "att-kul-012": {
+   "name": "KL Hop-on Hop-off Stop 22 - Bird Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5151092521"
+  },
+  "att-kul-013": {
+   "name": "KL Hop-on Hop-off Stop 22 - Bird Park",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5151092521"
+  },
+  "att-kul-014": {
+   "name": "KL Hop-on Hop-off Stop 23 - National Mosque",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5151093822"
+  },
+  "att-kul-015": {
+   "name": "National Museum",
+   "type": "LRT",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "way/588168488"
+  },
+  "att-kul-016": {
+   "name": "Hab Medan Pasar (TSS)",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/10880950604"
+  },
+  "att-kul-017": {
+   "name": "Pavilion",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4282463791"
+  },
+  "att-kul-018": {
+   "name": "Grand Hyatt Hotel",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6176555577"
+  },
+  "att-kul-019": {
+   "name": "Grand Hyatt Hotel",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6176555577"
+  },
+  "att-kul-020": {
+   "name": "Changkat (Hop-on Bus)",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/7425652899"
+  },
+  "att-kul-021": {
+   "name": "Chow Kit",
+   "type": "Monorail",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "way/24375086"
+  },
+  "att-kul-022": {
+   "name": "Masjid Jamek Kampung Bharu",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5454221021"
+  },
+  "att-kul-023": {
+   "name": "KL Hop-on Hop-off Stop 20 - National Museum",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/5151040024"
+  },
+  "att-kul-024": {
+   "name": "KL Hop-on Hop-off Stop 22 - Bird Park",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/5151092521"
+  },
+  "att-kul-025": {
+   "name": "KL Hop-on Hop-off Stop 10 - Aquaria - KLCC Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5151330821"
+  },
+  "att-kul-026": {
+   "name": "KL Hop-on Hop-off Stop 22 - Bird Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5151092521"
+  },
+  "att-kul-027": {
+   "name": "Titiwangsa (West)",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/5629931323"
+  },
+  "att-kul-028": {
+   "name": "KL Hop-on Hop-off Stop 20 - National Museum",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/5151040024"
+  },
+  "att-kul-029": {
+   "name": "LRT Masjid Jamek (LRT Replacement Bus)",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6139823485"
+  },
+  "att-kul-030": {
+   "name": "Hospital Kuala Lumpur (Opp)",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9492037393"
+  },
+  "att-kul-031": {
+   "name": "Setapak Industrial Area",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/7319287114"
+  },
+  "res-kul-001": {
+   "name": "Changkat (Hop-on Bus)",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/7425652899"
+  },
+  "res-kul-002": {
+   "name": "KLCC",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/10624145825"
+  },
+  "res-kul-003": {
+   "name": "Kuala Lumpur Tower",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10621852785"
+  },
+  "res-kul-004": {
+   "name": "Kampung Baru",
+   "type": "LRT",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "way/24375090"
+  },
+  "res-kul-005": {
+   "name": "Hop-on Hop-off Stop 16 - Chinatown",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5151089421"
+  },
+  "res-kul-006": {
+   "name": "Kompleks Selangor",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/3118284180"
+  },
+  "res-kul-007": {
+   "name": "Kota Raya",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4282570195"
+  },
+  "res-kul-008": {
+   "name": "Menara Hap Seng",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/10621646936"
+  },
+  "res-kul-009": {
+   "name": "Quill City Mall 25",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7537317503"
+  },
+  "res-kul-010": {
+   "name": "Grand Hyatt Hotel",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6176555577"
+  },
+  "res-kul-011": {
+   "name": "Bangsar Village",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/5485548723"
+  },
+  "res-kul-012": {
+   "name": "Premise No 83",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5486069821"
+  },
+  "res-kul-013": {
+   "name": "Kraf Tangan",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4937486321"
+  },
+  "res-kul-014": {
+   "name": "Times Square",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/7694046902"
+  },
+  "res-kul-015": {
+   "name": "Palm Court",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5759834621"
+  },
+  "res-kul-016": {
+   "name": "SMK La Salle",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4625323164"
+  },
+  "res-kul-017": {
+   "name": "Kraf Tangan",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4937486321"
+  },
+  "res-kul-018": {
+   "name": "Mid Valley South Court",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/1545809209"
+  },
+  "res-kul-019": {
+   "name": "Bangsar Village",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5485548723"
+  },
+  "res-kul-020": {
+   "name": "LRT Ampang Park (Opp)",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4201454689"
+  },
+  "res-kul-021": {
+   "name": "Times Square",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/7694046902"
+  },
+  "res-kul-022": {
+   "name": "Kota Raya",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4282570195"
+  },
+  "res-kul-023": {
+   "name": "Kraf Tangan",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4937486321"
+  },
+  "res-kul-024": {
+   "name": "Kraf Tangan",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4937486321"
+  },
+  "res-kul-025": {
+   "name": "Pavilion",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4282463791"
+  },
+  "res-kul-026": {
+   "name": "Grand Hyatt Hotel",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6176555577"
+  },
+  "res-kul-027": {
+   "name": "KL Hop-on Hop-off Stop 22 - Bird Park",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/5151092521"
+  },
+  "res-kul-028": {
+   "name": "Kampung Baru",
+   "type": "LRT",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "way/24375090"
+  },
+  "res-kul-029": {
+   "name": "KLCC",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10624145825"
+  },
+  "res-kul-030": {
+   "name": "Pavilion",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4282463791"
+  },
+  "att-lbn-001": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/4776262046"
+  },
+  "att-lbn-002": null,
+  "att-lbn-003": null,
+  "att-lbn-004": {
+   "name": "Labuan-Limbang Express Platform",
+   "type": "Ferry",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6130570369"
+  },
+  "att-lbn-005": {
+   "name": "Labuan-Limbang Express Platform",
+   "type": "Ferry",
+   "distance_m": 3650,
+   "source": "osm",
+   "osm": "node/6130570369"
+  },
+  "att-lbn-006": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/4776262046"
+  },
+  "res-lbn-001": {
+   "name": "Labuan-Limbang Express Platform",
+   "type": "Ferry",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/6130570369"
+  },
+  "res-lbn-002": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/4776262046"
+  },
+  "res-lbn-003": null,
+  "res-lbn-004": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/4776262046"
+  },
+  "res-lbn-005": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4776262046"
+  },
+  "res-lbn-006": {
+   "name": "Jeti Terminal Ferry Kenderaan Labuan",
+   "type": "Ferry",
+   "distance_m": 550,
+   "source": "osm",
+   "osm": "node/4776264900"
+  },
+  "res-lbn-007": null,
+  "res-lbn-008": {
+   "name": "Terminal Feri Antarabangsa Labuan",
+   "type": "Ferry",
+   "distance_m": 2000,
+   "source": "osm",
+   "osm": "node/4776262046"
+  },
+  "att-mlk-001": {
+   "name": "Dataran Pahlawan Jalan Merdeka",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/3860942924"
+  },
+  "att-mlk-002": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-003": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-004": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-005": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-006": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-007": {
+   "name": "Dataran Pahlawan Jalan Merdeka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/3860942924"
+  },
+  "att-mlk-008": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-009": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-010": {
+   "name": "SJK (C) Yok Bin",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/4374967291"
+  },
+  "att-mlk-011": {
+   "name": "SJK (C) Yok Bin",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/4374967291"
+  },
+  "att-mlk-012": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-013": {
+   "name": "Medan Samudera",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4144712294"
+  },
+  "att-mlk-014": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-015": {
+   "name": "Malacca Club",
+   "type": "Bus stop",
+   "distance_m": 1400,
+   "source": "osm",
+   "osm": "node/11813761172"
+  },
+  "att-mlk-016": {
+   "name": "SJK (C) Yok Bin",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4374967291"
+  },
+  "att-mlk-017": {
+   "name": "CIMB Bank",
+   "type": "Bus stop",
+   "distance_m": 1150,
+   "source": "osm",
+   "osm": "node/11813754414"
+  },
+  "att-mlk-018": {
+   "name": "Tun Sri Lanang",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5014524021"
+  },
+  "att-mlk-019": {
+   "name": "M21 to Malacca Central",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/13518302323"
+  },
+  "att-mlk-020": {
+   "name": "M21 to Malacca Central",
+   "type": "Bus stop",
+   "distance_m": 1000,
+   "source": "osm",
+   "osm": "node/13518302323"
+  },
+  "att-mlk-021": {
+   "name": "M21 to Malacca Central",
+   "type": "Bus stop",
+   "distance_m": 1000,
+   "source": "osm",
+   "osm": "node/13518302323"
+  },
+  "att-mlk-022": {
+   "name": "Pulau Besar Jetty",
+   "type": "Ferry",
+   "distance_m": 4450,
+   "source": "osm",
+   "osm": "node/8061398685"
+  },
+  "att-mlk-023": {
+   "name": "Perhentian Jalan Limbongan",
+   "type": "Bus stop",
+   "distance_m": 3950,
+   "source": "osm",
+   "osm": "node/12168595807"
+  },
+  "att-mlk-024": {
+   "name": "Klinik Chin",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4144712293"
+  },
+  "att-mlk-025": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-026": {
+   "name": "Jalan Panglima",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/11813761198"
+  },
+  "att-mlk-027": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "att-mlk-028": {
+   "name": "SJK (C) Yok Bin",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/4374967291"
+  },
+  "att-mlk-029": {
+   "name": "Inter-State Bus",
+   "type": "Bus stop",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/3884913945"
+  },
+  "att-mlk-030": {
+   "name": "Bayview Hotel Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4836479621"
+  },
+  "res-mlk-001": {
+   "name": "Ocean",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/11155917954"
+  },
+  "res-mlk-002": {
+   "name": "Bayview Hotel Melaka",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4836479621"
+  },
+  "res-mlk-003": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-004": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-005": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-006": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-007": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-008": {
+   "name": "Jalan Syed Abdul Aziz",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/5455337422"
+  },
+  "res-mlk-009": {
+   "name": "RTM Melaka",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/11813516350"
+  },
+  "res-mlk-010": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-011": {
+   "name": "Transpod",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4127582789"
+  },
+  "res-mlk-012": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-013": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-014": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-015": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-016": null,
+  "res-mlk-017": {
+   "name": "Malacca Club",
+   "type": "Bus stop",
+   "distance_m": 1250,
+   "source": "osm",
+   "osm": "node/11813761172"
+  },
+  "res-mlk-018": {
+   "name": "Transpod",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/4127582789"
+  },
+  "res-mlk-019": {
+   "name": "Perhentian Jalan Limbongan",
+   "type": "Bus stop",
+   "distance_m": 4000,
+   "source": "osm",
+   "osm": "node/12168595807"
+  },
+  "res-mlk-020": {
+   "name": "Jalan Syed Abdul Aziz",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5455337422"
+  },
+  "res-mlk-021": {
+   "name": "Transpod",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4127582789"
+  },
+  "res-mlk-022": {
+   "name": "Christ Church Melaka",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/2913710279"
+  },
+  "res-mlk-023": {
+   "name": "Tun Sri Lanang",
+   "type": "Bus stop",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "node/5014524021"
+  },
+  "res-mlk-024": {
+   "name": "Bakar Batu",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/11155917956"
+  },
+  "res-mlk-025": {
+   "name": "Malacca Club",
+   "type": "Bus stop",
+   "distance_m": 1300,
+   "source": "osm",
+   "osm": "node/11813761172"
+  },
+  "att-nsn-001": {
+   "name": "Pasaraya Besar Giant Melang",
+   "type": "Bus stop",
+   "distance_m": 3850,
+   "source": "osm",
+   "osm": "node/10859850608"
+  },
+  "att-nsn-002": {
+   "name": "KM 16 (Batu 10)",
+   "type": "Bus stop",
+   "distance_m": 3650,
+   "source": "osm",
+   "osm": "node/2074052129"
+  },
+  "att-nsn-003": {
+   "name": "KM 16 (Batu 10)",
+   "type": "Bus stop",
+   "distance_m": 1750,
+   "source": "osm",
+   "osm": "node/2074052129"
+  },
+  "att-nsn-004": {
+   "name": "Padang Merdeka Port Dickson",
+   "type": "Bus stop",
+   "distance_m": 1150,
+   "source": "osm",
+   "osm": "node/4861632072"
+  },
+  "att-nsn-005": {
+   "name": "Seremban",
+   "type": "KTM",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "way/529035242"
+  },
+  "att-nsn-006": {
+   "name": "Jalan Yam Tuan",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/12917179675"
+  },
+  "att-nsn-007": {
+   "name": "Padang Merdeka Port Dickson",
+   "type": "Bus stop",
+   "distance_m": 1700,
+   "source": "osm",
+   "osm": "node/4861632072"
+  },
+  "att-nsn-008": {
+   "name": "Jalan Sungai Gadut - Rantau",
+   "type": "Bus stop",
+   "distance_m": 1450,
+   "source": "osm",
+   "osm": "node/8050672636"
+  },
+  "att-nsn-009": {
+   "name": "Taman Mengkan",
+   "type": "Bus stop",
+   "distance_m": 700,
+   "source": "osm",
+   "osm": "node/12756750680"
+  },
+  "att-nsn-010": {
+   "name": "Rembau",
+   "type": "KTM",
+   "distance_m": 4400,
+   "source": "osm",
+   "osm": "node/4531069396"
+  },
+  "res-nsn-001": {
+   "name": "Terminal 1",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/11458763154"
+  },
+  "res-nsn-002": {
+   "name": "Jalan Tunku Munawir",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/12622886690"
+  },
+  "res-nsn-003": {
+   "name": "KM 16 (Batu 10)",
+   "type": "Bus stop",
+   "distance_m": 3550,
+   "source": "osm",
+   "osm": "node/2074052129"
+  },
+  "res-nsn-004": {
+   "name": "Hentian Bas Kuala Pilah",
+   "type": "Bus station",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "way/944629668"
+  },
+  "res-nsn-005": {
+   "name": "Shell Jalan Temiang 1",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/14045983044"
+  },
+  "res-nsn-006": {
+   "name": "KM 16 (Batu 10)",
+   "type": "Bus stop",
+   "distance_m": 3150,
+   "source": "osm",
+   "osm": "node/2074052129"
+  },
+  "res-nsn-007": {
+   "name": "Padang Merdeka Port Dickson",
+   "type": "Bus stop",
+   "distance_m": 1900,
+   "source": "osm",
+   "osm": "node/4861632072"
+  },
+  "res-nsn-008": {
+   "name": "Padang Merdeka Port Dickson",
+   "type": "Bus stop",
+   "distance_m": 4050,
+   "source": "osm",
+   "osm": "node/4861632072"
+  },
+  "res-nsn-009": {
+   "name": "Shell Jalan Temiang 1",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/14045983044"
+  },
+  "res-nsn-010": {
+   "name": "Padang Merdeka Port Dickson",
+   "type": "Bus stop",
+   "distance_m": 1050,
+   "source": "osm",
+   "osm": "node/4861632072"
+  },
+  "res-nsn-011": {
+   "name": "Padang Merdeka Port Dickson",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/4861632072"
+  },
+  "res-nsn-012": {
+   "name": "Petronas batu 4",
+   "type": "Bus stop",
+   "distance_m": 3850,
+   "source": "osm",
+   "osm": "node/4854769182"
+  },
+  "res-nsn-013": {
+   "name": "Jalan Saujana Indah",
+   "type": "Bus stop",
+   "distance_m": 1950,
+   "source": "osm",
+   "osm": "node/12050749396"
+  },
+  "att-phg-001": {
+   "name": "Mossy Mountain",
+   "type": "Bus stop",
+   "distance_m": 1900,
+   "source": "osm",
+   "osm": "node/6275828586"
+  },
+  "att-phg-002": {
+   "name": "Bee farm stop from Tanah rata",
+   "type": "Bus stop",
+   "distance_m": 3150,
+   "source": "osm",
+   "osm": "node/6275832785"
+  },
+  "att-phg-003": {
+   "name": "Public Bus to Jerantut",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/5580002328"
+  },
+  "att-phg-004": {
+   "name": "First World Hotel",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9711655317"
+  },
+  "att-phg-005": {
+   "name": "Teluk Cempedak",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/13701005710"
+  },
+  "att-phg-006": {
+   "name": "Kg. Tekek Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 2300,
+   "source": "osm",
+   "osm": "way/591495581"
+  },
+  "att-phg-007": null,
+  "att-phg-008": {
+   "name": "Stesen Bas Sungai Lembing",
+   "type": "Bus stop",
+   "distance_m": 1600,
+   "source": "osm",
+   "osm": "node/5166820922"
+  },
+  "att-phg-009": null,
+  "att-phg-010": {
+   "name": "Casarano",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/14411461751"
+  },
+  "att-phg-011": null,
+  "att-phg-012": {
+   "name": "Cherating Village",
+   "type": "Bus stop",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/4186748679"
+  },
+  "att-phg-013": {
+   "name": "Bus Stop (From KL)",
+   "type": "Bus stop",
+   "distance_m": 2050,
+   "source": "osm",
+   "osm": "node/5913026385"
+  },
+  "att-phg-014": {
+   "name": "First World Hotel",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9711655317"
+  },
+  "res-phg-001": {
+   "name": "Mossy Mountain",
+   "type": "Bus stop",
+   "distance_m": 1900,
+   "source": "osm",
+   "osm": "node/6275828586"
+  },
+  "res-phg-002": {
+   "name": "Bus Stop (From KL)",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5913026385"
+  },
+  "res-phg-003": {
+   "name": "Terminal Freesia, Cameron Highlands",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/6275832985"
+  },
+  "res-phg-004": {
+   "name": "Teluk Cempedak",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/13701005710"
+  },
+  "res-phg-005": {
+   "name": "Terminal Bas Ekspress Temerloh",
+   "type": "Bus station",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "way/366248661"
+  },
+  "res-phg-006": {
+   "name": "Terminal Freesia, Cameron Highlands",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6275832985"
+  },
+  "res-phg-007": {
+   "name": "Taman Kerang",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/11729224531"
+  },
+  "res-phg-008": {
+   "name": "Public Bus to Jerantut",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/5580002328"
+  },
+  "res-phg-009": {
+   "name": "Public Bus to Jerantut",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/5580002328"
+  },
+  "res-phg-010": {
+   "name": "Public Bus to Jerantut",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/5580002328"
+  },
+  "res-phg-011": {
+   "name": "Public Bus to Jerantut",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5580002328"
+  },
+  "res-phg-012": {
+   "name": "Public Bus to Jerantut",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/5580002328"
+  },
+  "res-phg-013": {
+   "name": "Genting Sentral Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "way/1210090689"
+  },
+  "res-phg-014": {
+   "name": "Simpang Bukit Tinggi",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/12087183315"
+  },
+  "res-phg-015": {
+   "name": "Simpang Bukit Tinggi",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/12087183315"
+  },
+  "res-phg-016": {
+   "name": "Simpang Bukit Tinggi",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/12087183315"
+  },
+  "res-phg-017": {
+   "name": "Simpang Bukit Tinggi",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/12087183315"
+  },
+  "res-phg-018": {
+   "name": "Simpang Bukit Tinggi",
+   "type": "Bus stop",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/12087183315"
+  },
+  "res-phg-019": {
+   "name": "Juara Fähranleger",
+   "type": "Ferry",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/8584770806"
+  },
+  "res-phg-020": {
+   "name": "Juara Fähranleger",
+   "type": "Ferry",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/8584770806"
+  },
+  "res-phg-021": {
+   "name": "Pulau Tioman (Tekek)",
+   "type": "Ferry",
+   "distance_m": 1550,
+   "source": "osm",
+   "osm": "node/262577589"
+  },
+  "res-phg-022": {
+   "name": "Kg. Tekek Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "way/591495581"
+  },
+  "res-phg-023": {
+   "name": "Kg. Tekek Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "way/591495581"
+  },
+  "res-phg-024": {
+   "name": "Tioman Island (Genting Jetty)",
+   "type": "Ferry",
+   "distance_m": 2650,
+   "source": "osm",
+   "osm": "node/262577574"
+  },
+  "res-phg-025": null,
+  "res-phg-026": null,
+  "res-phg-027": null,
+  "res-phg-028": null,
+  "res-phg-029": null,
+  "res-phg-030": null,
+  "res-phg-031": {
+   "name": "First World Hotel",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/9711655317"
+  },
+  "res-phg-032": {
+   "name": "IKIP Pahang",
+   "type": "Bus stop",
+   "distance_m": 1250,
+   "source": "osm",
+   "osm": "node/1563274531"
+  },
+  "res-phg-033": {
+   "name": "First World Hotel",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9711655317"
+  },
+  "res-phg-034": {
+   "name": "Genting Sentral Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "way/1210090689"
+  },
+  "res-phg-035": {
+   "name": "Kuantan Parade Pintu Utama",
+   "type": "Bus stop",
+   "distance_m": 550,
+   "source": "osm",
+   "osm": "node/13449955317"
+  },
+  "res-phg-036": {
+   "name": "Golden hills local bus",
+   "type": "Bus stop",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/6564540592"
+  },
+  "res-phg-037": {
+   "name": "First World Hotel",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9711655317"
+  },
+  "res-phg-038": {
+   "name": "Seri Kuantan Square",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/8573778817"
+  },
+  "res-phg-039": {
+   "name": "Serambi Teruntum",
+   "type": "Bus stop",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/14382606429"
+  },
+  "att-pjy-001": {
+   "name": "Putra Square",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5645453821"
+  },
+  "att-pjy-002": {
+   "name": "Kompleks B / Laman Perdana (Timur)",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/8141224943"
+  },
+  "att-pjy-003": {
+   "name": "Putra Square",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/11409097966"
+  },
+  "att-pjy-004": {
+   "name": "Kompleks Lanai",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/11470443833"
+  },
+  "att-pjy-005": {
+   "name": "Pangsapuri Putra Harmoni P9",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10723067412"
+  },
+  "att-pjy-006": {
+   "name": "Kompleks B / Laman Perdana (Timur)",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/8141224943"
+  },
+  "res-pjy-001": {
+   "name": "Terminal Putrajaya Sentral",
+   "type": "Bus station",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "way/1164909160"
+  },
+  "res-pjy-002": {
+   "name": "Terminal Putrajaya Sentral",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/1164909160"
+  },
+  "res-pjy-003": {
+   "name": "Terminal Putrajaya Sentral",
+   "type": "Bus station",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "way/1164909160"
+  },
+  "res-pjy-004": {
+   "name": "Terminal Putrajaya Sentral",
+   "type": "Bus station",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "way/1164909160"
+  },
+  "res-pjy-005": {
+   "name": "Terminal Putrajaya Sentral",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/1164909160"
+  },
+  "res-pjy-006": {
+   "name": "Terminal Putrajaya Sentral",
+   "type": "Bus station",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "way/1164909160"
+  },
+  "res-pjy-007": {
+   "name": "Terminal Putrajaya Sentral",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/1164909160"
+  },
+  "res-pjy-008": {
+   "name": "Terminal Putrajaya Sentral",
+   "type": "Bus station",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "way/1164909160"
+  },
+  "att-pls-001": null,
+  "att-pls-002": null,
+  "att-pls-003": {
+   "name": "Terminal Bukit Lagi",
+   "type": "Bus station",
+   "distance_m": 1050,
+   "source": "osm",
+   "osm": "way/1064752390"
+  },
+  "att-pls-004": {
+   "name": "Terminal Bukit Lagi",
+   "type": "Bus station",
+   "distance_m": 1050,
+   "source": "osm",
+   "osm": "way/1064752390"
+  },
+  "att-pls-005": {
+   "name": "Arau",
+   "type": "KTM",
+   "distance_m": 3150,
+   "source": "osm",
+   "osm": "node/13854431944"
+  },
+  "att-pls-006": {
+   "name": "Kuala Perlis Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/546673882"
+  },
+  "res-pls-001": {
+   "name": "Kuala Perlis Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "way/546673882"
+  },
+  "res-pls-002": {
+   "name": "Terminal Bukit Lagi",
+   "type": "Bus station",
+   "distance_m": 1050,
+   "source": "osm",
+   "osm": "way/1064752390"
+  },
+  "res-pls-003": {
+   "name": "Bus to Hat Yai (70 baht)",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/4085829622"
+  },
+  "res-pls-004": null,
+  "res-pls-005": {
+   "name": "Terminal Bukit Lagi",
+   "type": "Bus station",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "way/1064752390"
+  },
+  "res-pls-006": {
+   "name": "Hub Bas Arau",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/1257498629"
+  },
+  "res-pls-007": {
+   "name": "Terminal Bukit Lagi",
+   "type": "Bus station",
+   "distance_m": 1200,
+   "source": "osm",
+   "osm": "way/1064752390"
+  },
+  "res-pls-008": {
+   "name": "Kuala Perlis Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/546673882"
+  },
+  "att-png-001": {
+   "name": "Kampung Kolam",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/1821269559"
+  },
+  "att-png-002": {
+   "name": "Restoran Kapitan",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/5470506922"
+  },
+  "att-png-003": {
+   "name": "Love Lane",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4948509220"
+  },
+  "att-png-004": {
+   "name": "Dewan Sri Pinang",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9177853666"
+  },
+  "att-png-005": {
+   "name": "Jetty B",
+   "type": "Bus station",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9119710650"
+  },
+  "att-png-006": {
+   "name": "Jetty A",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10039599220"
+  },
+  "att-png-007": {
+   "name": "Esplanade Grounds",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/9177853667"
+  },
+  "att-png-008": {
+   "name": "SMK St. Xavier",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9033666014"
+  },
+  "att-png-009": {
+   "name": "Upper Station",
+   "type": "Rail",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/5319296471"
+  },
+  "att-png-010": {
+   "name": "Klinik Desa Paya Terubong",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/9164354776"
+  },
+  "att-png-011": {
+   "name": "Hop On Hop Off Stop 17 Holiday Inn",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/4409006393"
+  },
+  "att-png-012": {
+   "name": "National Park",
+   "type": "Bus stop",
+   "distance_m": 1950,
+   "source": "osm",
+   "osm": "node/1712381160"
+  },
+  "att-png-013": {
+   "name": "Queensbay Mall",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/1674110999"
+  },
+  "att-png-014": {
+   "name": "Kem Wataniah 509",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1610800796"
+  },
+  "att-png-015": {
+   "name": "Kampung Kolam",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1821269559"
+  },
+  "att-png-016": {
+   "name": "Dewan Sri Pinang",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9177853666"
+  },
+  "att-png-017": {
+   "name": "Botanical Gardens",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/355426900"
+  },
+  "att-png-018": {
+   "name": "Escape from",
+   "type": "Bus stop",
+   "distance_m": 1150,
+   "source": "osm",
+   "osm": "node/2666669702"
+  },
+  "att-png-019": {
+   "name": "Tropical Spice Westward",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4655206852"
+  },
+  "att-png-020": {
+   "name": "Teluk Bahang Hub",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/4992378921"
+  },
+  "att-png-021": {
+   "name": "Batu Maung Hub",
+   "type": "Bus stop",
+   "distance_m": 2150,
+   "source": "osm",
+   "osm": "node/1928903079"
+  },
+  "att-png-022": {
+   "name": "Bus stop 1 hop on hop off start beach route/city route",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/1822544284"
+  },
+  "att-png-023": {
+   "name": "Transfer Road",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6874405343"
+  },
+  "att-png-024": {
+   "name": "Container Hotel",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1707945854"
+  },
+  "att-png-025": {
+   "name": "Jejantas Terminal Feri",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5783629554"
+  },
+  "att-png-026": {
+   "name": "Kampung Kolam",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1821269559"
+  },
+  "att-png-027": {
+   "name": "National Park",
+   "type": "Bus stop",
+   "distance_m": 2650,
+   "source": "osm",
+   "osm": "node/1712381160"
+  },
+  "att-png-028": {
+   "name": "Love Lane",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/1823784647"
+  },
+  "att-png-029": {
+   "name": "Hop On Hop Off Stop 17 Holiday Inn",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4409006393"
+  },
+  "att-png-030": {
+   "name": "Church Street Pier",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/250284170"
+  },
+  "res-png-001": {
+   "name": "hop on hop off busstop 12 city tour",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/4665244190"
+  },
+  "res-png-002": {
+   "name": "Love Lane",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1823784647"
+  },
+  "res-png-003": {
+   "name": "Bank OCBC",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9177853654"
+  },
+  "res-png-004": {
+   "name": "Container Hotel",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1707945854"
+  },
+  "res-png-005": {
+   "name": "Kapitan Keling Mosque",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6973922601"
+  },
+  "res-png-006": {
+   "name": "Bank OCBC",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/9177853654"
+  },
+  "res-png-007": {
+   "name": "Sri Bahari",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6605340987"
+  },
+  "res-png-008": {
+   "name": "Transfer Road",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6874405343"
+  },
+  "res-png-009": {
+   "name": "Sri Bahari",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/6605340987"
+  },
+  "res-png-010": {
+   "name": "Ambank Paya Terubong",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/1930565542"
+  },
+  "res-png-011": {
+   "name": "Penang Plaza",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/11645191180"
+  },
+  "res-png-012": {
+   "name": "TM Point",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/1610800773"
+  },
+  "res-png-013": {
+   "name": "Bus stop 1 hop on hop off start beach route/city route",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/1822544284"
+  },
+  "res-png-014": {
+   "name": "SJK (C) Union",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/1823782372"
+  },
+  "res-png-015": {
+   "name": "Kapitan Keling Mosque",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6973922601"
+  },
+  "res-png-016": {
+   "name": "Bank OCBC",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/9177853654"
+  },
+  "res-png-017": {
+   "name": "Little India",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/6467510686"
+  },
+  "res-png-018": {
+   "name": "Transfer Road",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6874405343"
+  },
+  "res-png-019": {
+   "name": "Love Lane",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4948509220"
+  },
+  "res-png-020": {
+   "name": "TM Point",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/1610800773"
+  },
+  "res-png-021": {
+   "name": "Church Street Pier",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/250284170"
+  },
+  "res-png-022": {
+   "name": "Free School Gardens",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/9848448693"
+  },
+  "res-png-023": {
+   "name": "Kem Wataniah 509",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1610800796"
+  },
+  "res-png-024": {
+   "name": "Balai Polis",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/9177853655"
+  },
+  "res-png-025": {
+   "name": "Golden Sands & Rasa Sayang",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/2997525328"
+  },
+  "res-png-026": {
+   "name": "Church Street Pier",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/250284170"
+  },
+  "res-png-027": {
+   "name": "Hospital Loh Guan Lye",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/1709370259"
+  },
+  "res-png-028": {
+   "name": "Jalan Patani",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/11109056161"
+  },
+  "res-png-029": {
+   "name": "Chinese Recreation Club",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/1610800815"
+  },
+  "res-png-030": {
+   "name": "Midlands One Stop Centre",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/6605390789"
+  },
+  "att-prk-001": {
+   "name": "Kota Bharu",
+   "type": "KTM",
+   "distance_m": 2900,
+   "source": "osm",
+   "osm": "way/458968750"
+  },
+  "att-prk-002": {
+   "name": "Ipoh Parade",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7188025800"
+  },
+  "att-prk-003": {
+   "name": "12 Panglima Kinta Mosque",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7279204682"
+  },
+  "att-prk-004": {
+   "name": "Tasek",
+   "type": "Bus stop",
+   "distance_m": 1750,
+   "source": "osm",
+   "osm": "node/7288872860"
+  },
+  "att-prk-005": {
+   "name": "Wisma Perkeso",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/7194958148"
+  },
+  "att-prk-006": {
+   "name": "Taiping Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 850,
+   "source": "osm",
+   "osm": "way/1342691730"
+  },
+  "att-prk-007": null,
+  "att-prk-008": {
+   "name": "Pangkor Jetty",
+   "type": "Ferry",
+   "distance_m": 3000,
+   "source": "osm",
+   "osm": "way/560380349"
+  },
+  "att-prk-009": {
+   "name": "Taman Perpaduan",
+   "type": "Bus stop",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/7288872828"
+  },
+  "att-prk-010": {
+   "name": "Kuala Kangsar Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/514594730"
+  },
+  "att-prk-011": {
+   "name": "Bus 66 Ipoh - Kampar",
+   "type": "Bus stop",
+   "distance_m": 3050,
+   "source": "osm",
+   "osm": "node/4584727492"
+  },
+  "att-prk-012": {
+   "name": "Gopeng Bus and Taxi Terminal",
+   "type": "Bus stop",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "node/2854344986"
+  },
+  "res-prk-001": {
+   "name": "12 Panglima Kinta Mosque",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/7279204682"
+  },
+  "res-prk-002": {
+   "name": "12 Panglima Kinta Mosque",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/7279204682"
+  },
+  "res-prk-003": {
+   "name": "12 Panglima Kinta Mosque",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/7279204682"
+  },
+  "res-prk-004": {
+   "name": "12 Panglima Kinta Mosque",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7279204682"
+  },
+  "res-prk-005": {
+   "name": "12 Panglima Kinta Mosque",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7279204682"
+  },
+  "res-prk-006": {
+   "name": "12 Panglima Kinta Mosque",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/7279204682"
+  },
+  "res-prk-007": {
+   "name": "12 Panglima Kinta Mosque",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/7279204682"
+  },
+  "res-prk-008": {
+   "name": "JKR Ipoh",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/7188025793"
+  },
+  "res-prk-009": {
+   "name": "04 Little India",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/7279204673"
+  },
+  "res-prk-010": {
+   "name": "Taiping",
+   "type": "KTM",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "way/450557523"
+  },
+  "res-prk-011": {
+   "name": "Sungai Pinang Ferry Terminal",
+   "type": "Ferry",
+   "distance_m": 2850,
+   "source": "osm",
+   "osm": "way/560380244"
+  },
+  "res-prk-012": {
+   "name": "Kuala Kangsar Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/514594730"
+  },
+  "res-prk-013": null,
+  "res-prk-014": null,
+  "res-prk-015": {
+   "name": "UTC Ipoh Perak",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/12616091302"
+  },
+  "res-prk-016": {
+   "name": "SKMGS",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/7279468103"
+  },
+  "res-prk-017": {
+   "name": "SMK Jalan Pasir Puteh",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/7282100893"
+  },
+  "res-prk-018": {
+   "name": "Taman Kampar Perdana, Jalan Ipoh - Kuala Lumpur",
+   "type": "Bus stop",
+   "distance_m": 1300,
+   "source": "osm",
+   "osm": "node/9482868471"
+  },
+  "res-prk-019": {
+   "name": "06 Telekom Malaysia",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/7279204675"
+  },
+  "res-prk-020": {
+   "name": "Stesen Bas & Teksi Seri Manjung",
+   "type": "Bus station",
+   "distance_m": 3800,
+   "source": "osm",
+   "osm": "way/312848816"
+  },
+  "att-sbh-001": null,
+  "att-sbh-002": null,
+  "att-sbh-003": null,
+  "att-sbh-004": null,
+  "att-sbh-005": null,
+  "att-sbh-006": null,
+  "att-sbh-007": {
+   "name": "Rumah Pangsa Bus Stop",
+   "type": "Bus stop",
+   "distance_m": 3950,
+   "source": "osm",
+   "osm": "node/2449627212"
+  },
+  "att-sbh-008": null,
+  "att-sbh-009": {
+   "name": "Rumah Pangsa Bus Stop",
+   "type": "Bus stop",
+   "distance_m": 4050,
+   "source": "osm",
+   "osm": "node/2449627212"
+  },
+  "att-sbh-010": null,
+  "att-sbh-011": null,
+  "att-sbh-012": {
+   "name": "bus stop to KK",
+   "type": "Bus stop",
+   "distance_m": 1850,
+   "source": "osm",
+   "osm": "node/6220329885"
+  },
+  "att-sbh-013": {
+   "name": "Départ To KK",
+   "type": "Bus stop",
+   "distance_m": 2150,
+   "source": "osm",
+   "osm": "node/5492093222"
+  },
+  "att-sbh-014": {
+   "name": "bus stop to KK",
+   "type": "Bus stop",
+   "distance_m": 2950,
+   "source": "osm",
+   "osm": "node/6220329885"
+  },
+  "att-sbh-015": null,
+  "att-sbh-016": null,
+  "att-sbh-017": {
+   "name": "Wawasan Plaza",
+   "type": "Bus stop",
+   "distance_m": 3500,
+   "source": "osm",
+   "osm": "node/4723902636"
+  },
+  "att-sbh-018": {
+   "name": "Pasar Besar Kota Kinabalu KK05",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/2475184427"
+  },
+  "att-sbh-019": {
+   "name": "Shell Innoprise",
+   "type": "Bus stop",
+   "distance_m": 600,
+   "source": "osm",
+   "osm": "node/12087291716"
+  },
+  "att-sbh-020": {
+   "name": "Taman Sempelang",
+   "type": "Bus stop",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/12089903944"
+  },
+  "att-sbh-021": {
+   "name": "Suria Sabah",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4723902487"
+  },
+  "att-sbh-022": {
+   "name": "Pasar Besar Kota Kinabalu KK05",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2475184427"
+  },
+  "att-sbh-023": {
+   "name": "Mini Bus Station",
+   "type": "Bus station",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/2124957481"
+  },
+  "att-sbh-024": {
+   "name": "Sek. Men. Tiong Hwa",
+   "type": "Bus stop",
+   "distance_m": 1300,
+   "source": "osm",
+   "osm": "node/1978790639"
+  },
+  "att-sbh-025": {
+   "name": "Bus Stop Kim Fung Seberang",
+   "type": "Bus stop",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/1971316446"
+  },
+  "att-sbh-026": null,
+  "att-sbh-027": null,
+  "att-sbh-028": null,
+  "att-sbh-029": {
+   "name": "SM La Salle (Senior Campus) Bus Stop",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/2451338295"
+  },
+  "att-sbh-030": null,
+  "res-sbh-001": {
+   "name": "West (inc Brunei & Sarawak)",
+   "type": "Bus station",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/4216397290"
+  },
+  "res-sbh-002": {
+   "name": "Segama",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4210148007"
+  },
+  "res-sbh-003": {
+   "name": "KK03",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/4210148005"
+  },
+  "res-sbh-004": {
+   "name": "Pasar Besar Kota Kinabalu KK05",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/2475184427"
+  },
+  "res-sbh-005": {
+   "name": "SM La Salle (Senior Campus) Bus Stop",
+   "type": "Bus stop",
+   "distance_m": 1550,
+   "source": "osm",
+   "osm": "node/2451338295"
+  },
+  "res-sbh-006": {
+   "name": "Putatan",
+   "type": "Rail",
+   "distance_m": 1300,
+   "source": "osm",
+   "osm": "way/712549596"
+  },
+  "res-sbh-007": {
+   "name": "Pasar Besar Kota Kinabalu KK05",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/2475184427"
+  },
+  "res-sbh-008": {
+   "name": "Pasar Besar Kota Kinabalu KK05",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/2475184427"
+  },
+  "res-sbh-009": {
+   "name": "Pasar Besar Kota Kinabalu KK05",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/2475184427"
+  },
+  "res-sbh-010": {
+   "name": "SM La Salle (Junior Campus) Bus Stop",
+   "type": "Bus stop",
+   "distance_m": 550,
+   "source": "osm",
+   "osm": "node/2452391732"
+  },
+  "res-sbh-011": {
+   "name": "KK23",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/4210148009"
+  },
+  "res-sbh-012": {
+   "name": "Terminal Bas Tuaran - KK",
+   "type": "Bus station",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "way/1302727478"
+  },
+  "res-sbh-013": null,
+  "res-sbh-014": null,
+  "res-sbh-015": null,
+  "res-sbh-016": null,
+  "res-sbh-017": null,
+  "res-sbh-018": null,
+  "res-sbh-019": {
+   "name": "Terminal Bus Bandar Sandakan",
+   "type": "Bus station",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "way/1082144339"
+  },
+  "res-sbh-020": {
+   "name": "Sek. Men. Tiong Hwa",
+   "type": "Bus stop",
+   "distance_m": 1600,
+   "source": "osm",
+   "osm": "node/1978790639"
+  },
+  "res-sbh-021": {
+   "name": "Terminal Bus Bandar Sandakan",
+   "type": "Bus station",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "way/1082144339"
+  },
+  "res-sbh-022": {
+   "name": "Terminal Bus Bandar Sandakan",
+   "type": "Bus station",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "way/1082144339"
+  },
+  "res-sbh-023": {
+   "name": "Terminal Bas Tawau (Jalan Stephen Tan)",
+   "type": "Bus station",
+   "distance_m": 850,
+   "source": "osm",
+   "osm": "way/1274831119"
+  },
+  "res-sbh-024": {
+   "name": "Terminal Bas Tawau (Jalan Stephen Tan)",
+   "type": "Bus station",
+   "distance_m": 700,
+   "source": "osm",
+   "osm": "way/1274831119"
+  },
+  "res-sbh-025": {
+   "name": "Terminal Semporna Tawau",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/11950353971"
+  },
+  "res-sbh-026": {
+   "name": "Shared Taxis To Kota Kinabalu",
+   "type": "Bus station",
+   "distance_m": 1500,
+   "source": "osm",
+   "osm": "node/5053371821"
+  },
+  "res-sbh-027": {
+   "name": "Shared Taxis To Kota Kinabalu",
+   "type": "Bus station",
+   "distance_m": 1650,
+   "source": "osm",
+   "osm": "node/5053371821"
+  },
+  "res-sbh-028": {
+   "name": "Mini vans to Crocker Range NP",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/6046498698"
+  },
+  "res-sbh-029": {
+   "name": "Wisma Radio Wisma Tun Fuad Stephens KK33",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/2461535440"
+  },
+  "res-sbh-030": {
+   "name": "Terminal Marina Court",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/4723902635"
+  },
+  "att-sgr-001": {
+   "name": "Batu Caves",
+   "type": "KTM",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "way/1081572645"
+  },
+  "att-sgr-002": {
+   "name": "Sunway Pyramid",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/9223854465"
+  },
+  "att-sgr-003": {
+   "name": "Masjid SSAAS",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/14048353151"
+  },
+  "att-sgr-004": {
+   "name": "Pangsapuri PKNS Seksyen 7 (Selatan)",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/10563322126"
+  },
+  "att-sgr-005": {
+   "name": "Sekinchan Bus & Taxi Station",
+   "type": "Bus stop",
+   "distance_m": 750,
+   "source": "osm",
+   "osm": "node/5309667156"
+  },
+  "att-sgr-006": {
+   "name": "SRA Pasangan Kampung Kuantan",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/13071895233"
+  },
+  "att-sgr-007": {
+   "name": "Sri Theven Express dropoff",
+   "type": "Bus stop",
+   "distance_m": 1300,
+   "source": "osm",
+   "osm": "node/12057769810"
+  },
+  "att-sgr-008": {
+   "name": "Jeti Pulau Ketam",
+   "type": "Ferry",
+   "distance_m": 1250,
+   "source": "osm",
+   "osm": "node/3735846176"
+  },
+  "att-sgr-009": {
+   "name": "Templer Saujana Garden",
+   "type": "Bus stop",
+   "distance_m": 800,
+   "source": "osm",
+   "osm": "node/8004065831"
+  },
+  "att-sgr-010": {
+   "name": "Klang",
+   "type": "KTM",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "way/1084713840"
+  },
+  "att-sgr-011": {
+   "name": "Zoo Negara",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/1769223327"
+  },
+  "att-sgr-012": {
+   "name": "SK Selayang Utama",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/9528637663"
+  },
+  "att-sgr-013": null,
+  "res-sgr-001": {
+   "name": "SAM Sultan Hisamuddin (Opp)",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/13510112484"
+  },
+  "res-sgr-002": {
+   "name": "Sekinchan Bus & Taxi Station",
+   "type": "Bus stop",
+   "distance_m": 1550,
+   "source": "osm",
+   "osm": "node/5309667156"
+  },
+  "res-sgr-003": {
+   "name": "Bukit Malawati",
+   "type": "Bus stop",
+   "distance_m": 3250,
+   "source": "osm",
+   "osm": "node/13094151996"
+  },
+  "res-sgr-004": {
+   "name": "Batu Caves",
+   "type": "KTM",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "way/1081572645"
+  },
+  "res-sgr-005": {
+   "name": "Perumahan SS2",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/11345145713"
+  },
+  "res-sgr-006": {
+   "name": "Sunway Pyramid",
+   "type": "Bus stop",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "node/9223854465"
+  },
+  "res-sgr-007": {
+   "name": "Plaza Perangsang",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/11861593813"
+  },
+  "res-sgr-008": {
+   "name": "Masjid SSAAS",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/14048353151"
+  },
+  "res-sgr-009": {
+   "name": "Royal Klang Club",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/12549304080"
+  },
+  "res-sgr-010": {
+   "name": "Plaza Shah Alam (Opp)",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/12996639068"
+  },
+  "res-sgr-011": {
+   "name": "Bukit Malawati",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/13094151996"
+  },
+  "res-sgr-012": {
+   "name": "Jeti Pulau Ketam",
+   "type": "Ferry",
+   "distance_m": 1400,
+   "source": "osm",
+   "osm": "node/3735846176"
+  },
+  "att-swk-001": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-002": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-003": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-004": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 400,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-005": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-006": {
+   "name": "Free bus to Kuching (n°103)",
+   "type": "Bus stop",
+   "distance_m": 700,
+   "source": "osm",
+   "osm": "node/10017384620"
+  },
+  "att-swk-007": {
+   "name": "Taman Negara Bako Jetty",
+   "type": "Ferry",
+   "distance_m": 500,
+   "source": "osm",
+   "osm": "node/11182496441"
+  },
+  "att-swk-008": {
+   "name": "Batu Bungan",
+   "type": "Ferry",
+   "distance_m": 1650,
+   "source": "osm",
+   "osm": "node/2629398007"
+  },
+  "att-swk-009": {
+   "name": "Pengkalan Lobang",
+   "type": "Ferry",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "node/1549424115"
+  },
+  "att-swk-010": {
+   "name": "Miri Public Bus Station",
+   "type": "Bus station",
+   "distance_m": 1400,
+   "source": "osm",
+   "osm": "way/262797507"
+  },
+  "att-swk-011": {
+   "name": "Local Buses",
+   "type": "Bus station",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/4225153093"
+  },
+  "att-swk-012": null,
+  "att-swk-013": null,
+  "att-swk-014": {
+   "name": "Pangkalan jety bengoh",
+   "type": "Ferry",
+   "distance_m": 3150,
+   "source": "osm",
+   "osm": "node/13302920198"
+  },
+  "att-swk-015": {
+   "name": "Kat museum",
+   "type": "Bus stop",
+   "distance_m": 900,
+   "source": "osm",
+   "osm": "node/5480437521"
+  },
+  "att-swk-016": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 700,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-017": null,
+  "att-swk-018": null,
+  "att-swk-019": null,
+  "att-swk-020": {
+   "name": "Free bus to Semenggoh (Orangutan) + bus central + airport (n°103) - information ",
+   "type": "Bus stop",
+   "distance_m": 1550,
+   "source": "osm",
+   "osm": "node/10017387217"
+  },
+  "att-swk-021": {
+   "name": "Lundu Bus Stand",
+   "type": "Bus station",
+   "distance_m": 1400,
+   "source": "osm",
+   "osm": "node/4989957223"
+  },
+  "att-swk-022": {
+   "name": "Bus Stop Pan Borneo (Miri-Bintulu) KM911",
+   "type": "Bus stop",
+   "distance_m": 1150,
+   "source": "osm",
+   "osm": "node/12474928224"
+  },
+  "att-swk-023": null,
+  "att-swk-024": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-025": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-026": null,
+  "att-swk-027": null,
+  "att-swk-028": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-029": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "att-swk-030": null,
+  "res-swk-001": {
+   "name": "Shuttle bus to Damai - Pay inside hotel",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/5910839385"
+  },
+  "res-swk-002": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "res-swk-003": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "res-swk-004": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "res-swk-005": {
+   "name": "Bus to Fairy & Wind Caves",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/5245160223"
+  },
+  "res-swk-006": {
+   "name": "Free bus to Semenggoh Nature Reserve",
+   "type": "Bus stop",
+   "distance_m": 2300,
+   "source": "osm",
+   "osm": "node/10966449005"
+  },
+  "res-swk-007": null,
+  "res-swk-008": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "res-swk-009": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "res-swk-010": {
+   "name": "Biaramas Express",
+   "type": "Bus station",
+   "distance_m": 2500,
+   "source": "osm",
+   "osm": "node/12228696743"
+  },
+  "res-swk-011": {
+   "name": "Free bus to Semenggoh (Orangutan) + bus central + airport (n°103) - information ",
+   "type": "Bus stop",
+   "distance_m": 1550,
+   "source": "osm",
+   "osm": "node/10017387217"
+  },
+  "res-swk-012": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "res-swk-013": {
+   "name": "Bus 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "node/4227733031"
+  },
+  "res-swk-014": {
+   "name": "Route 1A to Bako National Park",
+   "type": "Bus stop",
+   "distance_m": 450,
+   "source": "osm",
+   "osm": "node/4227736150"
+  },
+  "res-swk-015": {
+   "name": "Local Buses",
+   "type": "Bus station",
+   "distance_m": 350,
+   "source": "osm",
+   "osm": "node/4225153093"
+  },
+  "res-swk-016": {
+   "name": "Local Buses",
+   "type": "Bus station",
+   "distance_m": 550,
+   "source": "osm",
+   "osm": "node/4225153093"
+  },
+  "res-swk-017": {
+   "name": "Miri Public Bus Station",
+   "type": "Bus station",
+   "distance_m": 550,
+   "source": "osm",
+   "osm": "way/262797507"
+  },
+  "res-swk-018": {
+   "name": "Miri Public Bus Station",
+   "type": "Bus station",
+   "distance_m": 850,
+   "source": "osm",
+   "osm": "way/262797507"
+  },
+  "res-swk-019": {
+   "name": "Miri Public Bus Station",
+   "type": "Bus station",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "way/262797507"
+  },
+  "res-swk-020": {
+   "name": "Miri Public Bus Station",
+   "type": "Bus station",
+   "distance_m": 850,
+   "source": "osm",
+   "osm": "way/262797507"
+  },
+  "res-swk-021": {
+   "name": "Terminal Bas Ekspress",
+   "type": "Bus station",
+   "distance_m": 4850,
+   "source": "osm",
+   "osm": "node/5718815621"
+  },
+  "res-swk-022": {
+   "name": "Terminal Bas Ekspress",
+   "type": "Bus station",
+   "distance_m": 4800,
+   "source": "osm",
+   "osm": "node/5718815621"
+  },
+  "res-swk-023": {
+   "name": "Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 650,
+   "source": "osm",
+   "osm": "node/4536222790"
+  },
+  "res-swk-024": null,
+  "res-swk-025": {
+   "name": "SK Melayu Pusat Stop",
+   "type": "Bus stop",
+   "distance_m": 1150,
+   "source": "osm",
+   "osm": "node/8556302287"
+  },
+  "res-swk-026": {
+   "name": "Sarikei Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 1750,
+   "source": "osm",
+   "osm": "node/4574372392"
+  },
+  "res-swk-027": null,
+  "res-swk-028": {
+   "name": "Batu Bungan",
+   "type": "Ferry",
+   "distance_m": 1800,
+   "source": "osm",
+   "osm": "node/2629398007"
+  },
+  "res-swk-029": {
+   "name": "Serian",
+   "type": "Bus station",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "node/4971571721"
+  },
+  "res-swk-030": {
+   "name": "Terminal Bas Sri Aman",
+   "type": "Bus station",
+   "distance_m": 1350,
+   "source": "osm",
+   "osm": "node/6936144468"
+  },
+  "res-swk-031": null,
+  "res-swk-032": {
+   "name": "Unofficial Taxis To Niah NP",
+   "type": "Bus stop",
+   "distance_m": 100,
+   "source": "osm",
+   "osm": "node/5118619421"
+  },
+  "res-swk-033": null,
+  "res-swk-034": null,
+  "att-trg-001": {
+   "name": "Express Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 3650,
+   "source": "osm",
+   "osm": "node/5585598421"
+  },
+  "att-trg-002": {
+   "name": "Syahbandar Jetty",
+   "type": "Bus stop",
+   "distance_m": 3350,
+   "source": "osm",
+   "osm": "node/4161926091"
+  },
+  "att-trg-003": {
+   "name": "Terminal Bas MBKT",
+   "type": "Bus station",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "way/1395006468"
+  },
+  "att-trg-004": {
+   "name": "Rumah Haji Su Losong",
+   "type": "Bus stop",
+   "distance_m": 1800,
+   "source": "osm",
+   "osm": "node/4811280764"
+  },
+  "att-trg-005": {
+   "name": "Terminal Bas MBKT",
+   "type": "Bus station",
+   "distance_m": 150,
+   "source": "osm",
+   "osm": "way/1395006468"
+  },
+  "att-trg-006": {
+   "name": "Redang Island (Pelangi Jetty)",
+   "type": "Ferry",
+   "distance_m": 2700,
+   "source": "osm",
+   "osm": "node/9488404258"
+  },
+  "att-trg-007": null,
+  "att-trg-008": null,
+  "att-trg-009": null,
+  "att-trg-010": null,
+  "res-trg-001": {
+   "name": "Terminal Bas MBKT",
+   "type": "Bus station",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "way/1395006468"
+  },
+  "res-trg-002": {
+   "name": "Rumah Haji Su Losong",
+   "type": "Bus stop",
+   "distance_m": 2200,
+   "source": "osm",
+   "osm": "node/4811280764"
+  },
+  "res-trg-003": {
+   "name": "Terminal Bas MBKT",
+   "type": "Bus station",
+   "distance_m": 300,
+   "source": "osm",
+   "osm": "way/1395006468"
+  },
+  "res-trg-004": {
+   "name": "Terminal Bas MBKT",
+   "type": "Bus station",
+   "distance_m": 2350,
+   "source": "osm",
+   "osm": "way/1395006468"
+  },
+  "res-trg-005": {
+   "name": "Express Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 2100,
+   "source": "osm",
+   "osm": "node/5585598421"
+  },
+  "res-trg-006": {
+   "name": "Terminal Bas MBKT",
+   "type": "Bus station",
+   "distance_m": 200,
+   "source": "osm",
+   "osm": "way/1395006468"
+  },
+  "res-trg-007": {
+   "name": "Marang Bus Terminal",
+   "type": "Bus station",
+   "distance_m": 50,
+   "source": "osm",
+   "osm": "way/1160719113"
+  },
+  "res-trg-008": {
+   "name": "Merang Jetty",
+   "type": "Ferry",
+   "distance_m": 1550,
+   "source": "osm",
+   "osm": "node/3048085114"
+  },
+  "res-trg-009": {
+   "name": "Ctts Autobus",
+   "type": "Bus stop",
+   "distance_m": 250,
+   "source": "osm",
+   "osm": "node/5839179485"
+  },
+  "res-trg-010": {
+   "name": "KB Sentral",
+   "type": "Bus station",
+   "distance_m": 1500,
+   "source": "osm",
+   "osm": "way/1011427214"
+  },
+  "res-trg-011": null,
+  "res-trg-012": {
+   "name": "Terminal Bas MBKT",
+   "type": "Bus station",
+   "distance_m": 550,
+   "source": "osm",
+   "osm": "way/1395006468"
+  }
+ }
+}

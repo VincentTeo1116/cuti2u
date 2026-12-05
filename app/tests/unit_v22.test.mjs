@@ -91,3 +91,9 @@ test("date words: esok / tomorrow / 明天, lusa, this weekend", () => {
   assert.equal(parseWhen("lusa ke Melaka", today).start, "2026-12-06");
   assert.deepEqual([parseWhen("hujung minggu ini di KL", today).start, parseWhen("hujung minggu ini di KL", today).end], ["2026-12-05", "2026-12-06"]);
 });
+
+test("an OpenStreetMap bus stop named after a landmark is called a bus stop", () => {
+  assert.equal(access({ transit_name: "Restoran Kapitan", transit_type: "Bus stop", transit_m: 200 }).stop, "Restoran Kapitan bus stop");
+  assert.equal(access({ transit_name: "Stesen Bas Kota Bharu", transit_type: "Bus stop", transit_m: 150 }).stop, "Stesen Bas Kota Bharu");
+  assert.equal(access({ transit_name: "Masjid Jamek", transit_type: "LRT", transit_m: 100 }).stop, "Masjid Jamek");
+});

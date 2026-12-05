@@ -267,6 +267,12 @@ function attCard(s) {
   const acts = el("div", "card-acts"); acts.append(mapLink(s), ...[bookLink(s)].filter(Boolean), saveButton(s)); c.append(acts);
   return c;
 }
+function stopsCredit() {
+  const box = el("div", "mut small wx-credit", null, { "data-testid": "stops-source" });
+  const label = t("Bus stops:"); box.append(label.endsWith("：") ? label : label + " ", el("a", null, "© OpenStreetMap contributors", { href: "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener" }));
+  return box;
+}
+
 function renderCards(host, cards) {
   host.replaceChildren();
   shownWaiter = hasNeeds(cardNeeds(profile)); // what the cards now show, so a profile sync that changes nothing does not redraw them
@@ -299,6 +305,9 @@ function renderCards(host, cards) {
     cards.items.forEach((r) => g.append(restCard(r)));
     host.append(g);
   }
+  // bus-stop names come from OpenStreetMap (ODbL): credit it under any plan or list that shows one
+  const shown = [...(cards.days || []).flatMap((d) => [...(d.stops || []), ...(d.meals || [])]), ...(cards.items || [])];
+  if (shown.some((x) => x.transit || x.access?.stop)) host.append(stopsCredit());
   const hasAlert = (cards.days || []).some((d) => (d.meals || []).some((m) => m.allergens_present?.length || (profile.halal && m.halal_status === "non_halal")))
     || (cards.items || []).some((r) => r.allergens_present?.length || (profile.halal && r.halal_status === "non_halal"));
   if (hasAlert) setMascot("alert", 4500);
@@ -996,7 +1005,8 @@ function renderAccount() {
   $("#signOutBtn").hidden = !acct.signedIn;
   $("#delAcct").hidden = !acct.signedIn;
   $("#accountIdentity").hidden = !acct.signedIn;
-  $("#persOpen").hidden = acct.signedIn; // guests have no sidebar account button: they reach halal / allergy settings from Settings
+  $("#persOpen").hidden = acct.signedIn; // guests have no sidebar account button: a sidebar button and the gear in Settings open halal / allergy settings
+  $("#persSettings").hidden = acct.signedIn;
   if (!acct.ready) return;
   if (acct.signedIn) {
     const name = profile.name || acct.user?.name || acct.user?.email || t("Signed in");
@@ -1275,9 +1285,12 @@ function init() {
     $("#persOpen").prepend(icon("sliders", 18));
     $("#persOpen").onclick = () => openPersonalization(false);
   }
+  // the gear in Settings (guests): Personalization opens with a back arrow to Settings instead of a close button
+  $("#persSettings").prepend(icon("gear", 18));
+  $("#persSettings").onclick = () => { $("#prof").close(); openPersonalization(true); };
   if ($("#persBack")) {
     $("#persBack").append(icon("back", 20));
-    $("#persBack").onclick = () => { $("#pers").close(); openProfile(); if (!$("#persOpen").hidden) $("#persOpen").focus(); }; // unsaved edits are dropped, as with Cancel
+    $("#persBack").onclick = () => { $("#pers").close(); openProfile(); if (!$("#persSettings").hidden) $("#persSettings").focus(); }; // unsaved edits are dropped, as with Cancel
   }
   $("#settingsBtn").append(icon("sliders", 20));
   $("#settingsBtn").onclick = openProfile;

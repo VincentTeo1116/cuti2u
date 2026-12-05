@@ -30,6 +30,11 @@ test("car-free stops say how to get there, instead of the plain transit line", a
   await expect(lines.nth(1)).toHaveText("No car: short Grab or taxi ride from Tumpat bus stop (3.0 km)");
   await expect(lines.nth(2)).toHaveText("No car: needs Grab or a taxi");
   await expect(page.locator("#log").getByText(/^Transit:/)).toHaveCount(0);
+  // stop names come from OpenStreetMap: its credit sits under the plan, linked to the licence page
+  const credit = page.getByTestId("stops-source");
+  await expect(credit).toHaveCount(1);
+  await expect(credit).toHaveText("Bus stops: © OpenStreetMap contributors");
+  await expect(credit.getByRole("link")).toHaveAttribute("href", "https://www.openstreetmap.org/copyright");
   const axe = await new AxeBuilder({ page }).include("#log").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   expect(axe.violations.map((v) => v.id)).toEqual([]);
 });
@@ -40,6 +45,7 @@ test("in Malay and Chinese", async ({ page, browser }) => {
   const p2 = await browser.newPage();
   await ask(p2, CAR_FREE, "zh");
   await expect(p2.getByTestId("stop-access").nth(2)).toHaveText("无车出行：需搭 Grab 或德士");
+  await expect(p2.getByTestId("stops-source")).toHaveText("巴士站数据：© OpenStreetMap contributors");
   await p2.close();
 });
 

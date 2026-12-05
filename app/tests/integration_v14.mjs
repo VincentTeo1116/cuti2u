@@ -35,11 +35,12 @@ console.log("== English and Chinese ==");
   ok(zh.meta?.query?.car_free === true && stops(zh).length > 0 && stops(zh).every((x) => x.access && x.access.kind !== "grab"), "Chinese: Melaka, all stops near a stop", JSON.stringify(stops(zh).map((x) => x.access)));
 }
 
-console.log("== a state with no transport data ==");
+console.log("== Johor: had no stop data, now has map-checked OpenStreetMap stops ==");
 {
+  // the "no transport data" path itself is covered by unit_v22
   const r = await chat({ message: "2 days in Johor Bahru, I don't drive" });
-  ok(r.meta?.query?.car_free === true && r.meta.query.car_free_no_data === true, "Johor: flagged as no transport data");
-  ok(stops(r).length > 0 && stops(r).every((x) => x.access?.kind === "grab"), "still planned; every stop says Grab or taxi");
+  ok(r.meta?.query?.car_free === true && !r.meta.query.car_free_no_data, "Johor: no longer flagged as no transport data");
+  ok(stops(r).length > 0 && stops(r).some((x) => x.access?.kind === "walk" && x.access.stop), "planned with real stops a guest can walk to", JSON.stringify(stops(r).map((x) => x.access)).slice(0, 200));
 }
 
 console.log("== without 'no car' nothing changes ==");

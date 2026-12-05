@@ -1,4 +1,5 @@
-// Settings -> Personalization (gear) -> back arrow returns to Settings; from the sidebar account button it is a plain close. Screenshots.
+// Settings -> Personalization (gear) -> back arrow returns to Settings; from the sidebar (account button, or the guest Personalization
+// button) it is a plain close. Screenshots.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { prepare, signedInUi } from "./helpers.mjs";
@@ -11,7 +12,7 @@ for (const scheme of ["light", "dark"]) {
     await page.goto("/");
     await page.locator("#menuBtn").click();
     await page.getByTestId("settings-open").click();
-    const open = page.getByTestId("pers-open");
+    const open = page.getByTestId("pers-settings");
     await expect(open.locator("svg")).toBeVisible(); // the gear
     await page.screenshot({ path: `docs/screenshots/settings-375-${scheme}.png` });
     await open.click();
@@ -46,11 +47,30 @@ test("signed in: the sidebar account button opens Personalization with a close b
   await expect(page.locator("#prof")).toBeHidden(); // closing goes nowhere else
 });
 
+test("guest: the sidebar Personalization button opens it with a close button and no back arrow", async ({ page }) => {
+  await prepare(page);
+  await page.goto("/");
+  await page.getByTestId("pers-open").click();
+  await expect(page.locator("#pers")).toBeVisible();
+  await expect(page.getByTestId("pers-back")).toBeHidden();
+  await page.locator("#persClose").click();
+  await expect(page.locator("#pers")).toBeHidden();
+  await expect(page.locator("#prof")).toBeHidden();
+});
+
+test("signed in: no guest Personalization buttons in the sidebar or in Settings", async ({ page }) => {
+  await prepare(page); await signedInUi(page);
+  await page.goto("/");
+  await expect(page.getByTestId("pers-open")).toBeHidden();
+  await page.getByTestId("settings-open").click();
+  await expect(page.getByTestId("pers-settings")).toBeHidden();
+});
+
 test("Malay: the back arrow is labelled in Malay", async ({ page }) => {
   await prepare(page);
   await page.addInitScript(() => localStorage.setItem("cuti2u.profile.v1", JSON.stringify({ halal: false, vegetarian: false, allergens: [], lang: "ms", setup: "skipped" })));
   await page.goto("/");
   await page.getByTestId("settings-open").click();
-  await page.getByTestId("pers-open").click();
+  await page.getByTestId("pers-settings").click();
   await expect(page.getByTestId("pers-back")).toHaveAccessibleName("Kembali ke Tetapan");
 });

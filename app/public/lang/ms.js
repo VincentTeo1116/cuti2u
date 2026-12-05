@@ -776,7 +776,6 @@ export default {
   "No car: walk about {m} m from {stop}": "Tanpa kereta: jalan kaki kira-kira {m} m dari {stop}",
   "No car: short Grab or taxi ride from {stop} ({km} km)": "Tanpa kereta: naik Grab atau teksi sekejap dari {stop} ({km} km)",
   "No car: needs Grab or a taxi": "Tanpa kereta: perlu Grab atau teksi",
-  "Could not create trip.": "Trip tidak dapat dicipta.",
-  "Map could not load right now. Use Plan a route for Google Maps.": "Peta tidak dapat dimuatkan sekarang. Guna Rancang laluan untuk Google Maps.",
   "Weather:": "Cuaca:",
+  "Bus stops:": "Hentian bas:",
 };

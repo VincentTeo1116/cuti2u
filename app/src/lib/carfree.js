@@ -51,7 +51,9 @@ export const GETTING_THERE = {
 const hasStop = (r) => !!r.transit_name && r.transit_type !== "None" && Number.isFinite(r.transit_m);
 export function access(r) {
   if (!hasStop(r) || r.transit_m > RIDE_M) return { kind: "grab" };
-  return { kind: r.transit_m <= WALK_M ? "walk" : "short_ride", stop: r.transit_name, type: r.transit_type, m: r.transit_m };
+  // OpenStreetMap often names a bus stop after a landmark ("Restoran Kapitan"): say it is a bus stop, so it is not read as a restaurant
+  const stop = r.transit_type === "Bus stop" && !/bus|bas|stop|hentian|terminal|stesen|station|巴士/i.test(r.transit_name) ? r.transit_name + " bus stop" : r.transit_name;
+  return { kind: r.transit_m <= WALK_M ? "walk" : "short_ride", stop, type: r.transit_type, m: r.transit_m };
 }
 
 // Narrows the candidate rows for a car-free trip. Returns { rows, notes, no_data }. Places the user named (pinIds) are always kept.
