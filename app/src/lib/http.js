@@ -12,7 +12,11 @@ export class ApiError extends Error {
 
 export const newId = () => crypto.randomUUID().replace(/-/g, "").slice(0, 12);
 
+// the same policy as public/_headers, so pages the worker builds (/s/, /t/, the 404 page) are as locked down as the static files
+export const CSP = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: https://*.googleusercontent.com https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org; media-src 'self' blob:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
 export function secureHeaders(h = new Headers()) {
+  h.set("Content-Security-Policy", CSP);
+  h.set("Strict-Transport-Security", "max-age=31536000"); // browsers then refuse plain http for a year
   h.set("X-Content-Type-Options", "nosniff");
   h.set("X-Frame-Options", "DENY");
   h.set("Referrer-Policy", "no-referrer");

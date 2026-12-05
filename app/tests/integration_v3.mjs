@@ -173,6 +173,13 @@ console.log("== synced chats (R28) ==");
   ok((await A.call("PUT", "/api/chats/" + id, { ...body, updated: 2000, title: "NEW" })).json.stale === false, "a newer copy replaces it");
   ok((await A.call("PUT", "/api/chats/" + id, { messages: [{ role: "system", content: "x" }] })).status === 422, "a system-role message is refused");
   ok((await A.call("PUT", "/api/chats/" + id, { messages: Array(201).fill({ role: "user", content: "x" }) })).status === 413, "over 200 messages refused");
+  // long chats sync: the 24 KB limit applies to every other request, not to chat sync (up to 200 000 characters)
+  const turns = (n, text) => Array.from({ length: n }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: text }));
+  ok((await A.call("PUT", "/api/chats/" + id, { title: "long", updated: 3000, messages: turns(20, "Day 1 at Jonker Street, then lunch. ".repeat(80)) })).status === 200, "a 57 KB chat syncs (was refused at 24 KB)");
+  ok((await A.call("PUT", "/api/chats/" + id, { title: "long zh", updated: 4000, messages: turns(40, "第一天去鸡场街，午餐吃鸡饭粒。".repeat(250)) })).status === 200, "a Chinese chat of about 150 000 characters (450 KB) syncs");
+  const huge = await A.call("PUT", "/api/chats/" + id, { title: "too long", updated: 5000, messages: turns(30, "x".repeat(7900)) });
+  ok(huge.status === 413 && huge.json?.detail === "This chat is too large to sync.", "over 200 000 characters: refused with a clear reason", huge.status + " " + huge.json?.detail);
+  ok((await A.call("PUT", "/api/me/profile", { name: "x".repeat(30000) })).status === 413, "other requests keep the 24 KB limit");
   ok((await A.call("PUT", "/api/chats/bad id!", body)).status === 404, "bad chat id = 404");
   ok((await B.call("GET", "/api/chats/" + id)).status === 404, "another user cannot read my chat");
   ok((await B.call("DELETE", "/api/chats/" + id)).status === 200 && (await A.call("GET", "/api/chats/" + id)).status === 200, "another user's delete does not touch my chat");

@@ -125,7 +125,10 @@ const activeChat = () => chats.find((c) => c.id === activeId);
 
 // ---------------------------------------------------------------- account data on this browser
 // Push one chat and remember that it is on the server (chat.synced), so a failed push is retried later.
-function syncChat(c) { pushChat(c).then((ok) => { if (ok) save(); }); }
+function syncChat(c) {
+  const was = c.tooLargeAt;
+  pushChat(c).then((ok) => { if (ok) save(); else if (c.tooLargeAt && !was) { save(); toast(t("This chat is too long to save to your account. It stays in this browser; start a new chat to keep syncing.")); } });
+}
 // Retry everything that never reached the server (after being offline, a failed request, or a closed tab).
 let syncing = false;
 async function syncAll() {
@@ -651,8 +654,11 @@ function openShareMenu(refs, anchor) {
   l.onclick = async () => {
     l.disabled = true; l.textContent = t("Creating link…");
     try {
-      const res = await fetch("/api/share", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: activeChat().title, messages: conversationUpTo(m) }) });
-      const d = await res.json().catch(() => ({}));
+      // guests need the human pass to create a link, as for the chat; asked again once if it has expired
+      const post = () => fetch("/api/share", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: activeChat().title, messages: conversationUpTo(m) }) });
+      await ensureHuman();
+      let res = await post(), d = await res.json().catch(() => ({}));
+      if (d.code === "human_check_required") { resetHuman(); await ensureHuman(); res = await post(); d = await res.json().catch(() => ({})); }
       if (!res.ok) throw new Error(d.code || d.detail ? errText(d.code, d.detail) : t("Could not create the link."));
       menu.replaceChildren();
       const row = el("div", "linkrow");
@@ -1302,6 +1308,8 @@ function init() {
     // Save pending chat changes before ending the account session.
     await flushDeletes(); const r = await flushChats(chats);
     const left = r.failed + pendingDeletes();
+    // chats too long for the account: not a connection problem, so say so plainly
+    if (r.tooLarge && !(await confirmBox(t("Some chats are not saved yet"), r.tooLarge === 1 ? t("1 chat is too long to save to your account. If you sign out now, it will be lost from this browser.") : t("{n} chats are too long to save to your account. If you sign out now, they will be lost from this browser.", { n: r.tooLarge }), t("Sign out anyway")))) { out.disabled = false; return; }
     const warn = left === 1 ? t("{n} change could not be saved to your account (are you offline?). If you sign out now, it will be lost from this browser.", { n: left }) : t("{n} changes could not be saved to your account (are you offline?). If you sign out now, they will be lost from this browser.", { n: left });
     if (left && !(await confirmBox(t("Some chats are not saved yet"), warn, t("Sign out anyway")))) { out.disabled = false; return; }
     try { await signOut(); } catch (e) { toast(e.message); out.disabled = false; return; }

@@ -1,0 +1,1 @@
+Full-size mascot artwork (1024-2048 px PNG). The app serves 272 px WebP copies from public/images/ (made 5 Dec 2026 to cut the first visit from 2.7 MB to about 0.4 MB). Re-export from these if the artwork changes.

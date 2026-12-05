@@ -177,6 +177,8 @@ async function testLogin(request, env, readBody) {
 // ---- profile, chats, delete account ----
 const CHAT_ID = /^[A-Za-z0-9_-]{4,40}$/;
 const MAX_CHATS = 50, MAX_MSGS = 200, MAX_CHAT_BYTES = 200000;
+// the request body limit for chat sync: 200 000 characters of text, up to 3 bytes each in UTF-8 (Chinese), plus JSON overhead
+const CHAT_BODY_MAX = 640000;
 
 function cleanChat(b, id) {
   if (!b || typeof b !== "object" || !Array.isArray(b.messages)) throw new ApiError(422, "invalid_request", "messages must be an array.");
@@ -263,7 +265,7 @@ export async function handleAuthRoute(request, env, path, readBody) {
       csrfOk(request, env);
       const u = await requireUser(request, env);
       if (!memLimit("chatsync:" + u.id, 120, 60000)) throw new ApiError(429, "rate_limited", "Too many requests. Please wait a moment.", { "Retry-After": "15" });
-      const c = cleanChat(await readBody(request), id);
+      const c = cleanChat(await readBody(request, CHAT_BODY_MAX), id);
       const have = await env.DB.prepare("SELECT updated FROM user_chats WHERE user_id = ? AND id = ?").bind(u.id, id).first();
       if (!have) {
         const cnt = await env.DB.prepare("SELECT COUNT(*) AS n FROM user_chats WHERE user_id = ?").bind(u.id).first();

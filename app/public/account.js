@@ -23,6 +23,8 @@ export async function pushProfile(p) { if (acct.signedIn) await api("PUT", "/api
 // Each local chat carries `synced` = the `updated` value the server last confirmed. updated > synced means "not on the server yet".
 const toRemote = (c) => c.messages.filter((m) => m.content && !m.error).slice(-200).map((m) => ({ role: m.role, content: String(m.content).slice(0, 8000) }));
 export const isUnsynced = (c) => toRemote(c).length > 0 && (c.updated || 0) > (c.synced || 0);
+// the server refused this version as too large to sync: not a connection problem, so it is not retried until the chat changes
+export const isTooLarge = (c) => !!c.tooLargeAt && c.tooLargeAt === c.updated;
 export const unsyncedCount = (chats) => chats.filter(isUnsynced).length;
 
 // Deletes that could not reach the server are remembered, so the chat is not resurrected by the next merge.
@@ -35,8 +37,8 @@ export const clearPendingDeletes = () => writePD([]);
 export async function pushChat(c) {
   if (!acct.signedIn || !c || !toRemote(c).length) return false;
   const updated = c.updated || (c.updated = Date.now());
-  try { await api("PUT", "/api/chats/" + c.id, { title: c.title, updated, messages: toRemote(c) }); c.synced = Math.max(c.synced || 0, updated); c.pushedAt = Date.now(); return true; }
-  catch { return false; } // the local copy is kept and retried (flushChats)
+  try { await api("PUT", "/api/chats/" + c.id, { title: c.title, updated, messages: toRemote(c) }); c.synced = Math.max(c.synced || 0, updated); c.pushedAt = Date.now(); delete c.tooLargeAt; return true; }
+  catch (e) { if (e.status === 413) c.tooLargeAt = updated; return false; } // the local copy is kept and retried (flushChats), except when too large
 }
 export async function deleteRemoteChat(id) {
   if (!acct.signedIn) return;
@@ -53,10 +55,14 @@ export async function flushDeletes() {
 }
 // Push every chat the server does not have yet. Returns how many were pushed and how many still could not be.
 export async function flushChats(chats) {
-  let pushed = 0, failed = 0;
-  if (!acct.signedIn) return { pushed, failed: unsyncedCount(chats) };
-  for (const c of chats) { if (!isUnsynced(c)) continue; (await pushChat(c)) ? pushed++ : failed++; }
-  return { pushed, failed };
+  let pushed = 0, failed = 0, tooLarge = 0;
+  if (!acct.signedIn) return { pushed, failed: unsyncedCount(chats), tooLarge };
+  for (const c of chats) {
+    if (!isUnsynced(c)) continue;
+    if (isTooLarge(c)) { tooLarge++; continue; }
+    if (await pushChat(c)) pushed++; else if (isTooLarge(c)) tooLarge++; else failed++;
+  }
+  return { pushed, failed, tooLarge };
 }
 
 // Reconcile after sign-in (and on reconnect). Returns {chats, changed}; the caller must use the returned array.

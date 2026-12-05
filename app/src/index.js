@@ -35,13 +35,14 @@ const PIPELINE_BUDGET_MS = 50000; // after this we stop calling the model and an
 const PROMPT_CLIP = 12000;         // test-mode only: clip for the trace (the full prompt is still what the model gets)
 const clip = (s, n) => (s.length > n ? s.slice(0, n) : s);
 
-async function readBody(request) {
+// max: 24 KB for everything except chat sync, which passes its own larger limit (a synced chat may hold up to 200 000 characters)
+async function readBody(request, max = MAX_BODY) {
   if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json"))
     throw new ApiError(415, "unsupported_media_type", "Content-Type must be application/json.");
   const declared = Number(request.headers.get("content-length") || 0);
-  if (declared > MAX_BODY) throw new ApiError(413, "payload_too_large", "Request is too large.");
+  if (declared > max) throw new ApiError(413, "payload_too_large", "Request is too large.");
   const text = await request.text();
-  if (text.length > MAX_BODY) throw new ApiError(413, "payload_too_large", "Request is too large.");
+  if (text.length > max) throw new ApiError(413, "payload_too_large", "Request is too large.");
   try { return JSON.parse(text); } catch { throw new ApiError(400, "invalid_json", "Request body is not valid JSON."); }
 }
 
@@ -213,7 +214,7 @@ async function runPipeline(env, req, rid, faults, send) {
       ...req.history,
       { role: "user", content: wrapUser(req.message) },
     ], { ...st.opts, maxTokens });
-  } catch (e) { return fallback("template_answer", String(e?.message || "unavailable").slice(0, 60)); }
+  } catch (e) { return fallback("template_answer", e instanceof UpstreamError ? e.message.slice(0, 60) : "unexpected error"); } // only our own fixed upstream reasons reach the trace, never raw exception text
 
   // Prompt privacy: a message that asks about our instructions is answered only after the whole text has been checked (nothing is shown
   // mid-stream); any answer that contains markers of our instructions is replaced by a polite refusal.
@@ -298,6 +299,8 @@ async function handleShareCreate(request, env) {
   if (!(await checkRate(env, "share:" + ip)) || !memLimit("share:" + ip, 5, 60000))
     throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
   const v = validateShare(await readBody(request));
+  // a share page shows text written by the browser on the cuti2u domain: guests need the same human pass as for the chat, so bots cannot mass-publish fake answers
+  await requireHuman(request, env, await getUser(request, env));
   const id = randomId();
   try {
     await env.DB.prepare("DELETE FROM shares WHERE expires_at < datetime('now')").run().catch(() => {}); // opportunistic expiry cleanup
@@ -407,6 +410,8 @@ async function handleCoverage(request, env) {
 }
 
 async function handleStats(request, env) {
+  // limited before the token check, so the admin token cannot be guessed at speed
+  if (!(await checkRate(env, "stats:" + clientIp(request, env), 10, 60000))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
   await requireAdmin(request, env);
   const q = (sql) => env.DB.prepare(sql).all().then((r) => r.results);
   const [tot, byIntent, byStatus, last24, fb] = await Promise.all([
@@ -440,6 +445,7 @@ export default {
       }
       if (path.startsWith("/api/share/")) {
         if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET.", { Allow: "GET" });
+        if (!(await checkRate(env, "shareget:" + clientIp(request, env), 60, 60000))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
         return await handleShareGet(path.slice("/api/share/".length), env);
       }
       if (path === "/api/feedback") {
@@ -455,6 +461,7 @@ export default {
       if (path === "/api/trips" || path.startsWith("/api/trips/")) return await handleTripRoute(request, env, path, readBody);
       if (path.startsWith("/api/trip-share/")) {
         if (request.method !== "GET") throw new ApiError(405, "method_not_allowed", "Use GET.", { Allow: "GET" });
+        if (!(await checkRate(env, "shareget:" + clientIp(request, env), 60, 60000))) throw new ApiError(429, "rate_limited", tr("en").errors.rate_limited, { "Retry-After": "30" });
         return await handleTripShareGet(path.slice("/api/trip-share/".length), env);
       }
       if (path === "/api/human") {

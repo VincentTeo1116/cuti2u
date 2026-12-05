@@ -165,3 +165,24 @@ test("a slow sign-in sync keeps the chat being used and does not close an open m
   await expect(page.getByTestId("bot-text").last(), "the chat survived the sync").toContainText("two ideas");
   await page.unrouteAll({ behavior: "ignoreErrors" }); // a list request still held by the route when the test ends must not fail the next test
 });
+
+test("a chat too long for the account says so (not 'offline'), is not retried, and sign-out names the real reason", async ({ page }) => {
+  await prepare(page); await mockAnswer(page);
+  const sub = uniq(); await login(page, sub);
+  let puts = 0;
+  await page.route("**/api/chats/*", (route) => {
+    if (route.request().method() !== "PUT") return route.fallback();
+    puts++;
+    return route.fulfill({ status: 413, headers: { "content-type": "application/json" }, body: JSON.stringify({ detail: "This chat is too large to sync.", code: "payload_too_large", request_id: "abcdef012345" }) });
+  });
+  await page.goto("/");
+  await ask(page, "a very long chat");
+  await expect(page.getByText("This chat is too long to save to your account. It stays in this browser; start a new chat to keep syncing.")).toBeVisible();
+  const before = puts;
+  await openProfile(page);
+  await page.getByTestId("sign-out").click();
+  await expect(page.getByText("1 chat is too long to save to your account. If you sign out now, it will be lost from this browser.")).toBeVisible();
+  expect(puts).toBe(before); // not retried: it would fail the same way
+  await expect(page.getByText(/are you offline/)).toHaveCount(0);
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+});

@@ -431,7 +431,7 @@ export default {
   "Plan a trip or find food": "规划行程或寻找美食",
   "Page not found · cuti2u": "找不到页面 · cuti2u",
   "Plan your own trip": "规划您自己的行程",
-  "This is a shared conversation (read-only). Halal and allergen details may be unverified, so please confirm with the restaurant.": "这是一段分享的对话（只读）。清真和过敏原信息可能未经验证，请向餐厅确认。",
+  "Shared by a cuti2u user (read-only). cuti2u did not check this copy, so confirm halal and allergen details with the restaurant.": "由 cuti2u 用户分享（只读）。cuti2u 未核对此副本，请向餐厅确认清真和过敏原信息。",
   "Shared conversation · cuti2u": "分享的对话 · cuti2u",
   "This is a shared trip (read-only). Halal and allergen details may be unverified, so please confirm with each place.": "这是一个分享的行程（只读）。清真和过敏原信息可能未经验证，请向各个地点确认。",
   "Shared trip · cuti2u": "分享的行程 · cuti2u",
@@ -778,4 +778,7 @@ export default {
   "No car: needs Grab or a taxi": "无车出行：需搭 Grab 或德士",
   "Weather:": "天气数据：",
   "Bus stops:": "巴士站数据：",
+  "This chat is too long to save to your account. It stays in this browser; start a new chat to keep syncing.": "此对话太长，无法保存到您的账户。它仍保留在此浏览器中；请开始新对话以继续同步。",
+  "1 chat is too long to save to your account. If you sign out now, it will be lost from this browser.": "有 1 个对话太长，无法保存到您的账户。如果现在登出，它将从此浏览器中消失。",
+  "{n} chats are too long to save to your account. If you sign out now, they will be lost from this browser.": "有 {n} 个对话太长，无法保存到您的账户。如果现在登出，它们将从此浏览器中消失。",
 };

@@ -6,12 +6,12 @@ import { nextLongWeekend, breakName } from "/longweekend.js";
 import { todayMY } from "/plan.js";
 
 const IMAGES = {
-  idle: "/images/chatbox.png",
-  thinking: "/images/chatbox-thinking.png",
-  listening: "/images/chatbox-listening.png",
-  camera: "/images/chatbox-camera.png",
-  happy: "/images/chatbox-happy.png",
-  alert: "/images/chatbox-alert.png",
+  idle: "/images/chatbox.webp",
+  thinking: "/images/chatbox-thinking.webp",
+  listening: "/images/chatbox-listening.webp",
+  camera: "/images/chatbox-camera.webp",
+  happy: "/images/chatbox-happy.webp",
+  alert: "/images/chatbox-alert.webp",
 };
 
 const WX_CACHE = new Map(); // region/coords -> { ts, data }

@@ -431,7 +431,7 @@ export default {
   "Plan a trip or find food": "Rancang percutian atau cari makanan",
   "Page not found · cuti2u": "Halaman tidak dijumpai · cuti2u",
   "Plan your own trip": "Rancang percutian anda sendiri",
-  "This is a shared conversation (read-only). Halal and allergen details may be unverified, so please confirm with the restaurant.": "Ini perbualan yang dikongsi (baca sahaja). Butiran halal dan alergen mungkin belum disahkan, jadi sila sahkan dengan restoran.",
+  "Shared by a cuti2u user (read-only). cuti2u did not check this copy, so confirm halal and allergen details with the restaurant.": "Dikongsi oleh pengguna cuti2u (baca sahaja). cuti2u tidak menyemak salinan ini, jadi sila sahkan butiran halal dan alergen dengan restoran.",
   "Shared conversation · cuti2u": "Perbualan dikongsi · cuti2u",
   "This is a shared trip (read-only). Halal and allergen details may be unverified, so please confirm with each place.": "Ini perjalanan yang dikongsi (baca sahaja). Butiran halal dan alergen mungkin belum disahkan, jadi sila sahkan dengan setiap tempat.",
   "Shared trip · cuti2u": "Perjalanan dikongsi · cuti2u",
@@ -778,4 +778,7 @@ export default {
   "No car: needs Grab or a taxi": "Tanpa kereta: perlu Grab atau teksi",
   "Weather:": "Cuaca:",
   "Bus stops:": "Hentian bas:",
+  "This chat is too long to save to your account. It stays in this browser; start a new chat to keep syncing.": "Sembang ini terlalu panjang untuk disimpan ke akaun anda. Ia kekal dalam pelayar ini; mulakan sembang baharu untuk terus menyegerak.",
+  "1 chat is too long to save to your account. If you sign out now, it will be lost from this browser.": "1 sembang terlalu panjang untuk disimpan ke akaun anda. Jika anda log keluar sekarang, ia akan hilang dari pelayar ini.",
+  "{n} chats are too long to save to your account. If you sign out now, they will be lost from this browser.": "{n} sembang terlalu panjang untuk disimpan ke akaun anda. Jika anda log keluar sekarang, ia akan hilang dari pelayar ini.",
 };

@@ -121,7 +121,7 @@ test("shared conversation and 404 pages show the saved language", async ({ brows
   await prepare(p2);
   await p2.goto(new URL(url).pathname);
   await expect(p2.locator("html")).toHaveAttribute("lang", "zh-Hans");
-  await expect(p2.locator(".notice-bar")).toContainText("这是一段分享的对话");
+  await expect(p2.locator(".notice-bar")).toContainText("由 cuti2u 用户分享");
   await expect(p2.locator("a.btn.primary")).toHaveText("规划您自己的行程");
   await expect(p2.locator("#meta")).toContainText("分享于");
   await expect(p2.locator("#thread")).toContainText("great places");
