@@ -6,6 +6,9 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 const WRANGLER = fileURLToPath(new URL("../node_modules/wrangler/bin/wrangler.js", import.meta.url));
 const BASE = process.env.BASE || "http://127.0.0.1:8787";
+// the d1 commands below take seconds, so a pooled connection may have been closed by the server: retry on a fresh one
+const rawFetch = globalThis.fetch;
+globalThis.fetch = async (...a) => { for (let i = 0; ; i++) { try { return await rawFetch(...a); } catch (e) { if (i >= 2) throw e; await new Promise((r) => setTimeout(r, 400)); } } };
 let n = 0, failed = 0, seq = 0;
 const ok = (c, name, extra = "") => { n++; if (!c) { failed++; console.log("  FAIL", name, extra); } else console.log("  ok  ", name); };
 const r8 = () => Math.floor(Math.random() * 250) + 1;
@@ -82,6 +85,7 @@ console.log("== P1: deleting the account removes chat links too ==");
 
 console.log("== P2: the daily retention run ==");
 {
+  for (const q of ["DELETE FROM share_owners WHERE share_id = 'v17Expired'", "DELETE FROM shares WHERE id = 'v17Expired'", "DELETE FROM feedback WHERE request_id LIKE 'v17-%'", "DELETE FROM usage_log WHERE request_id LIKE 'v17-%'"]) sql(q); // a crashed earlier run may have left seeds
   const keep = await share("Fresh link");
   sql("INSERT INTO feedback (request_id, rating, ts) VALUES ('v17-old', 'up', datetime('now','-120 days')), ('v17-new', 'up', datetime('now','-5 days'))");
   sql("INSERT INTO usage_log (session, intent, status, request_id, ts) VALUES ('v17', 'food', 'ok', 'v17-old', datetime('now','-91 days')), ('v17', 'food', 'ok', 'v17-new', datetime('now','-89 days'))");
