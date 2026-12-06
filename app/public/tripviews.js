@@ -126,10 +126,13 @@ export function renderRouteMap(entries) {
   loadLeaflet().then((L) => {
     if (!mapBox.isConnected) return;
     lMap = L.map(mapBox, { zoomControl: true, scrollWheelZoom: true });
-    // CARTO now answers every tile with an "API KEY REQUIRED" picture, so the map uses the standard OpenStreetMap tiles (no key)
+    // CARTO now answers every tile with an "API KEY REQUIRED" picture, so the map uses the standard OpenStreetMap tiles (no key).
+    // OpenStreetMap blocks tile requests that carry no Referer (403 "Access blocked"), and the site sends none by default (Referrer-Policy: no-referrer).
+    // Only the tile images get the site address (origin only, never the page path); every other request keeps no-referrer.
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
+      referrerPolicy: "origin",
     }).addTo(lMap);
 
     legs.forEach((l, i) => {

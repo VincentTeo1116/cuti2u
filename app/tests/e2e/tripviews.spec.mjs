@@ -53,6 +53,10 @@ test("the five views show the same trip", async ({ page }) => {
   s.names.forEach((n, i) => expect(stops[i]).toContain(n));
   await expect(page.getByTestId("route-map")).toContainText("flight");
   expect(await page.getByTestId("route-leaflet").getAttribute("aria-label")).toContain("5");
+  // OpenStreetMap refuses tile requests with no Referer (403 "Access blocked"); the site default is no-referrer, so the tile images send the origin only
+  const tile = page.locator(".leaflet-tile").first();
+  await expect(tile).toHaveAttribute("referrerpolicy", "origin");
+  expect(await tile.getAttribute("src")).toMatch(/^https:\/\/tile\.openstreetmap\.org\/\d+\/\d+\/\d+\.png$/);
 
   await page.getByTestId("tab-mix").click();
   await expect(page.locator(".donut-n")).toHaveText("5");
